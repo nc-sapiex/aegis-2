@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -47,6 +48,7 @@ function getFiscalYearOptions(): string[] {
  * 2. Commit Plan: Creates AuditPlan + AuditEngagement records
  */
 export function PlanGenerator() {
+  const router = useRouter();
   const fiscalYearOptions = getFiscalYearOptions();
   const [selectedFY, setSelectedFY] = useState(fiscalYearOptions[0]);
   const [preview, setPreview] = useState<BranchAuditSchedule[] | null>(null);
@@ -64,7 +66,7 @@ export function PlanGenerator() {
         autoCreateEngagements: false, // Preview mode
       });
 
-      if (result.success && result.data.preview) {
+      if (result.success && "preview" in result.data) {
         setPreview(result.data.preview);
         toast.success(`Preview generated for FY ${selectedFY}`);
       } else {
@@ -92,11 +94,12 @@ export function PlanGenerator() {
         autoCreateEngagements: true, // Commit mode
       });
 
-      if (result.success && result.data.planId) {
+      if (result.success && "planId" in result.data) {
         toast.success(
-          `Annual plan created! ${result.data.engagementsCount} audits scheduled.`,
+          `Annual plan created! ${result.data.engagementsCount} audits scheduled in draft v${result.data.version}.`,
         );
         setPreview(null); // Clear preview after successful commit
+        router.refresh(); // Status strip and quarter rows above
       } else {
         toast.error(result.error || "Failed to commit plan");
       }
