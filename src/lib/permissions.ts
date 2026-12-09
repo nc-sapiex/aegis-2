@@ -123,7 +123,9 @@ export type Permission =
   | "audit_plan:approve"
   | "requisition:read"
   | "requisition:manage"
-  | "requisition:respond";
+  | "requisition:respond"
+  // M11 AI & Advanced Analytics (sdd wave)
+  | "ai_insights:read";
 
 /**
  * Role-to-permission mapping.
@@ -173,6 +175,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
   ],
   CAE: [
     "audit_plan:submit",
@@ -223,6 +227,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
   ],
   CCO: [
     "compliance:read",
@@ -288,6 +294,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:examine",
     "rbia:revise_score",
     "action_point:manage",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
   ],
   FIELD_AUDITOR: [
     "requisition:read",
@@ -305,6 +313,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "issue:read",
     "dashboard:auditor",
     "rbia:examine",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
   ],
   BRANCH_HEAD: [
     "requisition:read",
@@ -385,6 +395,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "policy:read",
     "housekeeping:read",
     "dashboard:risk_head",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
   ],
   ACB_MEMBER: [
     "board:workspace",
