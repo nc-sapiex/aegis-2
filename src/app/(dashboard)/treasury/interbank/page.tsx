@@ -80,9 +80,13 @@ export default async function TreasuryInterbankPage({
     listBreachNotes(tenantId, "INTERBANK"),
   ]);
   const requested = (await searchParams).asOf;
-  const asOf =
+  const requestedDate =
     requested && /^\d{4}-\d{2}-\d{2}$/.test(requested)
       ? new Date(`${requested}T00:00:00.000Z`)
+      : null;
+  const asOf =
+    requestedDate && !Number.isNaN(requestedDate.getTime())
+      ? requestedDate
       : (dates[0] ?? new Date(`${isoDay(new Date())}T00:00:00.000Z`));
   const asOfKey = isoDay(asOf);
 
