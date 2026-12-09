@@ -23,7 +23,8 @@ import {
   Monitor,
   LayoutGrid,
 } from "@/lib/icons";
-import type { Permission, Role } from "./permissions";
+import { hasPermission, type Permission, type Role } from "./permissions";
+import { MODULE_FLAGS, type ModuleFlag } from "./module-flags";
 import {
   DASHBOARD_PERMISSIONS,
   isBranchScopedObservationReader,
@@ -37,6 +38,8 @@ export interface NavItem {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   requiredPermission: Permission;
+  /** Non-core module: shown only when this flag is enabled for the tenant. */
+  requiredFeature?: ModuleFlag;
 }
 
 /**
@@ -111,6 +114,13 @@ export const navItems: NavItem[] = [
     requiredPermission: "audit_execution:read",
   },
   {
+    title: "Governance",
+    href: "/governance",
+    icon: Landmark,
+    requiredPermission: "board:workspace", // or any committee/policy key, see filterNavByRoles
+    requiredFeature: MODULE_FLAGS.governance,
+  },
+  {
     title: "Audit Trail",
     href: "/audit-trail",
     icon: Clock,
@@ -148,9 +158,14 @@ export const navItems: NavItem[] = [
  * - User with [BOARD_OBSERVER] → sees Dashboard, Findings, and Reports (read-only)
  *
  * @param roles - Array of roles held by the user
+ * @param enabledFeatures - Module flags enabled for the tenant; items with a
+ *   requiredFeature not in this list are hidden
  * @returns Filtered array of nav items user can access
  */
-export function filterNavByRoles(roles: Role[]): NavItem[] {
+export function filterNavByRoles(
+  roles: Role[],
+  enabledFeatures: readonly string[] = [],
+): NavItem[] {
   const permissions = new Set<Permission>();
 
   // Collect all permissions from all user's roles
@@ -162,6 +177,23 @@ export function filterNavByRoles(roles: Role[]): NavItem[] {
 
   // Filter nav items: user needs at least one permission that matches nav item's requirement
   return navItems.filter((item) => {
+    if (item.requiredFeature && !enabledFeatures.includes(item.requiredFeature))
+      return false;
+
+    // M20 governance: any governance read or manage key opens the module.
+    // Checked against the real role grants in permissions.ts.
+    if (item.href === "/governance") {
+      return (
+        [
+          "board:workspace",
+          "committee:read",
+          "committee:manage",
+          "policy:read",
+          "policy:manage",
+        ] as const
+      ).some((p) => hasPermission(roles, p));
+    }
+
     // Special case: Dashboard has multiple role-specific permissions
     if (item.title === "Dashboard") {
       return DASHBOARD_PERMISSIONS.some((permission) =>
