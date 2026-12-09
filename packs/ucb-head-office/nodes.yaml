@@ -1124,16 +1124,18 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "No loan or advance is granted to directors, their relatives, or firms and companies in which they are interested, except as the Banking Regulation Act and RBI directions permit for co-operative banks."
+  description: "No loan or advance is granted to a director, or to a firm or company in which a director is interested, except the facilities that s.20 of the Banking Regulation Act and RBI's credit risk management directions permit. A Tier 1 to Tier 3 bank lends to directors' relatives only against government securities, life insurance policies or fixed deposits in the relatives' own names, and not to firms or companies in which relatives are interested or for which they have stood surety; a Tier 4 bank lends to relatives only within its Board-approved related-party policy limits."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
 - code: HO-GOV-DIR-02
   moduleCode: HO-GOV
-  name: "Permitted director loans reported to Board"
+  name: "Related-party loans sanctioned and reported to Board"
   path: HO-GOV/HO-GOV-DIR/HO-GOV-DIR-02
   depth: 3
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Permitted loans to directors and their relatives, such as those against their own deposits, are sanctioned by the Board and reported to it periodically."
+  description: "Loans to related parties above the Board-sanction threshold for the bank's tier (₹10 lakh Tier 1, ₹25 lakh Tier 2, ₹75 lakh Tier 3, ₹1 crore Tier 4) are sanctioned by the Board, except loans fully secured by cash or liquid securities, and all permitted loans to directors and related parties are reported to the Board periodically."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025"
 - code: HO-GOV-DIR-03
   moduleCode: HO-GOV
   name: "Register of directors' interests maintained"
@@ -1161,7 +1163,7 @@
   weight: 1.0
   isCritical: false
   description: "Transactions with directors, key management, their relatives and entities they control are approved by the Board on arm's-length terms and disclosed in the notes to accounts."
-# SME-REVIEW: current RBI restriction on UCB directors standing surety or guarantee for loans
+# SME-REVIEW: the 2026-12-09 reference map found no general bar on directors' relatives standing surety, only the Tier 1 to Tier 3 bar on lending to firms or companies for which relatives stood surety (Credit Risk Management Directions paras 14G–14H); confirm the s.20 guarantor coverage stated here
 - code: HO-GOV-DIR-06
   moduleCode: HO-GOV
   name: "Directors not guarantors where prohibited"
@@ -1170,7 +1172,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Directors and their relatives do not stand as guarantors for borrowers where RBI prohibits it, and any existing cases are reported to the Board."
+  description: "No facility is granted where a director stands as guarantor in a case s.20 of the Banking Regulation Act prohibits, a Tier 1 to Tier 3 bank grants none to a firm or company for which a director's relative has stood surety, and any existing cases are reported to the Board."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
 - code: HO-GOV-AUD
   moduleCode: HO-GOV
   name: "Internal and Concurrent Audit"
@@ -1356,8 +1359,8 @@
   weight: 1.5
   isCritical: false
   description: "A fraud risk management policy approved by the Board sets roles, prevention, detection, classification, reporting and accountability, and is reviewed at the frequency the directions require."
-  regulatoryRef: "Reserve Bank of India (Fraud Risk Management in UCBs / StCBs / CCBs) Directions, 2024"
-# SME-REVIEW: committee required for fraud monitoring in UCBs and the value threshold for individual review
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
+# SME-REVIEW: committee required for fraud monitoring in UCBs and the value threshold for individual review under the 2026 UCB fraud risk management directions (not covered by the 2026-12-09 reference map)
 - code: HO-FRM-POL-02
   moduleCode: HO-FRM
   name: "Board-level fraud monitoring"
@@ -1367,7 +1370,7 @@
   weight: 1.5
   isCritical: false
   description: "The Board, or the committee the directions require, monitors frauds, their causes and the effectiveness of controls, with large-value frauds placed before it individually."
-  regulatoryRef: "Reserve Bank of India (Fraud Risk Management in UCBs / StCBs / CCBs) Directions, 2024"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: HO-FRM-POL-03
   moduleCode: HO-FRM
   name: "Dedicated fraud monitoring function"
@@ -1377,7 +1380,7 @@
   weight: 1.0
   isCritical: false
   description: "A fraud monitoring function at head office keeps a database of all frauds and attempted frauds and reports to senior management."
-  regulatoryRef: "Reserve Bank of India (Fraud Risk Management in UCBs / StCBs / CCBs) Directions, 2024"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: HO-FRM-POL-04
   moduleCode: HO-FRM
   name: "Staff trained and whistle-blower channel"
@@ -1405,7 +1408,7 @@
   weight: 1.5
   isCritical: false
   description: "A Board-approved early warning signals framework sets indicators for credit and non-credit frauds and is integrated with the core banking system where feasible."
-  regulatoryRef: "Reserve Bank of India (Fraud Risk Management in UCBs / StCBs / CCBs) Directions, 2024"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: HO-FRM-EWS-02
   moduleCode: HO-FRM
   name: "EWS alerts examined in time"
@@ -1415,7 +1418,7 @@
   weight: 1.0
   isCritical: false
   description: "EWS alerts are examined within the time the policy sets, and decisions to red-flag or clear an account are recorded with reasons."
-  regulatoryRef: "Reserve Bank of India (Fraud Risk Management in UCBs / StCBs / CCBs) Directions, 2024"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 # SME-REVIEW: time limit for concluding the red-flagged account process
 - code: HO-FRM-EWS-03
   moduleCode: HO-FRM
@@ -1426,7 +1429,7 @@
   weight: 1.5
   isCritical: false
   description: "Red-flagged accounts are investigated through internal or external audit, and a decision on fraud classification is taken within the time the directions prescribe."
-  regulatoryRef: "Reserve Bank of India (Fraud Risk Management in UCBs / StCBs / CCBs) Directions, 2024"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: HO-FRM-EWS-04
   moduleCode: HO-FRM
   name: "Multiple alert sources feed EWS"
@@ -1454,7 +1457,6 @@
   weight: 0.2
   isCritical: false
   description: "Accounts are classified as fraud on evidence, by the competent authority, after giving the borrower a hearing."
-# SME-REVIEW: minimum reply period for the show-cause notice under the 2024 directions
 - code: HO-FRM-CLS-01
   moduleCode: HO-FRM
   name: "Natural justice before fraud classification"
@@ -1463,8 +1465,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Before classifying a borrower as fraud, the bank issues a detailed show-cause notice, allows the prescribed time to reply, considers the reply, and records a reasoned order."
-  regulatoryRef: "Reserve Bank of India (Fraud Risk Management in UCBs / StCBs / CCBs) Directions, 2024"
+  description: "Before classifying a borrower as fraud, the bank issues a detailed show-cause notice, allows at least 21 days to reply, considers the reply, and records a reasoned order."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: HO-FRM-CLS-02
   moduleCode: HO-FRM
   name: "Classification based on investigation evidence"
@@ -1474,7 +1476,7 @@
   weight: 1.0
   isCritical: false
   description: "Fraud classification rests on evidence from investigation or forensic audit, with the audit report and the borrower's reply placed before the deciding authority."
-  regulatoryRef: "Reserve Bank of India (Fraud Risk Management in UCBs / StCBs / CCBs) Directions, 2024"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: HO-FRM-CLS-03
   moduleCode: HO-FRM
   name: "Decision by competent authority"
@@ -1484,7 +1486,7 @@
   weight: 1.0
   isCritical: false
   description: "The decision to classify an account as fraud is taken by the committee or authority the Board policy names."
-# SME-REVIEW: debarment period for fraud borrowers under the 2024 directions
+# SME-REVIEW: debarment period for fraud borrowers under the 2026 UCB fraud risk management directions
 - code: HO-FRM-CLS-04
   moduleCode: HO-FRM
   name: "Penal measures applied to fraud borrowers"
@@ -1494,7 +1496,7 @@
   weight: 1.0
   isCritical: false
   description: "Penal measures for borrowers classified as fraud, including debarment from fresh finance for the prescribed period, are applied and recorded."
-  regulatoryRef: "Reserve Bank of India (Fraud Risk Management in UCBs / StCBs / CCBs) Directions, 2024"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: HO-FRM-CLS-05
   moduleCode: HO-FRM
   name: "Fraud accounts classified and provided"
@@ -1513,7 +1515,6 @@
   weight: 0.2
   isCritical: false
   description: "Frauds are reported to RBI, law enforcement, the Board and the Registrar on time and consistently."
-# SME-REVIEW: timeline for reporting frauds to RBI from the date of classification
 - code: HO-FRM-RPT-01
   moduleCode: HO-FRM
   name: "Frauds reported to RBI on time"
@@ -1522,8 +1523,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Every fraud is reported to RBI through its online reporting system within the timeline the directions prescribe from classification, with updates as the case progresses."
-  regulatoryRef: "Reserve Bank of India (Fraud Risk Management in UCBs / StCBs / CCBs) Directions, 2024"
+  description: "Every fraud, whatever the amount, is reported to RBI through its online reporting system within 14 days of classification, with updates as the case progresses."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 # SME-REVIEW: amount thresholds and agencies for law-enforcement reporting
 - code: HO-FRM-RPT-02
   moduleCode: HO-FRM
@@ -1534,7 +1535,7 @@
   weight: 1.5
   isCritical: false
   description: "Frauds are reported to the police or other law enforcement agencies as the directions require by amount and nature, and complaint or FIR details are recorded."
-  regulatoryRef: "Reserve Bank of India (Fraud Risk Management in UCBs / StCBs / CCBs) Directions, 2024"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: HO-FRM-RPT-03
   moduleCode: HO-FRM
   name: "Frauds reported to Board and Registrar"
@@ -1571,7 +1572,7 @@
   weight: 1.5
   isCritical: false
   description: "Staff accountability is examined in every fraud within the time the directions or policy prescribe, and completion is reported to the Board."
-  regulatoryRef: "Reserve Bank of India (Fraud Risk Management in UCBs / StCBs / CCBs) Directions, 2024"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: HO-FRM-ACC-02
   moduleCode: HO-FRM
   name: "Delays in detection and reporting examined"
@@ -1618,7 +1619,7 @@
   weight: 1.5
   isCritical: false
   description: "Fraud cases are closed only when the conditions in the directions are met, such as law-enforcement action concluded, staff accountability completed and recovery or write-off approved, and closure is reported to RBI."
-  regulatoryRef: "Reserve Bank of India (Fraud Risk Management in UCBs / StCBs / CCBs) Directions, 2024"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: HO-FRM-CLO-02
   moduleCode: HO-FRM
   name: "Recovery and insurance claims pursued"

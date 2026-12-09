@@ -30,7 +30,8 @@
   weight: 1.0
   isCritical: false
   description: "The borrower is enrolled as a member of the bank as its bye-laws require, and KYC of the borrower, all partners or directors and every guarantor is complete and verified against originals before sanction."
-  regulatoryRef: "RBI Master Direction – Know Your Customer (KYC) Direction, 2016"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+# SME-REVIEW: The reference (Credit Information Companies (Regulation) Act, 2005) was not checked against current text; confirm it is the right citation.
 - code: CRD-TL-APR-02
   moduleCode: CRD-TL
   name: "Credit information report obtained and assessed"
@@ -70,14 +71,14 @@
   description: "The margin stipulated by policy is computed on the full project cost, and the source of the promoter's contribution is verified from the borrower's own funds, not from another loan or from the bank's own disbursement."
 - code: CRD-TL-APR-06
   moduleCode: CRD-TL
-  name: "No loans to directors or their relatives"
+  name: "Director-related loans within tier restrictions"
   path: CRD-TL/CRD-TL-APR/CRD-TL-APR-06
   depth: 3
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "No term loan is sanctioned to a director, a relative of a director, or a firm or company in which a director is interested, except as the regulatory restrictions on UCBs expressly permit, and the borrower's declaration on such relationships is on file."
-  regulatoryRef: "Master Circular – Exposure Norms and Statutory / Other Restrictions (UCBs); Banking Regulation Act, 1949, s.20 read with s.56"
+  description: "No term loan is sanctioned to a director, or a firm or company in which a director is interested, except under the exceptions the regulations expressly permit, and any loan to a director's relative or a concern in which a relative is interested is within the restrictions applicable to the bank's tier, with Board sanction and recusal of the interested director where they apply. The borrower's declaration on such relationships is on file."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
 - code: CRD-TL-APR-07
   moduleCode: CRD-TL
   name: "Single and group borrower exposure within limits"
@@ -86,8 +87,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Total exposure to the borrower and its group, fund-based and non-fund-based, is within the single and group borrower limits prescribed for UCBs, computed on the bank's latest audited capital funds."
-  regulatoryRef: "Master Circular – Exposure Norms and Statutory / Other Restrictions (UCBs); Banking Regulation Act, 1949, s.20 read with s.56"
+  description: "Total exposure to the borrower and its group of connected borrowers, fund-based and non-fund-based, together with any non-SLR investment exposure, is within 15% (single borrower) and 25% (group) of the bank's Tier-I capital."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025"
 - code: CRD-TL-SAN
   moduleCode: CRD-TL
   name: "Sanction and Terms"
@@ -124,7 +125,7 @@
   weight: 1.0
   isCritical: false
   description: "The sanction letter states the amount, purpose, margin, rate of interest, repayment schedule, moratorium, security and conditions, a Key Facts Statement is issued where applicable, and the borrower and guarantors have accepted both in writing before disbursement."
-  regulatoryRef: "RBI circular – Key Facts Statement (KFS) for Loans and Advances"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section A)"
 - code: CRD-TL-SAN-04
   moduleCode: CRD-TL
   name: "Interest rate per Board-approved policy"
@@ -161,6 +162,7 @@
   weight: 1.5
   isCritical: false
   description: "Mortgaged property is supported by a legal search report from an empanelled advocate and a valuation by an empanelled valuer, both within the validity period set in the bank's policy, and original title deeds are held in safe custody against acknowledgement."
+# SME-REVIEW: The reference (SARFAESI Act, 2002, Central Registry) was not checked against current text; confirm it and the registration period.
 - code: CRD-TL-DOC-03
   moduleCode: CRD-TL
   name: "Security interest registered with CERSAI"
@@ -288,7 +290,8 @@
   weight: 1.0
   isCritical: false
   description: "Penal charges for default or non-compliance are levied as charges under the bank's Board-approved policy, are not added to the rate of interest or capitalised, and are disclosed in the sanction letter and KFS."
-  regulatoryRef: "RBI circular – Fair Lending Practice: Penal Charges in Loan Accounts"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section B, Penal Charges in Loan Accounts)"
+# SME-REVIEW: The reference (Credit Information Companies (Regulation) Act, 2005) was not checked against current text; confirm it, and the reporting frequency and dispute-correction time now prescribed.
 - code: CRD-TL-REP-06
   moduleCode: CRD-TL
   name: "Credit information reported to CICs"
@@ -317,7 +320,7 @@
   weight: 2.0
   isCritical: true
   description: "A term loan is classified as NPA when interest or an instalment of principal remains overdue for more than 90 days, the classification is system-driven in the CBS, and no manual override or temporary credit is used to avoid it."
-  regulatoryRef: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters (UCBs)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
 - code: CRD-TL-NPA-02
   moduleCode: CRD-TL
   name: "Moratorium and restructured accounts classified correctly"
@@ -327,7 +330,7 @@
   weight: 1.0
   isCritical: false
   description: "Accounts under moratorium or restructuring are classified and their interest recognised as the IRAC norms require, and restructured accounts are flagged in the CBS and upgraded only after satisfactory performance over the specified period."
-  regulatoryRef: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters (UCBs)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
 - code: CRD-TL-NPA-03
   moduleCode: CRD-TL
   name: "Recovery action taken within policy timelines"
@@ -355,7 +358,7 @@
   weight: 1.5
   isCritical: false
   description: "Diversion of funds, fabricated documents or double financing found in a term loan is reported as suspected fraud under the bank's fraud risk management framework, and staff accountability is examined."
-  regulatoryRef: "RBI Master Directions on Fraud Risk Management in UCBs / StCBs / CCBs, 2024"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 
 # ── CRD-CC Cash Credit and Overdraft ────────────────────────────────────────
 - code: CRD-CC
@@ -415,14 +418,14 @@
   description: "The sanction letter states the limit, drawing power basis, stock statement frequency, interest rate, security, validity and renewal date, and the borrower and guarantors have accepted it in writing before the account is operated."
 - code: CRD-CC-ASM-05
   moduleCode: CRD-CC
-  name: "No limits to directors or their relatives"
+  name: "Director-related limits within tier restrictions"
   path: CRD-CC/CRD-CC-ASM/CRD-CC-ASM-05
   depth: 3
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "No CC or OD limit is sanctioned to a director, a relative of a director, or a concern in which a director is interested, except as the regulatory restrictions on UCBs permit, and total exposure to the borrower group is within the single and group borrower limits."
-  regulatoryRef: "Master Circular – Exposure Norms and Statutory / Other Restrictions (UCBs); Banking Regulation Act, 1949, s.20 read with s.56"
+  description: "No CC or OD limit is sanctioned to a director, or a concern in which a director is interested, except under the exceptions the regulations expressly permit, any limit to a director's relative or a concern in which a relative is interested is within the restrictions applicable to the bank's tier, with Board sanction and recusal of the interested director where they apply, and total exposure to the borrower group is within the single and group borrower limits."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
 - code: CRD-CC-DOC
   moduleCode: CRD-CC
   name: "Documentation and Charge"
@@ -432,6 +435,7 @@
   weight: 0.15
   isCritical: false
   description: "The charge over current assets and collateral is created, registered, insured and kept alive."
+# SME-REVIEW: The reference (SARFAESI Act, 2002, Central Registry) was not checked against current text; confirm it and the registration period for hypothecation charges.
 - code: CRD-CC-DOC-01
   moduleCode: CRD-CC
   name: "Hypothecation documents executed and registered"
@@ -451,6 +455,7 @@
   weight: 1.0
   isCritical: false
   description: "Property taken as collateral is supported by a legal search report and a valuation by empanelled professionals within the validity the policy sets, and revaluation is done at the interval the policy prescribes."
+# SME-REVIEW: The reference (Limitation Act, 1963) was not checked against current text; confirm it is the right citation.
 - code: CRD-CC-DOC-03
   moduleCode: CRD-CC
   name: "Debt acknowledged within limitation period"
@@ -515,7 +520,7 @@
   weight: 1.5
   isCritical: false
   description: "Drawing power is not allowed on a stock statement more than three months old; an account where it is, is treated as irregular for asset classification."
-  regulatoryRef: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters (UCBs)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
 - code: CRD-CC-DPW-05
   moduleCode: CRD-CC
   name: "Book debts age-wise and verified"
@@ -625,7 +630,6 @@
   weight: 1.0
   isCritical: false
   description: "Drawings beyond the limit or drawing power appear in the daily irregularity report, are confirmed by the branch manager, and are regularised within the period the policy allows."
-# SME-REVIEW: Confirm the current ceiling on unsecured advances for the bank's UCB tier.
 - code: CRD-CC-REN-04
   moduleCode: CRD-CC
   name: "Clean overdrafts within regulatory ceilings"
@@ -634,8 +638,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Unsecured and clean overdrafts are within the ceilings on unsecured advances set for UCBs and the bank's Board-approved policy, and each is backed by a recorded assessment of the borrower's means."
-  regulatoryRef: "Master Circular – Exposure Norms and Statutory / Other Restrictions (UCBs); Banking Regulation Act, 1949, s.20 read with s.56"
+  description: "Each unsecured or clean overdraft is within the per-borrower ceiling on unsecured advances for the bank's tier (₹5 lakh for Tier 1, ₹7.5 lakh for Tier 2, ₹10 lakh for Tier 3 and 4) and any lower limit in the bank's Board-approved policy, aggregate unsecured advances stay within 20% of total loans and advances, and each is backed by a recorded assessment of the borrower's means."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025; Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025"
 - code: CRD-CC-REN-05
   moduleCode: CRD-CC
   name: "Interest applied and serviced monthly"
@@ -645,7 +649,7 @@
   weight: 1.0
   isCritical: false
   description: "Interest is applied at the sanctioned rate at monthly rests, its servicing is monitored, and penal charges are levied as the Board-approved penal charges policy requires and are not capitalised."
-  regulatoryRef: "RBI circular – Fair Lending Practice: Penal Charges in Loan Accounts"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section B, Penal Charges in Loan Accounts)"
 - code: CRD-CC-NPA
   moduleCode: CRD-CC
   name: "Irregularity and Asset Classification"
@@ -664,7 +668,8 @@
   weight: 2.0
   isCritical: true
   description: "A CC or OD account is classified as NPA when it stays out of order for 90 days: the balance continuously exceeds the limit or drawing power, or there are no credits, or credits do not cover the interest debited, over that period."
-  regulatoryRef: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters (UCBs)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+# SME-REVIEW: The 2025 UCB IRAC Directions were read as "limits not reviewed within 90 days of due date"; the withdrawn master circular used 180 days. Confirm 90 days in the direction text before signing (also CRD-CC-Q19).
 - code: CRD-CC-NPA-02
   moduleCode: CRD-CC
   name: "Unrenewed limits classified per IRAC norms"
@@ -673,8 +678,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "An account whose regular or ad hoc limit has not been reviewed or renewed within 180 days of the due date is classified as NPA, and the CBS flags limits past their review date."
-  regulatoryRef: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters (UCBs)"
+  description: "An account whose regular or ad hoc limit has not been reviewed or renewed within 90 days of the due date is classified as NPA, and the CBS flags limits past their review date."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
 - code: CRD-CC-NPA-03
   moduleCode: CRD-CC
   name: "No evergreening of irregular accounts"
@@ -731,7 +736,6 @@
   weight: 1.0
   isCritical: false
   description: "Appraisers are empanelled under the bank's Board-approved policy after verification of antecedents, have furnished the security deposit and indemnity the policy requires, and their performance is reviewed at renewal."
-# SME-REVIEW: Confirm the current valuation benchmark for gold loans by UCBs (e.g. average of preceding 30 days' 22-carat closing price) before citing it.
 - code: CRD-GL-APR-03
   moduleCode: CRD-GL
   name: "Gold valued at the prescribed benchmark price"
@@ -740,8 +744,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "The value of gold is computed on net weight after deducting stones and non-gold parts, at the benchmark price the RBI instructions and the bank's policy prescribe, updated in the CBS at the stipulated interval."
-# SME-REVIEW: Confirm the current LTV ceiling(s) applicable to UCB gold loans, including any slab-wise ceilings.
+  description: "The value of gold is computed on its intrinsic value only, on net weight after deducting stones and non-gold parts, at the lower of the 30-day average closing price and the previous day's closing price published by IBJA or a SEBI-regulated exchange, updated in the CBS at the stipulated interval."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
 - code: CRD-GL-APR-04
   moduleCode: CRD-GL
   name: "Loan within the permitted loan-to-value"
@@ -750,8 +754,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "The loan amount, including interest that will accrue to maturity for bullet loans, is within the loan-to-value ceiling set by the regulatory limit for UCBs and the bank's Board-approved policy at the date of sanction."
-# SME-REVIEW: Confirm the current restrictions on gold coins and primary gold as security for UCB loans.
+  description: "At sanction, a consumption gold loan is within the loan-to-value slab for the borrower's total consumption gold loans (85% up to ₹2.5 lakh, 80% above ₹2.5 lakh and up to ₹5 lakh, 75% above ₹5 lakh) and any lower ceiling in the bank's Board-approved policy, with LTV on bullet loans computed on the total amount repayable at maturity."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
 - code: CRD-GL-APR-05
   moduleCode: CRD-GL
   name: "Ownership declared and pledge eligible"
@@ -760,8 +764,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "KYC of the borrower is complete, a declaration of ownership of the ornaments is on file, and the pledge contains only ornaments and coins of the kind the regulatory instructions and the bank's policy permit, not bullion."
-  regulatoryRef: "RBI Master Direction – Know Your Customer (KYC) Direction, 2016"
+  description: "KYC of the borrower is complete, a declaration of ownership of the ornaments is on file, and the pledge contains only gold ornaments and gold coins within the per-borrower limits of 1 kg of ornaments and 50 g of coins, with no primary gold or bullion accepted as security."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025; Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
 - code: CRD-GL-CUS
   moduleCode: CRD-GL
   name: "Custody of Pledged Ornaments"
@@ -870,16 +874,17 @@
   weight: 1.0
   isCritical: false
   description: "A loan is renewed only after interest due is paid and the ornaments are re-valued at the current price, and renewal is not used to roll over unpaid interest into a larger loan."
-# SME-REVIEW: Confirm the current amount ceiling and maximum tenure for bullet repayment gold loans by UCBs.
+# SME-REVIEW: The UCB Credit Facilities Directions, 2025 (Ch. IV) set a 12-month tenor cap for bullet repayment gold loans and no regulatory amount ceiling was found; confirm no amount ceiling applies and whether the bank's policy sets one.
 - code: CRD-GL-INT-03
   moduleCode: CRD-GL
-  name: "Bullet repayment loans within ceilings"
+  name: "Bullet repayment loans within tenor cap"
   path: CRD-GL/CRD-GL-INT/CRD-GL-INT-03
   depth: 3
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Bullet repayment gold loans are within the amount and tenure ceilings set by the regulatory limit for UCBs and the bank's Board-approved policy, with principal and interest repaid in one sum by the due date."
+  description: "Bullet repayment gold loans have a tenor of no more than 12 months, are renewed only after accrued interest is paid, stay within any amount limit in the bank's Board-approved policy, and are repaid, principal and interest in one sum, by the due date."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
 - code: CRD-GL-INT-04
   moduleCode: CRD-GL
   name: "Loan-to-value breaches monitored"
@@ -888,7 +893,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Accounts where a fall in the gold price or accrued interest has pushed the loan above the permitted loan-to-value are identified, and the borrower is asked to pay down or add security."
+  description: "Loan-to-value is maintained on an ongoing basis: accounts where a fall in the gold price or accrued interest has pushed the loan above the permitted loan-to-value are identified, and the borrower is asked to pay down or add security."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
 - code: CRD-GL-INT-05
   moduleCode: CRD-GL
   name: "Overdue gold loans classified as NPA"
@@ -898,7 +904,7 @@
   weight: 2.0
   isCritical: true
   description: "Gold loans are classified as NPA as the IRAC norms require, with bullet loans tested from their due date, and the classification is system-driven in the CBS."
-  regulatoryRef: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters (UCBs)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
 - code: CRD-GL-AUC
   moduleCode: CRD-GL
   name: "Auction of Pledged Ornaments"
@@ -953,7 +959,7 @@
   weight: 1.5
   isCritical: false
   description: "Spurious or low-purity ornaments found at verification, renewal or auction are reported as suspected fraud under the bank's fraud risk management framework, and a police complaint is filed where the policy requires."
-  regulatoryRef: "RBI Master Directions on Fraud Risk Management in UCBs / StCBs / CCBs, 2024"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: CRD-GL-SPU-02
   moduleCode: CRD-GL
   name: "Appraiser liability enforced"

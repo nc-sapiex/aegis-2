@@ -4,7 +4,7 @@
 - code: CRD-TL-Q01
   moduleCode: CRD-TL
   text: "Is KYC of the borrower, all partners or directors and every guarantor complete and verified against originals?"
-  rbiReference: "RBI Master Direction – Know Your Customer (KYC) Direction, 2016"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: CRD-TL-Q02
@@ -29,8 +29,8 @@
   isCritical: false
 - code: CRD-TL-Q06
   moduleCode: CRD-TL
-  text: "Is the borrower free of any relationship with a director of the bank that the regulatory restrictions prohibit?"
-  rbiReference: "Master Circular – Exposure Norms and Statutory / Other Restrictions (UCBs); Banking Regulation Act, 1949, s.20 read with s.56"
+  text: "Is any relationship of the borrower with a director of the bank declared, and is the loan within the restrictions applicable to the bank's tier, with Board sanction and recusal where required?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
   weight: 2.0
   isCritical: false
 - code: CRD-TL-Q07
@@ -41,7 +41,7 @@
 - code: CRD-TL-Q08
   moduleCode: CRD-TL
   text: "Has the borrower accepted the sanction letter, and the KFS where applicable, in writing before the first disbursement?"
-  rbiReference: "RBI circular – Key Facts Statement (KFS) for Loans and Advances"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section A)"
   weight: 1.0
   isCritical: false
 - code: CRD-TL-Q09
@@ -98,13 +98,13 @@
 - code: CRD-TL-Q19
   moduleCode: CRD-TL
   text: "Is the asset classification in the CBS correct under the 90-day overdue test on the audit date?"
-  rbiReference: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters (UCBs)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
   weight: 2.0
   isCritical: false
 - code: CRD-TL-Q20
   moduleCode: CRD-TL
   text: "Are penal charges levied as charges under the Board-approved policy and not added to the interest rate?"
-  rbiReference: "RBI circular – Fair Lending Practice: Penal Charges in Loan Accounts"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section B, Penal Charges in Loan Accounts)"
   weight: 1.0
   isCritical: false
 
@@ -120,8 +120,8 @@
   isCritical: false
 - code: CRD-CC-Q03
   moduleCode: CRD-CC
-  text: "Is the borrower free of any relationship with a director of the bank that the regulatory restrictions prohibit?"
-  rbiReference: "Master Circular – Exposure Norms and Statutory / Other Restrictions (UCBs); Banking Regulation Act, 1949, s.20 read with s.56"
+  text: "Is any relationship of the borrower with a director of the bank declared, and is the limit within the restrictions applicable to the bank's tier, with Board sanction and recusal where required?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
   weight: 2.0
   isCritical: false
 - code: CRD-CC-Q04
@@ -164,7 +164,7 @@
 - code: CRD-CC-Q11
   moduleCode: CRD-CC
   text: "Is the drawing power based on a stock statement not more than three months old?"
-  rbiReference: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters (UCBs)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
   weight: 1.5
   isCritical: false
 - code: CRD-CC-Q12
@@ -204,8 +204,8 @@
   isCritical: false
 - code: CRD-CC-Q19
   moduleCode: CRD-CC
-  text: "Is the asset classification correct under the out-of-order test and the 180-day renewal test on the audit date?"
-  rbiReference: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters (UCBs)"
+  text: "Is the asset classification correct under the out-of-order test and the 90-day renewal test on the audit date?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
   weight: 2.0
   isCritical: false
 - code: CRD-CC-Q20
@@ -226,23 +226,26 @@
   isCritical: false
 - code: CRD-GL-Q03
   moduleCode: CRD-GL
-  text: "Was the gold valued at the benchmark price in force on the date of sanction?"
+  text: "Was the gold valued on intrinsic value at the lower of the 30-day average and the previous day's closing price on the date of sanction?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: CRD-GL-Q04
   moduleCode: CRD-GL
-  text: "Is the loan amount within the permitted loan-to-value on the date of sanction?"
+  text: "Is the loan amount within the slab-wise loan-to-value ceiling for the borrower's total consumption gold loans on the date of sanction?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
   weight: 2.0
   isCritical: false
 - code: CRD-GL-Q05
   moduleCode: CRD-GL
   text: "Are KYC and the borrower's declaration of ownership of the ornaments on file?"
-  rbiReference: "RBI Master Direction – Know Your Customer (KYC) Direction, 2016"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: CRD-GL-Q06
   moduleCode: CRD-GL
-  text: "Does the pledge contain only ornaments or coins of the kind the policy permits?"
+  text: "Does the pledge contain only gold ornaments and coins within the per-borrower weight limits, and no primary gold?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: CRD-GL-Q07
@@ -282,7 +285,8 @@
   isCritical: false
 - code: CRD-GL-Q14
   moduleCode: CRD-GL
-  text: "If a bullet repayment loan, is it within the amount and tenure ceilings and repaid or followed up by its due date?"
+  text: "If a bullet repayment loan, is its tenor within 12 months and was it repaid or followed up by its due date?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
   weight: 1.5
   isCritical: false
 - code: CRD-GL-Q15
@@ -293,7 +297,7 @@
 - code: CRD-GL-Q16
   moduleCode: CRD-GL
   text: "Is the asset classification of the loan correct on the audit date?"
-  rbiReference: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters (UCBs)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
   weight: 2.0
   isCritical: false
 - code: CRD-GL-Q17

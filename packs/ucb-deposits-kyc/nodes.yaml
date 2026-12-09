@@ -864,7 +864,7 @@
   weight: 2.0
   isCritical: true
   description: "Every customer's identity and address are established from an officially valid document verified against the original or by a digital method the KYC Directions allow, with the verifying officer's name, date and signature recorded."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 # SME-REVIEW: Income-tax Act, 2025 and Income-tax Rules, 2026 apply from 1 April 2026 (Form 15G/15H is now Form 121); confirm the successor provision, form number and threshold
 - code: KYC-CDD-CIP-02
   moduleCode: KYC-CDD
@@ -875,7 +875,7 @@
   weight: 1.5
   isCritical: false
   description: "The customer's PAN, verified with the issuing authority, or a Form 60 declaration or its successor form, is on record for every account where the KYC Directions require it."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-CIP-03
   moduleCode: KYC-CDD
   name: "Aadhaar used only as permitted"
@@ -885,7 +885,7 @@
   weight: 1.0
   isCritical: false
   description: "Aadhaar is used for authentication only with the customer's consent and in the ways the KYC Directions permit, and any physical copy held has the number redacted as required."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-CIP-04
   moduleCode: KYC-CDD
   name: "Photograph and contact details current"
@@ -904,7 +904,7 @@
   weight: 1.5
   isCritical: false
   description: "No account is opened in an anonymous or fictitious name, and where customer due diligence cannot be completed the account is not opened and the reason is recorded."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-RSK
   moduleCode: KYC-CDD
   name: "Risk Categorisation"
@@ -923,7 +923,7 @@
   weight: 1.5
   isCritical: false
   description: "Every customer is categorised as low, medium or high risk at onboarding using the parameters in the bank's Board-approved KYC policy, such as customer type, occupation, geography and nature of business, and the category is recorded in the CBS."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-RSK-02
   moduleCode: KYC-CDD
   name: "Enhanced due diligence on high-risk customers"
@@ -933,7 +933,7 @@
   weight: 1.5
   isCritical: false
   description: "High-risk customers are subject to enhanced due diligence, including establishing the source of funds, approval by a senior officer at onboarding, and closer transaction monitoring."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-RSK-03
   moduleCode: KYC-CDD
   name: "Risk categories reviewed periodically"
@@ -943,7 +943,7 @@
   weight: 1.0
   isCritical: false
   description: "Risk categories are reviewed at the periodicity the KYC policy sets and on trigger events, and recategorisation is reflected in the CBS and in monitoring thresholds."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-RSK-04
   moduleCode: KYC-CDD
   name: "Customer profile consistent with transactions"
@@ -972,7 +972,7 @@
   weight: 1.5
   isCritical: false
   description: "KYC is updated at the periodicity the KYC Directions prescribe for each risk category and the CBS flags accounts falling due."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-UPD-02
   moduleCode: KYC-CDD
   name: "Self-declaration route applied correctly"
@@ -982,7 +982,7 @@
   weight: 1.0
   isCritical: false
   description: "Where KYC information is unchanged, the customer's self-declaration through a channel the Directions allow is accepted and recorded, and a change of address is supported by a fresh document as required."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 # SME-REVIEW: confirm the notice sequence before partial freezing for overdue KYC
 - code: KYC-CDD-UPD-03
   moduleCode: KYC-CDD
@@ -993,7 +993,7 @@
   weight: 1.0
   isCritical: false
   description: "Customers with KYC updation falling due are notified in advance and reminded, and operations are partially restricted only after the notices and time the KYC Directions require."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-UPD-04
   moduleCode: KYC-CDD
   name: "Updation recorded and acknowledged"
@@ -1021,7 +1021,7 @@
   weight: 1.5
   isCritical: false
   description: "KYC records of new individual and legal-entity customers are uploaded to the Central KYC Records Registry within the time the Directions prescribe, and the KYC Identifier is recorded in the CBS and communicated to the customer."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-CKY-02
   moduleCode: KYC-CDD
   name: "CKYCR updated on KYC change"
@@ -1031,7 +1031,7 @@
   weight: 1.0
   isCritical: false
   description: "KYC information obtained at periodic updation or on a customer-notified change is uploaded to CKYCR so that the registry record stays current."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-CKY-03
   moduleCode: KYC-CDD
   name: "One UCIC per customer"
@@ -1041,7 +1041,7 @@
   weight: 1.5
   isCritical: false
   description: "Every customer has one Unique Customer Identification Code across all accounts, and the CBS duplicate-customer report is reviewed and duplicates are merged."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-BEN
   moduleCode: KYC-CDD
   name: "Non-Individuals and Beneficial Ownership"
@@ -1060,7 +1060,7 @@
   weight: 2.0
   isCritical: true
   description: "For companies, partnership firms, trusts, societies and unincorporated associations, the beneficial owners are identified and their identities verified as the KYC Directions require, with the ownership chain documented."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-BEN-02
   moduleCode: KYC-CDD
   name: "Entity documents on file"
@@ -1070,7 +1070,7 @@
   weight: 1.5
   isCritical: false
   description: "The registration certificate, constitution document (partnership deed, trust deed, bye-laws or memorandum), governing-body resolution and the KYC of authorised signatories are on file for every non-individual account."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-BEN-03
   moduleCode: KYC-CDD
   name: "Proprietary concerns verified with business proofs"
@@ -1080,7 +1080,7 @@
   weight: 1.0
   isCritical: false
   description: "Accounts of sole proprietary concerns hold the proprietor's KYC and the business proofs the KYC Directions require, checked for validity at opening."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-BEN-04
   moduleCode: KYC-CDD
   name: "Co-operative society accounts per Registrar records"
@@ -1108,7 +1108,7 @@
   weight: 2.0
   isCritical: true
   description: "Accounts of politically exposed persons, their family members and close associates are opened or continued only with senior management approval after the source of funds is established, and are monitored as high risk."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-SPL-02
   moduleCode: KYC-CDD
   name: "Small accounts within prescribed limits"
@@ -1118,7 +1118,7 @@
   weight: 1.0
   isCritical: false
   description: "Small accounts opened without a full set of OVDs stay within the balance, credit and withdrawal limits the KYC Directions set, and are regularised or closed if the customer does not produce an OVD within the permitted period."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-SPL-03
   moduleCode: KYC-CDD
   name: "V-CIP conducted to prescribed standards"
@@ -1128,7 +1128,7 @@
   weight: 1.0
   isCritical: false
   description: "Where the bank uses the Video-based Customer Identification Process, each session is live, conducted by a trained official, recorded with geo-tagging and OVD capture, and concurrently audited before the account is made operational."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-SPL-04
   moduleCode: KYC-CDD
   name: "Non-face-to-face accounts carry added safeguards"
@@ -1138,7 +1138,7 @@
   weight: 1.0
   isCritical: false
   description: "Accounts opened without the customer's physical presence carry the additional safeguards in the KYC Directions and the bank's policy, including closer monitoring until full due diligence is completed."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-CDD-SPL-05
   moduleCode: KYC-CDD
   name: "Walk-in customers identified above threshold"
@@ -1148,7 +1148,7 @@
   weight: 1.0
   isCritical: false
   description: "Walk-in customers carrying out transactions above the threshold the KYC Directions set, or any transaction that appears suspicious, are identified and verified before the transaction is completed."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 
 # ---- KYC-AML AML Monitoring and Reporting ----
 - code: KYC-AML
@@ -1169,6 +1169,7 @@
   weight: 0.14
   isCritical: false
   description: "AML responsibilities are assigned at Board level, the policy is current, and staff are trained."
+# SME-REVIEW: reference not verified on rbi.org.in (statute outside the 2026-12-09 RBI check); confirm the PML Act, 2002 and PML (Maintenance of Records) Rules, 2005 provisions cited are current
 - code: KYC-AML-GOV-01
   moduleCode: KYC-AML
   name: "Designated Director and Principal Officer appointed"
@@ -1188,7 +1189,7 @@
   weight: 1.0
   isCritical: false
   description: "The bank's Board-approved KYC, AML and CFT policy is current, reflects the KYC Directions and the PML Rules as amended, and is available to branch staff."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-AML-GOV-03
   moduleCode: KYC-AML
   name: "Staff trained on AML duties"
@@ -1198,7 +1199,7 @@
   weight: 1.0
   isCritical: false
   description: "Front-office, operations and officer staff receive AML and CFT training at the frequency the policy sets, attendance is recorded, and new staff are trained before they handle accounts."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-AML-GOV-04
   moduleCode: KYC-AML
   name: "Branch compliance reported to Principal Officer"
@@ -1262,6 +1263,7 @@
   weight: 0.22
   isCritical: false
   description: "Statutory reports reach FIU-IND complete, accurate and within the timelines of the PML Rules."
+# SME-REVIEW: reference not verified on rbi.org.in (statute outside the 2026-12-09 RBI check); confirm the PML Act, 2002 and PML (Maintenance of Records) Rules, 2005 provisions cited are current
 - code: KYC-AML-RPT-01
   moduleCode: KYC-AML
   name: "Cash Transaction Reports filed on time"
@@ -1272,6 +1274,7 @@
   isCritical: false
   description: "Cash transactions above Rs 10 lakh, and series of integrally connected cash transactions above that amount within a month, are reported to FIU-IND in the Cash Transaction Report within the period the PML (Maintenance of Records) Rules prescribe."
   regulatoryRef: "Prevention of Money-laundering Act, 2002; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+# SME-REVIEW: reference not verified on rbi.org.in (statute outside the 2026-12-09 RBI check); confirm the PML Act, 2002 and PML (Maintenance of Records) Rules, 2005 provisions cited are current
 - code: KYC-AML-RPT-02
   moduleCode: KYC-AML
   name: "Suspicious transactions reported without delay"
@@ -1282,6 +1285,7 @@
   isCritical: true
   description: "Suspicious transactions, including attempted transactions, are reported to FIU-IND in a Suspicious Transaction Report within the time the PML Rules prescribe after the Principal Officer concludes they are suspicious, and the customer is not tipped off."
   regulatoryRef: "Prevention of Money-laundering Act, 2002; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+# SME-REVIEW: reference not verified on rbi.org.in (statute outside the 2026-12-09 RBI check); confirm the PML Act, 2002 and PML (Maintenance of Records) Rules, 2005 provisions cited are current
 - code: KYC-AML-RPT-03
   moduleCode: KYC-AML
   name: "Counterfeit Currency Reports filed"
@@ -1292,6 +1296,7 @@
   isCritical: false
   description: "Every instance of counterfeit currency detected at the branch is reported to FIU-IND in a Counterfeit Currency Report, consistent with the branch's counterfeit register and police reporting."
   regulatoryRef: "Prevention of Money-laundering Act, 2002; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+# SME-REVIEW: reference not verified on rbi.org.in (statute outside the 2026-12-09 RBI check); confirm the PML Act, 2002 and PML (Maintenance of Records) Rules, 2005 provisions cited are current
 - code: KYC-AML-RPT-04
   moduleCode: KYC-AML
   name: "Non-profit organisation transactions reported"
@@ -1320,6 +1325,7 @@
   weight: 0.12
   isCritical: false
   description: "Transaction and identity records are kept for the statutory period and can be produced promptly."
+# SME-REVIEW: reference not verified on rbi.org.in (statute outside the 2026-12-09 RBI check); confirm the PML Act, 2002 and PML (Maintenance of Records) Rules, 2005 provisions cited are current
 - code: KYC-AML-REC-01
   moduleCode: KYC-AML
   name: "Transaction records kept five years"
@@ -1330,6 +1336,7 @@
   isCritical: false
   description: "Records of all transactions are kept for at least five years from the date of the transaction, in a form that allows individual transactions to be reconstructed."
   regulatoryRef: "Prevention of Money-laundering Act, 2002; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+# SME-REVIEW: reference not verified on rbi.org.in (statute outside the 2026-12-09 RBI check); confirm the PML Act, 2002 and PML (Maintenance of Records) Rules, 2005 provisions cited are current
 - code: KYC-AML-REC-02
   moduleCode: KYC-AML
   name: "Identity records kept after relationship ends"
@@ -1358,6 +1365,7 @@
   weight: 0.18
   isCritical: false
   description: "Customers are screened against UNSC and UAPA lists, and matches are frozen and reported as the s.51A order requires."
+# SME-REVIEW: reference not verified on rbi.org.in (statute outside the 2026-12-09 RBI check); confirm the current UAPA s.51A order and how the UCB KYC Directions, 2025 apply it
 - code: KYC-AML-SAN-01
   moduleCode: KYC-AML
   name: "Customers screened against UNSC and UAPA lists"
@@ -1368,6 +1376,7 @@
   isCritical: true
   description: "Every new customer, and the existing customer base on each list update, is screened against the UNSC sanctions lists and the lists under the UAPA s.51A order, and no account is opened or operated for a listed person."
   regulatoryRef: "Unlawful Activities (Prevention) Act, 1967, s.51A order"
+# SME-REVIEW: reference not verified on rbi.org.in (statute outside the 2026-12-09 RBI check); confirm the current UAPA s.51A order and how the UCB KYC Directions, 2025 apply it
 - code: KYC-AML-SAN-02
   moduleCode: KYC-AML
   name: "Matches frozen and reported without delay"
@@ -1396,7 +1405,7 @@
   weight: 0.14
   isCritical: false
   description: "PAN is obtained for specified cash transactions, and wire transfers and cash-funded instruments carry the required identity information."
-# SME-REVIEW: Income-tax Act, 2025 and Income-tax Rules, 2026 apply from 1 April 2026 (Form 15G/15H is now Form 121); confirm the successor provision, form number and threshold
+# SME-REVIEW: Income-tax Act, 2025 and Income-tax Rules, 2026 apply from 1 April 2026; the cited Rule 114B of the 1962 Rules is unverified and its successor rule number was not found. Confirm the successor provision, the Form 60 successor and the thresholds
 - code: KYC-AML-CSH-01
   moduleCode: KYC-AML
   name: "PAN or Form 60 for specified transactions"
@@ -1416,7 +1425,7 @@
   weight: 1.5
   isCritical: false
   description: "Domestic and cross-border wire transfers originated by the branch carry accurate originator information as the KYC Directions require, and incoming transfers without it are reviewed."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: KYC-AML-CSH-03
   moduleCode: KYC-AML
   name: "Third-party cash deposits identified"
@@ -1436,4 +1445,4 @@
   weight: 1.0
   isCritical: false
   description: "Demand drafts, pay orders and similar instruments above the limit the Directions set are issued only by debit to the customer's account or against cheques, and the purchaser's name is shown on the instrument."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"

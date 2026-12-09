@@ -1,7 +1,4 @@
-# SME-REVIEW (references): confirm the exact current titles of the RBI fraud risk
-# management Master Directions for co-operative banks (2024), the co-operative banks
-# interest-rate-on-deposits Master Direction (2016), and whether the Master Circulars on
-# counterfeit notes and on exchange of notes and coins have been superseded by Master Directions.
+# References mapped to current RBI titles per docs/content-packs/regulatory-reference-map.md (verified on rbi.org.in, 2026-12-09).
 
 - code: OPS-CASH
   moduleCode: OPS-CASH
@@ -139,6 +136,7 @@
   weight: 1.0
   isCritical: false
   description: "Cash issued to and returned by tellers is recorded in CBS and the teller cash register, denomination-wise, with the signatures of the teller and the vault custodian at day start and day end."
+# SME-REVIEW: reference unverified: the Income-tax Act, 2025 and Income-tax Rules, 2026 replaced the 1961 Act and 1962 Rules from 1 Apr 2026 (non-RBI source); confirm the successor to Rule 114B and update the citation
 - code: OPS-CASH-TLR-03
   moduleCode: OPS-CASH
   name: "Large payments authorised by officer"
@@ -168,7 +166,7 @@
   weight: 2.0
   isCritical: false
   description: "Cash excesses are credited to the sundry account the same day, shortages are made good or debited to the teller's account with recorded reasons, and shortages above the threshold in the bank's Board-approved policy are reported to the Head Office and examined for fraud."
-  regulatoryRef: "RBI Master Directions on Fraud Risk Management in Urban Co-operative Banks / State Co-operative Banks / Central Co-operative Banks, 2024"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: OPS-CASH-CFT
   moduleCode: OPS-CASH
   name: "Counterfeit and Soiled Notes"
@@ -178,7 +176,7 @@
   weight: 0.15
   isCritical: false
   description: "Counterfeit and Soiled Notes"
-# SME-REVIEW: confirm the current RBI denomination coverage for machine processing before reissue
+# SME-REVIEW: confirm the denomination coverage for machine processing before reissue in the current Master Direction on Counterfeit Notes
 - code: OPS-CASH-CFT-01
   moduleCode: OPS-CASH
   name: "Notes authenticated before reissue"
@@ -188,7 +186,7 @@
   weight: 1.0
   isCritical: false
   description: "Banknotes received over the counter are checked for authenticity and fitness through note-sorting or authentication machines before they are reissued to the public."
-  regulatoryRef: "RBI Master Circular – Detection and Impounding of Counterfeit Notes"
+  regulatoryRef: "Master Direction on Counterfeit Notes – Detection, Reporting and Monitoring"
 - code: OPS-CASH-CFT-02
   moduleCode: OPS-CASH
   name: "Counterfeits impounded, never returned"
@@ -198,7 +196,7 @@
   weight: 2.0
   isCritical: true
   description: 'Counterfeit notes detected at the counter or back office are impounded, stamped "COUNTERFEIT BANKNOTE", recorded in the counterfeit register, and a receipt is given to the tenderer; no counterfeit note is returned to the tenderer.'
-  regulatoryRef: "RBI Master Circular – Detection and Impounding of Counterfeit Notes"
+  regulatoryRef: "Master Direction on Counterfeit Notes – Detection, Reporting and Monitoring"
 # SME-REVIEW: confirm the current RBI note-count thresholds for an FIR versus a consolidated monthly police report
 - code: OPS-CASH-CFT-03
   moduleCode: OPS-CASH
@@ -209,7 +207,7 @@
   weight: 1.5
   isCritical: false
   description: "Each detection is reported to the police in the manner and within the thresholds set by the RBI, and Counterfeit Currency Reports are filed with FIU-IND through the bank's Principal Officer."
-  regulatoryRef: "RBI Master Circular – Detection and Impounding of Counterfeit Notes; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+  regulatoryRef: "Master Direction on Counterfeit Notes – Detection, Reporting and Monitoring; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
 - code: OPS-CASH-CFT-04
   moduleCode: OPS-CASH
   name: "Soiled and mutilated notes exchanged"
@@ -219,7 +217,7 @@
   weight: 1.0
   isCritical: false
   description: "Soiled notes are exchanged at the counter without demur, and mutilated notes are adjudicated under the Note Refund Rules, recorded in a register, and the value paid or the note forwarded as the Rules require."
-  regulatoryRef: "Reserve Bank of India (Note Refund) Rules, 2009; RBI Master Circular – Facility for Exchange of Notes and Coins"
+  regulatoryRef: "Reserve Bank of India (Note Refund) Rules, 2009; Master Direction – Facility for Exchange of Notes and Coins"
 - code: OPS-CASH-CFT-05
   moduleCode: OPS-CASH
   name: "Coins and small notes accepted"
@@ -229,7 +227,7 @@
   weight: 1.0
   isCritical: false
   description: "The branch accepts coins and small-denomination notes from all members of the public, tendered for exchange or deposit, and displays a notice to that effect."
-  regulatoryRef: "RBI Master Circular – Facility for Exchange of Notes and Coins"
+  regulatoryRef: "Master Direction – Facility for Exchange of Notes and Coins"
 - code: OPS-CASH-RMT
   moduleCode: OPS-CASH
   name: "Cash Remittances"
@@ -349,6 +347,7 @@
   weight: 1.0
   isCritical: false
   description: "Cheques deposited before the cut-off time displayed in the banking hall are scanned and presented in the next CTS clearing session, and the deposit date and time are recorded."
+# SME-REVIEW: reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (CTS-2010 Standard)
 - code: OPS-CLR-OUT-02
   moduleCode: OPS-CLR
   name: "Only CTS-2010 instruments presented"
@@ -404,6 +403,7 @@
   weight: 2.0
   isCritical: true
   description: "Inward cheque images are examined for signature, date, amount in words and figures, alterations and stop-payment marks before they are passed, and doubtful items are referred to an officer."
+# SME-REVIEW: reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (URRBCH)
 - code: OPS-CLR-INW-02
   moduleCode: OPS-CLR
   name: "Unpaid cheques returned in session"
@@ -451,7 +451,7 @@
   weight: 0.2
   isCritical: false
   description: "High-Value and Fraud Checks"
-# SME-REVIEW: confirm the bank's Positive Pay threshold and whether it is mandatory for the bank's customers
+# SME-REVIEW: confirm the bank's Positive Pay threshold and whether it is mandatory for the bank's customers; reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (Positive Pay circular)
 - code: OPS-CLR-HVF-01
   moduleCode: OPS-CLR
   name: "Positive Pay details matched"
@@ -488,8 +488,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Altered, forged or fraudulently presented instruments are reported to the Head Office the same day and reported onward under the RBI fraud risk management directions for co-operative banks."
-  regulatoryRef: "RBI Master Directions on Fraud Risk Management in Urban Co-operative Banks / State Co-operative Banks / Central Co-operative Banks, 2024"
+  description: "Altered, forged or fraudulently presented instruments are reported to the Head Office the same day and reported onward under the RBI Urban Co-operative Banks Fraud Risk Management Directions."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: OPS-CLR-DIF
   moduleCode: OPS-CLR
   name: "Clearing Settlement and Differences"
@@ -608,6 +608,7 @@
   weight: 0.25
   isCritical: false
   description: "NEFT, RTGS, IMPS and UPI"
+# SME-REVIEW: reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (NEFT Procedural Guidelines, RTGS System Regulations)
 - code: OPS-REM-EPS-01
   moduleCode: OPS-REM
   name: "Customer authorisation evidenced"
@@ -627,7 +628,7 @@
   weight: 1.0
   isCritical: false
   description: "Outward payment messages are created and authorised by different users in CBS or SFMS, within the authorisation limits delegated to each user."
-# SME-REVIEW: confirm the current RBI limit and KYC requirements for cash-based walk-in NEFT remittances
+# SME-REVIEW: confirm the current RBI limit and KYC requirements for cash-based walk-in NEFT remittances; reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (NEFT Procedural Guidelines)
 - code: OPS-REM-EPS-03
   moduleCode: OPS-REM
   name: "Beneficiary details validated"
@@ -637,7 +638,7 @@
   weight: 1.0
   isCritical: false
   description: "Beneficiary account number, IFSC and name are checked against the customer's request before release, and cash-funded walk-in NEFT is accepted only within the regulatory limit and with the KYC details required."
-  regulatoryRef: "RBI – NEFT Procedural Guidelines; RBI Master Direction – Know Your Customer (KYC) Direction, 2016"
+  regulatoryRef: "RBI – NEFT Procedural Guidelines; Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: OPS-REM-EPS-04
   moduleCode: OPS-REM
   name: "Sub-membership arrangement documented"
@@ -655,8 +656,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Customer complaints of unauthorised electronic transactions are logged, acknowledged and resolved within the time frames, and with the customer liability limits, that the RBI sets for co-operative banks."
-  regulatoryRef: "RBI circular – Customer Protection – Limiting Liability of Customers of Co-operative Banks in Unauthorised Electronic Banking Transactions"
+  description: "Customer complaints of unauthorised electronic transactions are logged and acknowledged, the disputed amount is shadow-credited within 10 working days and the complaint resolved within 90 days, and customer liability is applied as the RBI Responsible Business Conduct Directions for UCBs set."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. IV, Section C)"
 - code: OPS-REM-INR
   moduleCode: OPS-REM
   name: "Inward Remittances and Returns"
@@ -666,7 +667,7 @@
   weight: 0.2
   isCritical: false
   description: "Inward Remittances and Returns"
-# SME-REVIEW: confirm the current crediting timelines for inward NEFT and RTGS
+# SME-REVIEW: confirm the current crediting timelines for inward NEFT and RTGS; reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (NEFT Procedural Guidelines, RTGS System Regulations)
 - code: OPS-REM-INR-01
   moduleCode: OPS-REM
   name: "Inward credits within timeline"
@@ -677,6 +678,7 @@
   isCritical: false
   description: "Inward NEFT, RTGS and IMPS credits are posted to beneficiary accounts within the time the respective system prescribes, with no inward item left unapplied at day end."
   regulatoryRef: "RBI – NEFT Procedural Guidelines; RBI – RTGS System Regulations"
+# SME-REVIEW: reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (NEFT Procedural Guidelines, RTGS System Regulations)
 - code: OPS-REM-INR-02
   moduleCode: OPS-REM
   name: "Unapplied inwards returned on time"
@@ -807,7 +809,7 @@
   weight: 1.5
   isCritical: false
   description: "Demand drafts and pay orders at or above the regulatory threshold are issued only by debit to the purchaser's account or against a cheque, not against cash, and carry the purchaser's name on the face."
-  regulatoryRef: "RBI Master Direction – Know Your Customer (KYC) Direction, 2016"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: OPS-REM-DDP-02
   moduleCode: OPS-REM
   name: "Instruments signed by two officials"
@@ -1061,8 +1063,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Missing or lost stationery leaves are stop-marked in CBS at once, reported to the Head Office the same day, and reported onward under the RBI fraud risk management directions for co-operative banks where loss or misuse is suspected."
-  regulatoryRef: "RBI Master Directions on Fraud Risk Management in Urban Co-operative Banks / State Co-operative Banks / Central Co-operative Banks, 2024"
+  description: "Missing or lost stationery leaves are stop-marked in CBS at once, reported to the Head Office the same day, and reported onward under the RBI Urban Co-operative Banks Fraud Risk Management Directions where loss or misuse is suspected."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: OPS-STN-VER-03
   moduleCode: OPS-STN
   name: "Register reconciled with CBS inventory"
@@ -1317,7 +1319,7 @@
   weight: 1.0
   isCritical: false
   description: "Interest on deposits is applied at the rates in force on the date of deposit or renewal, as test-checked against the product parameters in CBS."
-  regulatoryRef: "RBI Master Direction – Reserve Bank of India (Co-operative Banks – Interest Rate on Deposits) Directions, 2016"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
 - code: OPS-HKP-INT-02
   moduleCode: OPS-HKP
   name: "Loan interest applied correctly"

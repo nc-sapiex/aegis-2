@@ -207,19 +207,19 @@
 - code: KYC-CDD-Q01
   moduleCode: KYC-CDD
   text: "Is a valid officially valid document for identity and address on file, verified with the original or by a permitted digital method?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.5
   isCritical: true
 - code: KYC-CDD-Q02
   moduleCode: KYC-CDD
   text: "Is the customer's PAN, verified with the issuing authority, or a Form 60 on file?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: KYC-CDD-Q03
   moduleCode: KYC-CDD
   text: "Is a recent photograph of the customer on file?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 0.5
   isCritical: false
 - code: KYC-CDD-Q04
@@ -230,49 +230,49 @@
 - code: KYC-CDD-Q05
   moduleCode: KYC-CDD
   text: "Is a risk category assigned to the customer in the CBS?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: KYC-CDD-Q06
   moduleCode: KYC-CDD
   text: "Is the assigned risk category consistent with the customer's occupation, geography and transaction pattern?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: KYC-CDD-Q07
   moduleCode: KYC-CDD
   text: "Is the customer's KYC updation within the periodicity for its risk category?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: KYC-CDD-Q08
   moduleCode: KYC-CDD
   text: "If KYC updation was overdue, were the required notices issued before any restriction on operations?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 0.5
   isCritical: false
 - code: KYC-CDD-Q09
   moduleCode: KYC-CDD
   text: "Has the customer's KYC record been uploaded to CKYCR and the KYC Identifier recorded?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: KYC-CDD-Q10
   moduleCode: KYC-CDD
   text: "Does the customer hold a single UCIC, with no duplicate customer ID in the CBS?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: KYC-CDD-Q11
   moduleCode: KYC-CDD
   text: "If the customer is a non-individual, are its beneficial owners identified and their identities verified?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.5
   isCritical: true
 - code: KYC-CDD-Q12
   moduleCode: KYC-CDD
   text: "If the customer is a non-individual, are the registration certificate, constitution document and signatory resolution on file?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: KYC-CDD-Q13
@@ -283,37 +283,37 @@
 - code: KYC-CDD-Q14
   moduleCode: KYC-CDD
   text: "If the customer is a sole proprietary concern, are the business proofs the KYC Directions require on file?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: KYC-CDD-Q15
   moduleCode: KYC-CDD
   text: "If the customer is a politically exposed person or a relative or close associate of one, is senior management approval on file?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.5
   isCritical: true
 - code: KYC-CDD-Q16
   moduleCode: KYC-CDD
   text: "If the customer is categorised high risk, is enhanced due diligence, including source of funds, documented?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: KYC-CDD-Q17
   moduleCode: KYC-CDD
   text: "If the account is a small account, have its balance and transaction limits been observed?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: KYC-CDD-Q18
   moduleCode: KYC-CDD
   text: "If the account was opened through V-CIP, was the session recorded and concurrently audited before activation?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: KYC-CDD-Q19
   moduleCode: KYC-CDD
   text: "If the account was opened non-face-to-face, were the additional safeguards in the bank's policy applied?"
-  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 0.5
   isCritical: false
 - code: KYC-CDD-Q20
@@ -321,6 +321,7 @@
   text: "Are the account's transactions consistent with the declared occupation and expected income?"
   weight: 1.0
   isCritical: false
+# SME-REVIEW: reference not verified on rbi.org.in (statute outside the 2026-12-09 RBI check); confirm the current UAPA s.51A order and how the UCB KYC Directions, 2025 apply it
 - code: KYC-CDD-Q21
   moduleCode: KYC-CDD
   text: "Was the customer screened against the sanctions lists at onboarding?"

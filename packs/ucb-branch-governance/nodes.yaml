@@ -74,8 +74,7 @@
   isLeaf: false
   weight: 0.15
   isCritical: false
-  description: "Arrangements the bank must keep at branch level under the Reserve Bank Integrated Ombudsman Scheme, where the bank is covered by it."
-# SME-REVIEW: Confirm the RB-IOS 2021 coverage threshold for non-scheduled UCBs (deposit size) and whether this bank is covered.
+  description: "Arrangements the bank must keep at branch level under the Reserve Bank - Integrated Ombudsman Scheme, 2026, where the bank is covered by it (scheduled UCBs, and non-scheduled UCBs with deposits of ₹50 crore and above)."
 - code: OPS-CSG-OMB-01
   moduleCode: OPS-CSG
   name: "Principal Nodal Officer details displayed"
@@ -84,9 +83,9 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Where the bank is covered by the Integrated Ombudsman Scheme, the name and contact details of the bank's Principal Nodal Officer are displayed at the branch and are current."
-  regulatoryRef: "Reserve Bank – Integrated Ombudsman Scheme, 2021"
-# SME-REVIEW: Confirm display and language requirements of RB-IOS 2021 and the bank's coverage.
+  description: "Where the bank is covered by the Reserve Bank - Integrated Ombudsman Scheme, 2026 (scheduled UCBs, and non-scheduled UCBs with deposits of ₹50 crore and above), the name and contact details of the bank's Principal Nodal Officer are displayed at the branch and are current."
+  regulatoryRef: "Reserve Bank - Integrated Ombudsman Scheme, 2026"
+# SME-REVIEW: Confirm the display and language requirements of the Reserve Bank - Integrated Ombudsman Scheme, 2026 and whether the bank is covered.
 - code: OPS-CSG-OMB-02
   moduleCode: OPS-CSG
   name: "Ombudsman scheme features displayed"
@@ -96,8 +95,8 @@
   weight: 1.0
   isCritical: false
   description: "Where the bank is covered, the salient features of the Integrated Ombudsman Scheme and the RBI complaint portal address are displayed prominently in English, Hindi and the regional language."
-  regulatoryRef: "Reserve Bank – Integrated Ombudsman Scheme, 2021"
-# SME-REVIEW: Confirm response timelines under RB-IOS 2021 as they apply to the bank.
+  regulatoryRef: "Reserve Bank - Integrated Ombudsman Scheme, 2026"
+# SME-REVIEW: Confirm the time allowed under the Reserve Bank - Integrated Ombudsman Scheme, 2026 for the bank to furnish documents and comply with awards.
 - code: OPS-CSG-OMB-03
   moduleCode: OPS-CSG
   name: "Ombudsman references answered and awards complied"
@@ -107,7 +106,7 @@
   weight: 1.5
   isCritical: false
   description: "Complaints referred by the RBI Ombudsman are tracked, documents are furnished to Head Office within the time the scheme allows, and awards or advisories are complied with and recorded."
-  regulatoryRef: "Reserve Bank – Integrated Ombudsman Scheme, 2021"
+  regulatoryRef: "Reserve Bank - Integrated Ombudsman Scheme, 2026"
 - code: OPS-CSG-DSP
   moduleCode: OPS-CSG
   name: "Mandatory Displays and Disclosures"
@@ -190,7 +189,7 @@
   weight: 1.0
   isCritical: false
   description: "Customers are compensated as the Board-approved customer compensation policy provides, for example for delayed collection or wrong debits, without the customer having to ask."
-# SME-REVIEW: Confirm the shadow-credit and resolution day counts and customer liability caps in the current RBI framework for co-operative banks and the bank's policy.
+# SME-REVIEW: Confirm the limited-liability caps for account types other than BSBD (₹5,000) and SB / MSME / small-limit accounts (₹10,000), and the bank's policy for reports made after 7 working days.
 - code: OPS-CSG-FPC-03
   moduleCode: OPS-CSG
   name: "Unauthorised electronic transactions handled per framework"
@@ -199,8 +198,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Customer reports of unauthorised electronic banking transactions are recorded, shadow-credited and resolved within the timelines and liability rules of the bank's Board-approved policy framed under the RBI framework for co-operative banks."
-  regulatoryRef: "RBI – Customer Protection – Limiting Liability of Customers of Co-operative Banks in Unauthorised Electronic Banking Transactions"
+  description: "Customer reports of unauthorised electronic banking transactions are recorded, shadow-credited within 10 working days and resolved within 90 days, with zero customer liability for third-party breaches reported within 3 working days and liability otherwise as the RBI Responsible Business Conduct Directions for UCBs and the bank's Board-approved policy provide."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. IV, Section C)"
 - code: OPS-CSG-FPC-04
   moduleCode: OPS-CSG
   name: "Customers registered for transaction alerts"
@@ -209,8 +208,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Customers using electronic banking are registered for SMS alerts on their mobile number, and alerts are sent for every electronic debit, as the framework on customer liability requires."
-  regulatoryRef: "RBI – Customer Protection – Limiting Liability of Customers of Co-operative Banks in Unauthorised Electronic Banking Transactions"
+  description: "Customers using electronic banking are registered for SMS alerts on their mobile number, and alerts are sent for every electronic debit, as the RBI directions on customer liability for unauthorised electronic transactions require."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. IV, Section C)"
 # SME-REVIEW: Confirm the claim settlement timeline in the current RBI instructions for co-operative banks and the bank's policy.
 - code: OPS-CSG-FPC-05
   moduleCode: OPS-CSG
@@ -674,7 +673,6 @@
   weight: 1.5
   isCritical: false
   description: "Staff accountability is examined for accounts that turn NPA above the threshold in the bank's Board-approved policy, within the time it sets, and the findings are acted upon."
-# SME-REVIEW: Confirm the RBI fraud reporting timelines and thresholds that apply to UCBs under the current Master Directions.
 - code: OPS-STF-ACC-02
   moduleCode: OPS-STF
   name: "Frauds reported to Head Office immediately"
@@ -683,8 +681,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Every fraud or suspected fraud detected at the branch is reported to Head Office immediately with full particulars, so that the bank can report it to RBI and the police within the regulatory timelines."
-  regulatoryRef: "RBI Master Directions on Fraud Risk Management for UCBs"
+  description: "Every fraud or suspected fraud detected at the branch is reported to Head Office immediately with full particulars, so that the bank can report every fraud to RBI, whatever the amount, within 14 days of classification, and report it to the police."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: OPS-STF-ACC-03
   moduleCode: OPS-STF
   name: "Early warning signals reported"
@@ -694,7 +692,7 @@
   weight: 1.0
   isCritical: false
   description: "Early warning signals and red-flag indicators observed in accounts at the branch are reported to Head Office as the bank's fraud risk management policy requires."
-  regulatoryRef: "RBI Master Directions on Fraud Risk Management for UCBs"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
 - code: OPS-STF-ACC-04
   moduleCode: OPS-STF
   name: "Fraud cases followed up to closure"
@@ -749,7 +747,6 @@
   weight: 1.0
   isCritical: false
   description: "Loans to staff are sanctioned only under the Board-approved staff loan scheme, within eligibility, and recovered through salary deduction."
-# SME-REVIEW: Confirm the current RBI restrictions on loans to directors and relatives for UCBs and how s.20 applies via s.56.
 - code: OPS-STF-DOP-04
   moduleCode: OPS-STF
   name: "Director-related loans comply with restrictions"
@@ -758,8 +755,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "No loan or advance is sanctioned at the branch to a director of the bank, a relative of a director, or a concern in which they are interested, except as RBI directions and the bank's Board-approved policy permit."
-  regulatoryRef: "Banking Regulation Act, 1949 – s.20, as applicable to co-operative societies (s.56)"
+  description: "No loan or advance is sanctioned at the branch to a director except under the exceptions RBI permits, such as loans against government securities, LIC policies or the director's own deposits. In a Tier 1–3 bank no loan goes to a director's relative, or to a concern in which a relative is interested, except against such security in the relative's own name; in a Tier 4 bank related-party loans stay within the Board-approved limit and need Board sanction above the materiality threshold."
+  regulatoryRef: "Banking Regulation Act, 1949 – s.20, as applicable to co-operative societies (s.56); Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025"
 - code: OPS-STF-TRN
   moduleCode: OPS-STF
   name: "Training and Staff Records"
@@ -1045,7 +1042,7 @@
   weight: 1.5
   isCritical: false
   description: "CBS user IDs are created only on a written request approved by the competent authority, with access rights matching the user's documented duties."
-  regulatoryRef: "RBI – Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks – A Graded Approach (2019)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026"
 - code: OPS-ITC-USR-02
   moduleCode: OPS-ITC
   name: "User IDs disabled on transfer or exit"
@@ -1055,7 +1052,7 @@
   weight: 2.0
   isCritical: true
   description: "User IDs of staff who are transferred, retire, resign or go on long leave are disabled or deleted from the date of relief, and role changes are made the same day."
-  regulatoryRef: "RBI – Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks – A Graded Approach (2019)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026"
 - code: OPS-ITC-USR-03
   moduleCode: OPS-ITC
   name: "No shared or generic user IDs"
@@ -1092,7 +1089,7 @@
   weight: 1.0
   isCritical: false
   description: "CBS enforces password length, complexity, expiry and history as the bank's Board-approved information security policy sets."
-  regulatoryRef: "RBI – Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks – A Graded Approach (2019)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026"
 - code: OPS-ITC-PWD-02
   moduleCode: OPS-ITC
   name: "Session timeout and lockout configured"
@@ -1201,7 +1198,7 @@
   weight: 1.5
   isCritical: false
   description: "Every branch computer has current antivirus signatures and operating system patches applied as Head Office schedules, and no unsupported operating system is in use."
-  regulatoryRef: "RBI – Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks – A Graded Approach (2019)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026"
 - code: OPS-ITC-END-02
   moduleCode: OPS-ITC
   name: "Removable media blocked or controlled"
@@ -1247,7 +1244,7 @@
   weight: 0.15
   isCritical: false
   description: "Reporting of cyber incidents, staff awareness and control of physical and vendor access."
-# SME-REVIEW: Confirm the cyber-incident reporting timeline to RBI that applies to the bank's level under the graded framework.
+# SME-REVIEW: Confirm the cyber-incident reporting timeline to RBI under the UCB Cybersecurity Directions, 2026 for the bank's level (the Level I–IV tiers are now Chapters III–VI).
 - code: OPS-ITC-CYB-01
   moduleCode: OPS-ITC
   name: "Cyber incidents reported to Head Office"
@@ -1257,7 +1254,7 @@
   weight: 1.5
   isCritical: false
   description: "Every cyber incident at the branch, such as malware, phishing or unauthorised access, is reported to Head Office IT immediately so that the bank can report it to RBI within the regulatory timeline."
-  regulatoryRef: "RBI – Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks – A Graded Approach (2019)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026"
 - code: OPS-ITC-CYB-02
   moduleCode: OPS-ITC
   name: "Staff trained in cyber hygiene"
@@ -1267,7 +1264,7 @@
   weight: 1.0
   isCritical: false
   description: "Staff have received cyber security awareness training, including phishing and password hygiene, at the frequency the policy sets."
-  regulatoryRef: "RBI – Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks – A Graded Approach (2019)"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026"
 - code: OPS-ITC-CYB-03
   moduleCode: OPS-ITC
   name: "Server and network room access restricted"

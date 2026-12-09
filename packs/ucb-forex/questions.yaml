@@ -34,11 +34,12 @@
   rbiReference: RBI Master Direction – Liberalised Remittance Scheme (LRS)
   weight: 1
   isCritical: false
+# SME-REVIEW: Confirm the successor provisions under the Income-tax Act, 2025 and the Income-tax Rules, 2026 (in force from 1 Apr 2026); section, rule and form numbers not yet confirmed.
 - code: FX-REM-Q07
   moduleCode: FX-REM
   text: Was TCS collected at the applicable rate, or is the basis for nil or
     reduced TCS on file?
-  rbiReference: Income-tax Act
+  rbiReference: Income-tax Act, 2025
   weight: 1.5
   isCritical: false
 - code: FX-REM-Q08
@@ -53,13 +54,13 @@
   moduleCode: FX-REM
   text: Were the remitter, beneficiary and beneficiary bank screened against
     sanctions lists before release, with the result on file?
-  rbiReference: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+  rbiReference: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
   weight: 2
   isCritical: false
 - code: FX-REM-Q10
   moduleCode: FX-REM
   text: Does the payment message carry complete remitter and beneficiary information?
-  rbiReference: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+  rbiReference: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
   weight: 1
   isCritical: false
 - code: FX-REM-Q11
@@ -79,12 +80,13 @@
     delegated powers?
   weight: 1
   isCritical: false
+# SME-REVIEW: Confirm the successor provisions under the Income-tax Act, 2025 and the Income-tax Rules, 2026 (in force from 1 Apr 2026); section, rule and form numbers not yet confirmed.
 - code: FX-REM-Q14
   moduleCode: FX-REM
   text:
     Where the payment is to a non-resident and chargeable to tax in India, is
     the required tax form on file?
-  rbiReference: Income-tax Act
+  rbiReference: Income-tax Act, 2025
   weight: 1
   isCritical: false
 - code: FX-REM-Q15
@@ -232,7 +234,7 @@
 - code: FX-TRD-Q15
   moduleCode: FX-TRD
   text: Were the overseas counterparty and its bank screened against sanctions lists?
-  rbiReference: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+  rbiReference: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
   weight: 1.5
   isCritical: false
 - code: FX-TRD-Q16

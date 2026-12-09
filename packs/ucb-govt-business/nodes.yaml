@@ -241,7 +241,7 @@
   weight: 1.0
   isCritical: false
   description: "Agency or sub-agency commission is claimed only on eligible transactions, matched to scroll data, and no transaction is claimed twice across periods."
-  regulatoryRef: "RBI Master Circular – Conduct of Government Business by Agency Banks – Payment of Agency Commission"
+  regulatoryRef: "Reserve Bank of India [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026"
 - code: GOV-TAX-CLM-03
   moduleCode: GOV-TAX
   name: "Taxpayer complaints resolved using the CIN"
@@ -337,7 +337,7 @@
   weight: 1.0
   isCritical: false
   description: "KYC is complete for every depositor and guardian, and the identity numbers the scheme rules now require (such as Aadhaar and PAN) are obtained within the time allowed."
-  regulatoryRef: "RBI Master Direction – Know Your Customer (KYC) Direction, 2016"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: GOV-SSS-OPN-03
   moduleCode: GOV-SSS
   name: "Sukanya Samriddhi documents held"
@@ -534,7 +534,7 @@
   weight: 1.0
   isCritical: false
   description: "Agency commission or remuneration for small savings work is claimed only on eligible transactions and matched to the branch's transaction records."
-  regulatoryRef: "RBI Master Circular – Conduct of Government Business by Agency Banks – Payment of Agency Commission"
+  regulatoryRef: "Reserve Bank of India [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026"
 
 # ---- GOV-PEN Pension Disbursement ----
 - code: GOV-PEN
@@ -565,6 +565,7 @@
   weight: 2.0
   isCritical: true
   description: "The branch is authorised to pay each category of pension it disburses (central civil, defence, railway, state or other), by the paying authority or as a sub-agent of a sponsor bank, and the authority is on file."
+# SME-REVIEW: Reference needs confirming: the title of the government pension scheme cited was not verified on rbi.org.in; the related RBI instructions are now the Reserve Bank of India [Disbursement of Government Pension by Agency Banks (ABs)] Directions, 2026.
 - code: GOV-PEN-AUT-02
   moduleCode: GOV-PEN
   name: "PPO received through official channel"
@@ -593,7 +594,7 @@
   weight: 1.0
   isCritical: false
   description: "Before the first payment the pensioner is identified against the PPO photograph and signature, KYC is completed, and a signed undertaking to refund any excess payment is obtained."
-  regulatoryRef: "RBI Master Direction – Know Your Customer (KYC) Direction, 2016"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
 - code: GOV-PEN-AUT-05
   moduleCode: GOV-PEN
   name: "Pension credited to permitted accounts only"
@@ -622,7 +623,7 @@
   weight: 2.0
   isCritical: true
   description: "An annual life certificate, physical or digital through Jeevan Pramaan, is held for every pensioner within the window the paying authority prescribes, and pension is withheld where none is received."
-  regulatoryRef: "RBI Master Circular – Disbursement of Government Pension by Agency Banks"
+  regulatoryRef: "Reserve Bank of India [Disbursement of Government Pension by Agency Banks (ABs)] Directions, 2026"
 - code: GOV-PEN-LCF-02
   moduleCode: GOV-PEN
   name: "Digital life certificates verified on portal"
@@ -677,7 +678,7 @@
   weight: 1.0
   isCritical: false
   description: "Monthly pension is credited on the date the paying authority prescribes, and delayed credits attract compensation to the pensioner as RBI instructions require."
-  regulatoryRef: "RBI Master Circular – Disbursement of Government Pension by Agency Banks"
+  regulatoryRef: "Reserve Bank of India [Disbursement of Government Pension by Agency Banks (ABs)] Directions, 2026"
 - code: GOV-PEN-PAY-02
   moduleCode: GOV-PEN
   name: "Dearness relief revisions applied promptly"
@@ -822,7 +823,7 @@
   weight: 1.0
   isCritical: false
   description: "Agency commission for pension payments is claimed only on eligible transactions and matched to the payment records."
-  regulatoryRef: "RBI Master Circular – Conduct of Government Business by Agency Banks – Payment of Agency Commission"
+  regulatoryRef: "Reserve Bank of India [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026"
 
 # ---- GOV-SSC Social Security Schemes ----
 - code: GOV-SSC

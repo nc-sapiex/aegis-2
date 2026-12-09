@@ -3,19 +3,19 @@
 - code: LKR-OPS-Q01
   moduleCode: LKR-OPS
   text: "Is the KYC of every hirer and joint hirer of the sampled locker complete and current on file?"
-  rbiReference: "RBI Master Direction – Know Your Customer (KYC) Direction, 2016"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.5
   isCritical: false
 - code: LKR-OPS-Q02
   moduleCode: LKR-OPS
   text: "Was the locker allotted in wait-list order, with the application acknowledged and a wait-list number given?"
-  rbiReference: "RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
   weight: 1.0
   isCritical: false
 - code: LKR-OPS-Q03
   moduleCode: LKR-OPS
   text: "Is a locker agreement in the bank's model form, on stamped paper of the required value and signed by every hirer, on file?"
-  rbiReference: "RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
   weight: 1.5
   isCritical: true
 - code: LKR-OPS-Q04
@@ -26,13 +26,13 @@
 - code: LKR-OPS-Q05
   moduleCode: LKR-OPS
   text: "Is there an acknowledgement on file that the hirer received a copy of the executed agreement?"
-  rbiReference: "RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
   weight: 0.5
   isCritical: false
 - code: LKR-OPS-Q06
   moduleCode: LKR-OPS
   text: "Is the term deposit held as security, if any, within the permitted limit and lien-marked in CBS?"
-  rbiReference: "RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
   weight: 1.0
   isCritical: false
 - code: LKR-OPS-Q07
@@ -58,7 +58,7 @@
 - code: LKR-OPS-Q11
   moduleCode: LKR-OPS
   text: "Was an SMS and email alert sent to the hirer's registered contacts for each locker operation in the sample period?"
-  rbiReference: "RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
   weight: 1.0
   isCritical: false
 - code: LKR-OPS-Q12
@@ -71,10 +71,11 @@
   text: "Where a mandate or power-of-attorney holder operated the locker, is a verified authority on file?"
   weight: 1.0
   isCritical: false
+# SME-REVIEW: confirm the Co-operative Banks (Nomination) Rules, 1985 no longer apply to locker nomination now that the UCB RBC Directions, 2025 apply the Banking Companies (Nomination) Rules, 2025
 - code: LKR-OPS-Q14
   moduleCode: LKR-OPS
   text: "Is a nomination recorded in CBS for the locker, or the hirer's written decision not to nominate on file?"
-  rbiReference: "Banking Regulation Act, 1949, ss.45ZC–45ZF read with s.56; Co-operative Banks (Nomination) Rules, 1985"
+  rbiReference: "Banking Companies (Nomination) Rules, 2025, as applied by Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: LKR-OPS-Q15
@@ -90,19 +91,19 @@
 - code: LKR-OPS-Q17
   moduleCode: LKR-OPS
   text: "Where a hirer died, was the claim settled within the prescribed timeline with an inventory signed by the claimants?"
-  rbiReference: "RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
   weight: 1.0
   isCritical: false
 - code: LKR-OPS-Q18
   moduleCode: LKR-OPS
   text: "Where the locker was broken open, are the notices, authority, witness signatures, video recording and inventory all on file?"
-  rbiReference: "RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
   weight: 2.0
   isCritical: true
 - code: LKR-OPS-Q19
   moduleCode: LKR-OPS
   text: "Where the locker was surrendered, were the keys returned, advance rent refunded proportionately and the lien on the deposit released?"
-  rbiReference: "RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
   weight: 0.5
   isCritical: false
 - code: LKR-OPS-Q20

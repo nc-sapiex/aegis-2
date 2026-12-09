@@ -19,7 +19,7 @@
   weight: 0.1
   isCritical: false
   description: "Chest Agreement and Authorisation"
-# SME-REVIEW: confirm current RBI eligibility conditions for a UCB to hold a currency chest and whether separate RBI permission letters must be on file
+# SME-REVIEW: confirm current RBI eligibility conditions for a UCB to hold a currency chest and whether separate RBI permission letters must be on file; reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-OPS-AGR-01
   moduleCode: CCH-OPS
   name: "Chest agreement with RBI in force"
@@ -30,6 +30,7 @@
   isCritical: false
   description: "The currency chest operates under a currency chest agreement executed with the Reserve Bank of India, the agreement is current, and its signed copy and the RBI approval for the chest are held on record."
   regulatoryRef: "RBI instructions on currency chest operations"
+# SME-REVIEW: reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-OPS-AGR-02
   moduleCode: CCH-OPS
   name: "Custodians appointed and specimens lodged"
@@ -58,7 +59,7 @@
   weight: 0.15
   isCritical: false
   description: "Chest Balance Limits and Indents"
-# SME-REVIEW: confirm how the chest balance limit is currently fixed and communicated by RBI to chest-holding banks
+# SME-REVIEW: confirm how the chest balance limit is currently fixed and communicated by RBI to chest-holding banks; reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-OPS-LIM-01
   moduleCode: CCH-OPS
   name: "Chest balance within prescribed limits"
@@ -69,7 +70,7 @@
   isCritical: false
   description: "The chest balance is held within the chest balance limit fixed by the RBI Issue Office; excess balances are remitted and shortfalls are met by indent without delay."
   regulatoryRef: "RBI instructions on currency chest operations"
-# SME-REVIEW: confirm the current minimum chest transaction amounts and multiples
+# SME-REVIEW: confirm the current minimum chest transaction amounts and multiples; reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-OPS-LIM-02
   moduleCode: CCH-OPS
   name: "Deposits and withdrawals in prescribed multiples"
@@ -98,6 +99,7 @@
   weight: 0.25
   isCritical: false
   description: "Chest Transactions and Chest Slips"
+# SME-REVIEW: reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-OPS-TXN-01
   moduleCode: CCH-OPS
   name: "Transactions only through authorised chest slips"
@@ -126,6 +128,7 @@
   weight: 1.0
   isCritical: false
   description: "Each chest transaction is entered in the chest book on the day it occurs, denomination-wise, and matched to the corresponding entry in the branch's cash and general ledger."
+# SME-REVIEW: reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-OPS-TXN-04
   moduleCode: CCH-OPS
   name: "RBI remittances reconciled with advices"
@@ -172,7 +175,7 @@
   weight: 1.0
   isCritical: false
   description: "Remittances to and from linked branches are acknowledged by the receiving branch and reconciled daily, with unacknowledged remittances followed up the same day."
-# SME-REVIEW: confirm whether current RBI instructions permit a UCB chest to service other banks' branches and on what terms
+# SME-REVIEW: confirm whether current RBI instructions permit a UCB chest to service other banks' branches and on what terms; reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-OPS-LNK-03
   moduleCode: CCH-OPS
   name: "Other banks serviced only under arrangement"
@@ -192,7 +195,7 @@
   weight: 0.2
   isCritical: false
   description: "Reporting to RBI"
-# SME-REVIEW: confirm the current name of RBI's chest reporting system and the daily reporting cut-off
+# SME-REVIEW: confirm the current name of RBI's chest reporting system and the daily reporting cut-off; reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-OPS-REP-01
   moduleCode: CCH-OPS
   name: "Chest transactions reported within timeline"
@@ -212,6 +215,7 @@
   weight: 1.5
   isCritical: false
   description: "Figures reported to RBI agree, denomination-wise, with the chest book and the physical chest balance, and the agreement is checked by a second official each day."
+# SME-REVIEW: reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-OPS-REP-03
   moduleCode: CCH-OPS
   name: "Reporting errors corrected and explained"
@@ -231,7 +235,8 @@
   weight: 1.0
   isCritical: false
   description: "Penalties levied by RBI for wrong or delayed reporting and other chest irregularities are recorded, reported to the Board or its Audit Committee, and staff accountability is examined for each."
-  regulatoryRef: "RBI instructions on penalties for deficiencies in currency chest operations"
+  regulatoryRef: "Master Direction on Incentives for Currency Distribution and Exchange and Penalties / Penal Provisions for Bank Branches and Currency Chests for Deficiency in Rendering Customer Service and Reporting of Transactions / Balances"
+# SME-REVIEW: reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-OPS-REP-05
   moduleCode: CCH-OPS
   name: "Periodic chest statements submitted on time"
@@ -251,6 +256,7 @@
   weight: 0.15
   isCritical: false
   description: "Balance Tally and Custodianship"
+# SME-REVIEW: reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-OPS-TAL-01
   moduleCode: CCH-OPS
   name: "Chest balance tallies with books"
@@ -261,6 +267,7 @@
   isCritical: true
   description: "The physical chest balance agrees, denomination-wise, with the chest book and with the balance reported to RBI, and any difference is reported the same day."
   regulatoryRef: "RBI instructions on currency chest operations"
+# SME-REVIEW: reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-OPS-TAL-02
   moduleCode: CCH-OPS
   name: "Chest keys held by joint custodians"
@@ -316,7 +323,7 @@
   weight: 1.5
   isCritical: false
   description: "Note sorting machines in use are of models that meet RBI's authentication and fitness sorting parameters, with evidence of conformity on file for each machine."
-  regulatoryRef: "RBI instructions on note sorting machines – authentication and fitness sorting parameters"
+  regulatoryRef: "Master Direction on Note Sorting Machines"
 - code: CCH-NOT-NSM-02
   moduleCode: CCH-NOT
   name: "Sorting capacity matches note volumes"
@@ -326,7 +333,7 @@
   weight: 1.0
   isCritical: false
   description: "The number and capacity of note sorting machines are adequate for the volume of notes the chest receives, so that processing does not fall into arrears."
-  regulatoryRef: "RBI instructions on note sorting machines – authentication and fitness sorting parameters"
+  regulatoryRef: "Master Direction on Note Sorting Machines"
 - code: CCH-NOT-NSM-03
   moduleCode: CCH-NOT
   name: "Machines maintained and updated"
@@ -363,7 +370,8 @@
   weight: 2.0
   isCritical: true
   description: "No note is re-issued to the public or to linked branches unless it has been processed through a note sorting machine for authenticity and fitness."
-  regulatoryRef: "RBI instructions on note sorting machines – authentication and fitness sorting parameters"
+  regulatoryRef: "Master Direction on Note Sorting Machines"
+# SME-REVIEW: reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-NOT-PRC-02
   moduleCode: CCH-NOT
   name: "Only fit notes re-issued"
@@ -410,7 +418,7 @@
   weight: 1.0
   isCritical: false
   description: "Soiled notes tendered by members of the public are accepted and exchanged at the counter, whether or not the tenderer is a customer."
-  regulatoryRef: "RBI Master Circular – Facility for Exchange of Notes and Coins"
+  regulatoryRef: "Master Direction – Facility for Exchange of Notes and Coins"
 - code: CCH-NOT-SOI-02
   moduleCode: CCH-NOT
   name: "Mutilated notes adjudicated under the Rules"
@@ -431,6 +439,7 @@
   isCritical: false
   description: "Notes on which value has been paid are defaced as the Rules require and held under dual control until remitted to RBI."
   regulatoryRef: "Reserve Bank of India (Note Refund) Rules, 2009"
+# SME-REVIEW: reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-NOT-SOI-04
   moduleCode: CCH-NOT
   name: "Soiled note remittances made and reconciled"
@@ -500,7 +509,7 @@
   weight: 1.0
   isCritical: false
   description: "Counterfeit notes detected by RBI in the chest's remittances are accounted for, any debit or penalty is recorded, and the lapse is traced to the processing stage responsible."
-  regulatoryRef: "RBI instructions on penalties for deficiencies in currency chest operations"
+  regulatoryRef: "Master Direction on Incentives for Currency Distribution and Exchange and Penalties / Penal Provisions for Bank Branches and Currency Chests for Deficiency in Rendering Customer Service and Reporting of Transactions / Balances"
 - code: CCH-NOT-CFT-06
   moduleCode: CCH-NOT
   name: "Staff equipped to detect counterfeits"
@@ -529,7 +538,7 @@
   weight: 1.0
   isCritical: false
   description: "Coins of all denominations in circulation are accepted at the counter and from linked branches, and no member of the public is refused."
-  regulatoryRef: "RBI Master Circular – Facility for Exchange of Notes and Coins"
+  regulatoryRef: "Master Direction – Facility for Exchange of Notes and Coins"
 - code: CCH-NOT-COI-02
   moduleCode: CCH-NOT
   name: "Coin distribution organised"
@@ -539,7 +548,7 @@
   weight: 1.0
   isCritical: false
   description: "Coin indents are raised on assessed demand, and coins are distributed through the counter and linked branches, including through coin distribution events where held."
-  regulatoryRef: "RBI Master Direction – Currency Distribution & Exchange Scheme"
+  regulatoryRef: "Master Direction on Incentives for Currency Distribution and Exchange and Penalties / Penal Provisions for Bank Branches and Currency Chests for Deficiency in Rendering Customer Service and Reporting of Transactions / Balances"
 - code: CCH-NOT-COI-03
   moduleCode: CCH-NOT
   name: "Coin bags sealed and verified"
@@ -567,17 +576,17 @@
   weight: 1.0
   isCritical: false
   description: "The branch displays a notice of the facilities for exchange of soiled and mutilated notes and acceptance of coins, and staff provide those facilities during all business hours."
-  regulatoryRef: "RBI Master Circular – Facility for Exchange of Notes and Coins"
+  regulatoryRef: "Master Direction – Facility for Exchange of Notes and Coins"
 - code: CCH-NOT-SVC-02
   moduleCode: CCH-NOT
-  name: "CDES incentive claims supported by records"
+  name: "Currency distribution incentive claims supported by records"
   path: CCH-NOT/CCH-NOT-SVC/CCH-NOT-SVC-02
   depth: 3
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Claims for incentives under the Currency Distribution & Exchange Scheme are supported by registers and transaction records, and are checked by an official other than the preparer before submission."
-  regulatoryRef: "RBI Master Direction – Currency Distribution & Exchange Scheme"
+  description: "Claims for currency distribution and exchange incentives under the RBI Master Direction on incentives are supported by registers and transaction records, and are checked by an official other than the preparer before submission."
+  regulatoryRef: "Master Direction on Incentives for Currency Distribution and Exchange and Penalties / Penal Provisions for Bank Branches and Currency Chests for Deficiency in Rendering Customer Service and Reporting of Transactions / Balances"
 - code: CCH-SEC
   moduleCode: CCH-SEC
   name: "Chest Security and Custody"
@@ -596,7 +605,7 @@
   weight: 0.2
   isCritical: false
   description: "Strong Room"
-# SME-REVIEW: confirm the current RBI minimum standards for currency chest strong rooms and the certifying authority
+# SME-REVIEW: confirm the current RBI minimum standards for currency chest strong rooms and the certifying authority; reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-SEC-STR-01
   moduleCode: CCH-SEC
   name: "Strong room meets prescribed standards"
@@ -607,6 +616,7 @@
   isCritical: false
   description: "The chest strong room is built to the construction standards RBI prescribes for currency chests, as certified when the chest was approved."
   regulatoryRef: "RBI instructions on currency chest operations"
+# SME-REVIEW: reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-SEC-STR-02
   moduleCode: CCH-SEC
   name: "No unapproved structural alterations"
@@ -653,7 +663,7 @@
   weight: 1.5
   isCritical: false
   description: "The chest has a burglar alarm with independent power backup, linked to the police or a monitoring agency, and tested periodically with each test recorded."
-# SME-REVIEW: confirm the current minimum CCTV recording retention period for currency chests
+# SME-REVIEW: confirm the current minimum CCTV recording retention period for currency chests; reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-SEC-ALM-02
   moduleCode: CCH-SEC
   name: "CCTV covers chest with retained recordings"
@@ -682,7 +692,7 @@
   weight: 0.15
   isCritical: false
   description: "Guarding"
-# SME-REVIEW: confirm current RBI requirements on armed guarding strength for currency chests
+# SME-REVIEW: confirm current RBI requirements on armed guarding strength for currency chests; reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-SEC-GRD-01
   moduleCode: CCH-SEC
   name: "Armed guards round the clock"
@@ -766,6 +776,7 @@
   weight: 0.15
   isCritical: false
   description: "Surprise Verification"
+# SME-REVIEW: reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-SEC-VER-01
   moduleCode: CCH-SEC
   name: "Surprise verification by non-custodians"
@@ -785,6 +796,7 @@
   weight: 1.5
   isCritical: false
   description: "Differences found on verification are reported to the controlling office and, where RBI requires, to the RBI Issue Office the same day, and are closed with documented reasons."
+# SME-REVIEW: reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-SEC-VER-03
   moduleCode: CCH-SEC
   name: "RBI inspection findings complied"
@@ -804,6 +816,7 @@
   weight: 0.15
   isCritical: false
   description: "Dual Control and Key Registers"
+# SME-REVIEW: reference unverified: no current RBI title for general currency chest operations was found on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the governing instruction and update the citation
 - code: CCH-SEC-DUC-01
   moduleCode: CCH-SEC
   name: "Joint presence at every opening"

@@ -75,7 +75,7 @@
 - code: CRD-VEH-Q15
   moduleCode: CRD-VEH
   text: "Is the account's asset classification in CBS correct for its overdue position?"
-  rbiReference: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters – UCBs"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
   weight: 1.5
   isCritical: false
 - code: CRD-VEH-Q16
@@ -103,7 +103,7 @@
 - code: CRD-PER-Q02
   moduleCode: CRD-PER
   text: "Is KYC complete and current for the borrower and any guarantor?"
-  rbiReference: "RBI Master Direction – Know Your Customer (KYC) Direction, 2016"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: CRD-PER-Q03
@@ -128,13 +128,14 @@
   isCritical: false
 - code: CRD-PER-Q07
   moduleCode: CRD-PER
-  text: "Is the loan amount within the unsecured-loan ceiling in the bank's policy?"
+  text: "Is the loan amount within the per-borrower unsecured-loan ceiling for the bank's tier and the bank's policy?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
   weight: 1.5
   isCritical: false
 - code: CRD-PER-Q08
   moduleCode: CRD-PER
-  text: "Is the borrower neither a director nor a director's relative, or was the loan permitted under the bank's policy on loans to directors?"
-  rbiReference: "Banking Regulation Act, 1949, s.20 read with s.56 (as applicable to co-operative societies)"
+  text: "Is the borrower neither a director nor a director's relative, or does the loan fall within the exceptions RBI's directions permit for the bank's tier?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
   weight: 2.0
   isCritical: true
 - code: CRD-PER-Q09
@@ -175,13 +176,13 @@
 - code: CRD-PER-Q16
   moduleCode: CRD-PER
   text: "Are default charges levied as penal charges without being capitalised into the principal?"
-  rbiReference: "RBI directions on Fair Lending Practice – Penal Charges in Loan Accounts"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section B)"
   weight: 1.0
   isCritical: false
 - code: CRD-PER-Q17
   moduleCode: CRD-PER
   text: "Is the account's asset classification in CBS correct for its overdue position?"
-  rbiReference: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters – UCBs"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
   weight: 1.5
   isCritical: false
 - code: CRD-PER-Q18
@@ -204,7 +205,7 @@
 - code: CRD-MSE-Q03
   moduleCode: CRD-MSE
   text: "Is the priority sector classification of the account supported by its eligibility under the PSL directions?"
-  rbiReference: "RBI Master Directions – Priority Sector Lending (PSL) – Targets and Classification"
+  rbiReference: "Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: CRD-MSE-Q04
@@ -280,7 +281,7 @@
 - code: CRD-MSE-Q18
   moduleCode: CRD-MSE
   text: "Is the account's SMA or NPA status in CBS correct for its overdue position?"
-  rbiReference: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters – UCBs"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
   weight: 2.0
   isCritical: true
 - code: CRD-MSE-Q19
@@ -368,12 +369,13 @@
 - code: CRD-LAD-Q15
   moduleCode: CRD-LAD
   text: "Is the account's asset classification consistent with its margin and overdue position?"
-  rbiReference: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters – UCBs"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: CRD-LAD-Q16
   moduleCode: CRD-LAD
-  text: "If the borrower is a director or a director's relative, was the loan permitted under the bank's policy and reported to the Board?"
+  text: "If the borrower is a director or a director's relative, does the loan fall within the exceptions RBI's directions permit for the bank's tier?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
   weight: 1.0
   isCritical: false
 
@@ -462,7 +464,7 @@
 - code: CRD-NFB-Q17
   moduleCode: CRD-NFB
   text: "If devolved, is the resulting account classified under the IRAC norms from the date of devolvement?"
-  rbiReference: "Master Circular – Income Recognition, Asset Classification, Provisioning and Other Related Matters – UCBs"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
   weight: 1.0
   isCritical: false
 - code: CRD-NFB-Q18

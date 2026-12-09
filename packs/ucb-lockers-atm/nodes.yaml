@@ -15,7 +15,7 @@
   weight: 1
   isCritical: false
   description: "Allotment, agreements, rent, access, security, nomination and break-open of safe deposit lockers at the branch."
-  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
 
 - code: LKR-OPS-ALT
   moduleCode: LKR-OPS
@@ -36,7 +36,7 @@
   weight: 1.0
   isCritical: false
   description: "Every locker application is acknowledged and, where no locker is vacant, given a wait-list number; vacant lockers are allotted strictly in wait-list order and the wait-list is open to applicants."
-  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
 - code: LKR-OPS-ALT-02
   moduleCode: LKR-OPS
   name: KYC of all hirers complete
@@ -46,7 +46,7 @@
   weight: 1.5
   isCritical: false
   description: "Customer due diligence is completed for every hirer, joint hirer and mandate holder before allotment, and re-KYC is kept current at the periodicity applicable to the customer's risk category."
-  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
 - code: LKR-OPS-ALT-03
   moduleCode: LKR-OPS
   name: Agreement in model form on stamped paper
@@ -56,8 +56,7 @@
   weight: 1.5
   isCritical: false
   description: "Every locker is held under an agreement in the bank's Board-approved form based on the model agreement, executed by all hirers on stamped paper of the value the State stamp law requires, with a copy handed to the hirer against acknowledgement."
-  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
-# SME-REVIEW: confirm the bank's liability under the 2021 instructions is still 100 times the prevailing annual rent, and the events it covers.
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
 - code: LKR-OPS-ALT-04
   moduleCode: LKR-OPS
   name: Liability clause matches RBI instructions
@@ -66,8 +65,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "The agreement states the bank's liability for loss of locker contents due to fire, theft, burglary, building collapse or fraud by its employees at the multiple of annual rent the RBI instructions set, and contains no clause that lowers it."
-  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+  description: "The agreement states the bank's liability for loss of locker contents due to fire, theft, burglary, building collapse or fraud by its employees at 100 times the annual rent of the locker, as the Directions set, and contains no clause that lowers it."
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
 - code: LKR-OPS-ALT-05
   moduleCode: LKR-OPS
   name: Locker register agrees with CBS
@@ -97,7 +96,6 @@
   weight: 1.0
   isCritical: false
   description: "Rent is recovered at the rate in the Board-approved schedule of charges for the locker's size and location, and any waiver or concession is sanctioned by the authority the policy names."
-# SME-REVIEW: confirm the term deposit ceiling (three years' rent plus break-open charges in the 2021 instructions) is unchanged.
 - code: LKR-OPS-RNT-02
   moduleCode: LKR-OPS
   name: Term deposit security within limit
@@ -106,8 +104,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Any term deposit taken at allotment does not exceed the regulatory limit for rent and break-open charges, is lien-marked in CBS, and allotment is not made conditional on any larger deposit or other product."
-  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+  description: "Any term deposit taken at allotment does not exceed three years' rent plus the charges for breaking open the locker, is lien-marked in CBS, and allotment is not made conditional on any larger deposit or other product."
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
 - code: LKR-OPS-RNT-03
   moduleCode: LKR-OPS
   name: Rent arrears followed up
@@ -126,7 +124,7 @@
   weight: 0.8
   isCritical: false
   description: "When a locker is surrendered, the proportionate rent collected in advance is refunded to the hirer and the term deposit lien is released promptly."
-  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
 
 - code: LKR-OPS-ACC
   moduleCode: LKR-OPS
@@ -165,7 +163,7 @@
   weight: 1.0
   isCritical: false
   description: "An SMS and email alert giving the date and time of each locker operation is sent to the hirer's registered mobile number and email address, and failed alerts are followed up."
-  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
 - code: LKR-OPS-ACC-04
   moduleCode: LKR-OPS
   name: Master and spare keys in joint custody
@@ -204,7 +202,7 @@
   isCritical: false
   description: "The locker room is under working surveillance and alarms, and the locker cabinets are inspected and kept in sound condition."
 
-# SME-REVIEW: confirm the CCTV recording retention period (180 days in the 2021 instructions) is still current.
+# SME-REVIEW: confirm the CCTV recording retention period (180 days in the withdrawn 2021 locker circular) is carried into the UCB RBC Directions, 2025, Ch. VII D.
 - code: LKR-OPS-SEC-01
   moduleCode: LKR-OPS
   name: CCTV covers locker room entry
@@ -213,8 +211,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "CCTV cameras cover the entry and exit of the strong room and the common areas of the locker room, and recordings are preserved for at least the period the RBI instructions prescribe and are retrievable on demand."
-  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+  description: "CCTV cameras cover the entry and exit of the strong room and the common areas of the locker room, and recordings are preserved for at least the period the Directions prescribe and are retrievable on demand."
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
 - code: LKR-OPS-SEC-02
   moduleCode: LKR-OPS
   name: Alarms and fire protection tested
@@ -233,7 +231,7 @@
   weight: 1.0
   isCritical: false
   description: "Locker cabinets, hinges, locks and the strong room structure are inspected periodically for damage, dampness, seepage and pest entry, and defects are repaired and recorded."
-# SME-REVIEW: confirm the 2021 instructions still bar banks from offering insurance of locker contents.
+# SME-REVIEW: confirm the UCB RBC Directions, 2025, Ch. VII D still bar banks from offering insurance of locker contents.
 - code: LKR-OPS-SEC-04
   moduleCode: LKR-OPS
   name: No insurance of contents tied to lockers
@@ -243,7 +241,7 @@
   weight: 0.8
   isCritical: false
   description: "The branch does not sell or bundle any insurance product covering locker contents with the locker facility."
-  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
 
 - code: LKR-OPS-NOM
   moduleCode: LKR-OPS
@@ -255,6 +253,7 @@
   isCritical: false
   description: "Nominations are recorded for lockers and claims on a hirer's death are settled to nominees or survivors within the bank's timeline."
 
+# SME-REVIEW: per the UCB RBC Directions, 2025 (paras 194–196) UCBs follow the BR Act nomination sections and the Banking Companies (Nomination) Rules, 2025 from 1 Nov 2025; confirm the Co-operative Banks (Nomination) Rules, 1985 no longer apply and which BR Act sections to cite for locker nomination
 - code: LKR-OPS-NOM-01
   moduleCode: LKR-OPS
   name: Nomination recorded and acknowledged
@@ -264,8 +263,8 @@
   weight: 1.0
   isCritical: false
   description: "Hirers are offered nomination at allotment; the nomination, or the hirer's written decision not to nominate, is recorded in CBS and acknowledged to the hirer."
-  regulatoryRef: Banking Regulation Act, 1949, ss.45ZC–45ZF read with s.56; Co-operative Banks (Nomination) Rules, 1985
-# SME-REVIEW: confirm the claim settlement timeline (15 days from receipt of claim in the 2021 instructions).
+  regulatoryRef: Banking Companies (Nomination) Rules, 2025, as applied by Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025
+# SME-REVIEW: confirm the claim settlement timeline (15 days from receipt of claim in the withdrawn 2021 locker circular) under the UCB RBC Directions, 2025; the Directions (para 252) set compensation of ₹5,000 per day for delayed settlement.
 - code: LKR-OPS-NOM-02
   moduleCode: LKR-OPS
   name: Claims settled within timeline
@@ -274,8 +273,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Claims from nominees or surviving joint hirers are settled within the timeline in the RBI instructions and the bank's Board-approved policy, counted from receipt of the claim with proof of death and identity."
-  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+  description: "Claims from nominees or surviving joint hirers are settled within the timeline in the Directions and the bank's Board-approved policy, counted from receipt of the claim with proof of death and identity, and delay beyond it is compensated at ₹5,000 per day as the Directions provide."
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
 - code: LKR-OPS-NOM-03
   moduleCode: LKR-OPS
   name: Inventory taken on release of contents
@@ -305,7 +304,7 @@
   isCritical: false
   description: "Lockers are broken open only after due notice and under a witnessed, recorded procedure, and contents are safeguarded until returned."
 
-# SME-REVIEW: confirm the rent default period and inoperative-locker period that trigger break-open (three years' unpaid rent and seven years' inoperation in the 2021 instructions).
+# SME-REVIEW: the UCB RBC Directions, 2025, Ch. VII D allow break-open after three years of unpaid rent; confirm the inoperative-locker period that triggers break-open (seven years in the withdrawn 2021 locker circular) and the notice steps.
 - code: LKR-OPS-BRK-01
   moduleCode: LKR-OPS
   name: Notice served before break-open
@@ -314,8 +313,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Before a locker is broken open for unpaid rent or long inoperation, the hirer is notified by letter, email and SMS, a public notice is issued where the hirer cannot be traced, and the periods the RBI instructions set have elapsed."
-  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+  description: "Before a locker is broken open, the hirer is notified by letter, email and SMS, a public notice is issued where the hirer cannot be traced, and either rent has stayed unpaid for three years or the inoperative period the Directions set has elapsed."
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
 - code: LKR-OPS-BRK-02
   moduleCode: LKR-OPS
   name: Witnessed and recorded break-open
@@ -325,7 +324,7 @@
   weight: 2.0
   isCritical: true
   description: "Every break-open is authorised in writing by the competent authority and done in the presence of two bank officials and an independent witness, video-recorded, with a detailed inventory signed by all present."
-  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
 - code: LKR-OPS-BRK-03
   moduleCode: LKR-OPS
   name: Contents sealed and held securely
@@ -566,7 +565,7 @@
   weight: 1.0
   isCritical: false
   description: "ATM uptime is monitored daily through the switch or monitoring console, faults are logged with the vendor against a ticket, and downtime beyond the vendor SLA is escalated and penalised as the contract provides."
-# SME-REVIEW: confirm the RBI Scheme of Penalty for non-replenishment of ATMs is still in force, its cash-out threshold and penalty, and how a sponsor bank passes it on to a sub-member UCB.
+# SME-REVIEW: confirm how a sponsor bank passes the ATM cash-out penalty on to a sub-member UCB.
 - code: ATM-OPS-AVL-02
   moduleCode: ATM-OPS
   name: Cash-out monitored and prevented
@@ -575,8 +574,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Cash levels are tracked against a replenishment forecast, cash-out alerts reach the branch and CIT agency, and cash-out hours are recorded monthly per ATM so that cash-outs stay within the threshold of the RBI penalty scheme."
-  regulatoryRef: RBI – Scheme of Penalty for non-replenishment of ATMs, 2021
+  description: "Cash levels are tracked against a replenishment forecast, cash-out alerts reach the branch and CIT agency, and cash-out hours are recorded monthly per ATM so that no ATM is out of cash for more than 10 hours in a month, beyond which RBI levies a flat penalty of ₹10,000 per ATM."
+  regulatoryRef: Master Direction on Incentives for Currency Distribution and Exchange and Penalties / Penal Provisions for Bank Branches and Currency Chests for Deficiency in Rendering Customer Service and Reporting of Transactions / Balances
 - code: ATM-OPS-AVL-03
   moduleCode: ATM-OPS
   name: Downtime and cash-out reported upward
@@ -698,4 +697,4 @@
   weight: 1.0
   isCritical: false
   description: "New and reissued cards are enabled only for domestic ATM and point-of-sale use, with online, international and contactless use switched on at the customer's request, and customers can set and change their own limits."
-  regulatoryRef: RBI – Enhancing Security of Card Transactions, 2020
+  regulatoryRef: Reserve Bank of India (Digital Payments – Card-based transaction) Directions, 2026

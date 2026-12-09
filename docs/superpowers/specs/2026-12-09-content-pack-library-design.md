@@ -175,10 +175,12 @@ TREASURY OTHER` (the `ModuleDomain` enum; Zod only checks it is a string,
 
 Invented circular numbers are the main risk in this work.
 
-- Cite by title, e.g. "RBI Master Direction – Know Your Customer (KYC)
-  Direction, 2016", "Master Circular – Income Recognition, Asset
-  Classification, Provisioning (UCBs)". Add a circular number or date only
-  when you are certain of it.
+- Cite by title. Add a circular number or date only when you are certain
+  of it. The examples first written here (the 2016 KYC Master Direction,
+  the IRAC Master Circular for UCBs) turned out to be repealed by the
+  28 Nov 2025 UCB directions (§8). Use the in-force titles in
+  `docs/content-packs/regulatory-reference-map.md`, e.g. "Reserve Bank of
+  India (Urban Co-operative Banks – Know Your Customer) Directions, 2025".
 - Prefer directions that apply to UCBs. Commercial-bank-only directions
   are not cited for UCB obligations. Banking Regulation Act, 1949 sections
   as applicable to co-operative societies (s.56) may be cited.
@@ -226,6 +228,28 @@ unmerged `auto-claude/008-credit-product-content-packs` branch
 converted to YAML and re-coded to §6.1. `catalog.json` and the test are
 integrated by the orchestrating session.
 
+A second pass followed. Two authors found on rbi.org.in that RBI had
+consolidated UCB regulation: about 27 "Reserve Bank of India (Urban
+Co-operative Banks – …) Directions, 2025" issued on 28 Nov 2025, and a
+supervision set on 31 Jul 2026 (fraud risk management, cybersecurity,
+internal and concurrent audit). These repealed most of the master circulars
+the first pass cited. A research agent mapped every cited string to its
+in-force title, checking each one on an rbi.org.in page
+(`docs/content-packs/regulatory-reference-map.md`). Fix-up agents then
+applied the map pack by pack and corrected four statements whose substance
+had changed:
+
+- Real-estate exposure is measured against total loans and advances.
+- Gold-loan LTV is slab-based, and bullet loans have a tenor cap but no
+  amount ceiling.
+- The bar on lending to directors' relatives covers Tier I–III only; Tier 4
+  works under a related-party policy.
+- Nomination falls under the Banking Companies (Nomination) Rules, 2025.
+
+Every remaining uncertainty is a `# SME-REVIEW` comment, collected into
+`docs/content-packs/sme-review-register.md` by
+`scripts/sme-review-register.ts`.
+
 ## 9. Follow-ups
 
 1. Installer writes `PopulationSchema` rows from `population-schemas.json`.
@@ -235,6 +259,7 @@ integrated by the orchestrating session.
    version no longer ships (§7.3 "a new version may ... deactivate"). Needed
    before core 2.0.0 can retire the scraped IA areas.
 3. Core 2.0.0: the always-on library modules replace the IA areas.
-4. A UCB subject-matter expert reviews every statement flagged
+4. A UCB subject-matter expert works through the SME review register
+   (`docs/content-packs/sme-review-register.md`), reviewing every statement flagged
    `# SME-REVIEW` and every regulatory reference before a pack is signed.
 5. A UI to set `Branch.loanProducts`, using the tokens in §4.

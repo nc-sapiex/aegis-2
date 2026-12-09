@@ -114,9 +114,9 @@
   weight: 1.5
   isCritical: false
   description: Every forex customer is identified and verified under the RBI KYC
-    Direction before a transaction is put through, and walk-in customers are
+    Directions before a transaction is put through, and walk-in customers are
     served only to the extent the bank's policy allows.
-  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
 - code: FX-ADB-KYC-02
   moduleCode: FX-ADB
   name: Risk categorisation of forex customers
@@ -128,7 +128,7 @@
   description: Exporters, importers, frequent remitters and NRI customers are
     risk-categorised, and those rated high risk are subject to enhanced due
     diligence and periodic review.
-  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
 - code: FX-ADB-KYC-03
   moduleCode: FX-ADB
   name: Sanctions screening before processing
@@ -141,7 +141,7 @@
     every forex transaction are screened against the UN Security Council lists
     and the other lists the bank is required to screen, before the transaction
     is processed.
-  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
 - code: FX-ADB-KYC-04
   moduleCode: FX-ADB
   name: Complete wire transfer information
@@ -151,9 +151,9 @@
   weight: 1
   isCritical: false
   description: Cross-border wire transfers carry complete originator and
-    beneficiary information as the KYC Direction requires, and messages with
+    beneficiary information as the KYC Directions require, and messages with
     missing information are held until completed.
-  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
 - code: FX-ADB-KYC-05
   moduleCode: FX-ADB
   name: Forex alerts reviewed and reported
@@ -306,7 +306,7 @@
   weight: 0.15
   isCritical: false
   description: Returns to RBI on forex transactions and their accuracy.
-# SME-REVIEW: Confirm the current reporting regime for a UCB AD (FETERS / R-returns, any successor system) and which returns the branch feeds.
+# SME-REVIEW: Confirm the current reporting regime for a UCB AD (FETERS / R-returns, any successor system) and which returns the branch feeds. Reference needs confirming: the cited R-Returns/FETERS Master Direction is not in RBI's current FEMA list (possibly withdrawn); the only reporting direction listed is Master Direction – Reporting under Foreign Exchange Management Act, 1999.
 - code: FX-ADB-RPT-01
   moduleCode: FX-ADB
   name: Forex transactions reported to RBI
@@ -630,7 +630,7 @@
   description: The remitter's PAN is obtained and verified for every LRS
     remittance and for other remittances where the bank's policy requires it.
   regulatoryRef: RBI Master Direction – Liberalised Remittance Scheme (LRS)
-# SME-REVIEW: Check current TCS thresholds, rates and section numbering under the Income-tax Act in force.
+# SME-REVIEW: Check current TCS thresholds, rates and section numbering under the Income-tax Act, 2025 and the Income-tax Rules, 2026 (in force from 1 Apr 2026); successor section, rule and form numbers not yet confirmed.
 - code: FX-REM-TAX-02
   moduleCode: FX-REM
   name: TCS collected at applicable rate
@@ -642,7 +642,8 @@
   description: Tax is collected at source on LRS remittances at the rates and
     above the thresholds applicable under the Income-tax Act, and reduced rates
     are applied only on documentary evidence of the qualifying purpose.
-  regulatoryRef: Income-tax Act
+  regulatoryRef: Income-tax Act, 2025
+# SME-REVIEW: Confirm TCS deposit and statement due dates and certificate form under the Income-tax Act, 2025 and the Income-tax Rules, 2026 (in force from 1 Apr 2026).
 - code: FX-REM-TAX-03
   moduleCode: FX-REM
   name: TCS deposited and certificates issued
@@ -653,8 +654,8 @@
   isCritical: false
   description: Tax collected is deposited and reported in TCS statements within
     due dates, and certificates are issued to remitters.
-  regulatoryRef: Income-tax Act
-# SME-REVIEW: Confirm the current form numbers (Form 15CA/15CB or successors) and exemptions under the Income-tax Act in force.
+  regulatoryRef: Income-tax Act, 2025
+# SME-REVIEW: Confirm the current form numbers (Form 15CA/15CB or successors) and exemptions under the Income-tax Act, 2025 and the Income-tax Rules, 2026 (in force from 1 Apr 2026); successor section, rule and form numbers not yet confirmed.
 - code: FX-REM-TAX-04
   moduleCode: FX-REM
   name: Tax forms for non-resident payments
@@ -666,7 +667,7 @@
   description: Payments to non-residents that are chargeable to tax in India are
     released only on the tax form required under the Income-tax Act, with a
     chartered accountant's certificate where required.
-  regulatoryRef: Income-tax Act
+  regulatoryRef: Income-tax Act, 2025
 - code: FX-REM-SCR
   moduleCode: FX-REM
   name: Screening and Transaction Monitoring
@@ -688,7 +689,7 @@
     Remitter, beneficiary, beneficiary bank and destination country are
     screened against sanctions lists before release, and true matches are
     stopped and reported.
-  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
 - code: FX-REM-SCR-02
   moduleCode: FX-REM
   name: High-risk jurisdictions get enhanced scrutiny
@@ -699,7 +700,7 @@
   isCritical: false
   description: Remittances to or from jurisdictions identified by FATF as high
     risk receive enhanced scrutiny and approval as the bank's policy requires.
-  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
 - code: FX-REM-SCR-03
   moduleCode: FX-REM
   name: Remittances consistent with customer profile
@@ -833,9 +834,9 @@
   isLeaf: true
   weight: 1
   isCritical: false
-  description: MTSS beneficiaries are identified under the KYC Direction, and
+  description: MTSS beneficiaries are identified under the KYC Directions, and
     payout records are reconciled with the Indian Agent's settlement statement.
-  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
 
 # ---- FX-TRD Export and Import Transactions ----
 - code: FX-TRD
@@ -1168,7 +1169,7 @@
   description: Overseas buyers, suppliers and their banks are screened against
     sanctions lists, and export buyers are checked against the ECGC Specific
     Approval List.
-  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
 - code: FX-TRD-CAU-03
   moduleCode: FX-TRD
   name: Trade-based laundering indicators escalated
@@ -1270,10 +1271,10 @@
   isLeaf: true
   weight: 1
   isCritical: false
-  description: Account opening follows the KYC Direction for non-resident
+  description: Account opening follows the KYC Directions for non-resident
     customers, including certification of copies by persons the Direction
     permits where the customer is not present.
-  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
 # SME-REVIEW: Confirm whether this UCB is permitted to maintain NRE and FCNR(B) accounts or NRO accounts only.
 - code: FX-NRI-OPN-03
   moduleCode: FX-NRI
@@ -1450,8 +1451,7 @@
   description:
     Interest rates on NRE term deposits and FCNR(B) deposits are within
     the regulatory ceiling and the bank's Board-approved rate card.
-  regulatoryRef: RBI Master Direction – Co-operative Banks (Interest Rate on
-    Deposits) Directions
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025
 - code: FX-NRI-INT-02
   moduleCode: FX-NRI
   name: Rates correctly applied in CBS
@@ -1538,7 +1538,7 @@
   weight: 0.15
   isCritical: false
   description: Tax deduction on NRO interest and tax forms for remittances.
-# SME-REVIEW: Confirm TDS provisions, treaty-relief documents and form numbers under the Income-tax Act in force.
+# SME-REVIEW: Confirm TDS provisions, treaty-relief documents and form numbers under the Income-tax Act, 2025 and the Income-tax Rules, 2026 (in force from 1 Apr 2026); successor section, rule and form numbers not yet confirmed.
 - code: FX-NRI-TAX-01
   moduleCode: FX-NRI
   name: TDS on NRO interest deducted
@@ -1550,8 +1550,8 @@
   description: Tax is deducted at source on NRO interest at the rate under the
     Income-tax Act, or the treaty rate where a valid Tax Residency Certificate
     and the prescribed declaration are on file.
-  regulatoryRef: Income-tax Act
-# SME-REVIEW: Confirm the current exemption conditions for NRE and FCNR(B) interest under the Income-tax Act in force.
+  regulatoryRef: Income-tax Act, 2025
+# SME-REVIEW: Confirm the current exemption conditions for NRE and FCNR(B) interest under the Income-tax Act, 2025 and the Income-tax Rules, 2026 (in force from 1 Apr 2026); successor section, rule and form numbers not yet confirmed.
 - code: FX-NRI-TAX-02
   moduleCode: FX-NRI
   name: NRE and FCNR exemption tracked
@@ -1563,8 +1563,8 @@
   description: Interest on NRE and FCNR(B) deposits is treated as exempt only
     while the holder qualifies for the exemption, and tax is deducted once
     status changes.
-  regulatoryRef: Income-tax Act
-# SME-REVIEW: Confirm the current form numbers (Form 15CA/15CB or successors) under the Income-tax Act in force.
+  regulatoryRef: Income-tax Act, 2025
+# SME-REVIEW: Confirm the current form numbers (Form 15CA/15CB or successors) under the Income-tax Act, 2025 and the Income-tax Rules, 2026 (in force from 1 Apr 2026); successor section, rule and form numbers not yet confirmed.
 - code: FX-NRI-TAX-03
   moduleCode: FX-NRI
   name: Tax forms for NRO remittances
@@ -1576,7 +1576,8 @@
   description: Remittances from NRO accounts are made only on the tax form
     required under the Income-tax Act, with a chartered accountant's certificate
     where required.
-  regulatoryRef: Income-tax Act
+  regulatoryRef: Income-tax Act, 2025
+# SME-REVIEW: Confirm TDS deposit and statement due dates and certificate form under the Income-tax Act, 2025 and the Income-tax Rules, 2026 (in force from 1 Apr 2026).
 - code: FX-NRI-TAX-04
   moduleCode: FX-NRI
   name: TDS deposited and certificates issued
@@ -1587,4 +1588,4 @@
   isCritical: false
   description: Tax deducted on NRI accounts is deposited, reported in TDS
     statements and certified to the account holder within due dates.
-  regulatoryRef: Income-tax Act
+  regulatoryRef: Income-tax Act, 2025
