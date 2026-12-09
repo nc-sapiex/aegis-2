@@ -123,7 +123,9 @@ export type Permission =
   | "audit_plan:approve"
   | "requisition:read"
   | "requisition:manage"
-  | "requisition:respond";
+  | "requisition:respond"
+  // M15 Concurrent Audit (sdd wave): scope templates and assignments
+  | "concurrent_audit:manage";
 
 /**
  * Role-to-permission mapping.
@@ -173,6 +175,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // M15 Concurrent Audit (sdd wave)
+    "concurrent_audit:read",
+    "concurrent_audit:manage",
   ],
   CAE: [
     "audit_plan:submit",
@@ -223,6 +228,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // M15 Concurrent Audit (sdd wave)
+    "concurrent_audit:read",
+    "concurrent_audit:manage",
   ],
   CCO: [
     "compliance:read",
@@ -400,6 +408,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "committee:read",
     "regulatory:read",
     "dashboard:ceo",
+    // M15 Concurrent Audit (sdd wave): serious irregularities on the ACB view
+    "concurrent_audit:read",
   ],
   SYSTEM_ADMIN: [
     "admin:system",
