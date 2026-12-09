@@ -8,6 +8,7 @@ import { captureMetricsSnapshot } from "./snapshot-metrics";
 import { processComplianceEscalation } from "./compliance-escalation";
 import { verifyAuditChain } from "./verify-audit-chain";
 import { processGenerateBoardReport } from "./generate-board-report";
+import { processCaRuleRuns } from "./ca-rule-run";
 import { logger } from "@/lib/logger";
 
 // Job names (duplicated from job-queue.ts to avoid server-only import)
@@ -20,6 +21,7 @@ const JOBS = {
   COMPLIANCE_ESCALATION: "compliance-escalation",
   VERIFY_AUDIT_CHAIN: "verify-audit-chain",
   VERIFY_AUDIT_CHAIN_FULL: "verify-audit-chain-full",
+  CA_RULE_RUN: "ca-rule-run",
 } as const;
 
 /**
@@ -104,6 +106,11 @@ export async function registerJobs(boss: PgBoss): Promise<void> {
   // re-hashes rows behind its checkpoint
   await boss.work(JOBS.VERIFY_AUDIT_CHAIN_FULL, async () => {
     await verifyAuditChain({ full: true });
+  });
+
+  // Nightly continuous-auditing rule run (01:30 IST), flag-gated per tenant
+  await boss.work(JOBS.CA_RULE_RUN, async () => {
+    await processCaRuleRuns();
   });
 
   logger.info(

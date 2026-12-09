@@ -26,6 +26,7 @@ const BARE_IMPORT_ALLOWLIST = new Set<string>([
   "src/jobs/snapshot-metrics.ts",
   "src/jobs/verify-audit-chain.ts", // lists tenants before looping prismaForTenant
   "src/jobs/weekly-digest.ts",
+  "src/jobs/ca-rule-run.ts", // lists tenants before each per-tenant audited run
   "tests/integration/harness.ts",
 ]);
 

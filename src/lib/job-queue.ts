@@ -18,6 +18,7 @@ export const JOB_NAMES = {
   COMPLIANCE_ESCALATION: "compliance-escalation",
   VERIFY_AUDIT_CHAIN: "verify-audit-chain",
   VERIFY_AUDIT_CHAIN_FULL: "verify-audit-chain-full",
+  CA_RULE_RUN: "ca-rule-run", // continuous auditing (M10)
 } as const;
 
 /** Default queue options for notification queues */
@@ -74,6 +75,7 @@ export async function startWorkers(): Promise<void> {
   await queue.createQueue(JOB_NAMES.COMPLIANCE_ESCALATION, QUEUE_OPTIONS);
   await queue.createQueue(JOB_NAMES.VERIFY_AUDIT_CHAIN, QUEUE_OPTIONS);
   await queue.createQueue(JOB_NAMES.VERIFY_AUDIT_CHAIN_FULL, QUEUE_OPTIONS);
+  await queue.createQueue(JOB_NAMES.CA_RULE_RUN, QUEUE_OPTIONS);
 
   // Schedule recurring jobs (IST = UTC+5:30, all cron in UTC)
   await queue.schedule(JOB_NAMES.PROCESS_NOTIFICATIONS, "* * * * *"); // every minute
@@ -83,6 +85,7 @@ export async function startWorkers(): Promise<void> {
   await queue.schedule(JOB_NAMES.COMPLIANCE_ESCALATION, "0 1 * * *"); // daily 01:00 UTC = 06:30 IST
   await queue.schedule(JOB_NAMES.VERIFY_AUDIT_CHAIN, "30 20 * * *"); // daily 20:30 UTC = 02:00 IST
   await queue.schedule(JOB_NAMES.VERIFY_AUDIT_CHAIN_FULL, "0 21 * * 6"); // Saturday 21:00 UTC = Sunday 02:30 IST
+  await queue.schedule(JOB_NAMES.CA_RULE_RUN, "0 20 * * *"); // daily 20:00 UTC = 01:30 IST
 
   // Register real job handlers from src/jobs/
   const { registerJobs } = await import("@/jobs/index");
