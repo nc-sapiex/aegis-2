@@ -35,6 +35,7 @@ export const APPEND_ONLY_TABLES = [
   "IracRun",
   "IracPosition",
   "IracException",
+  "ConcurrentAuditEscalation",
 ] as const;
 
 /**
@@ -106,6 +107,12 @@ const AUDIT_TRIGGER_TABLES = [
   "QaAssessmentCycle",
   "QaSelfAssessment",
   "QaImprovementAction",
+  // SDD module wave: M15 concurrent audit
+  "ConcurrentAuditTemplate",
+  "ConcurrentAuditAssignment",
+  "ConcurrentAuditPeriod",
+  "ConcurrentAuditEntry",
+  "ConcurrentAuditEscalation",
 ] as const;
 
 export interface RequiredObjects {

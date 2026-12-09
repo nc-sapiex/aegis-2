@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { Client } from "pg";
+import { tenantIdOf, withTenantAuditContext } from "./audit-context";
 
 /**
  * M12 Issue & Action Management through the real UI.
@@ -22,8 +23,10 @@ async function enableIssuesFlag(): Promise<void> {
   const client = new Client({ connectionString });
   await client.connect();
   try {
-    await client.query(
-      `UPDATE "Tenant" t
+    const tenantId = await tenantIdOf(client, CAE_EMAIL);
+    await withTenantAuditContext(client, tenantId, "e2e.issues_flag_set", () =>
+      client.query(
+        `UPDATE "Tenant" t
           SET settings = jsonb_set(
                 COALESCE(t.settings::jsonb, '{}'::jsonb),
                 '{features}',
@@ -34,7 +37,8 @@ async function enableIssuesFlag(): Promise<void> {
               )
          FROM "User" u
         WHERE u."tenantId" = t.id AND u.email = $1`,
-      [CAE_EMAIL],
+        [CAE_EMAIL],
+      ),
     );
   } finally {
     await client.end();

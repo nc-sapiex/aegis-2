@@ -19,6 +19,15 @@ CREATE TYPE "QaCycleStatus" AS ENUM ('IN_PROGRESS', 'COMPLETED');
 -- CreateEnum
 CREATE TYPE "QaActionStatus" AS ENUM ('OPEN', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED');
 
+-- CreateEnum
+CREATE TYPE "ConcurrentAuditPeriodicity" AS ENUM ('WEEKLY', 'MONTHLY');
+
+-- CreateEnum
+CREATE TYPE "ConcurrentPeriodStatus" AS ENUM ('OPEN', 'SUBMITTED');
+
+-- CreateEnum
+CREATE TYPE "ConcurrentEntryStatus" AS ENUM ('SATISFACTORY', 'EXCEPTION', 'SERIOUS_IRREGULARITY');
+
 -- DropIndex
 DROP INDEX "RegulatoryObservation_tenantId_referenceNo_key";
 
@@ -355,6 +364,78 @@ CREATE TABLE "QaImprovementAction" (
     CONSTRAINT "QaImprovementAction_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "ConcurrentAuditAssignment" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "auditorId" UUID NOT NULL,
+    "firmName" TEXT,
+    "firmRegistrationNo" TEXT,
+    "branchId" UUID,
+    "hoFunction" TEXT,
+    "periodicity" "ConcurrentAuditPeriodicity" NOT NULL DEFAULT 'MONTHLY',
+    "templateIds" UUID[],
+    "startDate" DATE NOT NULL,
+    "endDate" DATE,
+    "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "createdById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "ConcurrentAuditAssignment_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ConcurrentAuditPeriod" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "assignmentId" UUID NOT NULL,
+    "periodStart" DATE NOT NULL,
+    "periodEnd" DATE NOT NULL,
+    "status" "ConcurrentPeriodStatus" NOT NULL DEFAULT 'OPEN',
+    "submittedById" UUID,
+    "submittedAt" TIMESTAMP(3),
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "ConcurrentAuditPeriod_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ConcurrentAuditEntry" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "periodId" UUID NOT NULL,
+    "templateId" UUID NOT NULL,
+    "scopeArea" TEXT NOT NULL,
+    "checkpointCode" TEXT NOT NULL,
+    "checkpointText" TEXT NOT NULL,
+    "status" "ConcurrentEntryStatus" NOT NULL,
+    "amountInvolved" DECIMAL(15,2),
+    "remarks" TEXT,
+    "enteredById" UUID NOT NULL,
+    "enteredAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "linkedObservationId" UUID,
+    "linkedById" UUID,
+    "linkedAt" TIMESTAMP(3),
+
+    CONSTRAINT "ConcurrentAuditEntry_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ConcurrentAuditEscalation" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "entryId" UUID NOT NULL,
+    "escalatedById" UUID NOT NULL,
+    "escalatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "recipientIds" UUID[],
+    "summary" TEXT NOT NULL,
+
+    CONSTRAINT "ConcurrentAuditEscalation_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE INDEX "ActionPlanMilestone_tenantId_idx" ON "ActionPlanMilestone"("tenantId");
 
@@ -456,6 +537,51 @@ CREATE INDEX "QaImprovementAction_ownerId_status_idx" ON "QaImprovementAction"("
 
 -- CreateIndex
 CREATE UNIQUE INDEX "QaImprovementAction_tenantId_id_key" ON "QaImprovementAction"("tenantId", "id");
+
+-- CreateIndex
+CREATE INDEX "ConcurrentAuditAssignment_tenantId_idx" ON "ConcurrentAuditAssignment"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "ConcurrentAuditAssignment_tenantId_auditorId_idx" ON "ConcurrentAuditAssignment"("tenantId", "auditorId");
+
+-- CreateIndex
+CREATE INDEX "ConcurrentAuditAssignment_tenantId_branchId_idx" ON "ConcurrentAuditAssignment"("tenantId", "branchId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ConcurrentAuditAssignment_tenantId_id_key" ON "ConcurrentAuditAssignment"("tenantId", "id");
+
+-- CreateIndex
+CREATE INDEX "ConcurrentAuditPeriod_tenantId_idx" ON "ConcurrentAuditPeriod"("tenantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ConcurrentAuditPeriod_assignmentId_periodStart_key" ON "ConcurrentAuditPeriod"("assignmentId", "periodStart");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ConcurrentAuditPeriod_tenantId_id_key" ON "ConcurrentAuditPeriod"("tenantId", "id");
+
+-- CreateIndex
+CREATE INDEX "ConcurrentAuditEntry_tenantId_idx" ON "ConcurrentAuditEntry"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "ConcurrentAuditEntry_tenantId_status_idx" ON "ConcurrentAuditEntry"("tenantId", "status");
+
+-- CreateIndex
+CREATE INDEX "ConcurrentAuditEntry_linkedObservationId_idx" ON "ConcurrentAuditEntry"("linkedObservationId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ConcurrentAuditEntry_periodId_templateId_checkpointCode_key" ON "ConcurrentAuditEntry"("periodId", "templateId", "checkpointCode");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ConcurrentAuditEntry_tenantId_id_key" ON "ConcurrentAuditEntry"("tenantId", "id");
+
+-- CreateIndex
+CREATE INDEX "ConcurrentAuditEscalation_tenantId_idx" ON "ConcurrentAuditEscalation"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "ConcurrentAuditEscalation_tenantId_escalatedAt_idx" ON "ConcurrentAuditEscalation"("tenantId", "escalatedAt");
+
+-- CreateIndex
+CREATE INDEX "ConcurrentAuditEscalation_entryId_idx" ON "ConcurrentAuditEscalation"("entryId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "WorkProgramItem_engagementId_testProcedureId_key" ON "WorkProgramItem"("engagementId", "testProcedureId");
@@ -594,4 +720,37 @@ ALTER TABLE "QaImprovementAction" ADD CONSTRAINT "QaImprovementAction_cycleId_fk
 
 -- AddForeignKey
 ALTER TABLE "QaImprovementAction" ADD CONSTRAINT "QaImprovementAction_assessmentId_fkey" FOREIGN KEY ("assessmentId") REFERENCES "QaSelfAssessment"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ConcurrentAuditAssignment" ADD CONSTRAINT "ConcurrentAuditAssignment_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ConcurrentAuditAssignment" ADD CONSTRAINT "ConcurrentAuditAssignment_auditorId_fkey" FOREIGN KEY ("auditorId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ConcurrentAuditAssignment" ADD CONSTRAINT "ConcurrentAuditAssignment_branchId_fkey" FOREIGN KEY ("branchId") REFERENCES "Branch"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ConcurrentAuditPeriod" ADD CONSTRAINT "ConcurrentAuditPeriod_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ConcurrentAuditPeriod" ADD CONSTRAINT "ConcurrentAuditPeriod_assignmentId_fkey" FOREIGN KEY ("assignmentId") REFERENCES "ConcurrentAuditAssignment"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ConcurrentAuditEntry" ADD CONSTRAINT "ConcurrentAuditEntry_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ConcurrentAuditEntry" ADD CONSTRAINT "ConcurrentAuditEntry_periodId_fkey" FOREIGN KEY ("periodId") REFERENCES "ConcurrentAuditPeriod"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ConcurrentAuditEntry" ADD CONSTRAINT "ConcurrentAuditEntry_templateId_fkey" FOREIGN KEY ("templateId") REFERENCES "ConcurrentAuditTemplate"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ConcurrentAuditEntry" ADD CONSTRAINT "ConcurrentAuditEntry_linkedObservationId_fkey" FOREIGN KEY ("linkedObservationId") REFERENCES "Observation"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ConcurrentAuditEscalation" ADD CONSTRAINT "ConcurrentAuditEscalation_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ConcurrentAuditEscalation" ADD CONSTRAINT "ConcurrentAuditEscalation_entryId_fkey" FOREIGN KEY ("entryId") REFERENCES "ConcurrentAuditEntry"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 

@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { Client } from "pg";
+import { withTenantAuditContext } from "./audit-context";
 
 /**
  * M8 risk register + M14 audit universe, end to end as the CAE.
@@ -31,35 +32,53 @@ async function withOwnerDb<T>(fn: (c: Client) => Promise<T>): Promise<T> {
   }
 }
 
+/**
+ * Add (on) or remove (off) the risk_register key in every tenant's
+ * settings.features that lacks / has it. Tenant carries the audit trigger, so
+ * each tenant's update runs in its own transaction with that tenant's
+ * context. Returns whether any tenant changed.
+ */
+async function setRiskRegisterFlag(c: Client, on: boolean): Promise<boolean> {
+  const { rows } = await c.query<{ id: string }>(
+    on
+      ? `SELECT id FROM "Tenant"
+          WHERE NOT COALESCE(settings->'features', '[]'::jsonb) ? 'risk_register'`
+      : `SELECT id FROM "Tenant"
+          WHERE COALESCE(settings->'features', '[]'::jsonb) ? 'risk_register'`,
+  );
+  for (const { id } of rows) {
+    await withTenantAuditContext(c, id, "e2e.risk_register_flag", () =>
+      c.query(
+        on
+          ? `UPDATE "Tenant"
+                SET settings = jsonb_set(
+                      COALESCE(settings, '{}'::jsonb),
+                      '{features}',
+                      COALESCE(settings->'features', '[]'::jsonb) || '["risk_register"]'::jsonb)
+              WHERE id = $1::uuid`
+          : `UPDATE "Tenant"
+                SET settings = jsonb_set(settings, '{features}',
+                      (settings->'features') - 'risk_register')
+              WHERE id = $1::uuid`,
+        [id],
+      ),
+    );
+  }
+  return rows.length > 0;
+}
+
 let addedFlag = false;
 
 test.describe.serial("risk register module", () => {
   test.use({ storageState: "playwright/.auth/cae.json" });
 
   test.beforeAll(async () => {
-    const result = await withOwnerDb((c) =>
-      c.query(
-        `UPDATE "Tenant"
-            SET settings = jsonb_set(
-                  COALESCE(settings, '{}'::jsonb),
-                  '{features}',
-                  COALESCE(settings->'features', '[]'::jsonb) || '["risk_register"]'::jsonb)
-          WHERE NOT COALESCE(settings->'features', '[]'::jsonb) ? 'risk_register'`,
-      ),
-    );
-    addedFlag = (result.rowCount ?? 0) > 0;
+    addedFlag = await withOwnerDb((c) => setRiskRegisterFlag(c, true));
   });
 
   test.afterAll(async () => {
     if (!addedFlag) return;
-    await withOwnerDb((c) =>
-      c.query(
-        `UPDATE "Tenant"
-            SET settings = jsonb_set(settings, '{features}',
-                  (settings->'features') - 'risk_register')
-          WHERE COALESCE(settings->'features', '[]'::jsonb) ? 'risk_register'`,
-      ),
-    );
+    await withOwnerDb((c) => setRiskRegisterFlag(c, false));
   });
 
   test("adds an auditable entity and lists it as never audited", async ({

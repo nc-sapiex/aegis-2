@@ -116,7 +116,7 @@ async function main() {
   // Same for the append-only tables of prisma/sql/095_append_only_tables.sql:
   // their DELETE rules would make the tenant cascade below fail.
   await prisma.$executeRawUnsafe(
-    `TRUNCATE "IracException", "IracPosition", "IracRun"`,
+    `TRUNCATE "IracException", "IracPosition", "IracRun", "ConcurrentAuditEscalation"`,
   );
   await prisma.emailLog.deleteMany();
   await prisma.dashboardSnapshot.deleteMany();

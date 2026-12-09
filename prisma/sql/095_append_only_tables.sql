@@ -10,6 +10,9 @@
 -- (src/actions/irac/run-irac.ts); src/lib/__tests__/irac-immutability.test.ts
 -- keeps application code from calling an update or delete verb on them.
 --
+-- ConcurrentAuditEscalation: the serious-irregularity escalation record of
+-- M15 (src/actions/concurrent-audit/workbench.ts only ever creates one).
+--
 -- A rule also rewrites the cascaded DELETE a Tenant delete issues, and
 -- Postgres rejects an RI query a rule rewrote, so deleting a tenant that has
 -- rows here fails instead of orphaning them. TRUNCATE ignores rules:
@@ -24,7 +27,7 @@ DO $$
 DECLARE
   t TEXT;
   append_only TEXT[] := ARRAY[
-    'IracRun', 'IracPosition', 'IracException'
+    'IracRun', 'IracPosition', 'IracException', 'ConcurrentAuditEscalation'
   ];
 BEGIN
   FOREACH t IN ARRAY append_only LOOP

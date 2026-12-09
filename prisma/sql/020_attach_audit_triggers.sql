@@ -40,7 +40,10 @@ DECLARE
     'RiskRegister', 'KeyRiskIndicator', 'RiskAuditLinkage',
     'AuditUniverseEntity', 'AuditUniverseCoverage',
     -- SDD module wave: M13 quality
-    'QaAssessmentCycle', 'QaSelfAssessment', 'QaImprovementAction'
+    'QaAssessmentCycle', 'QaSelfAssessment', 'QaImprovementAction',
+    -- SDD module wave: M15 concurrent audit
+    'ConcurrentAuditTemplate', 'ConcurrentAuditAssignment',
+    'ConcurrentAuditPeriod', 'ConcurrentAuditEntry', 'ConcurrentAuditEscalation'
   ];
 BEGIN
   FOREACH t IN ARRAY audited LOOP

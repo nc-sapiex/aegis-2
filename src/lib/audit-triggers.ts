@@ -81,6 +81,12 @@ export const AUDITED_TABLES = [
   "QaAssessmentCycle",
   "QaSelfAssessment",
   "QaImprovementAction",
+  // SDD module wave: M15 concurrent audit
+  "ConcurrentAuditTemplate",
+  "ConcurrentAuditAssignment",
+  "ConcurrentAuditPeriod",
+  "ConcurrentAuditEntry",
+  "ConcurrentAuditEscalation",
 ] as const;
 
 export type AuditedTable = (typeof AUDITED_TABLES)[number];

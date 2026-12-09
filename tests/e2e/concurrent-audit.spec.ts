@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { Client } from "pg";
+import { tenantIdOf, withTenantAuditContext } from "./audit-context";
 
 /**
  * Concurrent audit (SDD M15) end to end: the CAE turns the module on,
@@ -51,50 +52,60 @@ test.describe("Concurrent audit", () => {
   test.beforeAll(async () => {
     if (test.info().project.name !== "cae") return;
     await db(async (c) => {
-      await c.query(
-        `UPDATE "Tenant" t
-            SET settings = jsonb_set(
-                  COALESCE(t.settings::jsonb, '{}'::jsonb),
-                  '{features}',
-                  (SELECT to_jsonb(ARRAY(SELECT DISTINCT f FROM unnest(
-                     ARRAY(SELECT jsonb_array_elements_text(
-                       COALESCE(t.settings::jsonb->'features', '[]'::jsonb)))
-                     || ARRAY['concurrent_audit']) AS f))))
-          WHERE t.id = (SELECT "tenantId" FROM "User" WHERE email = $1)`,
-        [AUDITOR_EMAIL],
-      );
-      // Start clean: drop this auditor's assignments from an earlier run
-      // (escalations first; they restrict deletion of their entry).
-      await c.query(
-        `DELETE FROM "ConcurrentAuditEscalation" WHERE "entryId" IN (
-           SELECT e.id FROM "ConcurrentAuditEntry" e
-             JOIN "ConcurrentAuditPeriod" p ON p.id = e."periodId"
-             JOIN "ConcurrentAuditAssignment" a ON a.id = p."assignmentId"
-             JOIN "User" u ON u.id = a."auditorId"
-            WHERE u.email = $1)`,
-        [AUDITOR_EMAIL],
-      );
-      await c.query(
-        `DELETE FROM "ConcurrentAuditAssignment" WHERE "auditorId" =
-           (SELECT id FROM "User" WHERE email = $1)`,
-        [AUDITOR_EMAIL],
-      );
-      await c.query(
-        `UPDATE "User"
-            SET roles = array_append(roles, 'CONCURRENT_AUDITOR')
-          WHERE email = $1 AND NOT ('CONCURRENT_AUDITOR' = ANY(roles))`,
-        [AUDITOR_EMAIL],
+      // Start clean: drop this auditor's assignments from an earlier run.
+      // ConcurrentAuditEscalation is append-only (its DELETE rule in
+      // prisma/sql/095_append_only_tables.sql is a no-op), and escalations
+      // restrict deletion of their entry, so they go by TRUNCATE, the way
+      // prisma/seed.ts and the integration harness clear append-only tables.
+      // This runs against the disposable e2e database only.
+      await c.query(`TRUNCATE "ConcurrentAuditEscalation"`);
+      const tenantId = await tenantIdOf(c, AUDITOR_EMAIL);
+      await withTenantAuditContext(
+        c,
+        tenantId,
+        "e2e.concurrent_audit_setup",
+        async () => {
+          await c.query(
+            `UPDATE "Tenant" t
+              SET settings = jsonb_set(
+                    COALESCE(t.settings::jsonb, '{}'::jsonb),
+                    '{features}',
+                    (SELECT to_jsonb(ARRAY(SELECT DISTINCT f FROM unnest(
+                       ARRAY(SELECT jsonb_array_elements_text(
+                         COALESCE(t.settings::jsonb->'features', '[]'::jsonb)))
+                       || ARRAY['concurrent_audit']) AS f))))
+            WHERE t.id = (SELECT "tenantId" FROM "User" WHERE email = $1)`,
+            [AUDITOR_EMAIL],
+          );
+          await c.query(
+            `DELETE FROM "ConcurrentAuditAssignment" WHERE "auditorId" =
+             (SELECT id FROM "User" WHERE email = $1)`,
+            [AUDITOR_EMAIL],
+          );
+          await c.query(
+            `UPDATE "User"
+              SET roles = array_append(roles, 'CONCURRENT_AUDITOR')
+            WHERE email = $1 AND NOT ('CONCURRENT_AUDITOR' = ANY(roles))`,
+            [AUDITOR_EMAIL],
+          );
+        },
       );
     });
   });
 
   test.afterAll(async () => {
     if (test.info().project.name !== "cae") return;
-    await db((c) =>
-      c.query(
-        `UPDATE "User" SET roles = array_remove(roles, 'CONCURRENT_AUDITOR')
-          WHERE email = $1`,
-        [AUDITOR_EMAIL],
+    await db(async (c) =>
+      withTenantAuditContext(
+        c,
+        await tenantIdOf(c, AUDITOR_EMAIL),
+        "e2e.concurrent_audit_teardown",
+        () =>
+          c.query(
+            `UPDATE "User" SET roles = array_remove(roles, 'CONCURRENT_AUDITOR')
+            WHERE email = $1`,
+            [AUDITOR_EMAIL],
+          ),
       ),
     );
   });
