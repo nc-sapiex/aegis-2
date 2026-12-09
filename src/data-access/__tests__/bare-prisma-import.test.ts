@@ -21,6 +21,7 @@ const BARE_IMPORT_ALLOWLIST = new Set<string>([
   "src/actions/user-invitations.ts", // acceptInvitation's pre-auth token lookup
   "src/jobs/compliance-escalation.ts", // lists tenants before looping prismaForTenant
   "src/jobs/deadline-reminder.ts",
+  "src/jobs/issue-milestone-overdue.ts", // lists tenants before looping prismaForTenant (M12)
   "src/jobs/overdue-escalation.ts",
   "src/jobs/rbia-overdue-escalation.ts",
   "src/jobs/snapshot-metrics.ts",

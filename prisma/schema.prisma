@@ -313,6 +313,7 @@ model Tenant {
   workProgramItems           WorkProgramItem[]
   issues                     Issue[]
   actionPlans                ActionPlan[]
+  actionPlanMilestones       ActionPlanMilestone[] // issues (sdd wave)
   qaSelfAssessments          QaSelfAssessment[]
   // Phase 4
   concurrentAuditTemplates   ConcurrentAuditTemplate[]
@@ -405,6 +406,10 @@ model User {
   auditTeamMemberships AuditTeamMember[]
   committeeMemberships CommitteeMember[]
   verifiedActionPlans  ActionPlan[]      @relation("ActionPlanVerifier")
+  // issues (sdd wave)
+  ownedIssues          Issue[]           @relation("IssueOwner")
+  raisedIssues         Issue[]           @relation("IssueRaisedBy")
+  ownedActionPlans     ActionPlan[]      @relation("ActionPlanOwner")
 
   @@unique([email])
   @@index([tenantId])
@@ -1380,8 +1385,8 @@ model Issue {
 
   title           String
   description     String          @db.Text
-  source          String          // "INTERNAL_AUDIT", "REGULATORY", "EXTERNAL_AUDIT", "SELF_ASSESSMENT", "CONCURRENT"
-  issueType       String          // "FINDING", "OBSERVATION", "EXCEPTION", "DEFICIENCY"
+  source          String          // ISSUE_SOURCES (src/lib/issue-state-machine.ts): "INTERNAL_AUDIT", "CONCURRENT_AUDIT", "RBI_INSPECTION", "STATUTORY_AUDIT", "SELF_ASSESSMENT", "OTHER"
+  issueType       String          // "CONTROL_DEFICIENCY", "POLICY_VIOLATION", "REGULATORY_BREACH", "PROCESS_GAP", "SYSTEM_WEAKNESS"
   severity        String          // "CRITICAL", "HIGH", "MEDIUM", "LOW"
   rootCause       String?         @db.Text
   riskTheme       String?         // "CREDIT", "OPERATIONAL", "COMPLIANCE", "IT", "GOVERNANCE"
@@ -1392,12 +1397,30 @@ model Issue {
   control         ControlLibrary? @relation(fields: [controlId], references: [id])
   complianceItemId String?        @db.Uuid
 
-  status          String          @default("OPEN") // "OPEN", "IN_PROGRESS", "CLOSED", "ACCEPTED_RISK"
+  status          String          @default("OPEN") // ISSUE_STATUSES: "OPEN", "ACTION_PLANNED", "IN_PROGRESS", "PARTIALLY_CLOSED", "CLOSED", "ACCEPTED_RISK"
   ownerId         String?         @db.Uuid
+  owner           User?           @relation("IssueOwner", fields: [ownerId], references: [id], onDelete: SetNull)
   acceptedById    String?         @db.Uuid
   acceptedAt      DateTime?
   acceptanceReason String?        @db.Text
   closedAt        DateTime?
+
+  // ─── issues (sdd wave) ───
+  /// ISS-<year>-<seq>, unique per tenant (SDD M12 issue_code).
+  issueCode            String?
+  /// Reference to the originating document when there is no Observation row:
+  /// RBI inspection para, statutory audit point, concurrent audit report.
+  sourceReference      String?
+  dueDate              DateTime? @db.Date
+  residualRiskAccepted Boolean   @default(false)
+  raisedById           String?   @db.Uuid
+  raisedBy             User?     @relation("IssueRaisedBy", fields: [raisedById], references: [id], onDelete: SetNull)
+  /// Maker step of closure maker-checker: who asked for the issue to be closed.
+  closureRequestedById String?   @db.Uuid
+  closureRequestedAt   DateTime?
+  closureRemarks       String?   @db.Text
+  /// Checker step: who approved closure. Must differ from closureRequestedById.
+  closedById           String?   @db.Uuid
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1405,10 +1428,13 @@ model Issue {
   actionPlans              ActionPlan[]
   regulatoryObservations   RegulatoryObservation[]
 
+  @@unique([tenantId, issueCode])
   @@index([tenantId])
   @@index([source])
   @@index([severity])
   @@index([status])
+  @@index([tenantId, status])
+  @@index([observationId])
 }
 
 // ─── M12: Action Plan (R61) ─────────────────────────────────────────────────
@@ -1423,15 +1449,24 @@ model ActionPlan {
 
   title          String
   description    String   @db.Text
-  milestone      String?
-  dueDate        DateTime
+  milestone      String?  // legacy free text; milestones live in ActionPlanMilestone
+  dueDate        DateTime // original target date (SDD original_due_date)
   assignedToId   String?  @db.Uuid
-  status         String   @default("PENDING") // "PENDING", "IN_PROGRESS", "COMPLETED", "OVERDUE"
+  assignedTo     User?    @relation("ActionPlanOwner", fields: [assignedToId], references: [id], onDelete: SetNull)
+  status         String   @default("NOT_STARTED") // ACTION_PLAN_STATUSES: "NOT_STARTED", "IN_PROGRESS", "COMPLETED", "CANCELLED" (overdue is derived)
   evidence       String[] // S3 keys
   verifiedById   String?  @db.Uuid
   verifiedBy     User?    @relation("ActionPlanVerifier", fields: [verifiedById], references: [id])
   verifiedAt     DateTime?
-  completionPct  Int      @default(0) // 0-100
+  completionPct  Int      @default(0) // 0-100, cached from milestones by src/lib/action-plan-engine.ts
+
+  // ─── issues (sdd wave) ───
+  priority         String    @default("SHORT_TERM") // "IMMEDIATE", "SHORT_TERM", "MEDIUM_TERM", "LONG_TERM"
+  revisedDueDate   DateTime?
+  /// [{ from, to, reason, byId, at }] — every due-date revision, oldest first.
+  dueDateRevisions Json      @default("[]")
+  createdById      String?   @db.Uuid
+  milestones       ActionPlanMilestone[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -2754,4 +2789,36 @@ model InAppNotification {
 
   @@index([tenantId])
   @@index([recipientId, readAt, createdAt])
+}
+
+// ─── issues (sdd wave) ───
+
+/// A dated, weighted step of an ActionPlan. Weights of a plan's non-cancelled
+/// milestones sum to 100; the plan's completion is the completed share
+/// (src/lib/action-plan-engine.ts). Overdue is derived from targetDate.
+model ActionPlanMilestone {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  actionPlanId String     @db.Uuid
+  actionPlan   ActionPlan @relation(fields: [actionPlanId], references: [id], onDelete: Cascade)
+
+  sortOrder  Int
+  title      String
+  targetDate DateTime @db.Date
+  weightPct  Int // 1-100
+  status     String   @default("PENDING") // MILESTONE_STATUSES: "PENDING", "IN_PROGRESS", "COMPLETED", "CANCELLED"
+
+  completedAt       DateTime?
+  completedById     String?   @db.Uuid
+  /// Set when the overdue notification was sent, so the daily job notifies once.
+  overdueNotifiedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([actionPlanId])
+  @@index([tenantId, status, targetDate])
 }

@@ -3,6 +3,7 @@ import { processNotifications } from "./notification-processor";
 import { processDeadlineReminders } from "./deadline-reminder";
 import { processOverdueEscalation } from "./overdue-escalation";
 import { processRbiaOverdueEscalation } from "./rbia-overdue-escalation";
+import { processIssueMilestoneOverdue } from "./issue-milestone-overdue";
 import { processWeeklyDigest } from "./weekly-digest";
 import { captureMetricsSnapshot } from "./snapshot-metrics";
 import { processComplianceEscalation } from "./compliance-escalation";
@@ -52,6 +53,7 @@ export async function registerJobs(boss: PgBoss): Promise<void> {
     await processDeadlineReminders();
     await processOverdueEscalation();
     await processRbiaOverdueEscalation();
+    await processIssueMilestoneOverdue(); // M12, flag-gated per tenant
   });
 
   // Weekly digest for CAE/CCO (Monday 10:00 IST)
