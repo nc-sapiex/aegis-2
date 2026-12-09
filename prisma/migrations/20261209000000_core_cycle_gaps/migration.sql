@@ -9,6 +9,7 @@ CREATE TYPE "RequisitionItemStatus" AS ENUM ('REQUESTED', 'SUBMITTED', 'NOT_AVAI
 
 -- AlterEnum
 ALTER TYPE "NotificationType" ADD VALUE 'REQUISITION_SENT';
+ALTER TYPE "NotificationType" ADD VALUE 'BM_BATCH_OVERDUE';
 
 -- AlterEnum
 ALTER TYPE "UploadPurpose" ADD VALUE 'REQUISITION_ITEM';

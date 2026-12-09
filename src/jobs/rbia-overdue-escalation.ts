@@ -118,7 +118,7 @@ async function processRbiaOverdueForTenant(tenantId: string): Promise<number> {
             data: {
               tenantId,
               recipientId: za.id,
-              type: "BM_BATCH_OVERDUE" as any,
+              type: "BM_BATCH_OVERDUE",
               status: "PENDING",
               payload: payload as object,
             },

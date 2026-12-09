@@ -214,6 +214,9 @@ enum NotificationType {
   WEEKLY_DIGEST
   BULK_DIGEST
   REQUISITION_SENT
+  // Written by src/jobs/rbia-overdue-escalation.ts; was missing from the enum,
+  // so that job's insert failed and rolled back its batch.
+  BM_BATCH_OVERDUE
   INVITATION
   AUDIT_CHAIN_TAMPER_DETECTED
 }
