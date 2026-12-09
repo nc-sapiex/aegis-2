@@ -123,7 +123,11 @@ export type Permission =
   | "audit_plan:approve"
   | "requisition:read"
   | "requisition:manage"
-  | "requisition:respond";
+  | "requisition:respond"
+  // Treasury (sdd wave): M17 investment & treasury, inter-bank exposure
+  | "treasury:read"
+  | "treasury:manage"
+  | "treasury:certify";
 
 /**
  * Role-to-permission mapping.
@@ -173,6 +177,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // Treasury (sdd wave)
+    "treasury:read",
+    "treasury:manage",
   ],
   CAE: [
     "audit_plan:submit",
@@ -223,6 +230,10 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // Treasury (sdd wave)
+    "treasury:read",
+    "treasury:manage",
+    "treasury:certify",
   ],
   CCO: [
     "compliance:read",
@@ -342,6 +353,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "qa_assessment:manage",
     "audit_universe:read",
     "dashboard:cae",
+    // Treasury (sdd wave)
+    "treasury:read",
   ],
   CONCURRENT_AUDITOR: [
     "observation:create",
@@ -352,6 +365,10 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "examination:respond",
     "examination:read",
     "dashboard:auditor",
+    // Treasury (sdd wave)
+    "treasury:read",
+    "treasury:manage",
+    "treasury:certify",
   ],
   IS_AUDITOR: [
     "observation:create",
@@ -385,6 +402,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "policy:read",
     "housekeeping:read",
     "dashboard:risk_head",
+    // Treasury (sdd wave)
+    "treasury:read",
   ],
   ACB_MEMBER: [
     "board:workspace",
@@ -400,6 +419,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "committee:read",
     "regulatory:read",
     "dashboard:ceo",
+    // Treasury (sdd wave)
+    "treasury:read",
   ],
   SYSTEM_ADMIN: [
     "admin:system",
