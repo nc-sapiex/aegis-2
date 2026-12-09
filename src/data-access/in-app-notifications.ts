@@ -175,9 +175,7 @@ export async function markInAppNotificationRead(
   id: string,
 ): Promise<number> {
   const tenantId = session.user.tenantId;
-  const result = await prismaForTenant(
-    tenantId,
-  ).inAppNotification.updateMany({
+  const result = await prismaForTenant(tenantId).inAppNotification.updateMany({
     where: { id, tenantId, recipientId: session.user.id, readAt: null },
     data: { readAt: new Date() },
   });
@@ -189,9 +187,7 @@ export async function markAllInAppNotificationsRead(
   session: Session,
 ): Promise<number> {
   const tenantId = session.user.tenantId;
-  const result = await prismaForTenant(
-    tenantId,
-  ).inAppNotification.updateMany({
+  const result = await prismaForTenant(tenantId).inAppNotification.updateMany({
     where: { tenantId, recipientId: session.user.id, readAt: null },
     data: { readAt: new Date() },
   });

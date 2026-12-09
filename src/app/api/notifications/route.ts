@@ -41,8 +41,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(page, {
       headers: { "Cache-Control": "no-store" },
     });
-  } catch (error: any) {
-    if (error?.digest?.includes("NEXT_REDIRECT")) {
+  } catch (error: unknown) {
+    const digest = (error as { digest?: unknown } | null)?.digest;
+    if (typeof digest === "string" && digest.includes("NEXT_REDIRECT")) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     logger.error(

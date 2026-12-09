@@ -3,12 +3,7 @@
  * email queue row, and only email-only types skip it.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  fakeSession,
-  OBSERVATION_A,
-  TENANT_A,
-  USER_B,
-} from "@/test/factories";
+import { fakeSession, OBSERVATION_A, TENANT_A, USER_B } from "@/test/factories";
 
 const { queueCreate, inAppCreate, txSeen } = vi.hoisted(() => ({
   queueCreate: vi.fn(async () => ({ id: "queue-1" })),

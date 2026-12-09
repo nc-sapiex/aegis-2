@@ -34,7 +34,11 @@ export type NotificationCopyOptions = {
 };
 
 /** Types that are summaries or pre-sign-in mail: no bell row. */
-const EMAIL_ONLY_TYPES = new Set(["WEEKLY_DIGEST", "BULK_DIGEST", "INVITATION"]);
+const EMAIL_ONLY_TYPES = new Set([
+  "WEEKLY_DIGEST",
+  "BULK_DIGEST",
+  "INVITATION",
+]);
 
 const MAX_TITLE = 160;
 const MAX_BODY = 400;
@@ -231,7 +235,8 @@ const BUILDERS: Record<string, CopyBuilder> = {
       title: branch
         ? `Branch Manager responses overdue: ${branch}`
         : "Branch Manager responses overdue",
-      body: overdue !== undefined ? `${days(overdue)} past deadline` : undefined,
+      body:
+        overdue !== undefined ? `${days(overdue)} past deadline` : undefined,
       href: engagementId ? `/audit-execution/${engagementId}` : undefined,
     };
   },

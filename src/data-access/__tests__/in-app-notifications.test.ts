@@ -151,9 +151,7 @@ describe("in-app notification DAL", () => {
   it("marks all of the user's unread rows read", async () => {
     db.updateMany.mockResolvedValue({ count: 4 });
 
-    expect(await markAllInAppNotificationsRead(fakeSession() as never)).toBe(
-      4,
-    );
+    expect(await markAllInAppNotificationsRead(fakeSession() as never)).toBe(4);
     expect(db.updateMany.mock.calls[0][0].where).toEqual({
       tenantId: TENANT_A,
       recipientId: USER_A,
