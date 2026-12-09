@@ -1,7 +1,11 @@
 import { getRequiredSession } from "@/data-access/session";
 import { getEngagementWithTeam } from "@/data-access/audit-execution";
 import { getEngagementMeetings } from "@/data-access/rbia-meetings";
-import { getEngagementReadiness } from "@/data-access/engagement-readiness";
+import {
+  getEngagementReadiness,
+  getRequisitionProgress,
+} from "@/data-access/engagement-readiness";
+import { progressLabel } from "@/lib/requisition-rules";
 import { hasPermission } from "@/lib/permissions";
 import { redirect, notFound } from "next/navigation";
 import { ChevronLeft } from "@/lib/icons";
@@ -123,6 +127,11 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
     userRoles,
     "audit_execution:manage_sections",
   );
+  const canReadRequisition = hasPermission(userRoles, "requisition:read");
+  // Informational (spec §2): shown beside the tabs, never a transition gate.
+  const requisitionProgress = canReadRequisition
+    ? await getRequisitionProgress(session.user.tenantId, engagementId)
+    : null;
 
   return (
     <div className="space-y-4">
@@ -187,9 +196,28 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
           </div>
         ))}
 
+      {requisitionProgress && requisitionProgress.status !== "DRAFT" && (
+        <a
+          href={`${basePath}/requisition`}
+          className="block text-[12.5px] text-[color:hsl(var(--muted-foreground))] tabular-nums underline"
+        >
+          {progressLabel(requisitionProgress)}
+        </a>
+      )}
+
       {/* Tab navigation -- URL-based segments */}
       <TabNav
         tabs={[
+          // Pre-audit (SDD M2): before fieldwork, so first in the row
+          ...(canReadRequisition
+            ? [
+                {
+                  key: "requisition",
+                  label: "Requisition",
+                  href: `${basePath}/requisition`,
+                },
+              ]
+            : []),
           {
             key: "examination",
             label: "Examination",

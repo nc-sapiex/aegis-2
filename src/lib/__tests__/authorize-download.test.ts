@@ -99,6 +99,16 @@ describe("namespaces", () => {
     );
     expect(result).toEqual({ ok: false, reason: "UNKNOWN_NAMESPACE" });
   });
+
+  // Requisition files need branch or team scope, which a tenant-only key
+  // check cannot give; getRequisitionEvidenceDownloadUrl serves them instead.
+  it("denies the requisition-evidence namespace, even for the caller's own tenant", () => {
+    const result = authorizeDownloadKey(
+      `${TENANT_A}/requisition-evidence/${OBSERVATION}/f.pdf`,
+      TENANT_A,
+    );
+    expect(result).toEqual({ ok: false, reason: "UNKNOWN_NAMESPACE" });
+  });
 });
 
 // ─── malformed input ────────────────────────────────────────────────────────

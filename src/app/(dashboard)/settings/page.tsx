@@ -1,9 +1,11 @@
 import { requirePermission } from "@/lib/guards";
 import { getTenantSettings } from "@/data-access/settings";
 import { BankProfileForm } from "@/components/settings/bank-profile-form";
+import { getRequisitionTemplateWithSource } from "@/data-access/requisitions";
+import { RequisitionTemplatePanel } from "@/components/requisitions/requisition-template-panel";
 
 export default async function SettingsPage() {
-  await requirePermission("admin:manage_settings");
+  const session = await requirePermission("admin:manage_settings");
   const settings = await getTenantSettings();
 
   if (!settings) {
@@ -24,6 +26,8 @@ export default async function SettingsPage() {
     );
   }
 
+  const template = await getRequisitionTemplateWithSource(session);
+
   return (
     <div className="space-y-6">
       <div>
@@ -33,6 +37,7 @@ export default async function SettingsPage() {
         </p>
       </div>
       <BankProfileForm settings={settings} />
+      <RequisitionTemplatePanel {...template} />
     </div>
   );
 }

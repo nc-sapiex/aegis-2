@@ -528,7 +528,14 @@ export async function getEvidenceDownloadUrl(evidenceId: string) {
   try {
     // Fetch evidence with observation for authorization
     const evidence = await db.evidence.findFirst({
-      where: { id: evidenceId, tenantId, deletedAt: null },
+      // Requisition files are served only by getRequisitionEvidenceDownloadUrl
+      // (actions/requisitions/evidence.ts), which checks branch or team scope.
+      where: {
+        id: evidenceId,
+        tenantId,
+        deletedAt: null,
+        requisitionItemId: null,
+      },
       select: {
         id: true,
         s3Key: true,

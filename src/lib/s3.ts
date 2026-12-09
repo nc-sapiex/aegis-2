@@ -79,6 +79,22 @@ export function generateBmEvidenceS3Key(
 }
 
 // ---------------------------------------------------------------------------
+// generateRequisitionEvidenceS3Key — tenant-scoped requisition item files
+// ---------------------------------------------------------------------------
+// A namespace of its own, deliberately NOT in authorize-download.ts's
+// KEY_NAMESPACES: /api/download checks only the tenant, so these files must
+// be served by getRequisitionEvidenceDownloadUrl, which also checks branch or
+// team scope.
+export function generateRequisitionEvidenceS3Key(
+  tenantId: string,
+  requisitionItemId: string,
+  extension: string,
+): string {
+  const uuid = crypto.randomUUID();
+  return `${tenantId}/requisition-evidence/${requisitionItemId}/${uuid}.${extension}`;
+}
+
+// ---------------------------------------------------------------------------
 // generateUploadUrl — presigned PUT
 // ---------------------------------------------------------------------------
 export async function generateUploadUrl(

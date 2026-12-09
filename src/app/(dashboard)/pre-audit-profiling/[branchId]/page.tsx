@@ -1,5 +1,8 @@
 import { notFound } from "next/navigation";
 import { getBranchProfileData } from "@/data-access/pre-audit-profiling";
+import { getLatestBranchRequisitionProgress } from "@/data-access/engagement-readiness";
+import { progressLabel, requisitionStatusWord } from "@/lib/requisition-rules";
+import { hasPermission } from "@/lib/permissions";
 import { BranchProfile } from "@/components/pre-audit/branch-profile";
 import { requirePermission } from "@/lib/guards";
 import { ArrowLeft } from "@/lib/icons";
@@ -30,6 +33,14 @@ export default async function PreAuditProfilingPage({ params }: PageProps) {
     notFound();
   }
 
+  // Informational only (spec §2): never gates the engagement.
+  const requisition = hasPermission(session.user.roles, "requisition:read")
+    ? await getLatestBranchRequisitionProgress(
+        session.user.tenantId,
+        data.branch.id,
+      )
+    : null;
+
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       {/* Header */}
@@ -52,6 +63,20 @@ export default async function PreAuditProfilingPage({ params }: PageProps) {
           </p>
         </div>
       </div>
+
+      {requisition && (
+        <p className="border-t border-[color:hsl(var(--border))] pt-2 text-[13px] text-[color:hsl(var(--muted-foreground))] tabular-nums">
+          <a
+            href={`/audit-execution/${requisition.engagementId}/rbia/requisition`}
+            className="text-[color:hsl(var(--foreground))] underline"
+          >
+            {progressLabel(requisition)}
+          </a>
+          {" · "}
+          {requisitionStatusWord(requisition.status)}
+          {requisition.auditNumber ? ` · ${requisition.auditNumber}` : ""}
+        </p>
+      )}
 
       {/* Branch Profile Component */}
       <BranchProfile data={data} />
