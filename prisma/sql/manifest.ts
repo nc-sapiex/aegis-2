@@ -102,6 +102,10 @@ const AUDIT_TRIGGER_TABLES = [
   "RiskAuditLinkage",
   "AuditUniverseEntity",
   "AuditUniverseCoverage",
+  // SDD module wave: M13 quality
+  "QaAssessmentCycle",
+  "QaSelfAssessment",
+  "QaImprovementAction",
 ] as const;
 
 export interface RequiredObjects {

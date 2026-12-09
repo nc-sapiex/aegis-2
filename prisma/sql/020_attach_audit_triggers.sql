@@ -38,7 +38,9 @@ DECLARE
     'IracLoanRecord', 'IracRun', 'IracPosition', 'IracException',
     -- SDD module wave: M8 risk register, M14 audit universe
     'RiskRegister', 'KeyRiskIndicator', 'RiskAuditLinkage',
-    'AuditUniverseEntity', 'AuditUniverseCoverage'
+    'AuditUniverseEntity', 'AuditUniverseCoverage',
+    -- SDD module wave: M13 quality
+    'QaAssessmentCycle', 'QaSelfAssessment', 'QaImprovementAction'
   ];
 BEGIN
   FOREACH t IN ARRAY audited LOOP

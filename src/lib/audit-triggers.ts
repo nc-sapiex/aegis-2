@@ -77,6 +77,10 @@ export const AUDITED_TABLES = [
   "RiskAuditLinkage",
   "AuditUniverseEntity",
   "AuditUniverseCoverage",
+  // SDD module wave: M13 quality
+  "QaAssessmentCycle",
+  "QaSelfAssessment",
+  "QaImprovementAction",
 ] as const;
 
 export type AuditedTable = (typeof AUDITED_TABLES)[number];

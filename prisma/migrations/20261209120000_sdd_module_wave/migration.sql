@@ -10,6 +10,15 @@ CREATE TYPE "IracSector" AS ENUM ('AGRICULTURE', 'SME', 'CRE', 'CRE_RH', 'HOUSIN
 -- CreateEnum
 CREATE TYPE "IracDeviationType" AS ENUM ('DELAYED_NPA_RECOGNITION', 'UNDER_CLASSIFICATION', 'OVER_CLASSIFICATION', 'PROVISION_SHORTFALL');
 
+-- CreateEnum
+CREATE TYPE "QaCycleKind" AS ENUM ('INTERNAL_ANNUAL', 'EXTERNAL_PERIODIC');
+
+-- CreateEnum
+CREATE TYPE "QaCycleStatus" AS ENUM ('IN_PROGRESS', 'COMPLETED');
+
+-- CreateEnum
+CREATE TYPE "QaActionStatus" AS ENUM ('OPEN', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED');
+
 -- DropIndex
 DROP INDEX "RegulatoryObservation_tenantId_referenceNo_key";
 
@@ -64,6 +73,13 @@ ADD COLUMN     "dueDateRevisions" JSONB NOT NULL DEFAULT '[]',
 ADD COLUMN     "priority" TEXT NOT NULL DEFAULT 'SHORT_TERM',
 ADD COLUMN     "revisedDueDate" TIMESTAMP(3),
 ALTER COLUMN "status" SET DEFAULT 'NOT_STARTED';
+
+-- AlterTable
+ALTER TABLE "QaSelfAssessment" ADD COLUMN     "criterionCode" TEXT,
+ADD COLUMN     "cycleId" UUID,
+ADD COLUMN     "ratedAt" TIMESTAMP(3),
+ADD COLUMN     "ratedById" UUID,
+ADD COLUMN     "remarks" TEXT;
 
 -- AlterTable
 ALTER TABLE "RegulatoryObservation" ADD COLUMN     "atrApprovedAt" TIMESTAMP(3),
@@ -297,6 +313,48 @@ CREATE TABLE "AuditUniverseCoverage" (
     CONSTRAINT "AuditUniverseCoverage_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "QaAssessmentCycle" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "kind" "QaCycleKind" NOT NULL,
+    "fiscalYear" INTEGER NOT NULL,
+    "title" TEXT NOT NULL,
+    "frameworkVersion" TEXT NOT NULL,
+    "status" "QaCycleStatus" NOT NULL DEFAULT 'IN_PROGRESS',
+    "externalAssessor" TEXT,
+    "overallRating" TEXT,
+    "summary" TEXT,
+    "completedById" UUID,
+    "completedAt" TIMESTAMP(3),
+    "createdById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "QaAssessmentCycle_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "QaImprovementAction" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "cycleId" UUID NOT NULL,
+    "assessmentId" UUID,
+    "title" TEXT NOT NULL,
+    "description" TEXT,
+    "ownerId" UUID NOT NULL,
+    "targetDate" DATE NOT NULL,
+    "status" "QaActionStatus" NOT NULL DEFAULT 'OPEN',
+    "completedAt" TIMESTAMP(3),
+    "closureNote" TEXT,
+    "issueId" UUID,
+    "createdById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "QaImprovementAction_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE INDEX "ActionPlanMilestone_tenantId_idx" ON "ActionPlanMilestone"("tenantId");
 
@@ -379,6 +437,27 @@ CREATE UNIQUE INDEX "AuditUniverseCoverage_tenantId_id_key" ON "AuditUniverseCov
 CREATE UNIQUE INDEX "AuditUniverseCoverage_entityId_auditType_key" ON "AuditUniverseCoverage"("entityId", "auditType");
 
 -- CreateIndex
+CREATE INDEX "QaAssessmentCycle_tenantId_idx" ON "QaAssessmentCycle"("tenantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "QaAssessmentCycle_tenantId_kind_fiscalYear_key" ON "QaAssessmentCycle"("tenantId", "kind", "fiscalYear");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "QaAssessmentCycle_tenantId_id_key" ON "QaAssessmentCycle"("tenantId", "id");
+
+-- CreateIndex
+CREATE INDEX "QaImprovementAction_tenantId_idx" ON "QaImprovementAction"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "QaImprovementAction_cycleId_idx" ON "QaImprovementAction"("cycleId");
+
+-- CreateIndex
+CREATE INDEX "QaImprovementAction_ownerId_status_idx" ON "QaImprovementAction"("ownerId", "status");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "QaImprovementAction_tenantId_id_key" ON "QaImprovementAction"("tenantId", "id");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "WorkProgramItem_engagementId_testProcedureId_key" ON "WorkProgramItem"("engagementId", "testProcedureId");
 
 -- CreateIndex
@@ -389,6 +468,12 @@ CREATE INDEX "Issue_observationId_idx" ON "Issue"("observationId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Issue_tenantId_issueCode_key" ON "Issue"("tenantId", "issueCode");
+
+-- CreateIndex
+CREATE INDEX "QaSelfAssessment_cycleId_idx" ON "QaSelfAssessment"("cycleId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "QaSelfAssessment_cycleId_criterionCode_key" ON "QaSelfAssessment"("cycleId", "criterionCode");
 
 -- CreateIndex
 CREATE INDEX "RegulatoryObservation_tenantId_referenceNo_idx" ON "RegulatoryObservation"("tenantId", "referenceNo");
@@ -413,6 +498,9 @@ ALTER TABLE "Issue" ADD CONSTRAINT "Issue_raisedById_fkey" FOREIGN KEY ("raisedB
 
 -- AddForeignKey
 ALTER TABLE "ActionPlan" ADD CONSTRAINT "ActionPlan_assignedToId_fkey" FOREIGN KEY ("assignedToId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "QaSelfAssessment" ADD CONSTRAINT "QaSelfAssessment_cycleId_fkey" FOREIGN KEY ("cycleId") REFERENCES "QaAssessmentCycle"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "IsAuditChecklist" ADD CONSTRAINT "IsAuditChecklist_applicationId_fkey" FOREIGN KEY ("applicationId") REFERENCES "ApplicationInventory"("id") ON DELETE SET NULL ON UPDATE CASCADE;
@@ -494,4 +582,16 @@ ALTER TABLE "AuditUniverseCoverage" ADD CONSTRAINT "AuditUniverseCoverage_tenant
 
 -- AddForeignKey
 ALTER TABLE "AuditUniverseCoverage" ADD CONSTRAINT "AuditUniverseCoverage_entityId_fkey" FOREIGN KEY ("entityId") REFERENCES "AuditUniverseEntity"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "QaAssessmentCycle" ADD CONSTRAINT "QaAssessmentCycle_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "QaImprovementAction" ADD CONSTRAINT "QaImprovementAction_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "QaImprovementAction" ADD CONSTRAINT "QaImprovementAction_cycleId_fkey" FOREIGN KEY ("cycleId") REFERENCES "QaAssessmentCycle"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "QaImprovementAction" ADD CONSTRAINT "QaImprovementAction_assessmentId_fkey" FOREIGN KEY ("assessmentId") REFERENCES "QaSelfAssessment"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
