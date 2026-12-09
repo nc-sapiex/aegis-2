@@ -195,7 +195,7 @@ export function canTransitionAnnualPlan(
   if (!transition) {
     return {
       allowed: false,
-      reason: `A ${statusWord(from).toLowerCase()} plan cannot be ${actionPast(action)}.`,
+      reason: `This plan is ${statusPhrase(from)} and cannot be ${actionPast(action)}.`,
     };
   }
 
@@ -275,6 +275,17 @@ export function statusWord(status: AnnualPlanStatus): string {
     SUPERSEDED: "Superseded",
   };
   return words[status];
+}
+
+function statusPhrase(status: AnnualPlanStatus): string {
+  const phrases: Record<AnnualPlanStatus, string> = {
+    DRAFT: "a draft",
+    SUBMITTED: "submitted",
+    APPROVED: "approved",
+    BOARD_APPROVED: "ACB approved",
+    SUPERSEDED: "superseded",
+  };
+  return phrases[status];
 }
 
 function actionPast(action: AnnualPlanAction): string {

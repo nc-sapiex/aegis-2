@@ -250,3 +250,58 @@ export async function getAnnualPlanExport(
   assertTenant(engagements, tenantId);
   return { ...base, fromSnapshot: false, rows: buildSnapshotRows(engagements) };
 }
+
+// ─── Transaction helpers for the annual plan actions ────────────────────────
+//
+// These take the `tx` handed out by withAuditedMutation (never open their own
+// client: that would drop the actor GUCs the audit trigger reads). tenantId is
+// the session's, passed down by the action.
+
+/** A refusal whose message is safe to show the user as-is. */
+export class AnnualPlanActionError extends Error {}
+
+export async function findAnnualPlanInTx(
+  tx: Prisma.TransactionClient,
+  tenantId: string,
+  annualPlanId: string,
+) {
+  const plan = await tx.annualAuditPlan.findFirst({
+    where: { id: annualPlanId, tenantId },
+    select: {
+      id: true,
+      tenantId: true,
+      fiscalYear: true,
+      version: true,
+      status: true,
+      submittedById: true,
+    },
+  });
+  if (!plan) throw new AnnualPlanActionError("Annual plan not found.");
+  if (plan.tenantId !== tenantId) {
+    throw new Error("Data isolation violation detected");
+  }
+  return plan;
+}
+
+/**
+ * Move a version out of `from`, only if it is still in `from`. Two people
+ * acting on the same version at once: the second gets a clear refusal
+ * instead of overwriting the first.
+ */
+export async function moveAnnualPlanStatus(
+  tx: Prisma.TransactionClient,
+  tenantId: string,
+  annualPlanId: string,
+  from: AnnualPlanStatus,
+  data: Prisma.AnnualAuditPlanUpdateManyMutationInput,
+) {
+  const { count } = await tx.annualAuditPlan.updateMany({
+    where: { id: annualPlanId, tenantId, status: from },
+    data,
+  });
+  if (count !== 1) {
+    throw new AnnualPlanActionError(
+      "The plan changed while you were working on it. Reload the page.",
+    );
+  }
+}
