@@ -367,6 +367,11 @@ model Tenant {
   // quality (sdd wave)
   qaAssessmentCycles       QaAssessmentCycle[]
   qaImprovementActions     QaImprovementAction[]
+  // M15 Concurrent Audit (sdd wave)
+  concurrentAuditAssignments ConcurrentAuditAssignment[]
+  concurrentAuditPeriods     ConcurrentAuditPeriod[]
+  concurrentAuditEntries     ConcurrentAuditEntry[]
+  concurrentAuditEscalations ConcurrentAuditEscalation[]
 }
 
 // ─── User ────────────────────────────────────────────────────────────────────
@@ -426,6 +431,7 @@ model User {
   ownedActionPlans     ActionPlan[]      @relation("ActionPlanOwner")
   regulatoryParaActionsOwned RegulatoryParaAction[] @relation("RegulatoryParaActionOwner")
   ownedRisks           RiskRegister[]    @relation("RiskRegisterOwner") // risk register (sdd wave)
+  concurrentAuditAssignments ConcurrentAuditAssignment[] @relation("ConcurrentAuditor")
 
   @@unique([email])
   @@index([tenantId])
@@ -560,6 +566,7 @@ model Observation {
   complianceItem         ComplianceItem?
   issues                 Issue[]
   regulatoryParaActions  RegulatoryParaAction[]
+  concurrentEntries      ConcurrentAuditEntry[] @relation("ConcurrentEntryLink")
 
   @@index([tenantId])
   @@index([severity])
@@ -783,6 +790,7 @@ model Branch {
   housekeepingMetrics     HousekeepingMetric[]
   regulatoryParaActions   RegulatoryParaAction[]
   iracLoanRecords         IracLoanRecord[] // M16 IRAC (sdd wave)
+  concurrentAuditAssignments ConcurrentAuditAssignment[]
 
   @@unique([tenantId, code])
   @@unique([tenantId, id])
@@ -1600,6 +1608,8 @@ model ConcurrentAuditTemplate {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  entries ConcurrentAuditEntry[]
 
   @@unique([tenantId, scopeArea, name])
   @@index([tenantId])
@@ -3353,4 +3363,152 @@ model QaImprovementAction {
   @@index([tenantId])
   @@index([cycleId])
   @@index([ownerId, status])
+}
+
+// ─── M15 Concurrent Audit (sdd wave) ───
+// SDD v3 p.60 (scope templates, rapid entry workbench, serious-irregularity
+// escalation, de-duplication with RBIA) and p.8 (Concurrent Auditor sees
+// assigned entities only). Scope templates reuse ConcurrentAuditTemplate.
+
+enum ConcurrentAuditPeriodicity {
+  WEEKLY
+  MONTHLY
+}
+
+enum ConcurrentPeriodStatus {
+  OPEN
+  SUBMITTED
+}
+
+/// SDD p.60 quick status: satisfactory / observation raised / serious irregularity.
+enum ConcurrentEntryStatus {
+  SATISFACTORY
+  EXCEPTION
+  SERIOUS_IRREGULARITY
+}
+
+/// Who audits what: one concurrent auditor (internal staff or a CA firm's
+/// user) on one branch or one HO function, at a weekly or monthly cadence,
+/// against a set of scope templates.
+model ConcurrentAuditAssignment {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  auditorId String @db.Uuid
+  auditor   User   @relation("ConcurrentAuditor", fields: [auditorId], references: [id])
+
+  /// CA firm name and ICAI firm registration number; null for internal staff.
+  firmName           String?
+  firmRegistrationNo String?
+
+  /// Exactly one of branchId / hoFunction is set.
+  branchId   String? @db.Uuid
+  branch     Branch? @relation(fields: [branchId], references: [id])
+  hoFunction String?
+
+  periodicity ConcurrentAuditPeriodicity @default(MONTHLY)
+  templateIds String[]                   @db.Uuid
+
+  startDate DateTime  @db.Date
+  endDate   DateTime? @db.Date
+  isActive  Boolean   @default(true)
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  periods ConcurrentAuditPeriod[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@index([tenantId, auditorId])
+  @@index([tenantId, branchId])
+}
+
+/// One week or month of an assignment. Created on the first entry.
+model ConcurrentAuditPeriod {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  assignmentId String                    @db.Uuid
+  assignment   ConcurrentAuditAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+
+  periodStart DateTime               @db.Date
+  periodEnd   DateTime               @db.Date
+  status      ConcurrentPeriodStatus @default(OPEN)
+
+  submittedById String?   @db.Uuid
+  submittedAt   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  entries ConcurrentAuditEntry[]
+
+  @@unique([assignmentId, periodStart])
+  @@unique([tenantId, id])
+  @@index([tenantId])
+}
+
+/// One checkpoint's result in one period. Checkpoint text is snapshotted so
+/// a later template edit does not rewrite what the auditor examined.
+model ConcurrentAuditEntry {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  periodId String                @db.Uuid
+  period   ConcurrentAuditPeriod @relation(fields: [periodId], references: [id], onDelete: Cascade)
+
+  templateId     String                  @db.Uuid
+  template       ConcurrentAuditTemplate @relation(fields: [templateId], references: [id])
+  scopeArea      String
+  checkpointCode String
+  checkpointText String                  @db.Text
+
+  status         ConcurrentEntryStatus
+  amountInvolved Decimal?              @db.Decimal(15, 2)
+  remarks        String?               @db.Text
+
+  enteredById String   @db.Uuid
+  enteredAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  /// De-duplication: the open RBIA observation this exception repeats.
+  linkedObservationId String?      @db.Uuid
+  linkedObservation   Observation? @relation("ConcurrentEntryLink", fields: [linkedObservationId], references: [id], onDelete: SetNull)
+  linkedById          String?      @db.Uuid
+  linkedAt            DateTime?
+
+  escalations ConcurrentAuditEscalation[]
+
+  @@unique([periodId, templateId, checkpointCode])
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([linkedObservationId])
+}
+
+/// Append-only record of a serious-irregularity escalation. escalatedAt is
+/// set server-side at insert, never supplied by the client (RBI timestamp
+/// integrity); rows are never updated or deleted by the application.
+model ConcurrentAuditEscalation {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  entryId String               @db.Uuid
+  entry   ConcurrentAuditEntry @relation(fields: [entryId], references: [id], onDelete: Restrict)
+
+  escalatedById String   @db.Uuid
+  escalatedAt   DateTime @default(now())
+  /// CAE and audit manager user ids notified in the same transaction.
+  recipientIds  String[] @db.Uuid
+  summary       String   @db.Text
+
+  @@index([tenantId])
+  @@index([tenantId, escalatedAt])
+  @@index([entryId])
 }

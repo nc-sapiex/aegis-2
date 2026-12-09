@@ -4,15 +4,15 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `b66628a` (feat/sdd-module-wave)
+> Source commit: `f0c33e5` (feat/sdd-module-wave)
 
 AEGIS has two callable surfaces.
 
 **HTTP endpoints** (15) are conventional routes under `/api`, used
 for file downloads, streamed exports and health checks.
 
-**Server actions** (190 exported
-functions across 108 modules) are the primary surface. They are
+**Server actions** (198 exported
+functions across 111 modules) are the primary surface. They are
 invoked directly from React components rather than over HTTP, so they have no
 URL — the function signature is the contract. Every one runs on the server and
 derives the caller's tenant from the session.
@@ -195,6 +195,14 @@ Generate XLSX gap analysis report from IS audit checklists (R104).
 | `compliance/run-escalation-job.ts` | yes | `runEscalationJob`, `runEscalationJobInternal` | ComplianceItem, NotificationQueue, User |
 | `compliance/submit-branch-response.ts` | — | `submitBranchResponse` | ComplianceItem |
 | `compliance/zac-review.ts` | — | `zacReviewCompliance` | ComplianceItem |
+
+### concurrent-audit
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `concurrent-audit/assignments.ts` | yes | `saveConcurrentAssignment`, `setConcurrentAssignmentActive` | Branch, ConcurrentAuditAssignment, ConcurrentAuditTemplate, User |
+| `concurrent-audit/templates.ts` | yes | `saveConcurrentTemplate`, `loadStandardConcurrentTemplates` | ConcurrentAuditTemplate |
+| `concurrent-audit/workbench.ts` | yes | `saveConcurrentEntry`, `markRemainingSatisfactory`, `submitConcurrentPeriod`, `linkConcurrentEntry` | ConcurrentAuditAssignment, ConcurrentAuditEntry, ConcurrentAuditEscalation, ConcurrentAuditPeriod, ConcurrentAuditTemplate, Observation, User |
 
 ### control-library
 

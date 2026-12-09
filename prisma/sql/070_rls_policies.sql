@@ -190,6 +190,34 @@ CREATE POLICY tenant_isolation ON "ComplianceRequirement"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
+ALTER TABLE "ConcurrentAuditAssignment" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ConcurrentAuditAssignment" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "ConcurrentAuditAssignment";
+CREATE POLICY tenant_isolation ON "ConcurrentAuditAssignment"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "ConcurrentAuditEntry" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ConcurrentAuditEntry" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "ConcurrentAuditEntry";
+CREATE POLICY tenant_isolation ON "ConcurrentAuditEntry"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "ConcurrentAuditEscalation" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ConcurrentAuditEscalation" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "ConcurrentAuditEscalation";
+CREATE POLICY tenant_isolation ON "ConcurrentAuditEscalation"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "ConcurrentAuditPeriod" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ConcurrentAuditPeriod" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "ConcurrentAuditPeriod";
+CREATE POLICY tenant_isolation ON "ConcurrentAuditPeriod"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
 ALTER TABLE "ConcurrentAuditTemplate" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "ConcurrentAuditTemplate" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON "ConcurrentAuditTemplate";

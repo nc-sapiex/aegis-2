@@ -130,7 +130,9 @@ export type Permission =
   | "irac:read"
   | "irac:run"
   // M11 AI & Advanced Analytics (sdd wave)
-  | "ai_insights:read";
+  | "ai_insights:read"
+  // M15 Concurrent Audit (sdd wave): scope templates and assignments
+  | "concurrent_audit:manage";
 
 /**
  * Role-to-permission mapping.
@@ -188,6 +190,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "irac:run",
     // M11 AI & Advanced Analytics (sdd wave)
     "ai_insights:read",
+    // M15 Concurrent Audit (sdd wave)
+    "concurrent_audit:read",
+    "concurrent_audit:manage",
   ],
   CAE: [
     "audit_plan:submit",
@@ -250,6 +255,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "irac:run",
     // M11 AI & Advanced Analytics (sdd wave)
     "ai_insights:read",
+    // M15 Concurrent Audit (sdd wave)
+    "concurrent_audit:read",
+    "concurrent_audit:manage",
   ],
   CCO: [
     "compliance:read",
@@ -445,6 +453,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "dashboard:ceo",
     // M16 IRAC (sdd wave)
     "irac:read",
+    // M15 Concurrent Audit (sdd wave): serious irregularities on the ACB view
+    "concurrent_audit:read",
   ],
   SYSTEM_ADMIN: [
     "admin:system",

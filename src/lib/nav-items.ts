@@ -23,6 +23,7 @@ import {
   Monitor,
   LayoutGrid,
   Lightbulb,
+  Repeat2,
 } from "@/lib/icons";
 import { hasPermission, type Permission, type Role } from "./permissions";
 import { MODULE_FLAGS, type ModuleFlag } from "./module-flags";
@@ -183,6 +184,13 @@ export const navItems: NavItem[] = [
     requiredFeature: MODULE_FLAGS.quality,
   },
   {
+    title: "Concurrent Audit",
+    href: "/concurrent-audit",
+    icon: Repeat2,
+    requiredPermission: "concurrent_audit:read",
+    requiredFeature: MODULE_FLAGS.concurrentAudit,
+  },
+  {
     title: "Audit Trail",
     href: "/audit-trail",
     icon: Clock,
@@ -319,6 +327,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       // M11 AI & Advanced Analytics (sdd wave)
       "ai_insights:read",
       "qa_assessment:read",
+      // M15 Concurrent Audit (sdd wave)
+      "concurrent_audit:read",
     ],
     CAE: [
       "observation:read",
@@ -351,6 +361,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "ai_insights:read",
       "qa_assessment:read",
       "qa_assessment:manage",
+      // M15 Concurrent Audit (sdd wave)
+      "concurrent_audit:read",
     ],
     CCO: [
       "compliance:read",
@@ -369,6 +381,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       // control library (sdd wave)
       "control_library:read",
       "qa_assessment:read",
+      // M15 Concurrent Audit (sdd wave)
+      "concurrent_audit:read",
     ],
     AUDITEE: ["observation:read"],
     // Kept in sync with ROLE_PERMISSIONS in permissions.ts (DE9).
@@ -498,6 +512,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "committee:read",
       "regulatory:read",
       "dashboard:ceo",
+      // M15 Concurrent Audit (sdd wave)
+      "concurrent_audit:read",
     ],
     SYSTEM_ADMIN: [
       "admin:system",

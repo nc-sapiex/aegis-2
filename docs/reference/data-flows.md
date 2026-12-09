@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `b66628a` (feat/sdd-module-wave)
+> Source commit: `f0c33e5` (feat/sdd-module-wave)
 
 Which processes read and write which tables.
 
@@ -26,6 +26,7 @@ reachability graph.
 | `audit-plans` | 8 | `AnnualAuditPlan`, `AuditEngagement`, `AuditPlan`, `Branch`, `User` |
 | `audit-universe` | 2 | `AuditUniverseCoverage`, `AuditUniverseEntity`, `Branch` |
 | `compliance` | 5 | `BoardReport`, `ComplianceItem`, `NotificationQueue`, `User` |
+| `concurrent-audit` | 3 | `Branch`, `ConcurrentAuditAssignment`, `ConcurrentAuditEntry`, `ConcurrentAuditEscalation`, `ConcurrentAuditPeriod`, `ConcurrentAuditTemplate`, `Observation`, `User` |
 | `control-library` | 3 | `AuditArea`, `AuditEngagement`, `AuditModule`, `AuditTeamMember`, `ControlLibrary`, `Observation`, `ObservationTimeline`, `RiskRegister`, `TestProcedure`, `WorkProgramItem` |
 | `examination-questions` | 1 | `ExaminationQuestion` |
 | `irac` | 3 | `IracException`, `IracImport`, `IracLoanRecord`, `IracPosition`, `IracRun`, `Tenant` |
@@ -69,9 +70,9 @@ Tables reached from the greatest number of domains — the ones where a schema c
 | Table | Domains | Reached from |
 |---|---|---|
 | `AuditEngagement` | 10 | `account-examination`, `audit-execution`, `audit-plans`, `control-library`, `is-audit`, `loan-portfolio`, `rbia`, `reports`, `requisitions`, `risk-register` |
-| `User` | 9 | `(root)`, `audit-plans`, `compliance`, `issues`, `jobs`, `quality`, `regulatory`, `requisitions`, `risk-register` |
-| `Observation` | 9 | `(root)`, `control-library`, `is-audit`, `issues`, `jobs`, `observations`, `rbia`, `regulatory`, `repeat-findings` |
-| `Branch` | 6 | `admin`, `audit-execution`, `audit-plans`, `audit-universe`, `ram`, `regulatory` |
+| `User` | 10 | `(root)`, `audit-plans`, `compliance`, `concurrent-audit`, `issues`, `jobs`, `quality`, `regulatory`, `requisitions`, `risk-register` |
+| `Observation` | 10 | `(root)`, `concurrent-audit`, `control-library`, `is-audit`, `issues`, `jobs`, `observations`, `rbia`, `regulatory`, `repeat-findings` |
+| `Branch` | 7 | `admin`, `audit-execution`, `audit-plans`, `audit-universe`, `concurrent-audit`, `ram`, `regulatory` |
 | `AuditModule` | 6 | `audit-execution`, `control-library`, `is-audit`, `loan-portfolio`, `module-admin`, `rbia` |
 | `ObservationTimeline` | 5 | `(root)`, `control-library`, `is-audit`, `observations`, `repeat-findings` |
 | `PopulationRecord` | 3 | `account-examination`, `loan-portfolio`, `sampling` |
@@ -123,6 +124,8 @@ flowchart LR
     D_audit_plans --> T_User
     D_compliance["compliance"]
     D_compliance --> T_User
+    D_concurrent_audit["concurrent-audit"]
+    D_concurrent_audit --> T_User
     D_issues["issues"]
     D_issues --> T_User
     D_jobs["jobs"]
@@ -134,6 +137,7 @@ flowchart LR
     D_requisitions --> T_User
     D_risk_register --> T_User
     D__root_ --> T_Observation
+    D_concurrent_audit --> T_Observation
     D_control_library --> T_Observation
     D_is_audit --> T_Observation
     D_issues --> T_Observation
@@ -150,6 +154,7 @@ flowchart LR
     D_audit_plans --> T_Branch
     D_audit_universe["audit-universe"]
     D_audit_universe --> T_Branch
+    D_concurrent_audit --> T_Branch
     D_ram["ram"]
     D_ram --> T_Branch
     D_regulatory --> T_Branch

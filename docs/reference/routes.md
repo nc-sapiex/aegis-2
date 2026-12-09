@@ -4,9 +4,9 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `b66628a` (feat/sdd-module-wave)
+> Source commit: `f0c33e5` (feat/sdd-module-wave)
 
-Every addressable path in the application: **81 pages** and
+Every addressable path in the application: **86 pages** and
 **15 HTTP endpoints**.
 
 Pages are React Server Components under the Next.js App Router. Route groups in
@@ -57,6 +57,11 @@ the URL, so they are stripped here.
 | `/compliance` | `src/app/(dashboard)/compliance/page.tsx` |
 | `/compliance/acb` | `src/app/(dashboard)/compliance/acb/page.tsx` |
 | `/compliance/ace` | `src/app/(dashboard)/compliance/ace/page.tsx` |
+| `/concurrent-audit` | `src/app/(dashboard)/concurrent-audit/page.tsx` |
+| `/concurrent-audit/assignments` | `src/app/(dashboard)/concurrent-audit/assignments/page.tsx` |
+| `/concurrent-audit/reports` | `src/app/(dashboard)/concurrent-audit/reports/page.tsx` |
+| `/concurrent-audit/templates` | `src/app/(dashboard)/concurrent-audit/templates/page.tsx` |
+| `/concurrent-audit/workbench/[assignmentId]` | `src/app/(dashboard)/concurrent-audit/workbench/[assignmentId]/page.tsx` |
 | `/controls` | `src/app/(dashboard)/controls/page.tsx` |
 | `/controls/[controlId]` | `src/app/(dashboard)/controls/[controlId]/page.tsx` |
 | `/controls/effectiveness` | `src/app/(dashboard)/controls/effectiveness/page.tsx` |

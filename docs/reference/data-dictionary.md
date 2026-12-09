@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `b66628a` (feat/sdd-module-wave)
+> Source commit: `f0c33e5` (feat/sdd-module-wave)
 
 Every table AEGIS maintains, with its columns, types and relationships.
-**93 models** and **35 enumerations**.
+**97 models** and **38 enumerations**.
 
 Conventions used throughout the schema:
 
@@ -112,6 +112,10 @@ Conventions used throughout the schema:
 - [AuditUniverseCoverage](#audituniversecoverage)
 - [QaAssessmentCycle](#qaassessmentcycle)
 - [QaImprovementAction](#qaimprovementaction)
+- [ConcurrentAuditAssignment](#concurrentauditassignment)
+- [ConcurrentAuditPeriod](#concurrentauditperiod)
+- [ConcurrentAuditEntry](#concurrentauditentry)
+- [ConcurrentAuditEscalation](#concurrentauditescalation)
 - [Enumerations](#enumerations)
 
 ---
@@ -221,6 +225,10 @@ Conventions used throughout the schema:
 | `iracExceptions` | IracException[] | no | FK→IracException |  |  |
 | `qaAssessmentCycles` | QaAssessmentCycle[] | no | FK→QaAssessmentCycle |  | quality (sdd wave) |
 | `qaImprovementActions` | QaImprovementAction[] | no | FK→QaImprovementAction |  |  |
+| `concurrentAuditAssignments` | ConcurrentAuditAssignment[] | no | FK→ConcurrentAuditAssignment |  | M15 Concurrent Audit (sdd wave) |
+| `concurrentAuditPeriods` | ConcurrentAuditPeriod[] | no | FK→ConcurrentAuditPeriod |  |  |
+| `concurrentAuditEntries` | ConcurrentAuditEntry[] | no | FK→ConcurrentAuditEntry |  |  |
+| `concurrentAuditEscalations` | ConcurrentAuditEscalation[] | no | FK→ConcurrentAuditEscalation |  |  |
 
 ## User
 
@@ -267,6 +275,7 @@ Conventions used throughout the schema:
 | `ownedActionPlans` | ActionPlan[] | no | FK→ActionPlan |  | relation |
 | `regulatoryParaActionsOwned` | RegulatoryParaAction[] | no | FK→RegulatoryParaAction |  | relation |
 | `ownedRisks` | RiskRegister[] | no | FK→RiskRegister |  | relation |
+| `concurrentAuditAssignments` | ConcurrentAuditAssignment[] | no | FK→ConcurrentAuditAssignment |  | relation |
 
 Indexes and constraints:
 
@@ -391,6 +400,7 @@ Indexes and constraints:
 | `complianceItem` | ComplianceItem | yes | FK→ComplianceItem |  |  |
 | `issues` | Issue[] | no | FK→Issue |  |  |
 | `regulatoryParaActions` | RegulatoryParaAction[] | no | FK→RegulatoryParaAction |  |  |
+| `concurrentEntries` | ConcurrentAuditEntry[] | no | FK→ConcurrentAuditEntry |  | relation |
 
 Indexes and constraints:
 
@@ -593,6 +603,7 @@ Indexes and constraints:
 | `auditUniverseEntities` | AuditUniverseEntity[] | no | FK→AuditUniverseEntity |  |  |
 | `housekeepingMetrics` | HousekeepingMetric[] | no | FK→HousekeepingMetric |  |  |
 | `regulatoryParaActions` | RegulatoryParaAction[] | no | FK→RegulatoryParaAction |  |  |
+| `concurrentAuditAssignments` | ConcurrentAuditAssignment[] | no | FK→ConcurrentAuditAssignment |  |  |
 
 Indexes and constraints:
 
@@ -1303,6 +1314,7 @@ Indexes and constraints:
 | `isActive` | Boolean | no |  | `true` |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
+| `entries` | ConcurrentAuditEntry[] | no | FK→ConcurrentAuditEntry |  |  |
 
 Indexes and constraints:
 
@@ -2817,6 +2829,131 @@ Indexes and constraints:
 - `@@index([cycleId])`
 - `@@index([ownerId, status])`
 
+## ConcurrentAuditAssignment
+
+/ Who audits what: one concurrent auditor (internal staff or a CA firm's / user) on one branch or one HO function, at a weekly or monthly cadence, / against a set of scope templates.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `auditorId` | String `@db.Uuid` | no |  |  |  |
+| `auditor` | User | no | FK→User |  | relation |
+| `firmName` | String | yes |  |  | / CA firm name and ICAI firm registration number; null for internal staff. |
+| `firmRegistrationNo` | String | yes |  |  |  |
+| `branchId` | String `@db.Uuid` | yes |  |  | / Exactly one of branchId / hoFunction is set. |
+| `branch` | Branch | yes | FK→Branch |  | relation |
+| `hoFunction` | String | yes |  |  |  |
+| `periodicity` | ConcurrentAuditPeriodicity | no |  | `MONTHLY` |  |
+| `templateIds` | String[] `@db.Uuid` | no |  |  |  |
+| `startDate` | DateTime `@db.Date` | no |  |  |  |
+| `endDate` | DateTime `@db.Date` | yes |  |  |  |
+| `isActive` | Boolean | no |  | `true` |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `periods` | ConcurrentAuditPeriod[] | no | FK→ConcurrentAuditPeriod |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+- `@@index([tenantId, auditorId])`
+- `@@index([tenantId, branchId])`
+
+## ConcurrentAuditPeriod
+
+/ One week or month of an assignment. Created on the first entry.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `assignmentId` | String `@db.Uuid` | no |  |  |  |
+| `assignment` | ConcurrentAuditAssignment | no | FK→ConcurrentAuditAssignment |  | relation |
+| `periodStart` | DateTime `@db.Date` | no |  |  |  |
+| `periodEnd` | DateTime `@db.Date` | no |  |  |  |
+| `status` | ConcurrentPeriodStatus | no |  | `OPEN` |  |
+| `submittedById` | String `@db.Uuid` | yes |  |  |  |
+| `submittedAt` | DateTime | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `entries` | ConcurrentAuditEntry[] | no | FK→ConcurrentAuditEntry |  |  |
+
+Indexes and constraints:
+
+- `@@unique([assignmentId, periodStart])`
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+
+## ConcurrentAuditEntry
+
+/ One checkpoint's result in one period. Checkpoint text is snapshotted so / a later template edit does not rewrite what the auditor examined.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `periodId` | String `@db.Uuid` | no |  |  |  |
+| `period` | ConcurrentAuditPeriod | no | FK→ConcurrentAuditPeriod |  | relation |
+| `templateId` | String `@db.Uuid` | no |  |  |  |
+| `template` | ConcurrentAuditTemplate | no | FK→ConcurrentAuditTemplate |  | relation |
+| `scopeArea` | String | no |  |  |  |
+| `checkpointCode` | String | no |  |  |  |
+| `checkpointText` | String `@db.Text` | no |  |  |  |
+| `status` | ConcurrentEntryStatus | no |  |  |  |
+| `amountInvolved` | Decimal `@db.Decimal` | yes |  |  |  |
+| `remarks` | String `@db.Text` | yes |  |  |  |
+| `enteredById` | String `@db.Uuid` | no |  |  |  |
+| `enteredAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `linkedObservationId` | String `@db.Uuid` | yes |  |  | / De-duplication: the open RBIA observation this exception repeats. |
+| `linkedObservation` | Observation | yes | FK→Observation |  | relation |
+| `linkedById` | String `@db.Uuid` | yes |  |  |  |
+| `linkedAt` | DateTime | yes |  |  |  |
+| `escalations` | ConcurrentAuditEscalation[] | no | FK→ConcurrentAuditEscalation |  |  |
+
+Indexes and constraints:
+
+- `@@unique([periodId, templateId, checkpointCode])`
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+- `@@index([tenantId, status])`
+- `@@index([linkedObservationId])`
+
+## ConcurrentAuditEscalation
+
+/ Append-only record of a serious-irregularity escalation. escalatedAt is / set server-side at insert, never supplied by the client (RBI timestamp / integrity); rows are never updated or deleted by the application.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `entryId` | String `@db.Uuid` | no |  |  |  |
+| `entry` | ConcurrentAuditEntry | no | FK→ConcurrentAuditEntry |  | relation |
+| `escalatedById` | String `@db.Uuid` | no |  |  |  |
+| `escalatedAt` | DateTime | no |  | `now()` |  |
+| `recipientIds` | String[] `@db.Uuid` | no |  |  | / CAE and audit manager user ids notified in the same transaction. |
+| `summary` | String `@db.Text` | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([tenantId, escalatedAt])`
+- `@@index([entryId])`
+
 ---
 
 ## Enumerations
@@ -2962,4 +3099,18 @@ Indian Financial Year quarters (D16) Q1 = Apr-Jun, Q2 = Jul-Sep, Q3 = Oct-Dec, Q
 ### QaActionStatus
 
 `OPEN` · `IN_PROGRESS` · `COMPLETED` · `CANCELLED`
+
+### ConcurrentAuditPeriodicity
+
+`WEEKLY` · `MONTHLY`
+
+### ConcurrentPeriodStatus
+
+`OPEN` · `SUBMITTED`
+
+### ConcurrentEntryStatus
+
+/ SDD p.60 quick status: satisfactory / observation raised / serious irregularity.
+
+`SATISFACTORY` · `EXCEPTION` · `SERIOUS_IRREGULARITY`
 
