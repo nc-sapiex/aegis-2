@@ -58,6 +58,7 @@ describe("namespaces", () => {
     ["reports", `${TENANT_A}/reports/2026/Q1/${OBSERVATION}.pdf`],
     ["is-audit", `${TENANT_A}/is-audit/${OBSERVATION}/ctrl-1/f.pdf`],
     ["minutes", `${TENANT_A}/minutes/${OBSERVATION}/f.pdf`],
+    ["policies", `${TENANT_A}/policies/${OBSERVATION}/f.pdf`],
   ])("allows the %s namespace", (namespace, key) => {
     const result = authorizeDownloadKey(key, TENANT_A);
     expect(result).toMatchObject({ ok: true, namespace });

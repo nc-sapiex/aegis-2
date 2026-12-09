@@ -8,6 +8,7 @@
 //   ${tenantId}/reports/${year}/${quarter}/${reportId}.pdf    api/reports/board-report
 //   ${tenantId}/is-audit/${checklistId}/${controlId}/...      actions/investment
 //   ${tenantId}/minutes/${meetingId}/${uuid}.${ext}           actions/governance
+//   ${tenantId}/policies/${policyId}/${uuid}.${ext}           actions/governance/policies.ts
 //
 // One legacy layout predates the tenant-first convention and is tenant-SECOND:
 //
@@ -37,6 +38,7 @@ const KEY_NAMESPACES = [
   "reports",
   "is-audit",
   "minutes",
+  "policies",
 ] as const;
 
 /** Legacy tenant-second layout: audit-reports/<tenantId>/<file>. */
