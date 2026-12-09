@@ -32,40 +32,47 @@ describe("planComponent", () => {
     expect(
       planComponent(
         def("ANNUAL_PLAN"),
-        { registered: true, requiredFlag: null },
+        [{ requiredFlag: null, priority: 0 }],
         flags,
       ),
-    ).toEqual({ status: "LOAD" });
+    ).toEqual({ status: "LOAD", providerIndex: 0 });
   });
 
   it("is not enabled when no provider is registered", () => {
-    const plan = planComponent(
-      def("IRAC_DEVIATIONS"),
-      { registered: false, requiredFlag: null },
-      flags,
-    );
+    const plan = planComponent(def("IRAC_DEVIATIONS"), [], flags);
     expect(plan.status).toBe("NOT_ENABLED");
     expect(plan.status === "NOT_ENABLED" && plan.reason).toMatch(
       /Data source not enabled.*IRAC/,
     );
   });
 
-  it("is not enabled when the provider's module flag is off", () => {
+  it("is not enabled when every provider's module flag is off", () => {
     const plan = planComponent(
       def("CONCURRENT_AUDIT"),
-      { registered: true, requiredFlag: "concurrent_audit" },
+      [{ requiredFlag: "concurrent_audit", priority: 0 }],
       flags,
     );
     expect(plan.status === "NOT_ENABLED" && plan.reason).toMatch(
       /not turned on/,
     );
+  });
+
+  it("prefers the highest-priority enabled provider, falling back to core", () => {
+    const providers = [
+      { requiredFlag: null, priority: 0 },
+      { requiredFlag: "issues" as const, priority: 10 },
+    ];
+    expect(planComponent(def("SERIOUS_FINDINGS"), providers, flags)).toEqual({
+      status: "LOAD",
+      providerIndex: 0,
+    });
     expect(
       planComponent(
-        def("HOUSEKEEPING"),
-        { registered: true, requiredFlag: "risk_mis" },
-        flags,
-      ).status,
-    ).toBe("LOAD");
+        def("SERIOUS_FINDINGS"),
+        providers,
+        new Set([...flags, "issues"]),
+      ),
+    ).toEqual({ status: "LOAD", providerIndex: 1 });
   });
 });
 

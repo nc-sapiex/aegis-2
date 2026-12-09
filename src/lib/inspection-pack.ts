@@ -161,37 +161,48 @@ export interface InspectionPack {
 // ─── Status ────────────────────────────────────────────────────────────────
 
 export interface ProviderAvailability {
-  /** A provider is registered for the component. */
-  registered: boolean;
   /** The provider's module flag, or null for core data. */
   requiredFlag: ModuleFlag | null;
+  /**
+   * Higher wins among providers whose flag is on. A module that supersedes a
+   * core source (e.g. the issues register over audit observations for
+   * component 2) registers with a higher priority; while its flag is off the
+   * core provider still serves.
+   */
+  priority: number;
 }
 
 export type ComponentPlan =
-  { status: "LOAD" } | { status: "NOT_ENABLED"; reason: string };
+  | { status: "LOAD"; providerIndex: number }
+  | { status: "NOT_ENABLED"; reason: string };
 
-/** Decide whether to load a component or show it as not enabled. */
+/**
+ * Pick the provider to load for a component, or say why it is not enabled.
+ * `providers` are the ones registered for this component, in any order.
+ */
 export function planComponent(
   def: InspectionComponentDef,
-  availability: ProviderAvailability,
+  providers: readonly ProviderAvailability[],
   enabledFlags: ReadonlySet<string>,
 ): ComponentPlan {
-  if (!availability.registered) {
+  if (providers.length === 0) {
     return {
       status: "NOT_ENABLED",
       reason: `Data source not enabled. The ${def.moduleName} module is not yet available in AEGIS, so this component has no data. Attach the bank's own working papers for this section.`,
     };
   }
-  if (
-    availability.requiredFlag &&
-    !enabledFlags.has(availability.requiredFlag)
-  ) {
+  let best = -1;
+  providers.forEach((p, i) => {
+    const on = p.requiredFlag === null || enabledFlags.has(p.requiredFlag);
+    if (on && (best === -1 || p.priority > providers[best].priority)) best = i;
+  });
+  if (best === -1) {
     return {
       status: "NOT_ENABLED",
       reason: `Data source not enabled. The ${def.moduleName} module is not turned on for this bank.`,
     };
   }
-  return { status: "LOAD" };
+  return { status: "LOAD", providerIndex: best };
 }
 
 export function notEnabledComponent(
