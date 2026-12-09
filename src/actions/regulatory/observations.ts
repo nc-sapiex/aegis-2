@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { hasPermission } from "@/lib/permissions";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
 import { isAtrEditable } from "@/lib/atr-state-machine";
 import { parseBulkParas } from "@/lib/regulatory-bulk-paras";
@@ -15,7 +16,12 @@ import {
   type SaveAtrDraftInput,
   type UpdateParaDetailsInput,
 } from "./schemas";
-import { errorMessage, guardRegulatory, type ActionResult } from "./shared";
+import {
+  errorMessage,
+  regulatoryModuleGate,
+  FORBIDDEN,
+  type ActionResult,
+} from "./shared";
 
 /**
  * Record one observation from an assurance source (RBI inspection,
@@ -24,9 +30,12 @@ import { errorMessage, guardRegulatory, type ActionResult } from "./shared";
 export async function createRegulatoryObservation(
   input: CreateRegulatoryObservationInput,
 ): Promise<ActionResult<{ id: string }>> {
-  const gate = await guardRegulatory("regulatory:manage");
+  const gate = await regulatoryModuleGate();
   if (!gate.ok) return { success: false, error: gate.error };
   const { session } = gate;
+  if (!hasPermission(session.user.roles, "regulatory:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
   const tenantId = session.user.tenantId;
 
   const parsed = CreateRegulatoryObservationSchema.safeParse(input);
@@ -75,9 +84,12 @@ export async function createRegulatoryObservation(
 export async function bulkCreateRegulatoryParas(
   input: BulkCreateParasInput,
 ): Promise<ActionResult<{ created: number }>> {
-  const gate = await guardRegulatory("regulatory:manage");
+  const gate = await regulatoryModuleGate();
   if (!gate.ok) return { success: false, error: gate.error };
   const { session } = gate;
+  if (!hasPermission(session.user.roles, "regulatory:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
   const tenantId = session.user.tenantId;
 
   const parsed = BulkCreateParasSchema.safeParse(input);
@@ -151,9 +163,12 @@ export async function bulkCreateRegulatoryParas(
 export async function updateRegulatoryParaDetails(
   input: UpdateParaDetailsInput,
 ): Promise<ActionResult<{ id: string }>> {
-  const gate = await guardRegulatory("regulatory:manage");
+  const gate = await regulatoryModuleGate();
   if (!gate.ok) return { success: false, error: gate.error };
   const { session } = gate;
+  if (!hasPermission(session.user.roles, "regulatory:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
   const tenantId = session.user.tenantId;
 
   const parsed = UpdateParaDetailsSchema.safeParse(input);
@@ -203,9 +218,12 @@ export async function updateRegulatoryParaDetails(
 export async function saveAtrDraft(
   input: SaveAtrDraftInput,
 ): Promise<ActionResult<{ id: string }>> {
-  const gate = await guardRegulatory("regulatory:manage");
+  const gate = await regulatoryModuleGate();
   if (!gate.ok) return { success: false, error: gate.error };
   const { session } = gate;
+  if (!hasPermission(session.user.roles, "regulatory:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
   const tenantId = session.user.tenantId;
 
   const parsed = SaveAtrDraftSchema.safeParse(input);

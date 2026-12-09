@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { hasPermission } from "@/lib/permissions";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
 import { createInAppNotification } from "@/data-access/in-app-notifications";
 import { logger } from "@/lib/logger";
@@ -12,7 +13,8 @@ import {
 } from "./schemas";
 import {
   errorMessage,
-  guardRegulatory,
+  regulatoryModuleGate,
+  FORBIDDEN,
   paraTitle,
   type ActionResult,
 } from "./shared";
@@ -26,9 +28,12 @@ import {
 export async function addParaAction(
   input: AddParaActionInput,
 ): Promise<ActionResult<{ id: string }>> {
-  const gate = await guardRegulatory("regulatory:manage");
+  const gate = await regulatoryModuleGate();
   if (!gate.ok) return { success: false, error: gate.error };
   const { session } = gate;
+  if (!hasPermission(session.user.roles, "regulatory:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
   const tenantId = session.user.tenantId;
 
   const parsed = AddParaActionSchema.safeParse(input);
@@ -130,9 +135,12 @@ export async function addParaAction(
 export async function updateParaActionStatus(
   input: UpdateParaActionInput,
 ): Promise<ActionResult<{ id: string }>> {
-  const gate = await guardRegulatory("regulatory:manage");
+  const gate = await regulatoryModuleGate();
   if (!gate.ok) return { success: false, error: gate.error };
   const { session } = gate;
+  if (!hasPermission(session.user.roles, "regulatory:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
   const tenantId = session.user.tenantId;
 
   const parsed = UpdateParaActionSchema.safeParse(input);

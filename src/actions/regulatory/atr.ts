@@ -8,14 +8,15 @@ import {
   evaluateAtrTransition,
   type AtrAction,
 } from "@/lib/atr-state-machine";
-import { getPermissions } from "@/lib/permissions";
+import { getPermissions, hasPermission } from "@/lib/permissions";
 import { authorityLabel } from "@/lib/regulatory-hub";
 import { logger } from "@/lib/logger";
 import { TransitionAtrSchema, type TransitionAtrInput } from "./schemas";
 import {
   activeUserIdsWithRoles,
   errorMessage,
-  guardRegulatory,
+  regulatoryModuleGate,
+  FORBIDDEN,
   paraTitle,
   rolesWithPermission,
   type ActionResult,
@@ -39,9 +40,12 @@ const AUDIT_ACTION: Record<AtrAction, `regulatory_atr.${string}`> = {
 export async function transitionAtr(
   input: TransitionAtrInput,
 ): Promise<ActionResult<{ id: string; atrStatus: string }>> {
-  const gate = await guardRegulatory("regulatory:read");
+  const gate = await regulatoryModuleGate();
   if (!gate.ok) return { success: false, error: gate.error };
   const { session } = gate;
+  if (!hasPermission(session.user.roles, "regulatory:read")) {
+    return { success: false, error: FORBIDDEN };
+  }
   const tenantId = session.user.tenantId;
   const actorId = session.user.id;
 

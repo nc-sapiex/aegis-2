@@ -3,11 +3,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { getRequiredSession } from "@/data-access/session";
 import { isFeatureEnabled } from "@/data-access/feature-flags";
 import { MODULE_FLAGS } from "@/lib/module-flags";
-import {
-  hasPermission,
-  type Permission,
-  type Role as RoleType,
-} from "@/lib/permissions";
+import type { Permission, Role as RoleType } from "@/lib/permissions";
 import { rolesWithPermissionPure } from "@/lib/regulatory-recipients";
 
 export type ActionResult<T> =
@@ -15,19 +11,17 @@ export type ActionResult<T> =
 
 export type RegulatorySession = Awaited<ReturnType<typeof getRequiredSession>>;
 
+export const FORBIDDEN = "You do not have permission for this action.";
+
 /**
- * Session, permission and module-flag gate shared by every regulatory hub
- * action. Returns the session, or the error result to hand back.
+ * Session and module-flag gate shared by every regulatory hub action. Each
+ * action then checks its own permission with hasPermission (the
+ * authorization-gaps discipline test looks for it in the action file).
  */
-export async function guardRegulatory(
-  permission: Permission,
-): Promise<
+export async function regulatoryModuleGate(): Promise<
   { ok: true; session: RegulatorySession } | { ok: false; error: string }
 > {
   const session = await getRequiredSession();
-  if (!hasPermission(session.user.roles, permission)) {
-    return { ok: false, error: "You do not have permission for this action." };
-  }
   if (
     !(await isFeatureEnabled(session.user.tenantId, MODULE_FLAGS.regulatoryHub))
   ) {
