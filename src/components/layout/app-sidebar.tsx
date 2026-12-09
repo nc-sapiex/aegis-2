@@ -38,6 +38,8 @@ interface AppSidebarProps {
   userEmail?: string;
   /** User's initials for avatar */
   userInitials?: string;
+  /** Module flags enabled for the tenant; gates module nav items */
+  enabledFeatures?: string[];
 }
 
 function SidebarLogo() {
@@ -71,11 +73,12 @@ export function AppSidebar({
   userName = "User",
   userEmail = "user@example.com",
   userInitials = "U",
+  enabledFeatures = [],
 }: AppSidebarProps) {
   const pathname = usePathname();
 
   // Filter nav items based on user's roles
-  const visibleNavItems = filterNavByRoles(roles);
+  const visibleNavItems = filterNavByRoles(roles, enabledFeatures);
 
   // Display role badges (comma-separated if multiple roles)
   const roleBadges = roles.map((role) => getRoleDisplayName(role)).join(", ");
