@@ -1,0 +1,1347 @@
+# SME-REVIEW (references): confirm the exact current titles of the RBI fraud risk
+# management Master Directions for co-operative banks (2024), the co-operative banks
+# interest-rate-on-deposits Master Direction (2016), and whether the Master Circulars on
+# counterfeit notes and on exchange of notes and coins have been superseded by Master Directions.
+
+- code: OPS-CASH
+  moduleCode: OPS-CASH
+  name: "Cash and Vault Management"
+  path: OPS-CASH
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Cash and Vault Management"
+- code: OPS-CASH-VLT
+  moduleCode: OPS-CASH
+  name: "Vault Custody and Keys"
+  path: OPS-CASH/OPS-CASH-VLT
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Vault Custody and Keys"
+- code: OPS-CASH-VLT-01
+  moduleCode: OPS-CASH
+  name: "Vault under joint custody"
+  path: OPS-CASH/OPS-CASH-VLT/OPS-CASH-VLT-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Vault and strong-room cash is held under joint custody of two authorised officials, both present at every opening and closing, and each entry is recorded in the vault register under both signatures."
+- code: OPS-CASH-VLT-02
+  moduleCode: OPS-CASH
+  name: "Key register and handover"
+  path: OPS-CASH/OPS-CASH-VLT/OPS-CASH-VLT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Vault and safe keys are held only by the officials designated by the branch head, and every handover on leave, transfer or absence is recorded in the key register with the date, time and signatures of both officials."
+- code: OPS-CASH-VLT-03
+  moduleCode: OPS-CASH
+  name: "Duplicate keys in safe custody"
+  path: OPS-CASH/OPS-CASH-VLT/OPS-CASH-VLT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Duplicate keys of the vault, safes and strong room are kept under sealed cover with another branch or the Head Office, are listed in a register, and are verified at least annually with the seals found intact."
+- code: OPS-CASH-VLT-04
+  moduleCode: OPS-CASH
+  name: "Combination locks changed periodically"
+  path: OPS-CASH/OPS-CASH-VLT/OPS-CASH-VLT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Combination locks are reset on every change of custodian and at intervals set by the bank's security policy, and the new combination is held in sealed cover by an official other than the custodian."
+- code: OPS-CASH-VLT-05
+  moduleCode: OPS-CASH
+  name: "Strong-room alarm and surveillance working"
+  path: OPS-CASH/OPS-CASH-VLT/OPS-CASH-VLT-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The strong room has a working burglar alarm, CCTV with recordings retained for the period set by the bank's security policy, and fire protection, each tested periodically with the result recorded."
+- code: OPS-CASH-LIM
+  moduleCode: OPS-CASH
+  name: "Cash Retention Limit and Insurance"
+  path: OPS-CASH/OPS-CASH-LIM
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Cash Retention Limit and Insurance"
+# SME-REVIEW: confirm the branch's sanctioned cash retention limit and the reporting route for excess holdings
+- code: OPS-CASH-LIM-01
+  moduleCode: OPS-CASH
+  name: "Cash retention limit observed"
+  path: OPS-CASH/OPS-CASH-LIM/OPS-CASH-LIM-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Day-end cash held at the branch stays within the cash retention limit sanctioned by the Head Office, and any excess is recorded with its reason and reported to the Head Office the same day."
+- code: OPS-CASH-LIM-02
+  moduleCode: OPS-CASH
+  name: "Surplus cash remitted promptly"
+  path: OPS-CASH/OPS-CASH-LIM/OPS-CASH-LIM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cash above the retention limit is remitted to the currency chest or correspondent bank within the time set by the bank's Board-approved policy, and shortfalls are met by drawing from it on an approved indent."
+- code: OPS-CASH-LIM-03
+  moduleCode: OPS-CASH
+  name: "Cash insurance current and adequate"
+  path: OPS-CASH/OPS-CASH-LIM/OPS-CASH-LIM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Cash-in-safe, cash-in-counter and cash-in-transit insurance policies are in force, cover the branch's peak cash holding and remittance amount, and are renewed before expiry."
+- code: OPS-CASH-LIM-04
+  moduleCode: OPS-CASH
+  name: "Insurance terms met at branch"
+  path: OPS-CASH/OPS-CASH-LIM/OPS-CASH-LIM-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch meets the conditions of its cash insurance policies, such as the number of escorts, armed guards and vehicle type for remittances, so that a claim would not be repudiated."
+- code: OPS-CASH-TLR
+  moduleCode: OPS-CASH
+  name: "Teller and Counter Controls"
+  path: OPS-CASH/OPS-CASH-TLR
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Teller and Counter Controls"
+- code: OPS-CASH-TLR-01
+  moduleCode: OPS-CASH
+  name: "Teller cash within assigned limits"
+  path: OPS-CASH/OPS-CASH-TLR/OPS-CASH-TLR-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Each teller and cash counter works within the cash holding limit set in CBS, and cash above the limit is handed back to the vault under the joint custodians' acknowledgement."
+- code: OPS-CASH-TLR-02
+  moduleCode: OPS-CASH
+  name: "Cash issue and return recorded"
+  path: OPS-CASH/OPS-CASH-TLR/OPS-CASH-TLR-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cash issued to and returned by tellers is recorded in CBS and the teller cash register, denomination-wise, with the signatures of the teller and the vault custodian at day start and day end."
+- code: OPS-CASH-TLR-03
+  moduleCode: OPS-CASH
+  name: "Large payments authorised by officer"
+  path: OPS-CASH/OPS-CASH-TLR/OPS-CASH-TLR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Cash payments above the teller's passing power are authorised in CBS by an officer after verifying the signature and the drawer's balance, and cash transactions above the reporting thresholds carry the PAN or Form 60 required by law."
+  regulatoryRef: "Income-tax Rules, 1962, Rule 114B"
+- code: OPS-CASH-TLR-04
+  moduleCode: OPS-CASH
+  name: "Teller credentials not shared"
+  path: OPS-CASH/OPS-CASH-TLR/OPS-CASH-TLR-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Tellers and officers use only their own CBS user IDs and passwords, terminals are locked when unattended, and no teller authorises their own transactions."
+# SME-REVIEW: confirm the shortage threshold for Head Office reporting and fraud examination in the bank's policy
+- code: OPS-CASH-TLR-05
+  moduleCode: OPS-CASH
+  name: "Cash shortages and excesses handled"
+  path: OPS-CASH/OPS-CASH-TLR/OPS-CASH-TLR-05
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: false
+  description: "Cash excesses are credited to the sundry account the same day, shortages are made good or debited to the teller's account with recorded reasons, and shortages above the threshold in the bank's Board-approved policy are reported to the Head Office and examined for fraud."
+  regulatoryRef: "RBI Master Directions on Fraud Risk Management in Urban Co-operative Banks / State Co-operative Banks / Central Co-operative Banks, 2024"
+- code: OPS-CASH-CFT
+  moduleCode: OPS-CASH
+  name: "Counterfeit and Soiled Notes"
+  path: OPS-CASH/OPS-CASH-CFT
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Counterfeit and Soiled Notes"
+# SME-REVIEW: confirm the current RBI denomination coverage for machine processing before reissue
+- code: OPS-CASH-CFT-01
+  moduleCode: OPS-CASH
+  name: "Notes authenticated before reissue"
+  path: OPS-CASH/OPS-CASH-CFT/OPS-CASH-CFT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Banknotes received over the counter are checked for authenticity and fitness through note-sorting or authentication machines before they are reissued to the public."
+  regulatoryRef: "RBI Master Circular – Detection and Impounding of Counterfeit Notes"
+- code: OPS-CASH-CFT-02
+  moduleCode: OPS-CASH
+  name: "Counterfeits impounded, never returned"
+  path: OPS-CASH/OPS-CASH-CFT/OPS-CASH-CFT-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: 'Counterfeit notes detected at the counter or back office are impounded, stamped "COUNTERFEIT BANKNOTE", recorded in the counterfeit register, and a receipt is given to the tenderer; no counterfeit note is returned to the tenderer.'
+  regulatoryRef: "RBI Master Circular – Detection and Impounding of Counterfeit Notes"
+# SME-REVIEW: confirm the current RBI note-count thresholds for an FIR versus a consolidated monthly police report
+- code: OPS-CASH-CFT-03
+  moduleCode: OPS-CASH
+  name: "Counterfeit detection reported on time"
+  path: OPS-CASH/OPS-CASH-CFT/OPS-CASH-CFT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Each detection is reported to the police in the manner and within the thresholds set by the RBI, and Counterfeit Currency Reports are filed with FIU-IND through the bank's Principal Officer."
+  regulatoryRef: "RBI Master Circular – Detection and Impounding of Counterfeit Notes; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+- code: OPS-CASH-CFT-04
+  moduleCode: OPS-CASH
+  name: "Soiled and mutilated notes exchanged"
+  path: OPS-CASH/OPS-CASH-CFT/OPS-CASH-CFT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Soiled notes are exchanged at the counter without demur, and mutilated notes are adjudicated under the Note Refund Rules, recorded in a register, and the value paid or the note forwarded as the Rules require."
+  regulatoryRef: "Reserve Bank of India (Note Refund) Rules, 2009; RBI Master Circular – Facility for Exchange of Notes and Coins"
+- code: OPS-CASH-CFT-05
+  moduleCode: OPS-CASH
+  name: "Coins and small notes accepted"
+  path: OPS-CASH/OPS-CASH-CFT/OPS-CASH-CFT-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch accepts coins and small-denomination notes from all members of the public, tendered for exchange or deposit, and displays a notice to that effect."
+  regulatoryRef: "RBI Master Circular – Facility for Exchange of Notes and Coins"
+- code: OPS-CASH-RMT
+  moduleCode: OPS-CASH
+  name: "Cash Remittances"
+  path: OPS-CASH/OPS-CASH-RMT
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Cash Remittances"
+- code: OPS-CASH-RMT-01
+  moduleCode: OPS-CASH
+  name: "Remittances authorised and escorted"
+  path: OPS-CASH/OPS-CASH-RMT/OPS-CASH-RMT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every cash remittance to or from the currency chest or correspondent bank is authorised by the branch head, packed and sealed under joint custody, and carried with the escort the bank's security policy requires."
+- code: OPS-CASH-RMT-02
+  moduleCode: OPS-CASH
+  name: "Remittances acknowledged and reconciled"
+  path: OPS-CASH/OPS-CASH-RMT/OPS-CASH-RMT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Each remittance is acknowledged by the receiving chest or bank, and the acknowledgement is matched to the branch's remittance entry in CBS the same or next working day, with any difference reported at once."
+- code: OPS-CASH-RMT-03
+  moduleCode: OPS-CASH
+  name: "Cash-in-transit agency under agreement"
+  path: OPS-CASH/OPS-CASH-RMT/OPS-CASH-RMT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where a cash-in-transit agency carries remittances, a current agreement with indemnity and insurance clauses is in place, and the agency's staff identity is verified at each handover."
+- code: OPS-CASH-VER
+  moduleCode: OPS-CASH
+  name: "Verification and Cash Records"
+  path: OPS-CASH/OPS-CASH-VER
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Verification and Cash Records"
+- code: OPS-CASH-VER-01
+  moduleCode: OPS-CASH
+  name: "Cash balance agrees with CBS"
+  path: OPS-CASH/OPS-CASH-VER/OPS-CASH-VER-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Physical cash in the vault and with tellers agrees with the CBS cash balance at every day end, and the cash balance book is signed by both joint custodians."
+# SME-REVIEW: confirm the minimum frequency of surprise cash verification in the bank's policy
+- code: OPS-CASH-VER-02
+  moduleCode: OPS-CASH
+  name: "Surprise verification by branch head"
+  path: OPS-CASH/OPS-CASH-VER/OPS-CASH-VER-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch head or a designated officer verifies cash and the vault by surprise at irregular intervals, at least as often as the bank's Board-approved policy requires, and records the result in the verification register."
+- code: OPS-CASH-VER-03
+  moduleCode: OPS-CASH
+  name: "Vault register complete and signed"
+  path: OPS-CASH/OPS-CASH-VER/OPS-CASH-VER-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The vault register records every opening, closing, receipt and withdrawal of cash, denomination-wise, signed by both joint custodians, with no overwriting or unexplained gaps."
+- code: OPS-CASH-VER-04
+  moduleCode: OPS-CASH
+  name: "After-hours cash receipts controlled"
+  path: OPS-CASH/OPS-CASH-VER/OPS-CASH-VER-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cash received after the day's balancing is kept under joint custody, recorded in a separate register, and accounted for in CBS on the next working day."
+- code: OPS-CASH-VER-05
+  moduleCode: OPS-CASH
+  name: "Verification findings reported to Board"
+  path: OPS-CASH/OPS-CASH-VER/OPS-CASH-VER-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Shortages, excesses and other findings from surprise verifications are reported to the Head Office and placed before the Audit Committee of the Board, with corrective action recorded."
+
+- code: OPS-CLR
+  moduleCode: OPS-CLR
+  name: "Clearing and Cheque Truncation"
+  path: OPS-CLR
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Clearing and Cheque Truncation"
+- code: OPS-CLR-OUT
+  moduleCode: OPS-CLR
+  name: "Outward Clearing"
+  path: OPS-CLR/OPS-CLR-OUT
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Outward Clearing"
+- code: OPS-CLR-OUT-01
+  moduleCode: OPS-CLR
+  name: "Instruments presented in time"
+  path: OPS-CLR/OPS-CLR-OUT/OPS-CLR-OUT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cheques deposited before the cut-off time displayed in the banking hall are scanned and presented in the next CTS clearing session, and the deposit date and time are recorded."
+- code: OPS-CLR-OUT-02
+  moduleCode: OPS-CLR
+  name: "Only CTS-2010 instruments presented"
+  path: OPS-CLR/OPS-CLR-OUT/OPS-CLR-OUT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Only instruments meeting the CTS-2010 standard are presented through CTS, and non-standard instruments are handled through the arrangement the clearing house permits."
+  regulatoryRef: "RBI – CTS-2010 Standard for Cheque Forms"
+- code: OPS-CLR-OUT-03
+  moduleCode: OPS-CLR
+  name: "Image quality failures re-scanned"
+  path: OPS-CLR/OPS-CLR-OUT/OPS-CLR-OUT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Outward images rejected on image-quality checks are re-scanned or presented physically within the session, and none is left unpresented."
+- code: OPS-CLR-OUT-04
+  moduleCode: OPS-CLR
+  name: "Credit given after realisation"
+  path: OPS-CLR/OPS-CLR-OUT/OPS-CLR-OUT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Customer accounts are credited for outward clearing after the return session closes, and withdrawals against uncleared effects are allowed only within a sanctioned limit or with an officer's recorded approval."
+- code: OPS-CLR-OUT-05
+  moduleCode: OPS-CLR
+  name: "Outward returns posted and intimated"
+  path: OPS-CLR/OPS-CLR-OUT/OPS-CLR-OUT-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Outward instruments returned unpaid are reversed in CBS the same day and the customer is told, with the original instrument and the return memo handed over against acknowledgement."
+- code: OPS-CLR-INW
+  moduleCode: OPS-CLR
+  name: "Inward Clearing and Returns"
+  path: OPS-CLR/OPS-CLR-INW
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Inward Clearing and Returns"
+- code: OPS-CLR-INW-01
+  moduleCode: OPS-CLR
+  name: "Inward instruments examined before payment"
+  path: OPS-CLR/OPS-CLR-INW/OPS-CLR-INW-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Inward cheque images are examined for signature, date, amount in words and figures, alterations and stop-payment marks before they are passed, and doubtful items are referred to an officer."
+- code: OPS-CLR-INW-02
+  moduleCode: OPS-CLR
+  name: "Unpaid cheques returned in session"
+  path: OPS-CLR/OPS-CLR-INW/OPS-CLR-INW-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Inward instruments that cannot be paid are returned within the return-clearing session prescribed for CTS, and no instrument is held over beyond it."
+  regulatoryRef: "Uniform Regulations and Rules for Bankers' Clearing Houses (URRBCH)"
+- code: OPS-CLR-INW-03
+  moduleCode: OPS-CLR
+  name: "Return memo states valid reason"
+  path: OPS-CLR/OPS-CLR-INW/OPS-CLR-INW-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every return carries a memo with the valid reason code, so that the payee can act under the Negotiable Instruments Act where funds are insufficient."
+  regulatoryRef: "Negotiable Instruments Act, 1881"
+- code: OPS-CLR-INW-04
+  moduleCode: OPS-CLR
+  name: "Inward clearing under maker-checker"
+  path: OPS-CLR/OPS-CLR-INW/OPS-CLR-INW-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Inward clearing is passed under maker-checker in CBS, with instruments above the passing power of the checker approved by a higher official."
+- code: OPS-CLR-INW-05
+  moduleCode: OPS-CLR
+  name: "No unauthorised overdrawing on clearing"
+  path: OPS-CLR/OPS-CLR-INW/OPS-CLR-INW-05
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Cheques are not passed beyond the available balance unless a temporary overdraft is sanctioned by an official with that delegated power and recorded in the overdraft register."
+- code: OPS-CLR-HVF
+  moduleCode: OPS-CLR
+  name: "High-Value and Fraud Checks"
+  path: OPS-CLR/OPS-CLR-HVF
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "High-Value and Fraud Checks"
+# SME-REVIEW: confirm the bank's Positive Pay threshold and whether it is mandatory for the bank's customers
+- code: OPS-CLR-HVF-01
+  moduleCode: OPS-CLR
+  name: "Positive Pay details matched"
+  path: OPS-CLR/OPS-CLR-HVF/OPS-CLR-HVF-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "For cheques at or above the Positive Pay threshold set in the bank's Board-approved policy, the details confirmed by the drawer are matched before payment, and mismatches are returned or referred to the drawer."
+  regulatoryRef: "RBI circular – Positive Pay System for Cheque Truncation System"
+- code: OPS-CLR-HVF-02
+  moduleCode: OPS-CLR
+  name: "High-value instruments checked physically"
+  path: OPS-CLR/OPS-CLR-HVF/OPS-CLR-HVF-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "High-value outward instruments are checked under UV lamp for alterations and security features before scanning, and high-value inward items are confirmed with the drawer where the bank's policy requires it."
+- code: OPS-CLR-HVF-03
+  moduleCode: OPS-CLR
+  name: "Higher scrutiny for risk accounts"
+  path: OPS-CLR/OPS-CLR-HVF/OPS-CLR-HVF-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Inward cheques drawn on new, dormant or recently reactivated accounts, or out of line with the account's normal pattern, receive additional scrutiny before payment."
+- code: OPS-CLR-HVF-04
+  moduleCode: OPS-CLR
+  name: "Fraud attempts reported promptly"
+  path: OPS-CLR/OPS-CLR-HVF/OPS-CLR-HVF-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Altered, forged or fraudulently presented instruments are reported to the Head Office the same day and reported onward under the RBI fraud risk management directions for co-operative banks."
+  regulatoryRef: "RBI Master Directions on Fraud Risk Management in Urban Co-operative Banks / State Co-operative Banks / Central Co-operative Banks, 2024"
+- code: OPS-CLR-DIF
+  moduleCode: OPS-CLR
+  name: "Clearing Settlement and Differences"
+  path: OPS-CLR/OPS-CLR-DIF
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Clearing Settlement and Differences"
+- code: OPS-CLR-DIF-01
+  moduleCode: OPS-CLR
+  name: "Clearing settlement reconciled daily"
+  path: OPS-CLR/OPS-CLR-DIF/OPS-CLR-DIF-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The clearing settlement account, with the clearing house or the sponsor bank where the bank is a sub-member, is reconciled with CBS every working day, and the reconciliation is checked by an officer."
+- code: OPS-CLR-DIF-02
+  moduleCode: OPS-CLR
+  name: "Clearing differences cleared promptly"
+  path: OPS-CLR/OPS-CLR-DIF/OPS-CLR-DIF-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Clearing difference and adjustment entries are investigated and cleared within the period set by the bank's Board-approved policy, and items outstanding beyond it are reported to the Head Office."
+- code: OPS-CLR-DIF-03
+  moduleCode: OPS-CLR
+  name: "Sponsor bank arrangement documented"
+  path: OPS-CLR/OPS-CLR-DIF/OPS-CLR-DIF-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where the bank clears through a sponsor bank, the agreement, cut-off times and settlement-account operation are documented, and the sponsor bank's statements are matched to CBS daily."
+- code: OPS-CLR-DIF-04
+  moduleCode: OPS-CLR
+  name: "Clearing schedules agree with postings"
+  path: OPS-CLR/OPS-CLR-DIF/OPS-CLR-DIF-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Outward and inward clearing schedules from the CTS system agree with the CBS postings for each session, and differences are explained in writing."
+- code: OPS-CLR-DSH
+  moduleCode: OPS-CLR
+  name: "Dishonour, Charges and Collection"
+  path: OPS-CLR/OPS-CLR-DSH
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Dishonour, Charges and Collection"
+- code: OPS-CLR-DSH-01
+  moduleCode: OPS-CLR
+  name: "Repeated dishonour tracked"
+  path: OPS-CLR/OPS-CLR-DSH/OPS-CLR-DSH-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Repeated dishonour of cheques drawn by the same customer is tracked, and cheque facility is reviewed or withdrawn as the bank's Board-approved policy provides."
+- code: OPS-CLR-DSH-02
+  moduleCode: OPS-CLR
+  name: "Return charges as per schedule"
+  path: OPS-CLR/OPS-CLR-DSH/OPS-CLR-DSH-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cheque-return charges are levied only as per the bank's Board-approved schedule of charges, and are not levied where the cheque was returned for no fault of the customer."
+- code: OPS-CLR-DSH-03
+  moduleCode: OPS-CLR
+  name: "Collection within policy timelines"
+  path: OPS-CLR/OPS-CLR-DSH/OPS-CLR-DSH-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Local and outstation instruments are collected within the time frames of the bank's Board-approved Cheque Collection Policy, and interest for delayed collection is paid to the customer without a claim."
+- code: OPS-CLR-DSH-04
+  moduleCode: OPS-CLR
+  name: "Instruments lost in transit handled"
+  path: OPS-CLR/OPS-CLR-DSH/OPS-CLR-DSH-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Instruments lost in clearing or transit are reported to the customer at once, and the bank helps obtain duplicates and bears the costs its Cheque Collection Policy commits it to."
+- code: OPS-CLR-DSH-05
+  moduleCode: OPS-CLR
+  name: "Stale and post-dated cheques refused"
+  path: OPS-CLR/OPS-CLR-DSH/OPS-CLR-DSH-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cheques presented after three months from their date, or before the date written on them, are not paid."
+
+- code: OPS-REM
+  moduleCode: OPS-REM
+  name: "Remittances and Payment Systems"
+  path: OPS-REM
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Remittances and Payment Systems"
+- code: OPS-REM-EPS
+  moduleCode: OPS-REM
+  name: "NEFT, RTGS, IMPS and UPI"
+  path: OPS-REM/OPS-REM-EPS
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "NEFT, RTGS, IMPS and UPI"
+- code: OPS-REM-EPS-01
+  moduleCode: OPS-REM
+  name: "Customer authorisation evidenced"
+  path: OPS-REM/OPS-REM-EPS/OPS-REM-EPS-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Every outward NEFT, RTGS or IMPS initiated at the branch is supported by the customer's signed request or an authenticated digital-channel instruction, retained for the period set by the bank's record-retention policy."
+  regulatoryRef: "RBI – NEFT Procedural Guidelines; RBI – RTGS System Regulations"
+- code: OPS-REM-EPS-02
+  moduleCode: OPS-REM
+  name: "Payment messages under maker-checker"
+  path: OPS-REM/OPS-REM-EPS/OPS-REM-EPS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Outward payment messages are created and authorised by different users in CBS or SFMS, within the authorisation limits delegated to each user."
+# SME-REVIEW: confirm the current RBI limit and KYC requirements for cash-based walk-in NEFT remittances
+- code: OPS-REM-EPS-03
+  moduleCode: OPS-REM
+  name: "Beneficiary details validated"
+  path: OPS-REM/OPS-REM-EPS/OPS-REM-EPS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Beneficiary account number, IFSC and name are checked against the customer's request before release, and cash-funded walk-in NEFT is accepted only within the regulatory limit and with the KYC details required."
+  regulatoryRef: "RBI – NEFT Procedural Guidelines; RBI Master Direction – Know Your Customer (KYC) Direction, 2016"
+- code: OPS-REM-EPS-04
+  moduleCode: OPS-REM
+  name: "Sub-membership arrangement documented"
+  path: OPS-REM/OPS-REM-EPS/OPS-REM-EPS-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where the bank participates in NEFT, RTGS, IMPS or UPI as a sub-member, the sponsor-bank agreement, cut-off times and settlement responsibilities are documented and followed at the branch."
+- code: OPS-REM-EPS-05
+  moduleCode: OPS-REM
+  name: "Unauthorised-transaction complaints handled"
+  path: OPS-REM/OPS-REM-EPS/OPS-REM-EPS-05
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Customer complaints of unauthorised electronic transactions are logged, acknowledged and resolved within the time frames, and with the customer liability limits, that the RBI sets for co-operative banks."
+  regulatoryRef: "RBI circular – Customer Protection – Limiting Liability of Customers of Co-operative Banks in Unauthorised Electronic Banking Transactions"
+- code: OPS-REM-INR
+  moduleCode: OPS-REM
+  name: "Inward Remittances and Returns"
+  path: OPS-REM/OPS-REM-INR
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Inward Remittances and Returns"
+# SME-REVIEW: confirm the current crediting timelines for inward NEFT and RTGS
+- code: OPS-REM-INR-01
+  moduleCode: OPS-REM
+  name: "Inward credits within timeline"
+  path: OPS-REM/OPS-REM-INR/OPS-REM-INR-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Inward NEFT, RTGS and IMPS credits are posted to beneficiary accounts within the time the respective system prescribes, with no inward item left unapplied at day end."
+  regulatoryRef: "RBI – NEFT Procedural Guidelines; RBI – RTGS System Regulations"
+- code: OPS-REM-INR-02
+  moduleCode: OPS-REM
+  name: "Unapplied inwards returned on time"
+  path: OPS-REM/OPS-REM-INR/OPS-REM-INR-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Inward remittances that cannot be credited are returned to the remitting bank within the time the system prescribes, and are not parked in sundry or suspense accounts."
+  regulatoryRef: "RBI – NEFT Procedural Guidelines; RBI – RTGS System Regulations"
+- code: OPS-REM-INR-03
+  moduleCode: OPS-REM
+  name: "Name mismatches referred before credit"
+  path: OPS-REM/OPS-REM-INR/OPS-REM-INR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Inward credits where the beneficiary name clearly differs from the account title are referred to an officer and handled under the bank's policy before credit."
+- code: OPS-REM-INR-04
+  moduleCode: OPS-REM
+  name: "Beneficiaries told of credit"
+  path: OPS-REM/OPS-REM-INR/OPS-REM-INR-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Beneficiaries are notified of inward remittance credits by SMS or e-mail on the contact details registered in CBS."
+- code: OPS-REM-REC
+  moduleCode: OPS-REM
+  name: "Settlement Reconciliation"
+  path: OPS-REM/OPS-REM-REC
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Settlement Reconciliation"
+- code: OPS-REM-REC-01
+  moduleCode: OPS-REM
+  name: "Settlement accounts reconciled daily"
+  path: OPS-REM/OPS-REM-REC/OPS-REM-REC-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Settlement accounts for NEFT, RTGS, IMPS and UPI, with the RBI or the sponsor bank, are reconciled with CBS every working day, and the reconciliation is checked by an officer."
+- code: OPS-REM-REC-02
+  moduleCode: OPS-REM
+  name: "Payment suspense entries cleared"
+  path: OPS-REM/OPS-REM-REC/OPS-REM-REC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Entries in payment-system suspense and parking accounts are aged and cleared within the period set by the bank's Board-approved policy, and older items are reported to the Head Office."
+- code: OPS-REM-REC-03
+  moduleCode: OPS-REM
+  name: "Switch data matched to CBS"
+  path: OPS-REM/OPS-REM-REC/OPS-REM-REC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "IMPS and UPI transactions in the NPCI or switch settlement reports are matched to CBS postings daily, and unmatched items are raised as disputes within the network's time limits."
+- code: OPS-REM-REC-04
+  moduleCode: OPS-REM
+  name: "Unreconciled items escalated"
+  path: OPS-REM/OPS-REM-REC/OPS-REM-REC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Reconciliation breaks that remain open past the policy period are escalated to the Head Office with reasons and placed before the Audit Committee of the Board."
+- code: OPS-REM-TAT
+  moduleCode: OPS-REM
+  name: "Failed Transactions and Compensation"
+  path: OPS-REM/OPS-REM-TAT
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Failed Transactions and Compensation"
+- code: OPS-REM-TAT-01
+  moduleCode: OPS-REM
+  name: "Failed transactions reversed within TAT"
+  path: OPS-REM/OPS-REM-TAT/OPS-REM-TAT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Failed or partly completed transactions debited to customer accounts are reversed within the turn-around time the RBI prescribes for each payment system."
+  regulatoryRef: "RBI circular – Harmonisation of Turn Around Time (TAT) and customer compensation for failed transactions using authorised Payment Systems"
+- code: OPS-REM-TAT-02
+  moduleCode: OPS-REM
+  name: "Compensation paid without claim"
+  path: OPS-REM/OPS-REM-TAT/OPS-REM-TAT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Where a reversal or credit is delayed beyond the turn-around time, compensation at the prescribed rate is credited to the customer without waiting for a complaint."
+  regulatoryRef: "RBI circular – Harmonisation of Turn Around Time (TAT) and customer compensation for failed transactions using authorised Payment Systems"
+- code: OPS-REM-TAT-03
+  moduleCode: OPS-REM
+  name: "Remittance complaints logged and resolved"
+  path: OPS-REM/OPS-REM-TAT/OPS-REM-TAT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Customer complaints about remittances are logged in the complaint register, acknowledged and resolved within the period set by the bank's grievance redressal policy."
+- code: OPS-REM-DDP
+  moduleCode: OPS-REM
+  name: "Demand Drafts and Pay Orders"
+  path: OPS-REM/OPS-REM-DDP
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Demand Drafts and Pay Orders"
+# SME-REVIEW: confirm the current KYC Direction threshold for issuing DDs and pay orders against cash
+- code: OPS-REM-DDP-01
+  moduleCode: OPS-REM
+  name: "Drafts issued against account debit"
+  path: OPS-REM/OPS-REM-DDP/OPS-REM-DDP-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Demand drafts and pay orders at or above the regulatory threshold are issued only by debit to the purchaser's account or against a cheque, not against cash, and carry the purchaser's name on the face."
+  regulatoryRef: "RBI Master Direction – Know Your Customer (KYC) Direction, 2016"
+- code: OPS-REM-DDP-02
+  moduleCode: OPS-REM
+  name: "Instruments signed by two officials"
+  path: OPS-REM/OPS-REM-DDP/OPS-REM-DDP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Drafts and pay orders above the single-signature limit in the bank's delegation are signed by two authorised officials whose specimen signatures are on record."
+- code: OPS-REM-DDP-03
+  moduleCode: OPS-REM
+  name: "Issued-not-paid accounts reconciled"
+  path: OPS-REM/OPS-REM-DDP/OPS-REM-DDP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Drafts and pay orders payable accounts are reconciled periodically, paid instruments are matched to their issue entries, and duplicates are issued only against an indemnity and after confirming non-payment of the original."
+- code: OPS-REM-DDP-04
+  moduleCode: OPS-REM
+  name: "Unclaimed instruments transferred to DEAF"
+  path: OPS-REM/OPS-REM-DDP/OPS-REM-DDP-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Drafts and pay orders remaining unpaid for ten years or more are transferred to the Depositor Education and Awareness Fund, and amounts paid later are claimed back through the scheme."
+  regulatoryRef: "Depositor Education and Awareness Fund Scheme, 2014; Banking Regulation Act, 1949, s.26A read with s.56"
+- code: OPS-REM-DDP-05
+  moduleCode: OPS-REM
+  name: "Revalidation and cancellation controlled"
+  path: OPS-REM/OPS-REM-DDP/OPS-REM-DDP-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Revalidation and cancellation of drafts and pay orders are done only on the original instrument, authorised by an officer, and the cancelled instrument is defaced and preserved."
+
+- code: OPS-STN
+  moduleCode: OPS-STN
+  name: "Security Stationery and Deliverables"
+  path: OPS-STN
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Security Stationery and Deliverables"
+- code: OPS-STN-STK
+  moduleCode: OPS-STN
+  name: "Stock Custody and Registers"
+  path: OPS-STN/OPS-STN-STK
+  depth: 2
+  isLeaf: false
+  weight: 0.3
+  isCritical: false
+  description: "Stock Custody and Registers"
+- code: OPS-STN-STK-01
+  moduleCode: OPS-STN
+  name: "Stationery under dual custody"
+  path: OPS-STN/OPS-STN-STK/OPS-STN-STK-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Unused cheque books, DD and pay order leaves, term-deposit receipts and card stock are held in the strong room or a fire-proof safe under the dual custody of two officials."
+- code: OPS-STN-STK-02
+  moduleCode: OPS-STN
+  name: "Stock register complete and serial-wise"
+  path: OPS-STN/OPS-STN-STK/OPS-STN-STK-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "A stock register is kept for each type of security stationery, recording receipts, issues and balance by serial number, and the balance agrees with physical stock."
+- code: OPS-STN-STK-03
+  moduleCode: OPS-STN
+  name: "Receipts verified against dispatch"
+  path: OPS-STN/OPS-STN-STK/OPS-STN-STK-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Stationery received from the Head Office or the printer is checked against the dispatch advice and serial numbers, entered in the stock register the same day, and acknowledged."
+- code: OPS-STN-STK-04
+  moduleCode: OPS-STN
+  name: "Daily issue to officials recorded"
+  path: OPS-STN/OPS-STN-STK/OPS-STN-STK-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Stationery taken out for the day's use is issued to the responsible official under the register and the unused balance returned to dual custody at day end."
+- code: OPS-STN-STK-05
+  moduleCode: OPS-STN
+  name: "Blank instruments separate from signing"
+  path: OPS-STN/OPS-STN-STK/OPS-STN-STK-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "No single official both holds blank DD and pay order leaves and signs them; custody of blank stock and signing authority rest with different officials."
+- code: OPS-STN-ISS
+  moduleCode: OPS-STN
+  name: "Issue to Customers"
+  path: OPS-STN/OPS-STN-ISS
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Issue to Customers"
+- code: OPS-STN-ISS-01
+  moduleCode: OPS-STN
+  name: "Cheque books issued on valid request"
+  path: OPS-STN/OPS-STN-ISS/OPS-STN-ISS-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Cheque books are issued only against a requisition slip or authenticated request from the account holder, and delivered to the account holder or an authorised person against acknowledgement."
+- code: OPS-STN-ISS-02
+  moduleCode: OPS-STN
+  name: "Series recorded in CBS first"
+  path: OPS-STN/OPS-STN-ISS/OPS-STN-ISS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The cheque series is recorded against the account in CBS before the cheque book is delivered, so that unissued leaves cannot be paid."
+- code: OPS-STN-ISS-03
+  moduleCode: OPS-STN
+  name: "Cheque books only to KYC-complete accounts"
+  path: OPS-STN/OPS-STN-ISS/OPS-STN-ISS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cheque books are issued only on accounts whose KYC is complete and that the bank's policy allows cheque facility on."
+- code: OPS-STN-ISS-04
+  moduleCode: OPS-STN
+  name: "Undelivered cheque books controlled"
+  path: OPS-STN/OPS-STN-ISS/OPS-STN-ISS-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cheque books and cards returned undelivered by courier or post are kept under dual custody, recorded, and destroyed after the period set by the bank's policy, with the series blocked in CBS."
+- code: OPS-STN-ISS-05
+  moduleCode: OPS-STN
+  name: "Deposit receipts serially controlled"
+  path: OPS-STN/OPS-STN-ISS/OPS-STN-ISS-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Term-deposit receipts are issued in serial order, the receipt number is recorded in CBS, and each receipt is signed by the officials the bank's delegation requires."
+- code: OPS-STN-CRD
+  moduleCode: OPS-STN
+  name: "Debit Cards and PIN Mailers"
+  path: OPS-STN/OPS-STN-CRD
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Debit Cards and PIN Mailers"
+- code: OPS-STN-CRD-01
+  moduleCode: OPS-STN
+  name: "Cards and PINs held separately"
+  path: OPS-STN/OPS-STN-CRD/OPS-STN-CRD-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Debit cards and their PIN mailers are held by different officials in separate locked custody, and are never sent or handed over together."
+- code: OPS-STN-CRD-02
+  moduleCode: OPS-STN
+  name: "Cards delivered on identity check"
+  path: OPS-STN/OPS-STN-CRD/OPS-STN-CRD-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Debit cards are delivered to the account holder only after identity verification and against acknowledgement, or by registered post or courier to the registered address."
+- code: OPS-STN-CRD-03
+  moduleCode: OPS-STN
+  name: "Undelivered cards destroyed and recorded"
+  path: OPS-STN/OPS-STN-CRD/OPS-STN-CRD-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cards and PIN mailers not collected within the period set by the bank's policy are destroyed or returned under record, and the cards are blocked."
+- code: OPS-STN-CRD-04
+  moduleCode: OPS-STN
+  name: "Card stock reconciled with dispatch"
+  path: OPS-STN/OPS-STN-CRD/OPS-STN-CRD-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Card and PIN mailer stock at the branch is reconciled with the Head Office or vendor dispatch list, and differences are reported."
+- code: OPS-STN-SPL
+  moduleCode: OPS-STN
+  name: "Spoilt Stationery and Destruction"
+  path: OPS-STN/OPS-STN-SPL
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Spoilt Stationery and Destruction"
+- code: OPS-STN-SPL-01
+  moduleCode: OPS-STN
+  name: "Spoilt leaves cancelled and recorded"
+  path: OPS-STN/OPS-STN-SPL/OPS-STN-SPL-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Spoilt or cancelled cheque, DD, pay order and deposit-receipt leaves are marked cancelled, recorded in the stock register, and held under dual custody until destroyed."
+- code: OPS-STN-SPL-02
+  moduleCode: OPS-STN
+  name: "Destruction by committee with certificate"
+  path: OPS-STN/OPS-STN-SPL/OPS-STN-SPL-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Spoilt and obsolete stationery, including non-CTS cheque stock, is destroyed by at least two officials as the bank's policy requires, with a destruction certificate listing serial numbers."
+- code: OPS-STN-VER
+  moduleCode: OPS-STN
+  name: "Periodic Verification"
+  path: OPS-STN/OPS-STN-VER
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Periodic Verification"
+- code: OPS-STN-VER-01
+  moduleCode: OPS-STN
+  name: "Stock verified by independent official"
+  path: OPS-STN/OPS-STN-VER/OPS-STN-VER-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Security stationery is verified physically at the frequency set by the bank's policy by an official other than its custodians, and differences are reported to the Head Office."
+- code: OPS-STN-VER-02
+  moduleCode: OPS-STN
+  name: "Missing leaves blocked and reported"
+  path: OPS-STN/OPS-STN-VER/OPS-STN-VER-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Missing or lost stationery leaves are stop-marked in CBS at once, reported to the Head Office the same day, and reported onward under the RBI fraud risk management directions for co-operative banks where loss or misuse is suspected."
+  regulatoryRef: "RBI Master Directions on Fraud Risk Management in Urban Co-operative Banks / State Co-operative Banks / Central Co-operative Banks, 2024"
+- code: OPS-STN-VER-03
+  moduleCode: OPS-STN
+  name: "Register reconciled with CBS inventory"
+  path: OPS-STN/OPS-STN-VER/OPS-STN-VER-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where CBS keeps a stationery inventory, it is reconciled periodically with the stock register and physical stock, and differences are explained."
+
+- code: OPS-HKP
+  moduleCode: OPS-HKP
+  name: "Housekeeping and Reconciliation"
+  path: OPS-HKP
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Housekeeping and Reconciliation"
+- code: OPS-HKP-BAL
+  moduleCode: OPS-HKP
+  name: "Daily Balancing"
+  path: OPS-HKP/OPS-HKP-BAL
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Daily Balancing"
+- code: OPS-HKP-BAL-01
+  moduleCode: OPS-HKP
+  name: "Day end completed cleanly"
+  path: OPS-HKP/OPS-HKP-BAL/OPS-HKP-BAL-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "CBS day-end is completed each working day with every transaction batch authorised and no unauthorised or pending entries carried forward."
+- code: OPS-HKP-BAL-02
+  moduleCode: OPS-HKP
+  name: "General ledger tallies with subsidiaries"
+  path: OPS-HKP/OPS-HKP-BAL/OPS-HKP-BAL-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "General ledger heads agree with their subsidiary ledgers every day, and any difference is investigated and resolved before the next day's business."
+- code: OPS-HKP-BAL-03
+  moduleCode: OPS-HKP
+  name: "Daily transaction listing checked"
+  path: OPS-HKP/OPS-HKP-BAL/OPS-HKP-BAL-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The day's transaction listing is checked against vouchers by an official other than the maker, and the check is evidenced."
+- code: OPS-HKP-BAL-04
+  moduleCode: OPS-HKP
+  name: "Vouchers preserved and retrievable"
+  path: OPS-HKP/OPS-HKP-BAL/OPS-HKP-BAL-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Vouchers and supporting documents are bound or filed date-wise and preserved for the period required by law and the bank's record-retention policy."
+  regulatoryRef: "Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+- code: OPS-HKP-SUS
+  moduleCode: OPS-HKP
+  name: "Suspense, Sundry and Clearing Accounts"
+  path: OPS-HKP/OPS-HKP-SUS
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Suspense, Sundry and Clearing Accounts"
+- code: OPS-HKP-SUS-01
+  moduleCode: OPS-HKP
+  name: "Suspense entries supported and cleared"
+  path: OPS-HKP/OPS-HKP-SUS/OPS-HKP-SUS-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Every entry in suspense, sundry and clearing difference accounts is supported by documents and cleared within the period set by the bank's Board-approved policy."
+- code: OPS-HKP-SUS-02
+  moduleCode: OPS-HKP
+  name: "Old entries reported with reasons"
+  path: OPS-HKP/OPS-HKP-SUS/OPS-HKP-SUS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Entries outstanding beyond the policy period are listed by age, with reasons, and reported to the Head Office and the Audit Committee of the Board."
+- code: OPS-HKP-SUS-03
+  moduleCode: OPS-HKP
+  name: "Suspense not used to fund accounts"
+  path: OPS-HKP/OPS-HKP-SUS/OPS-HKP-SUS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Suspense and sundry accounts are not debited to fund customer accounts, staff advances or expenses outside the uses allowed by the bank's policy."
+- code: OPS-HKP-SUS-04
+  moduleCode: OPS-HKP
+  name: "Write-offs only with sanction"
+  path: OPS-HKP/OPS-HKP-SUS/OPS-HKP-SUS-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Balances written off from suspense or sundry accounts are approved by the authority delegated by the Board, with the reasons recorded."
+- code: OPS-HKP-IBR
+  moduleCode: OPS-HKP
+  name: "Inter-Branch and Head Office Accounts"
+  path: OPS-HKP/OPS-HKP-IBR
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Inter-Branch and Head Office Accounts"
+- code: OPS-HKP-IBR-01
+  moduleCode: OPS-HKP
+  name: "Inter-branch entries responded promptly"
+  path: OPS-HKP/OPS-HKP-IBR/OPS-HKP-IBR-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Inter-branch and Head Office account entries originated or responded to by the branch are matched within the period set by the bank's policy."
+- code: OPS-HKP-IBR-02
+  moduleCode: OPS-HKP
+  name: "Old unreconciled debits investigated"
+  path: OPS-HKP/OPS-HKP-IBR/OPS-HKP-IBR-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Unreconciled inter-branch debits outstanding beyond the policy period are investigated individually for possible fraud, not just carried forward."
+- code: OPS-HKP-IBR-03
+  moduleCode: OPS-HKP
+  name: "Head Office account balance agrees"
+  path: OPS-HKP/OPS-HKP-IBR/OPS-HKP-IBR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch's Head Office account balance agrees with the Head Office's books at each reconciliation date, and differences are traced."
+- code: OPS-HKP-IBR-04
+  moduleCode: OPS-HKP
+  name: "Accounts with other banks reconciled"
+  path: OPS-HKP/OPS-HKP-IBR/OPS-HKP-IBR-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Current accounts the branch holds with other banks are reconciled with their statements at the frequency set by the bank's policy, and old items are followed up."
+- code: OPS-HKP-ENT
+  moduleCode: OPS-HKP
+  name: "Reversals and Sensitive Entries"
+  path: OPS-HKP/OPS-HKP-ENT
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Reversals and Sensitive Entries"
+- code: OPS-HKP-ENT-01
+  moduleCode: OPS-HKP
+  name: "Reversals authorised with reasons"
+  path: OPS-HKP/OPS-HKP-ENT/OPS-HKP-ENT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Reversal entries are authorised by an official other than the maker, with reasons recorded in CBS, and reviewed by the branch head daily."
+- code: OPS-HKP-ENT-02
+  moduleCode: OPS-HKP
+  name: "Back-valued entries properly approved"
+  path: OPS-HKP/OPS-HKP-ENT/OPS-HKP-ENT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Value-dated and back-valued entries are approved within the delegated authority, justified in writing, and their interest impact verified."
+- code: OPS-HKP-ENT-03
+  moduleCode: OPS-HKP
+  name: "Static data changes verified"
+  path: OPS-HKP/OPS-HKP-ENT/OPS-HKP-ENT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Changes to account static data, such as interest rates, limits, signatures, mobile numbers and addresses, are verified by a checker against supporting documents."
+- code: OPS-HKP-ENT-04
+  moduleCode: OPS-HKP
+  name: "Staff-linked accounts reviewed"
+  path: OPS-HKP/OPS-HKP-ENT/OPS-HKP-ENT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Transactions in staff accounts and in accounts staff operate or are related to are reviewed periodically by the branch head for unusual entries."
+- code: OPS-HKP-EXC
+  moduleCode: OPS-HKP
+  name: "CBS Exception Reports"
+  path: OPS-HKP/OPS-HKP-EXC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "CBS Exception Reports"
+- code: OPS-HKP-EXC-01
+  moduleCode: OPS-HKP
+  name: "Exception reports reviewed daily"
+  path: OPS-HKP/OPS-HKP-EXC/OPS-HKP-EXC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "CBS exception reports are generated every working day and reviewed and signed by the branch head or a designated officer."
+- code: OPS-HKP-EXC-02
+  moduleCode: OPS-HKP
+  name: "Exceptions followed to closure"
+  path: OPS-HKP/OPS-HKP-EXC/OPS-HKP-EXC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Each exception is recorded with its explanation and corrective action, and open items are tracked to closure in an exception register."
+- code: OPS-HKP-EXC-03
+  moduleCode: OPS-HKP
+  name: "Repeat exceptions escalated"
+  path: OPS-HKP/OPS-HKP-EXC/OPS-HKP-EXC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Repeated exceptions by the same user or on the same account are escalated to the Head Office for review."
+- code: OPS-HKP-INT
+  moduleCode: OPS-HKP
+  name: "Interest and Charges Verification"
+  path: OPS-HKP/OPS-HKP-INT
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Interest and Charges Verification"
+- code: OPS-HKP-INT-01
+  moduleCode: OPS-HKP
+  name: "Deposit interest applied correctly"
+  path: OPS-HKP/OPS-HKP-INT/OPS-HKP-INT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Interest on deposits is applied at the rates in force on the date of deposit or renewal, as test-checked against the product parameters in CBS."
+  regulatoryRef: "RBI Master Direction – Reserve Bank of India (Co-operative Banks – Interest Rate on Deposits) Directions, 2016"
+- code: OPS-HKP-INT-02
+  moduleCode: OPS-HKP
+  name: "Loan interest applied correctly"
+  path: OPS-HKP/OPS-HKP-INT/OPS-HKP-INT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Interest on advances is applied at the rate and reset terms in the sanction, as test-checked by recomputation on a sample of accounts."
+- code: OPS-HKP-INT-03
+  moduleCode: OPS-HKP
+  name: "Service charges as per schedule"
+  path: OPS-HKP/OPS-HKP-INT/OPS-HKP-INT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Service charges are levied as per the bank's Board-approved schedule of charges displayed at the branch, and waivers are authorised by the delegated official."
+- code: OPS-HKP-INT-04
+  moduleCode: OPS-HKP
+  name: "Charges not recovered identified"
+  path: OPS-HKP/OPS-HKP-INT/OPS-HKP-INT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Charges due but not recovered, such as processing, inspection or documentation charges, are identified and recovered or reported."

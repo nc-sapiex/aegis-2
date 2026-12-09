@@ -1,0 +1,1439 @@
+# packs/ucb-deposits-kyc/nodes.yaml
+# Tree per spec 2026-12-09 §6.1: module root (depth 1), sections (depth 2), statements (depth 3).
+
+# ---- DEP-CASA Savings and Current Accounts ----
+- code: DEP-CASA
+  moduleCode: DEP-CASA
+  name: "Savings and Current Accounts"
+  path: DEP-CASA
+  depth: 1
+  isLeaf: false
+  weight: 1.0
+  isCritical: false
+  description: "Opening, operation, servicing and closure of savings and current deposit accounts at a UCB branch, including mandates, BSBDA, charges, nomination and staff accounts."
+- code: DEP-CASA-OPN
+  moduleCode: DEP-CASA
+  name: "Account Opening and Mandates"
+  path: DEP-CASA/DEP-CASA-OPN
+  depth: 2
+  isLeaf: false
+  weight: 0.22
+  isCritical: false
+  description: "Accounts are opened on complete, authorised records, with signatures and operating mandates captured before the first operation."
+- code: DEP-CASA-OPN-01
+  moduleCode: DEP-CASA
+  name: "Account opening form complete and authorised"
+  path: DEP-CASA/DEP-CASA-OPN/DEP-CASA-OPN-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every savings and current account has a complete account opening form signed by the applicant, with the opening officer's verification and an authorising officer's approval recorded in the CBS before the first operation."
+- code: DEP-CASA-OPN-02
+  moduleCode: DEP-CASA
+  name: "Specimen signatures captured and authenticated"
+  path: DEP-CASA/DEP-CASA-OPN/DEP-CASA-OPN-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Specimen signatures and photographs of every authorised signatory are scanned into the CBS, authenticated by an officer and consistent with the mandate on file; no account is operated before its signatures are captured."
+- code: DEP-CASA-OPN-03
+  moduleCode: DEP-CASA
+  name: "Operating mandates recorded and current"
+  path: DEP-CASA/DEP-CASA-OPN/DEP-CASA-OPN-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The mode of operation (singly, either or survivor, jointly, former or survivor) and every later change of mandate are recorded in the CBS on a written instruction signed by all holders and verified by a second officer."
+# SME-REVIEW: bye-law and State Co-operative Societies Act requirements on nominal membership for depositors vary by state
+- code: DEP-CASA-OPN-04
+  moduleCode: DEP-CASA
+  name: "Membership recorded where bye-laws require"
+  path: DEP-CASA/DEP-CASA-OPN/DEP-CASA-OPN-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where the bank's registered bye-laws require a depositor to be enrolled as a member or nominal member, the enrolment is recorded before the account is opened, and no introduction is accepted in place of the KYC documents the KYC Directions require."
+- code: DEP-CASA-OPN-05
+  moduleCode: DEP-CASA
+  name: "Undelivered kits held under dual control"
+  path: DEP-CASA/DEP-CASA-OPN/DEP-CASA-OPN-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Passbooks, welcome kits and debit cards are handed to the account holder against acknowledgement or sent by registered post, and undelivered items are held under dual control and tracked in a register until delivered or destroyed."
+- code: DEP-CASA-BSB
+  moduleCode: DEP-CASA
+  name: "BSBDA and Service Charges"
+  path: DEP-CASA/DEP-CASA-BSB
+  depth: 2
+  isLeaf: false
+  weight: 0.18
+  isCritical: false
+  description: "The Basic Savings Bank Deposit Account is available to all, and service charges are levied only as the Board-approved schedule and the Directions allow."
+- code: DEP-CASA-BSB-01
+  moduleCode: DEP-CASA
+  name: "BSBDA offered to every eligible applicant"
+  path: DEP-CASA/DEP-CASA-BSB/DEP-CASA-BSB-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "A Basic Savings Bank Deposit Account is offered to every eligible applicant as a normal banking service, with no minimum-balance requirement and with the free facilities the Responsible Business Conduct Directions prescribe."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+# SME-REVIEW: confirm the current rule on a BSBDA holder keeping another savings account
+- code: DEP-CASA-BSB-02
+  moduleCode: DEP-CASA
+  name: "BSBDA holders hold no other savings account"
+  path: DEP-CASA/DEP-CASA-BSB/DEP-CASA-BSB-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A BSBDA holder does not maintain another savings account at the bank, and where one is found it is closed within the period the Directions allow after notice to the customer."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+- code: DEP-CASA-BSB-03
+  moduleCode: DEP-CASA
+  name: "Charges levied per Board-approved schedule"
+  path: DEP-CASA/DEP-CASA-BSB/DEP-CASA-BSB-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Minimum-balance, cheque-book, statement and other service charges are levied only at the rates in the Board-approved schedule of charges, which is displayed in the branch and on the bank's website."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+# SME-REVIEW: confirm the minimum-balance penalty conditions as they apply to UCBs under the 2025 Directions
+- code: DEP-CASA-BSB-04
+  moduleCode: DEP-CASA
+  name: "Minimum-balance penalty notified and proportionate"
+  path: DEP-CASA/DEP-CASA-BSB/DEP-CASA-BSB-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Penal charges for non-maintenance of minimum balance are levied only after notice to the customer, are proportionate to the shortfall, and never turn the account balance negative."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+- code: DEP-CASA-NOM
+  moduleCode: DEP-CASA
+  name: "Nomination and Special Accounts"
+  path: DEP-CASA/DEP-CASA-NOM
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Nomination is offered and recorded, and accounts of joint, minor, illiterate and institutional holders are operated with the safeguards their status needs."
+- code: DEP-CASA-NOM-01
+  moduleCode: DEP-CASA
+  name: "Nomination offered and recorded"
+  path: DEP-CASA/DEP-CASA-NOM/DEP-CASA-NOM-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Nomination of up to four individuals, successively or simultaneously, is offered at account opening; the nomination or the depositor's written refusal is on record, the nomination is acknowledged to the depositor, and the nominee's name is shown on the passbook where the depositor consents."
+  regulatoryRef: "Banking Regulation Act, 1949, s.45ZA read with s.56; Banking Companies (Nomination) Rules, 2025"
+- code: DEP-CASA-NOM-02
+  moduleCode: DEP-CASA
+  name: "Joint accounts operated per mandate"
+  path: DEP-CASA/DEP-CASA-NOM/DEP-CASA-NOM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Joint accounts are operated strictly per the recorded mandate, and on the death of a joint holder the balance is dealt with per the survivorship clause without stopping payment to the survivor where the mandate permits it."
+- code: DEP-CASA-NOM-03
+  moduleCode: DEP-CASA
+  name: "Minor accounts opened and reconverted correctly"
+  path: DEP-CASA/DEP-CASA-NOM/DEP-CASA-NOM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Minor accounts record the date of birth and the guardian; independent operation by a minor stays within the age and limits in the bank's Board-approved policy, and the account is reconverted with fresh specimen signatures and KYC when the minor attains majority."
+- code: DEP-CASA-NOM-04
+  moduleCode: DEP-CASA
+  name: "Illiterate and visually impaired holders safeguarded"
+  path: DEP-CASA/DEP-CASA-NOM/DEP-CASA-NOM-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Accounts of illiterate and visually impaired holders carry thumb impressions or signatures attested by an officer, and every withdrawal is made in the presence of an officer who explains the transaction and records the payment."
+- code: DEP-CASA-NOM-05
+  moduleCode: DEP-CASA
+  name: "Institutional accounts operated under resolutions"
+  path: DEP-CASA/DEP-CASA-NOM/DEP-CASA-NOM-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Accounts of co-operative societies, trusts, associations and clubs are opened and operated under a certified resolution of the governing body naming the authorised signatories, and every change of signatory rests on a fresh resolution."
+- code: DEP-CASA-INT
+  moduleCode: DEP-CASA
+  name: "Interest and Account Servicing"
+  path: DEP-CASA/DEP-CASA-INT
+  depth: 2
+  isLeaf: false
+  weight: 0.14
+  isCritical: false
+  description: "Savings interest is calculated and credited correctly, and cheque books, passbooks and statements are issued under control."
+- code: DEP-CASA-INT-01
+  moduleCode: DEP-CASA
+  name: "Savings interest on daily balances"
+  path: DEP-CASA/DEP-CASA-INT/DEP-CASA-INT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Interest on savings deposits is calculated on the daily closing balance at the rate notified under the Board's authority and credited at the intervals the bank's policy sets; the CBS rate table matches the notified rate for every period."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+- code: DEP-CASA-INT-02
+  moduleCode: DEP-CASA
+  name: "Rate changes approved, applied and displayed"
+  path: DEP-CASA/DEP-CASA-INT/DEP-CASA-INT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every change in the savings deposit rate is approved by the Board or its delegated committee, applied in the CBS from the effective date, and displayed in the branch and on the bank's website."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+- code: DEP-CASA-INT-03
+  moduleCode: DEP-CASA
+  name: "Cheque books issued against requisition"
+  path: DEP-CASA/DEP-CASA-INT/DEP-CASA-INT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cheque books are issued only against a signed requisition slip or an authenticated digital request, delivered to the account holder or an authorised person against acknowledgement, and recorded against the cheque-book stock register."
+- code: DEP-CASA-INT-04
+  moduleCode: DEP-CASA
+  name: "Passbooks and statements kept current"
+  path: DEP-CASA/DEP-CASA-INT/DEP-CASA-INT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Passbooks are updated on request and statements are issued at the periodicity the bank's policy sets, with entries narrated so that the customer can identify each transaction."
+- code: DEP-CASA-CUR
+  moduleCode: DEP-CASA
+  name: "Current Account Discipline"
+  path: DEP-CASA/DEP-CASA-CUR
+  depth: 2
+  isLeaf: false
+  weight: 0.12
+  isCritical: false
+  description: "Current accounts are opened after due diligence on the business and are not allowed to run into unauthorised debit."
+# SME-REVIEW: check whether RBI's exposure-based current-account opening discipline applies to UCBs, and cite it if so
+- code: DEP-CASA-CUR-01
+  moduleCode: DEP-CASA
+  name: "Current accounts opened after business verification"
+  path: DEP-CASA/DEP-CASA-CUR/DEP-CASA-CUR-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Current accounts are opened only after verifying the business activity, its registration or licence, and the applicant's declaration of credit facilities enjoyed with other banks, as the bank's Board-approved policy requires."
+- code: DEP-CASA-CUR-02
+  moduleCode: DEP-CASA
+  name: "Turnover reviewed against business profile"
+  path: DEP-CASA/DEP-CASA-CUR/DEP-CASA-CUR-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Turnover in current accounts is reviewed periodically against the declared business profile, and unusual cash or third-party credits are referred for AML review."
+- code: DEP-CASA-CUR-03
+  moduleCode: DEP-CASA
+  name: "No unauthorised overdrawals"
+  path: DEP-CASA/DEP-CASA-CUR/DEP-CASA-CUR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "No current account runs into debit except under a sanctioned limit or a temporary overdraft approved within delegated powers, and every such debit is reported to the sanctioning authority."
+- code: DEP-CASA-CLS
+  moduleCode: DEP-CASA
+  name: "Closure, Staff and Director Accounts"
+  path: DEP-CASA/DEP-CASA-CLS
+  depth: 2
+  isLeaf: false
+  weight: 0.14
+  isCritical: false
+  description: "Accounts are closed only on proper instruction, and accounts of staff, directors and their relatives are identified and independently reviewed."
+- code: DEP-CASA-CLS-01
+  moduleCode: DEP-CASA
+  name: "Closure on signed request, authorised"
+  path: DEP-CASA/DEP-CASA-CLS/DEP-CASA-CLS-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Accounts are closed only on a written request signed per the mandate, after unused cheque leaves and debit cards are recovered, with the balance paid to the holder or credited to the holder's account and the closure authorised by an officer."
+- code: DEP-CASA-CLS-02
+  moduleCode: DEP-CASA
+  name: "Closure charges only where scheduled"
+  path: DEP-CASA/DEP-CASA-CLS/DEP-CASA-CLS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Account closure charges are levied only where the Board-approved schedule provides for them, and not on accounts closed on the death of the holder or within any free period the schedule allows."
+- code: DEP-CASA-CLS-03
+  moduleCode: DEP-CASA
+  name: "Staff accounts independently reviewed"
+  path: DEP-CASA/DEP-CASA-CLS/DEP-CASA-CLS-03
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Staff accounts are flagged in the CBS and reviewed by an officer other than the holder at the frequency the bank's policy sets, with large or unusual transactions explained; no staff member posts or authorises transactions in their own or a relative's account."
+- code: DEP-CASA-CLS-04
+  moduleCode: DEP-CASA
+  name: "Director and relative accounts flagged"
+  path: DEP-CASA/DEP-CASA-CLS/DEP-CASA-CLS-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Accounts of the bank's directors and their relatives are flagged in the CBS so that any concession, overdraft or waiver in them can be identified and reported to the Board."
+
+# ---- DEP-TD Term Deposits ----
+- code: DEP-TD
+  moduleCode: DEP-TD
+  name: "Term Deposits"
+  path: DEP-TD
+  depth: 1
+  isLeaf: false
+  weight: 1.0
+  isCritical: false
+  description: "Acceptance, pricing, renewal, repayment and taxation of fixed, recurring and reinvestment deposits at a UCB branch, and control over deposit receipts."
+- code: DEP-TD-RAT
+  moduleCode: DEP-TD
+  name: "Interest Rates"
+  path: DEP-TD/DEP-TD-RAT
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Deposits are priced at the Board-approved card, with no unauthorised preferential rates, and interest is computed correctly."
+- code: DEP-TD-RAT-01
+  moduleCode: DEP-TD
+  name: "Rates per Board-approved card"
+  path: DEP-TD/DEP-TD-RAT/DEP-TD-RAT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every term deposit is booked at the rate in the Board-approved rate card applicable on the date of deposit for its tenor and amount, and the CBS rate master matches the card for each effective date."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+# SME-REVIEW: confirm which additional rates UCBs may pay and the restriction on rates to directors and their relatives
+- code: DEP-TD-RAT-02
+  moduleCode: DEP-TD
+  name: "No unauthorised preferential rates"
+  path: DEP-TD/DEP-TD-RAT/DEP-TD-RAT-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "No depositor, including a director of the bank or a director's relative, receives a rate above the card, except the additional rates for senior citizens, staff and bulk deposits that the Board-approved policy and the Interest Rate on Deposits Directions permit."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+- code: DEP-TD-RAT-03
+  moduleCode: DEP-TD
+  name: "Rate card displayed and disclosed"
+  path: DEP-TD/DEP-TD-RAT/DEP-TD-RAT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The current rate card is displayed in the branch and on the bank's website, and the rate, tenor and maturity value are printed on every deposit receipt."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+- code: DEP-TD-RAT-04
+  moduleCode: DEP-TD
+  name: "Interest computed and credited correctly"
+  path: DEP-TD/DEP-TD-RAT/DEP-TD-RAT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Interest on term deposits is computed on the compounding and payout basis the bank's policy states and credited on the due dates; recomputation on a sample agrees with the CBS."
+- code: DEP-TD-PRE
+  moduleCode: DEP-TD
+  name: "Premature Withdrawal"
+  path: DEP-TD/DEP-TD-PRE
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Premature withdrawals carry the disclosed penalty, waivers are authorised, and payment reaches the depositor only."
+- code: DEP-TD-PRE-01
+  moduleCode: DEP-TD
+  name: "Premature penalty per Board-approved policy"
+  path: DEP-TD/DEP-TD-PRE/DEP-TD-PRE-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Premature withdrawals carry interest at the rate applicable for the period the deposit actually ran, less the penalty in the Board-approved policy, which is disclosed to the depositor when the deposit is opened."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+- code: DEP-TD-PRE-02
+  moduleCode: DEP-TD
+  name: "Penalty waivers authorised and recorded"
+  path: DEP-TD/DEP-TD-PRE/DEP-TD-PRE-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A premature-withdrawal penalty is waived only in the cases the bank's policy permits, such as death of the depositor or reinvestment for a longer tenor, with approval by the delegated authority and the reason recorded."
+- code: DEP-TD-PRE-03
+  moduleCode: DEP-TD
+  name: "Premature payment to the depositor only"
+  path: DEP-TD/DEP-TD-PRE/DEP-TD-PRE-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Premature payment is made only on a discharged receipt or authenticated request signed per the mandate, after signature verification, by credit to the depositor's own account or as the depositor instructs in writing."
+- code: DEP-TD-MAT
+  moduleCode: DEP-TD
+  name: "Maturity, Renewal and Overdue Deposits"
+  path: DEP-TD/DEP-TD-MAT
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Matured deposits are renewed or repaid per the depositor's instruction, paid only to the right person, and overdue deposits are tracked."
+- code: DEP-TD-MAT-01
+  moduleCode: DEP-TD
+  name: "Maturity proceeds paid per mandate"
+  path: DEP-TD/DEP-TD-MAT/DEP-TD-MAT-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Matured deposits are paid only to the depositor, or to the survivor or nominee per the mandate, against a discharged receipt or authenticated instruction with signatures verified, and by credit to an account in the payee's name wherever possible."
+- code: DEP-TD-MAT-02
+  moduleCode: DEP-TD
+  name: "Maturity instructions recorded and followed"
+  path: DEP-TD/DEP-TD-MAT/DEP-TD-MAT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The depositor's maturity instruction (auto-renew, credit to account or pay out) is captured at opening, and each deposit is renewed or paid on its due date per that instruction."
+# SME-REVIEW: confirm the rate rule for the overdue period under the 2025 UCB Directions
+- code: DEP-TD-MAT-03
+  moduleCode: DEP-TD
+  name: "Interest on overdue deposits per Directions"
+  path: DEP-TD/DEP-TD-MAT/DEP-TD-MAT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Interest for the period a matured deposit remained unpaid or unrenewed is paid at the rate the Interest Rate on Deposits Directions and the bank's policy prescribe, and the CBS applies it consistently on renewal or payment."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+- code: DEP-TD-MAT-04
+  moduleCode: DEP-TD
+  name: "Overdue deposits reviewed and followed up"
+  path: DEP-TD/DEP-TD-MAT/DEP-TD-MAT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Matured but unpaid deposits are listed and reviewed monthly, depositors are contacted, and deposits that stay unclaimed are carried into the inoperative and DEAF review."
+- code: DEP-TD-TAX
+  moduleCode: DEP-TD
+  name: "TDS and Tax Declarations"
+  path: DEP-TD/DEP-TD-TAX
+  depth: 2
+  isLeaf: false
+  weight: 0.13
+  isCritical: false
+  description: "Tax is deducted at source as the Income-tax law requires, and non-deduction rests on valid declarations."
+# SME-REVIEW: Income-tax Act, 2025 and Income-tax Rules, 2026 apply from 1 April 2026 (Form 15G/15H is now Form 121); confirm the successor provision, form number and threshold
+- code: DEP-TD-TAX-01
+  moduleCode: DEP-TD
+  name: "TDS deducted and remitted correctly"
+  path: DEP-TD/DEP-TD-TAX/DEP-TD-TAX-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Tax is deducted at source on deposit interest above the threshold in the Income-tax law, aggregated across the depositor's deposits at the bank where the law requires, remitted within the due date, and TDS certificates are issued."
+# SME-REVIEW: Income-tax Act, 2025 and Income-tax Rules, 2026 apply from 1 April 2026 (Form 15G/15H is now Form 121); confirm the successor provision, form number and threshold
+- code: DEP-TD-TAX-02
+  moduleCode: DEP-TD
+  name: "Non-deduction declaration valid and reported"
+  path: DEP-TD/DEP-TD-TAX/DEP-TD-TAX-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Interest is paid without deduction only against a valid declaration in Form 121 (formerly Form 15G or 15H) for the tax year, received before the interest is credited and bearing the depositor's PAN, and the declarations are reported to the Income-tax Department within the due date."
+- code: DEP-TD-TAX-03
+  moduleCode: DEP-TD
+  name: "PAN captured; higher TDS without it"
+  path: DEP-TD/DEP-TD-TAX/DEP-TD-TAX-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "PAN is recorded for every depositor earning taxable interest, and where PAN is not furnished tax is deducted at the higher rate the law prescribes."
+- code: DEP-TD-RCP
+  moduleCode: DEP-TD
+  name: "Receipts and Lien Control"
+  path: DEP-TD/DEP-TD-RCP
+  depth: 2
+  isLeaf: false
+  weight: 0.17
+  isCritical: false
+  description: "Deposit receipts are controlled as security stationery, and deposits pledged for loans are protected by a lien."
+- code: DEP-TD-RCP-01
+  moduleCode: DEP-TD
+  name: "Blank receipts under dual custody"
+  path: DEP-TD/DEP-TD-RCP/DEP-TD-RCP-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Blank term-deposit receipts are held as security stationery under dual custody, issued to the counter against a register, and reconciled daily with receipts used, spoilt and in stock."
+- code: DEP-TD-RCP-02
+  moduleCode: DEP-TD
+  name: "Receipts CBS-printed and signed by two officials"
+  path: DEP-TD/DEP-TD-RCP/DEP-TD-RCP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Each deposit receipt is printed from the CBS, signed by two authorised officials, and its serial number is recorded against the deposit account."
+- code: DEP-TD-RCP-03
+  moduleCode: DEP-TD
+  name: "Spoilt and duplicate receipts controlled"
+  path: DEP-TD/DEP-TD-RCP/DEP-TD-RCP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Spoilt and cancelled receipts are defaced, recorded and kept with the register, and a duplicate receipt is issued only against an indemnity, with the original marked cancelled in the CBS."
+- code: DEP-TD-RCP-04
+  moduleCode: DEP-TD
+  name: "Lien marked on pledged deposits"
+  path: DEP-TD/DEP-TD-RCP/DEP-TD-RCP-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every deposit pledged for a loan or overdraft carries a lien in the CBS, so that it cannot be paid or renewed outside control, and the lien is lifted only after the loan is closed."
+- code: DEP-TD-INS
+  moduleCode: DEP-TD
+  name: "Deposit Insurance and Mobilisation"
+  path: DEP-TD/DEP-TD-INS
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Depositors are told about deposit insurance, schemes are Board-approved, and deposits are not bought through brokerage."
+- code: DEP-TD-INS-01
+  moduleCode: DEP-TD
+  name: "DICGC coverage information displayed"
+  path: DEP-TD/DEP-TD-INS/DEP-TD-INS-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch displays the bank's registration with DICGC and information on deposit-insurance coverage in the form DICGC requires, and staff can explain the coverage to depositors."
+# SME-REVIEW: confirm the prohibition on deposit brokerage and the carve-out for daily-deposit agents in the 2025 UCB Directions
+- code: DEP-TD-INS-02
+  moduleCode: DEP-TD
+  name: "No brokerage for deposit mobilisation"
+  path: DEP-TD/DEP-TD-INS/DEP-TD-INS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "No brokerage, commission or incentive in cash or kind is paid to any person for mobilising term deposits, other than the commission to daily-deposit (pigmy) agents under the Board-approved scheme."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+- code: DEP-TD-INS-03
+  moduleCode: DEP-TD
+  name: "Only Board-approved deposit schemes offered"
+  path: DEP-TD/DEP-TD-INS/DEP-TD-INS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Only deposit schemes approved by the Board are offered, each with a product note stating tenor, rate, premature-withdrawal and renewal terms, and no scheme offers gifts or inducements the Directions prohibit."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+
+# ---- DEP-UNC Inoperative and Unclaimed Deposits ----
+- code: DEP-UNC
+  moduleCode: DEP-UNC
+  name: "Inoperative and Unclaimed Deposits"
+  path: DEP-UNC
+  depth: 1
+  isLeaf: false
+  weight: 1.0
+  isCritical: false
+  description: "Classification and review of inoperative accounts, controls on their activation, transfer of unclaimed balances to DEAF, settlement of deceased depositors' claims, and frozen or attached accounts."
+- code: DEP-UNC-INO
+  moduleCode: DEP-UNC
+  name: "Inoperative Account Classification"
+  path: DEP-UNC/DEP-UNC-INO
+  depth: 2
+  isLeaf: false
+  weight: 0.18
+  isCritical: false
+  description: "Accounts without customer-induced activity are classified inoperative on schedule and treated as the Directions require."
+- code: DEP-UNC-INO-01
+  moduleCode: DEP-UNC
+  name: "Inoperative accounts flagged on schedule"
+  path: DEP-UNC/DEP-UNC-INO/DEP-UNC-INO-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Savings and current accounts with no customer-induced transaction for the period the Responsible Business Conduct Directions specify are flagged inoperative in the CBS automatically, and system credits such as interest do not reset the flag."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+- code: DEP-UNC-INO-02
+  moduleCode: DEP-UNC
+  name: "Interest credited to inoperative savings accounts"
+  path: DEP-UNC/DEP-UNC-INO/DEP-UNC-INO-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Savings interest continues to be credited to inoperative accounts regularly, whether or not the account is operated."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+# SME-REVIEW: confirm the charge restrictions on inoperative accounts under the 2025 UCB Directions
+- code: DEP-UNC-INO-03
+  moduleCode: DEP-UNC
+  name: "No charges for inoperativity or activation"
+  path: DEP-UNC/DEP-UNC-INO/DEP-UNC-INO-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "No penal charge for non-maintenance of minimum balance is levied on inoperative accounts, and no charge is levied for activating an inoperative account."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+- code: DEP-UNC-INO-04
+  moduleCode: DEP-UNC
+  name: "Matured unclaimed deposits tracked"
+  path: DEP-UNC/DEP-UNC-INO/DEP-UNC-INO-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Term deposits matured and not claimed are included in the unclaimed-deposit review alongside inoperative savings and current accounts."
+- code: DEP-UNC-REV
+  moduleCode: DEP-UNC
+  name: "Annual Review and Customer Contact"
+  path: DEP-UNC/DEP-UNC-REV
+  depth: 2
+  isLeaf: false
+  weight: 0.16
+  isCritical: false
+  description: "Accounts at risk of becoming inoperative are reviewed, and the bank makes and records efforts to reach the customer."
+# SME-REVIEW: confirm the review periodicity and intimation requirements in the 2025 UCB Directions
+- code: DEP-UNC-REV-01
+  moduleCode: DEP-UNC
+  name: "Annual review with customer intimation"
+  path: DEP-UNC/DEP-UNC-REV/DEP-UNC-REV-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Accounts with no customer-induced activity for the period the Directions set are reviewed at least annually, and holders are informed by letter, e-mail or SMS that the account may become inoperative, with the reasons for non-operation recorded where known."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+- code: DEP-UNC-REV-02
+  moduleCode: DEP-UNC
+  name: "Tracing efforts recorded"
+  path: DEP-UNC/DEP-UNC-REV/DEP-UNC-REV-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where intimations return undelivered, the branch attempts to trace the holder through the introducer, the nominee or other available contacts, and records each attempt."
+- code: DEP-UNC-REV-03
+  moduleCode: DEP-UNC
+  name: "Unclaimed deposit list on website"
+  path: DEP-UNC/DEP-UNC-REV/DEP-UNC-REV-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The list of unclaimed deposits, showing holders' names and addresses without account numbers or balances, is published on the bank's website and refreshed as the Directions require."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+- code: DEP-UNC-ACT
+  moduleCode: DEP-UNC
+  name: "Activation and Fraud Control"
+  path: DEP-UNC/DEP-UNC-ACT
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Inoperative accounts are protected against unauthorised operation and are activated only on the holder's verified request."
+- code: DEP-UNC-ACT-01
+  moduleCode: DEP-UNC
+  name: "Activation only with KYC updation"
+  path: DEP-UNC/DEP-UNC-ACT/DEP-UNC-ACT-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "An inoperative account is activated only on the holder's request after KYC documents are updated and verified, with the activation authorised by an officer other than the one who processed the request."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+- code: DEP-UNC-ACT-02
+  moduleCode: DEP-UNC
+  name: "Debits to inoperative accounts blocked"
+  path: DEP-UNC/DEP-UNC-ACT/DEP-UNC-ACT-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Debits to inoperative accounts are blocked in the CBS, and an exception report of debits, mandate changes and contact-detail changes in inoperative accounts is reviewed daily by the branch manager."
+- code: DEP-UNC-ACT-03
+  moduleCode: DEP-UNC
+  name: "Post-activation activity monitored"
+  path: DEP-UNC/DEP-UNC-ACT/DEP-UNC-ACT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Transactions in recently activated accounts are monitored for the period the bank's policy sets, and large withdrawals or changes of mobile number or address soon after activation are confirmed with the customer."
+- code: DEP-UNC-DEA
+  moduleCode: DEP-UNC
+  name: "Transfer to DEAF"
+  path: DEP-UNC/DEP-UNC-DEA
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Unclaimed balances are transferred to the Depositor Education and Awareness Fund on time, reconciled, and repaid to claimants."
+- code: DEP-UNC-DEA-01
+  moduleCode: DEP-UNC
+  name: "Eligible balances transferred to DEAF"
+  path: DEP-UNC/DEP-UNC-DEA/DEP-UNC-DEA-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Balances in accounts not operated for ten years, and deposits unclaimed for ten years, together with interest accrued, are transferred to the Depositor Education and Awareness Fund within the time the Scheme prescribes."
+  regulatoryRef: "Banking Regulation Act, 1949, s.26A read with s.56; Depositor Education and Awareness Fund Scheme, 2014"
+- code: DEP-UNC-DEA-02
+  moduleCode: DEP-UNC
+  name: "DEAF transfers reconciled with CBS"
+  path: DEP-UNC/DEP-UNC-DEA/DEP-UNC-DEA-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Accounts transferred to DEAF are flagged in the CBS, and the branch list agrees with the amount remitted by head office."
+- code: DEP-UNC-DEA-03
+  moduleCode: DEP-UNC
+  name: "DEAF claims paid and reimbursed"
+  path: DEP-UNC/DEP-UNC-DEA/DEP-UNC-DEA-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A depositor's claim on an amount transferred to DEAF is paid, with interest where applicable, after verification, and reimbursement is claimed from the Fund promptly with the claim papers kept."
+  regulatoryRef: "Banking Regulation Act, 1949, s.26A read with s.56; Depositor Education and Awareness Fund Scheme, 2014"
+- code: DEP-UNC-DEA-04
+  moduleCode: DEP-UNC
+  name: "Customer-wise DEAF records preserved"
+  path: DEP-UNC/DEP-UNC-DEA/DEP-UNC-DEA-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Customer-wise details of every amount transferred to DEAF are preserved permanently so that claims can be settled whenever they arise."
+- code: DEP-UNC-DCS
+  moduleCode: DEP-UNC
+  name: "Deceased Depositor Claims"
+  path: DEP-UNC/DEP-UNC-DCS
+  depth: 2
+  isLeaf: false
+  weight: 0.16
+  isCritical: false
+  description: "Claims on deceased depositors' accounts are settled within the bank's timeline, to the right claimant, on simplified documentation."
+# SME-REVIEW: confirm the current settlement timeline and any compensation for delay in the 2025 UCB Directions
+- code: DEP-UNC-DCS-01
+  moduleCode: DEP-UNC
+  name: "Claims settled within bank's timeline"
+  path: DEP-UNC/DEP-UNC-DCS/DEP-UNC-DCS-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Claims on deceased depositors' accounts are settled within the period stated in the bank's Board-approved policy and the Directions, and delays beyond it attract the compensation the policy provides."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+- code: DEP-UNC-DCS-02
+  moduleCode: DEP-UNC
+  name: "Survivor or nominee paid without succession papers"
+  path: DEP-UNC/DEP-UNC-DCS/DEP-UNC-DCS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Where a survivorship mandate or nomination exists, the balance is paid to the survivor or nominee against the death certificate and identity proof, without insisting on a succession certificate or legal-heir documents."
+  regulatoryRef: "Banking Regulation Act, 1949, s.45ZA read with s.56; Banking Companies (Nomination) Rules, 2025"
+# SME-REVIEW: confirm the threshold and documents for claims without nomination
+- code: DEP-UNC-DCS-03
+  moduleCode: DEP-UNC
+  name: "Claims without nomination per simplified procedure"
+  path: DEP-UNC/DEP-UNC-DCS/DEP-UNC-DCS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Claims on accounts with no nomination or survivorship clause are settled under the simplified procedure and the threshold in the bank's Board-approved policy, against the indemnity and documents that policy lists."
+- code: DEP-UNC-DCS-04
+  moduleCode: DEP-UNC
+  name: "Deceased claim register maintained"
+  path: DEP-UNC/DEP-UNC-DCS/DEP-UNC-DCS-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every claim is entered in a deceased-claim register with the date of receipt, the acknowledgement given to the claimant and the date of settlement, and pending claims are reviewed regularly."
+- code: DEP-UNC-FRZ
+  moduleCode: DEP-UNC
+  name: "Frozen and Attached Accounts"
+  path: DEP-UNC/DEP-UNC-FRZ
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Freezes and attachments rest on valid orders, cover only what the order covers, and are lifted only on release."
+- code: DEP-UNC-FRZ-01
+  moduleCode: DEP-UNC
+  name: "Attachment orders recorded and acted on"
+  path: DEP-UNC/DEP-UNC-FRZ/DEP-UNC-FRZ-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Attachment and garnishee orders from courts, tax authorities, the Registrar of Co-operative Societies or recovery officers under the State Co-operative Societies Act are recorded in the CBS on receipt, and only the amount the order covers is frozen."
+- code: DEP-UNC-FRZ-02
+  moduleCode: DEP-UNC
+  name: "Freezes authorised and released in writing"
+  path: DEP-UNC/DEP-UNC-FRZ/DEP-UNC-FRZ-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every freeze, debit freeze or lien on an account rests on a written order or the bank's own authorised instruction, and is lifted only on a written release recorded in the CBS."
+- code: DEP-UNC-FRZ-03
+  moduleCode: DEP-UNC
+  name: "Law-enforcement freeze requests verified"
+  path: DEP-UNC/DEP-UNC-FRZ/DEP-UNC-FRZ-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Freezes requested by law-enforcement agencies are applied only on a written order verified with the issuing authority, and the account holder is informed unless the order prohibits it."
+
+# ---- KYC-CDD KYC and Customer Due Diligence ----
+- code: KYC-CDD
+  moduleCode: KYC-CDD
+  name: "KYC and Customer Due Diligence"
+  path: KYC-CDD
+  depth: 1
+  isLeaf: false
+  weight: 1.0
+  isCritical: false
+  description: "Customer identification, risk categorisation, periodic updation, CKYCR and UCIC, beneficial ownership and special customer categories under the KYC Directions for UCBs."
+- code: KYC-CDD-CIP
+  moduleCode: KYC-CDD
+  name: "Customer Identification and OVDs"
+  path: KYC-CDD/KYC-CDD-CIP
+  depth: 2
+  isLeaf: false
+  weight: 0.22
+  isCritical: false
+  description: "Every customer is identified and verified from officially valid documents before the relationship begins."
+- code: KYC-CDD-CIP-01
+  moduleCode: KYC-CDD
+  name: "OVD obtained and verified"
+  path: KYC-CDD/KYC-CDD-CIP/KYC-CDD-CIP-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Every customer's identity and address are established from an officially valid document verified against the original or by a digital method the KYC Directions allow, with the verifying officer's name, date and signature recorded."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+# SME-REVIEW: Income-tax Act, 2025 and Income-tax Rules, 2026 apply from 1 April 2026 (Form 15G/15H is now Form 121); confirm the successor provision, form number and threshold
+- code: KYC-CDD-CIP-02
+  moduleCode: KYC-CDD
+  name: "PAN or Form 60 on record"
+  path: KYC-CDD/KYC-CDD-CIP/KYC-CDD-CIP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The customer's PAN, verified with the issuing authority, or a Form 60 declaration or its successor form, is on record for every account where the KYC Directions require it."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-CIP-03
+  moduleCode: KYC-CDD
+  name: "Aadhaar used only as permitted"
+  path: KYC-CDD/KYC-CDD-CIP/KYC-CDD-CIP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Aadhaar is used for authentication only with the customer's consent and in the ways the KYC Directions permit, and any physical copy held has the number redacted as required."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-CIP-04
+  moduleCode: KYC-CDD
+  name: "Photograph and contact details current"
+  path: KYC-CDD/KYC-CDD-CIP/KYC-CDD-CIP-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A recent photograph, mobile number and current address are on record for every customer, and changes of address or mobile number are made only on the customer's authenticated request."
+- code: KYC-CDD-CIP-05
+  moduleCode: KYC-CDD
+  name: "No anonymous or fictitious accounts"
+  path: KYC-CDD/KYC-CDD-CIP/KYC-CDD-CIP-05
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "No account is opened in an anonymous or fictitious name, and where customer due diligence cannot be completed the account is not opened and the reason is recorded."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-RSK
+  moduleCode: KYC-CDD
+  name: "Risk Categorisation"
+  path: KYC-CDD/KYC-CDD-RSK
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Each customer carries a risk category that drives due diligence and monitoring, and the category is kept current."
+- code: KYC-CDD-RSK-01
+  moduleCode: KYC-CDD
+  name: "Every customer risk-categorised"
+  path: KYC-CDD/KYC-CDD-RSK/KYC-CDD-RSK-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every customer is categorised as low, medium or high risk at onboarding using the parameters in the bank's Board-approved KYC policy, such as customer type, occupation, geography and nature of business, and the category is recorded in the CBS."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-RSK-02
+  moduleCode: KYC-CDD
+  name: "Enhanced due diligence on high-risk customers"
+  path: KYC-CDD/KYC-CDD-RSK/KYC-CDD-RSK-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "High-risk customers are subject to enhanced due diligence, including establishing the source of funds, approval by a senior officer at onboarding, and closer transaction monitoring."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-RSK-03
+  moduleCode: KYC-CDD
+  name: "Risk categories reviewed periodically"
+  path: KYC-CDD/KYC-CDD-RSK/KYC-CDD-RSK-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Risk categories are reviewed at the periodicity the KYC policy sets and on trigger events, and recategorisation is reflected in the CBS and in monitoring thresholds."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-RSK-04
+  moduleCode: KYC-CDD
+  name: "Customer profile consistent with transactions"
+  path: KYC-CDD/KYC-CDD-RSK/KYC-CDD-RSK-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The customer profile, including occupation and expected annual income or turnover, is complete, and the account's actual transactions are consistent with it."
+- code: KYC-CDD-UPD
+  moduleCode: KYC-CDD
+  name: "Periodic Updation"
+  path: KYC-CDD/KYC-CDD-UPD
+  depth: 2
+  isLeaf: false
+  weight: 0.16
+  isCritical: false
+  description: "KYC is refreshed at the risk-based periodicity, and overdue updation is followed up as the Directions require."
+# SME-REVIEW: confirm the updation periodicities are unchanged in the 2025 UCB KYC Directions
+- code: KYC-CDD-UPD-01
+  moduleCode: KYC-CDD
+  name: "KYC updated at risk-based periodicity"
+  path: KYC-CDD/KYC-CDD-UPD/KYC-CDD-UPD-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "KYC is updated at the periodicity the KYC Directions prescribe for each risk category and the CBS flags accounts falling due."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-UPD-02
+  moduleCode: KYC-CDD
+  name: "Self-declaration route applied correctly"
+  path: KYC-CDD/KYC-CDD-UPD/KYC-CDD-UPD-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where KYC information is unchanged, the customer's self-declaration through a channel the Directions allow is accepted and recorded, and a change of address is supported by a fresh document as required."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+# SME-REVIEW: confirm the notice sequence before partial freezing for overdue KYC
+- code: KYC-CDD-UPD-03
+  moduleCode: KYC-CDD
+  name: "Overdue updation followed up before restriction"
+  path: KYC-CDD/KYC-CDD-UPD/KYC-CDD-UPD-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Customers with KYC updation falling due are notified in advance and reminded, and operations are partially restricted only after the notices and time the KYC Directions require."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-UPD-04
+  moduleCode: KYC-CDD
+  name: "Updation recorded and acknowledged"
+  path: KYC-CDD/KYC-CDD-UPD/KYC-CDD-UPD-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every completed updation is acknowledged to the customer, and the updation date is recorded in the CBS."
+- code: KYC-CDD-CKY
+  moduleCode: KYC-CDD
+  name: "CKYCR and UCIC"
+  path: KYC-CDD/KYC-CDD-CKY
+  depth: 2
+  isLeaf: false
+  weight: 0.12
+  isCritical: false
+  description: "KYC records reach the Central KYC Records Registry, and each customer has a single identity in the CBS."
+- code: KYC-CDD-CKY-01
+  moduleCode: KYC-CDD
+  name: "KYC records uploaded to CKYCR"
+  path: KYC-CDD/KYC-CDD-CKY/KYC-CDD-CKY-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "KYC records of new individual and legal-entity customers are uploaded to the Central KYC Records Registry within the time the Directions prescribe, and the KYC Identifier is recorded in the CBS and communicated to the customer."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-CKY-02
+  moduleCode: KYC-CDD
+  name: "CKYCR updated on KYC change"
+  path: KYC-CDD/KYC-CDD-CKY/KYC-CDD-CKY-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "KYC information obtained at periodic updation or on a customer-notified change is uploaded to CKYCR so that the registry record stays current."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-CKY-03
+  moduleCode: KYC-CDD
+  name: "One UCIC per customer"
+  path: KYC-CDD/KYC-CDD-CKY/KYC-CDD-CKY-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every customer has one Unique Customer Identification Code across all accounts, and the CBS duplicate-customer report is reviewed and duplicates are merged."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-BEN
+  moduleCode: KYC-CDD
+  name: "Non-Individuals and Beneficial Ownership"
+  path: KYC-CDD/KYC-CDD-BEN
+  depth: 2
+  isLeaf: false
+  weight: 0.17
+  isCritical: false
+  description: "Accounts of entities are opened on their constitutive documents, with the natural persons behind them identified."
+- code: KYC-CDD-BEN-01
+  moduleCode: KYC-CDD
+  name: "Beneficial owners identified and verified"
+  path: KYC-CDD/KYC-CDD-BEN/KYC-CDD-BEN-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "For companies, partnership firms, trusts, societies and unincorporated associations, the beneficial owners are identified and their identities verified as the KYC Directions require, with the ownership chain documented."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-BEN-02
+  moduleCode: KYC-CDD
+  name: "Entity documents on file"
+  path: KYC-CDD/KYC-CDD-BEN/KYC-CDD-BEN-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The registration certificate, constitution document (partnership deed, trust deed, bye-laws or memorandum), governing-body resolution and the KYC of authorised signatories are on file for every non-individual account."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-BEN-03
+  moduleCode: KYC-CDD
+  name: "Proprietary concerns verified with business proofs"
+  path: KYC-CDD/KYC-CDD-BEN/KYC-CDD-BEN-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Accounts of sole proprietary concerns hold the proprietor's KYC and the business proofs the KYC Directions require, checked for validity at opening."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-BEN-04
+  moduleCode: KYC-CDD
+  name: "Co-operative society accounts per Registrar records"
+  path: KYC-CDD/KYC-CDD-BEN/KYC-CDD-BEN-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Accounts of co-operative societies hold the registration certificate issued by the Registrar of Co-operative Societies, the registered bye-laws, and the managing committee's resolution naming the signatories."
+- code: KYC-CDD-SPL
+  moduleCode: KYC-CDD
+  name: "Special Customer Categories"
+  path: KYC-CDD/KYC-CDD-SPL
+  depth: 2
+  isLeaf: false
+  weight: 0.18
+  isCritical: false
+  description: "Politically exposed persons, small accounts, V-CIP and non-face-to-face customers, and walk-in customers are handled with the safeguards the Directions set."
+- code: KYC-CDD-SPL-01
+  moduleCode: KYC-CDD
+  name: "PEP accounts approved by senior management"
+  path: KYC-CDD/KYC-CDD-SPL/KYC-CDD-SPL-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Accounts of politically exposed persons, their family members and close associates are opened or continued only with senior management approval after the source of funds is established, and are monitored as high risk."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-SPL-02
+  moduleCode: KYC-CDD
+  name: "Small accounts within prescribed limits"
+  path: KYC-CDD/KYC-CDD-SPL/KYC-CDD-SPL-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Small accounts opened without a full set of OVDs stay within the balance, credit and withdrawal limits the KYC Directions set, and are regularised or closed if the customer does not produce an OVD within the permitted period."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-SPL-03
+  moduleCode: KYC-CDD
+  name: "V-CIP conducted to prescribed standards"
+  path: KYC-CDD/KYC-CDD-SPL/KYC-CDD-SPL-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where the bank uses the Video-based Customer Identification Process, each session is live, conducted by a trained official, recorded with geo-tagging and OVD capture, and concurrently audited before the account is made operational."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-SPL-04
+  moduleCode: KYC-CDD
+  name: "Non-face-to-face accounts carry added safeguards"
+  path: KYC-CDD/KYC-CDD-SPL/KYC-CDD-SPL-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Accounts opened without the customer's physical presence carry the additional safeguards in the KYC Directions and the bank's policy, including closer monitoring until full due diligence is completed."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-CDD-SPL-05
+  moduleCode: KYC-CDD
+  name: "Walk-in customers identified above threshold"
+  path: KYC-CDD/KYC-CDD-SPL/KYC-CDD-SPL-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Walk-in customers carrying out transactions above the threshold the KYC Directions set, or any transaction that appears suspicious, are identified and verified before the transaction is completed."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+
+# ---- KYC-AML AML Monitoring and Reporting ----
+- code: KYC-AML
+  moduleCode: KYC-AML
+  name: "AML Monitoring and Reporting"
+  path: KYC-AML
+  depth: 1
+  isLeaf: false
+  weight: 1.0
+  isCritical: false
+  description: "AML governance, transaction monitoring, reporting to FIU-IND, record retention, sanctions screening, and PAN, cash and wire-transfer controls under PMLA 2002 and the PML Rules."
+- code: KYC-AML-GOV
+  moduleCode: KYC-AML
+  name: "AML Governance and Training"
+  path: KYC-AML/KYC-AML-GOV
+  depth: 2
+  isLeaf: false
+  weight: 0.14
+  isCritical: false
+  description: "AML responsibilities are assigned at Board level, the policy is current, and staff are trained."
+- code: KYC-AML-GOV-01
+  moduleCode: KYC-AML
+  name: "Designated Director and Principal Officer appointed"
+  path: KYC-AML/KYC-AML-GOV/KYC-AML-GOV-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The Board has appointed a Designated Director and a Principal Officer, their details are communicated to FIU-IND, and the Principal Officer has the seniority and independence the role needs."
+  regulatoryRef: "Prevention of Money-laundering Act, 2002; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+- code: KYC-AML-GOV-02
+  moduleCode: KYC-AML
+  name: "Board-approved KYC/AML policy current"
+  path: KYC-AML/KYC-AML-GOV/KYC-AML-GOV-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The bank's Board-approved KYC, AML and CFT policy is current, reflects the KYC Directions and the PML Rules as amended, and is available to branch staff."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-AML-GOV-03
+  moduleCode: KYC-AML
+  name: "Staff trained on AML duties"
+  path: KYC-AML/KYC-AML-GOV/KYC-AML-GOV-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Front-office, operations and officer staff receive AML and CFT training at the frequency the policy sets, attendance is recorded, and new staff are trained before they handle accounts."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-AML-GOV-04
+  moduleCode: KYC-AML
+  name: "Branch compliance reported to Principal Officer"
+  path: KYC-AML/KYC-AML-GOV/KYC-AML-GOV-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch sends its periodic KYC and AML compliance certificate and exception reports to the Principal Officer, and the points raised are closed within the set time."
+- code: KYC-AML-ALR
+  moduleCode: KYC-AML
+  name: "Transaction Monitoring Alerts"
+  path: KYC-AML/KYC-AML-ALR
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Alerts are generated on risk-based scenarios and each is reviewed and closed with a recorded rationale."
+- code: KYC-AML-ALR-01
+  moduleCode: KYC-AML
+  name: "Alerts on risk-based scenarios"
+  path: KYC-AML/KYC-AML-ALR/KYC-AML-ALR-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The CBS or AML system generates alerts on scenarios and thresholds approved under the bank's policy, calibrated to customer risk categories and covering cash, structuring, rapid movement of funds and reactivation of dormant accounts."
+- code: KYC-AML-ALR-02
+  moduleCode: KYC-AML
+  name: "Alerts closed with recorded rationale"
+  path: KYC-AML/KYC-AML-ALR/KYC-AML-ALR-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every alert is reviewed by the branch or the AML cell within the time the policy sets and either closed with a recorded rationale and supporting evidence or escalated to the Principal Officer."
+- code: KYC-AML-ALR-03
+  moduleCode: KYC-AML
+  name: "Alert backlog within policy limits"
+  path: KYC-AML/KYC-AML-ALR/KYC-AML-ALR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Pending alerts are aged and reported monthly, and none remains open beyond the closure period in the bank's policy."
+- code: KYC-AML-ALR-04
+  moduleCode: KYC-AML
+  name: "Structuring and cash-intensive patterns examined"
+  path: KYC-AML/KYC-AML-ALR/KYC-AML-ALR-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cash deposits split to stay below reporting or PAN thresholds, and cash-intensive activity inconsistent with the customer profile, are identified and examined."
+- code: KYC-AML-RPT
+  moduleCode: KYC-AML
+  name: "Reporting to FIU-IND"
+  path: KYC-AML/KYC-AML-RPT
+  depth: 2
+  isLeaf: false
+  weight: 0.22
+  isCritical: false
+  description: "Statutory reports reach FIU-IND complete, accurate and within the timelines of the PML Rules."
+- code: KYC-AML-RPT-01
+  moduleCode: KYC-AML
+  name: "Cash Transaction Reports filed on time"
+  path: KYC-AML/KYC-AML-RPT/KYC-AML-RPT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Cash transactions above Rs 10 lakh, and series of integrally connected cash transactions above that amount within a month, are reported to FIU-IND in the Cash Transaction Report within the period the PML (Maintenance of Records) Rules prescribe."
+  regulatoryRef: "Prevention of Money-laundering Act, 2002; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+- code: KYC-AML-RPT-02
+  moduleCode: KYC-AML
+  name: "Suspicious transactions reported without delay"
+  path: KYC-AML/KYC-AML-RPT/KYC-AML-RPT-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Suspicious transactions, including attempted transactions, are reported to FIU-IND in a Suspicious Transaction Report within the time the PML Rules prescribe after the Principal Officer concludes they are suspicious, and the customer is not tipped off."
+  regulatoryRef: "Prevention of Money-laundering Act, 2002; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+- code: KYC-AML-RPT-03
+  moduleCode: KYC-AML
+  name: "Counterfeit Currency Reports filed"
+  path: KYC-AML/KYC-AML-RPT/KYC-AML-RPT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every instance of counterfeit currency detected at the branch is reported to FIU-IND in a Counterfeit Currency Report, consistent with the branch's counterfeit register and police reporting."
+  regulatoryRef: "Prevention of Money-laundering Act, 2002; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+- code: KYC-AML-RPT-04
+  moduleCode: KYC-AML
+  name: "Non-profit organisation transactions reported"
+  path: KYC-AML/KYC-AML-RPT/KYC-AML-RPT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Receipts by non-profit organisations above the threshold in the PML Rules are reported to FIU-IND in the Non-Profit Organisation Transaction Report."
+  regulatoryRef: "Prevention of Money-laundering Act, 2002; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+- code: KYC-AML-RPT-05
+  moduleCode: KYC-AML
+  name: "FIU-IND report quality managed"
+  path: KYC-AML/KYC-AML-RPT/KYC-AML-RPT-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Reports pass FIU-IND validation, rejected records are corrected and resubmitted, and the bank's registration on the FIU-IND reporting portal is kept current."
+- code: KYC-AML-REC
+  moduleCode: KYC-AML
+  name: "Record Retention"
+  path: KYC-AML/KYC-AML-REC
+  depth: 2
+  isLeaf: false
+  weight: 0.12
+  isCritical: false
+  description: "Transaction and identity records are kept for the statutory period and can be produced promptly."
+- code: KYC-AML-REC-01
+  moduleCode: KYC-AML
+  name: "Transaction records kept five years"
+  path: KYC-AML/KYC-AML-REC/KYC-AML-REC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Records of all transactions are kept for at least five years from the date of the transaction, in a form that allows individual transactions to be reconstructed."
+  regulatoryRef: "Prevention of Money-laundering Act, 2002; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+- code: KYC-AML-REC-02
+  moduleCode: KYC-AML
+  name: "Identity records kept after relationship ends"
+  path: KYC-AML/KYC-AML-REC/KYC-AML-REC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Customer identification records, account files and business correspondence are kept for at least five years after the business relationship ends or the account is closed."
+  regulatoryRef: "Prevention of Money-laundering Act, 2002; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+- code: KYC-AML-REC-03
+  moduleCode: KYC-AML
+  name: "Records produced promptly on demand"
+  path: KYC-AML/KYC-AML-REC/KYC-AML-REC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Records can be retrieved and produced promptly when FIU-IND, a law-enforcement agency, RBI or the Registrar of Co-operative Societies calls for them."
+- code: KYC-AML-SAN
+  moduleCode: KYC-AML
+  name: "Sanctions Screening"
+  path: KYC-AML/KYC-AML-SAN
+  depth: 2
+  isLeaf: false
+  weight: 0.18
+  isCritical: false
+  description: "Customers are screened against UNSC and UAPA lists, and matches are frozen and reported as the s.51A order requires."
+- code: KYC-AML-SAN-01
+  moduleCode: KYC-AML
+  name: "Customers screened against UNSC and UAPA lists"
+  path: KYC-AML/KYC-AML-SAN/KYC-AML-SAN-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Every new customer, and the existing customer base on each list update, is screened against the UNSC sanctions lists and the lists under the UAPA s.51A order, and no account is opened or operated for a listed person."
+  regulatoryRef: "Unlawful Activities (Prevention) Act, 1967, s.51A order"
+- code: KYC-AML-SAN-02
+  moduleCode: KYC-AML
+  name: "Matches frozen and reported without delay"
+  path: KYC-AML/KYC-AML-SAN/KYC-AML-SAN-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "A confirmed or probable match is handled as the UAPA s.51A order requires: funds are frozen without delay and the match is reported to the authorities the order names and to FIU-IND."
+  regulatoryRef: "Unlawful Activities (Prevention) Act, 1967, s.51A order"
+- code: KYC-AML-SAN-03
+  moduleCode: KYC-AML
+  name: "Sanctions list updates applied on receipt"
+  path: KYC-AML/KYC-AML-SAN/KYC-AML-SAN-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Sanctions list updates are loaded into the screening tool on receipt, and the date of each update is recorded."
+- code: KYC-AML-CSH
+  moduleCode: KYC-AML
+  name: "PAN, Cash and Wire Transfers"
+  path: KYC-AML/KYC-AML-CSH
+  depth: 2
+  isLeaf: false
+  weight: 0.14
+  isCritical: false
+  description: "PAN is obtained for specified cash transactions, and wire transfers and cash-funded instruments carry the required identity information."
+# SME-REVIEW: Income-tax Act, 2025 and Income-tax Rules, 2026 apply from 1 April 2026 (Form 15G/15H is now Form 121); confirm the successor provision, form number and threshold
+- code: KYC-AML-CSH-01
+  moduleCode: KYC-AML
+  name: "PAN or Form 60 for specified transactions"
+  path: KYC-AML/KYC-AML-CSH/KYC-AML-CSH-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "PAN, or a Form 60 declaration or its successor form, is obtained for cash deposits and other transactions above the thresholds in the Income-tax Rules (Rule 114B of the 1962 Rules), and the CBS blocks such transactions without it."
+  regulatoryRef: "Income-tax Rules, 1962, Rule 114B (successor provision in the Income-tax Rules, 2026)"
+- code: KYC-AML-CSH-02
+  moduleCode: KYC-AML
+  name: "Wire transfers carry originator information"
+  path: KYC-AML/KYC-AML-CSH/KYC-AML-CSH-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Domestic and cross-border wire transfers originated by the branch carry accurate originator information as the KYC Directions require, and incoming transfers without it are reviewed."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"
+- code: KYC-AML-CSH-03
+  moduleCode: KYC-AML
+  name: "Third-party cash deposits identified"
+  path: KYC-AML/KYC-AML-CSH/KYC-AML-CSH-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cash deposited by a third party into a customer's account above the threshold in the bank's policy records the depositor's name and identity, and frequent third-party deposits are referred for monitoring."
+# SME-REVIEW: confirm the current cash limit for drafts and pay orders and the purchaser-name requirement for UCBs
+- code: KYC-AML-CSH-04
+  moduleCode: KYC-AML
+  name: "Cash-funded drafts within prescribed limits"
+  path: KYC-AML/KYC-AML-CSH/KYC-AML-CSH-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Demand drafts, pay orders and similar instruments above the limit the Directions set are issued only by debit to the customer's account or against cheques, and the purchaser's name is shown on the instrument."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 (formerly Master Direction – Know Your Customer (KYC) Direction, 2016)"

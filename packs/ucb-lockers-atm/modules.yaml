@@ -1,0 +1,13 @@
+# packs/ucb-lockers-atm/modules.yaml
+- code: LKR-OPS
+  name: Safe Deposit Lockers
+  domain: DEPOSITS
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: { hasLockers: true }
+  weight: 4
+- code: ATM-OPS
+  name: ATM Operations
+  domain: CASH
+  kinds: [CHECKLIST]
+  applicability: { hasAtm: true }
+  weight: 5

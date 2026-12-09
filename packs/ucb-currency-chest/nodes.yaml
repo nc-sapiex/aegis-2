@@ -1,0 +1,843 @@
+# packs/ucb-currency-chest/nodes.yaml
+# Statements are generic to any chest-holding bank branch. Few UCBs hold
+# currency chests; RBI permission for a UCB chest is checked in CCH-OPS-AGR-01.
+- code: CCH-OPS
+  moduleCode: CCH-OPS
+  name: "Chest Operations and Reporting"
+  path: CCH-OPS
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Currency chest operations under the chest agreement with RBI: balance limits, chest slips, linked-branch servicing, reporting to RBI, balance tally and custodianship."
+- code: CCH-OPS-AGR
+  moduleCode: CCH-OPS
+  name: "Chest Agreement and Authorisation"
+  path: CCH-OPS/CCH-OPS-AGR
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Chest Agreement and Authorisation"
+# SME-REVIEW: confirm current RBI eligibility conditions for a UCB to hold a currency chest and whether separate RBI permission letters must be on file
+- code: CCH-OPS-AGR-01
+  moduleCode: CCH-OPS
+  name: "Chest agreement with RBI in force"
+  path: CCH-OPS/CCH-OPS-AGR/CCH-OPS-AGR-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The currency chest operates under a currency chest agreement executed with the Reserve Bank of India, the agreement is current, and its signed copy and the RBI approval for the chest are held on record."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-OPS-AGR-02
+  moduleCode: CCH-OPS
+  name: "Custodians appointed and specimens lodged"
+  path: CCH-OPS/CCH-OPS-AGR/CCH-OPS-AGR-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Joint custodians of the chest are appointed in writing by the competent authority, and their specimen signatures are lodged with and acknowledged by the RBI Issue Office."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-OPS-AGR-03
+  moduleCode: CCH-OPS
+  name: "Linked-branch list approved and current"
+  path: CCH-OPS/CCH-OPS-AGR/CCH-OPS-AGR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The list of branches linked to the chest is approved, notified to the RBI Issue Office, and updated whenever a branch is added, closed or re-linked."
+- code: CCH-OPS-LIM
+  moduleCode: CCH-OPS
+  name: "Chest Balance Limits and Indents"
+  path: CCH-OPS/CCH-OPS-LIM
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Chest Balance Limits and Indents"
+# SME-REVIEW: confirm how the chest balance limit is currently fixed and communicated by RBI to chest-holding banks
+- code: CCH-OPS-LIM-01
+  moduleCode: CCH-OPS
+  name: "Chest balance within prescribed limits"
+  path: CCH-OPS/CCH-OPS-LIM/CCH-OPS-LIM-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The chest balance is held within the chest balance limit fixed by the RBI Issue Office; excess balances are remitted and shortfalls are met by indent without delay."
+  regulatoryRef: "RBI instructions on currency chest operations"
+# SME-REVIEW: confirm the current minimum chest transaction amounts and multiples
+- code: CCH-OPS-LIM-02
+  moduleCode: CCH-OPS
+  name: "Deposits and withdrawals in prescribed multiples"
+  path: CCH-OPS/CCH-OPS-LIM/CCH-OPS-LIM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Chest deposits and withdrawals are made only in the minimum amounts and multiples prescribed by RBI for chest transactions."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-OPS-LIM-03
+  moduleCode: CCH-OPS
+  name: "Indents based on assessed requirement"
+  path: CCH-OPS/CCH-OPS-LIM/CCH-OPS-LIM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Indents for fresh notes and coins are raised on an assessment of the chest's and linked branches' requirements, denomination-wise, and are approved by an authorised official."
+- code: CCH-OPS-TXN
+  moduleCode: CCH-OPS
+  name: "Chest Transactions and Chest Slips"
+  path: CCH-OPS/CCH-OPS-TXN
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Chest Transactions and Chest Slips"
+- code: CCH-OPS-TXN-01
+  moduleCode: CCH-OPS
+  name: "Transactions only through authorised chest slips"
+  path: CCH-OPS/CCH-OPS-TXN/CCH-OPS-TXN-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Every deposit to and withdrawal from the chest is made through a serially numbered chest slip signed by both joint custodians, and no chest balance moves without one."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-OPS-TXN-02
+  moduleCode: CCH-OPS
+  name: "Chest slip stock under security control"
+  path: CCH-OPS/CCH-OPS-TXN/CCH-OPS-TXN-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Blank chest slips are held as security stationery under dual control, with a stock register that accounts for every slip issued, used or cancelled."
+- code: CCH-OPS-TXN-03
+  moduleCode: CCH-OPS
+  name: "Chest book written up same day"
+  path: CCH-OPS/CCH-OPS-TXN/CCH-OPS-TXN-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Each chest transaction is entered in the chest book on the day it occurs, denomination-wise, and matched to the corresponding entry in the branch's cash and general ledger."
+- code: CCH-OPS-TXN-04
+  moduleCode: CCH-OPS
+  name: "RBI remittances reconciled with advices"
+  path: CCH-OPS/CCH-OPS-TXN/CCH-OPS-TXN-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Remittances received from and sent to the RBI Issue Office are reconciled with RBI advices and acknowledgements, and every difference is taken up and resolved."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-OPS-TXN-05
+  moduleCode: CCH-OPS
+  name: "Chest cash kept separate from branch cash"
+  path: CCH-OPS/CCH-OPS-TXN/CCH-OPS-TXN-05
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Chest balance is held and accounted for separately from the branch's own currency balance, and no chest withdrawal or deposit is used to adjust or dress the branch cash position."
+- code: CCH-OPS-LNK
+  moduleCode: CCH-OPS
+  name: "Linked-Branch Servicing"
+  path: CCH-OPS/CCH-OPS-LNK
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Linked-Branch Servicing"
+- code: CCH-OPS-LNK-01
+  moduleCode: CCH-OPS
+  name: "Linked branches supplied on time"
+  path: CCH-OPS/CCH-OPS-LNK/CCH-OPS-LNK-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Linked branches' cash requirements are met on time and in the denominations requested, and their surplus cash is accepted into the chest without refusal."
+- code: CCH-OPS-LNK-02
+  moduleCode: CCH-OPS
+  name: "Linked-branch remittances reconciled daily"
+  path: CCH-OPS/CCH-OPS-LNK/CCH-OPS-LNK-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Remittances to and from linked branches are acknowledged by the receiving branch and reconciled daily, with unacknowledged remittances followed up the same day."
+# SME-REVIEW: confirm whether current RBI instructions permit a UCB chest to service other banks' branches and on what terms
+- code: CCH-OPS-LNK-03
+  moduleCode: CCH-OPS
+  name: "Other banks serviced only under arrangement"
+  path: CCH-OPS/CCH-OPS-LNK/CCH-OPS-LNK-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where the chest services branches of other banks, it does so only under a written arrangement approved by the bank and notified to RBI, with charges levied as agreed."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-OPS-REP
+  moduleCode: CCH-OPS
+  name: "Reporting to RBI"
+  path: CCH-OPS/CCH-OPS-REP
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Reporting to RBI"
+# SME-REVIEW: confirm the current name of RBI's chest reporting system and the daily reporting cut-off
+- code: CCH-OPS-REP-01
+  moduleCode: CCH-OPS
+  name: "Chest transactions reported within timeline"
+  path: CCH-OPS/CCH-OPS-REP/CCH-OPS-REP-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Every chest transaction is reported to RBI through the RBI currency chest reporting system within the timeline RBI prescribes, including on days of nil or late transactions."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-OPS-REP-02
+  moduleCode: CCH-OPS
+  name: "Reported figures agree with chest book"
+  path: CCH-OPS/CCH-OPS-REP/CCH-OPS-REP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Figures reported to RBI agree, denomination-wise, with the chest book and the physical chest balance, and the agreement is checked by a second official each day."
+- code: CCH-OPS-REP-03
+  moduleCode: CCH-OPS
+  name: "Reporting errors corrected and explained"
+  path: CCH-OPS/CCH-OPS-REP/CCH-OPS-REP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Wrong or omitted reports are corrected promptly through the procedure RBI prescribes, with the cause recorded and the correction acknowledged by RBI."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-OPS-REP-04
+  moduleCode: CCH-OPS
+  name: "Penalties recorded, reported and acted on"
+  path: CCH-OPS/CCH-OPS-REP/CCH-OPS-REP-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Penalties levied by RBI for wrong or delayed reporting and other chest irregularities are recorded, reported to the Board or its Audit Committee, and staff accountability is examined for each."
+  regulatoryRef: "RBI instructions on penalties for deficiencies in currency chest operations"
+- code: CCH-OPS-REP-05
+  moduleCode: CCH-OPS
+  name: "Periodic chest statements submitted on time"
+  path: CCH-OPS/CCH-OPS-REP/CCH-OPS-REP-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Periodic statements and returns required by the RBI Issue Office for the chest are submitted on time and agree with branch records."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-OPS-TAL
+  moduleCode: CCH-OPS
+  name: "Balance Tally and Custodianship"
+  path: CCH-OPS/CCH-OPS-TAL
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Balance Tally and Custodianship"
+- code: CCH-OPS-TAL-01
+  moduleCode: CCH-OPS
+  name: "Chest balance tallies with books"
+  path: CCH-OPS/CCH-OPS-TAL/CCH-OPS-TAL-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The physical chest balance agrees, denomination-wise, with the chest book and with the balance reported to RBI, and any difference is reported the same day."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-OPS-TAL-02
+  moduleCode: CCH-OPS
+  name: "Chest keys held by joint custodians"
+  path: CCH-OPS/CCH-OPS-TAL/CCH-OPS-TAL-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The chest keys are held by the two joint custodians, neither custodian holds both keys or both lock combinations, and keys never leave the custodians' personal custody."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-OPS-TAL-03
+  moduleCode: CCH-OPS
+  name: "Duplicate keys lodged and verified"
+  path: CCH-OPS/CCH-OPS-TAL/CCH-OPS-TAL-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Duplicate keys of the chest are lodged under sealed cover with the designated office as per the bank's policy, and the sealed covers are verified periodically and on every change of custodian."
+- code: CCH-OPS-TAL-04
+  moduleCode: CCH-OPS
+  name: "Custodian changes handed over under charge"
+  path: CCH-OPS/CCH-OPS-TAL/CCH-OPS-TAL-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "On every change of custodian, including leave, the chest balance is verified and keys are handed over under a signed charge-handover record."
+- code: CCH-NOT
+  moduleCode: CCH-NOT
+  name: "Note Processing and Counterfeits"
+  path: CCH-NOT
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Processing of notes and coins at the chest: note sorting machines, fitness sorting before re-issue, soiled and mutilated notes, counterfeit detection and reporting, coins and public exchange service."
+- code: CCH-NOT-NSM
+  moduleCode: CCH-NOT
+  name: "Note Sorting Machines"
+  path: CCH-NOT/CCH-NOT-NSM
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Note Sorting Machines"
+- code: CCH-NOT-NSM-01
+  moduleCode: CCH-NOT
+  name: "Sorting machines meet RBI parameters"
+  path: CCH-NOT/CCH-NOT-NSM/CCH-NOT-NSM-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Note sorting machines in use are of models that meet RBI's authentication and fitness sorting parameters, with evidence of conformity on file for each machine."
+  regulatoryRef: "RBI instructions on note sorting machines – authentication and fitness sorting parameters"
+- code: CCH-NOT-NSM-02
+  moduleCode: CCH-NOT
+  name: "Sorting capacity matches note volumes"
+  path: CCH-NOT/CCH-NOT-NSM/CCH-NOT-NSM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The number and capacity of note sorting machines are adequate for the volume of notes the chest receives, so that processing does not fall into arrears."
+  regulatoryRef: "RBI instructions on note sorting machines – authentication and fitness sorting parameters"
+- code: CCH-NOT-NSM-03
+  moduleCode: CCH-NOT
+  name: "Machines maintained and updated"
+  path: CCH-NOT/CCH-NOT-NSM/CCH-NOT-NSM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Note sorting machines are under a maintenance contract, are serviced and calibrated at the intervals set by the bank's policy, and are updated to recognise new note series as they are issued."
+- code: CCH-NOT-NSM-04
+  moduleCode: CCH-NOT
+  name: "Machine processing records maintained"
+  path: CCH-NOT/CCH-NOT-NSM/CCH-NOT-NSM-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Processing logs of each note sorting machine are kept, and notes rejected by the machine are examined and dealt with by an authorised official."
+- code: CCH-NOT-PRC
+  moduleCode: CCH-NOT
+  name: "Processing Before Re-issue"
+  path: CCH-NOT/CCH-NOT-PRC
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Processing Before Re-issue"
+- code: CCH-NOT-PRC-01
+  moduleCode: CCH-NOT
+  name: "All notes processed before re-issue"
+  path: CCH-NOT/CCH-NOT-PRC/CCH-NOT-PRC-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "No note is re-issued to the public or to linked branches unless it has been processed through a note sorting machine for authenticity and fitness."
+  regulatoryRef: "RBI instructions on note sorting machines – authentication and fitness sorting parameters"
+- code: CCH-NOT-PRC-02
+  moduleCode: CCH-NOT
+  name: "Only fit notes re-issued"
+  path: CCH-NOT/CCH-NOT-PRC/CCH-NOT-PRC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Unfit notes are segregated and kept out of re-issue, and processed notes are packed and banded as RBI instructs, without stapling."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-NOT-PRC-03
+  moduleCode: CCH-NOT
+  name: "Note packets carry chest identification"
+  path: CCH-NOT/CCH-NOT-PRC/CCH-NOT-PRC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Each packet and bundle issued carries the chest's identification, the date and the identity of the official responsible, so any shortage or defect can be traced."
+- code: CCH-NOT-PRC-04
+  moduleCode: CCH-NOT
+  name: "Packet complaints investigated and settled"
+  path: CCH-NOT/CCH-NOT-PRC/CCH-NOT-PRC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Complaints of shortage, mutilated or counterfeit notes in packets issued by the chest are recorded, investigated and settled in line with RBI instructions."
+- code: CCH-NOT-SOI
+  moduleCode: CCH-NOT
+  name: "Soiled and Mutilated Notes"
+  path: CCH-NOT/CCH-NOT-SOI
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Soiled and Mutilated Notes"
+- code: CCH-NOT-SOI-01
+  moduleCode: CCH-NOT
+  name: "Soiled notes exchanged without restriction"
+  path: CCH-NOT/CCH-NOT-SOI/CCH-NOT-SOI-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Soiled notes tendered by members of the public are accepted and exchanged at the counter, whether or not the tenderer is a customer."
+  regulatoryRef: "RBI Master Circular – Facility for Exchange of Notes and Coins"
+- code: CCH-NOT-SOI-02
+  moduleCode: CCH-NOT
+  name: "Mutilated notes adjudicated under the Rules"
+  path: CCH-NOT/CCH-NOT-SOI/CCH-NOT-SOI-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Mutilated and defective notes are adjudicated by authorised officials and their value paid as the RBI Note Refund Rules provide, with each claim recorded in a register."
+  regulatoryRef: "Reserve Bank of India (Note Refund) Rules, 2009"
+- code: CCH-NOT-SOI-03
+  moduleCode: CCH-NOT
+  name: "Paid notes defaced and held securely"
+  path: CCH-NOT/CCH-NOT-SOI/CCH-NOT-SOI-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Notes on which value has been paid are defaced as the Rules require and held under dual control until remitted to RBI."
+  regulatoryRef: "Reserve Bank of India (Note Refund) Rules, 2009"
+- code: CCH-NOT-SOI-04
+  moduleCode: CCH-NOT
+  name: "Soiled note remittances made and reconciled"
+  path: CCH-NOT/CCH-NOT-SOI/CCH-NOT-SOI-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Soiled and adjudicated notes are remitted to the RBI Issue Office at the intervals RBI prescribes, packed as instructed, and any shortage or defect RBI reports is reconciled and recovered."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-NOT-CFT
+  moduleCode: CCH-NOT
+  name: "Counterfeit Detection and Reporting"
+  path: CCH-NOT/CCH-NOT-CFT
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Counterfeit Detection and Reporting"
+- code: CCH-NOT-CFT-01
+  moduleCode: CCH-NOT
+  name: "Counterfeits impounded and acknowledged"
+  path: CCH-NOT/CCH-NOT-CFT/CCH-NOT-CFT-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Every counterfeit note detected at the counter or in the chest is impounded, stamped as counterfeit, and a receipt is given to the tenderer; no counterfeit is returned to the tenderer or destroyed."
+  regulatoryRef: "RBI Master Direction on Counterfeit Notes – Detection, Reporting and Monitoring"
+- code: CCH-NOT-CFT-02
+  moduleCode: CCH-NOT
+  name: "Counterfeit note register complete"
+  path: CCH-NOT/CCH-NOT-CFT/CCH-NOT-CFT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A counterfeit note register records each note detected, with denomination, number, tenderer details where known, date and the official who detected it."
+  regulatoryRef: "RBI Master Direction on Counterfeit Notes – Detection, Reporting and Monitoring"
+# SME-REVIEW: confirm the current RBI threshold for FIR versus consolidated monthly police reporting of counterfeit notes
+- code: CCH-NOT-CFT-03
+  moduleCode: CCH-NOT
+  name: "Police informed as RBI instructs"
+  path: CCH-NOT/CCH-NOT-CFT/CCH-NOT-CFT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Counterfeit detections are reported to the police by FIR or by consolidated periodic report, according to the thresholds RBI prescribes, and the notes are forwarded to the police with an acknowledgement on file."
+  regulatoryRef: "RBI Master Direction on Counterfeit Notes – Detection, Reporting and Monitoring"
+- code: CCH-NOT-CFT-04
+  moduleCode: CCH-NOT
+  name: "Counterfeit currency reports filed"
+  path: CCH-NOT/CCH-NOT-CFT/CCH-NOT-CFT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Counterfeit Currency Reports are filed with FIU-IND within the prescribed time, and periodic counterfeit statements are submitted to RBI."
+  regulatoryRef: "Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+- code: CCH-NOT-CFT-05
+  moduleCode: CCH-NOT
+  name: "Counterfeits found by RBI followed up"
+  path: CCH-NOT/CCH-NOT-CFT/CCH-NOT-CFT-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Counterfeit notes detected by RBI in the chest's remittances are accounted for, any debit or penalty is recorded, and the lapse is traced to the processing stage responsible."
+  regulatoryRef: "RBI instructions on penalties for deficiencies in currency chest operations"
+- code: CCH-NOT-CFT-06
+  moduleCode: CCH-NOT
+  name: "Staff equipped to detect counterfeits"
+  path: CCH-NOT/CCH-NOT-CFT/CCH-NOT-CFT-06
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cash staff are trained in the security features of current note series, and counters have detection aids such as UV lamps."
+  regulatoryRef: "RBI Master Direction on Counterfeit Notes – Detection, Reporting and Monitoring"
+- code: CCH-NOT-COI
+  moduleCode: CCH-NOT
+  name: "Coin Distribution and Acceptance"
+  path: CCH-NOT/CCH-NOT-COI
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Coin Distribution and Acceptance"
+- code: CCH-NOT-COI-01
+  moduleCode: CCH-NOT
+  name: "Coins accepted without refusal"
+  path: CCH-NOT/CCH-NOT-COI/CCH-NOT-COI-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Coins of all denominations in circulation are accepted at the counter and from linked branches, and no member of the public is refused."
+  regulatoryRef: "RBI Master Circular – Facility for Exchange of Notes and Coins"
+- code: CCH-NOT-COI-02
+  moduleCode: CCH-NOT
+  name: "Coin distribution organised"
+  path: CCH-NOT/CCH-NOT-COI/CCH-NOT-COI-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Coin indents are raised on assessed demand, and coins are distributed through the counter and linked branches, including through coin distribution events where held."
+  regulatoryRef: "RBI Master Direction – Currency Distribution & Exchange Scheme"
+- code: CCH-NOT-COI-03
+  moduleCode: CCH-NOT
+  name: "Coin bags sealed and verified"
+  path: CCH-NOT/CCH-NOT-COI/CCH-NOT-COI-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Coin bags in the chest are sealed and labelled, and coin balances are verified by weight or count as RBI instructs during every balance verification."
+- code: CCH-NOT-SVC
+  moduleCode: CCH-NOT
+  name: "Exchange Service to the Public"
+  path: CCH-NOT/CCH-NOT-SVC
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Exchange Service to the Public"
+- code: CCH-NOT-SVC-01
+  moduleCode: CCH-NOT
+  name: "Exchange facility displayed and provided"
+  path: CCH-NOT/CCH-NOT-SVC/CCH-NOT-SVC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch displays a notice of the facilities for exchange of soiled and mutilated notes and acceptance of coins, and staff provide those facilities during all business hours."
+  regulatoryRef: "RBI Master Circular – Facility for Exchange of Notes and Coins"
+- code: CCH-NOT-SVC-02
+  moduleCode: CCH-NOT
+  name: "CDES incentive claims supported by records"
+  path: CCH-NOT/CCH-NOT-SVC/CCH-NOT-SVC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Claims for incentives under the Currency Distribution & Exchange Scheme are supported by registers and transaction records, and are checked by an official other than the preparer before submission."
+  regulatoryRef: "RBI Master Direction – Currency Distribution & Exchange Scheme"
+- code: CCH-SEC
+  moduleCode: CCH-SEC
+  name: "Chest Security and Custody"
+  path: CCH-SEC
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Physical security of the currency chest: strong room, alarm and CCTV, guarding, cash in transit and insurance, surprise verification, dual control and key registers."
+- code: CCH-SEC-STR
+  moduleCode: CCH-SEC
+  name: "Strong Room"
+  path: CCH-SEC/CCH-SEC-STR
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Strong Room"
+# SME-REVIEW: confirm the current RBI minimum standards for currency chest strong rooms and the certifying authority
+- code: CCH-SEC-STR-01
+  moduleCode: CCH-SEC
+  name: "Strong room meets prescribed standards"
+  path: CCH-SEC/CCH-SEC-STR/CCH-SEC-STR-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The chest strong room is built to the construction standards RBI prescribes for currency chests, as certified when the chest was approved."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-SEC-STR-02
+  moduleCode: CCH-SEC
+  name: "No unapproved structural alterations"
+  path: CCH-SEC/CCH-SEC-STR/CCH-SEC-STR-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "No structural alteration has been made to the strong room since approval without the prior approval RBI requires."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-SEC-STR-03
+  moduleCode: CCH-SEC
+  name: "Strong room door and locks sound"
+  path: CCH-SEC/CCH-SEC-STR/CCH-SEC-STR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The strong room door, grill gate and locks are in working order, are serviced periodically, and any defect is rectified before the chest is next closed."
+- code: CCH-SEC-STR-04
+  moduleCode: CCH-SEC
+  name: "Fire protection in place and tested"
+  path: CCH-SEC/CCH-SEC-STR/CCH-SEC-STR-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Fire detection and extinguishing equipment suitable for a cash strong room is installed near the chest, within its validity, and tested at the intervals set by the bank's policy."
+- code: CCH-SEC-ALM
+  moduleCode: CCH-SEC
+  name: "Alarm and CCTV"
+  path: CCH-SEC/CCH-SEC-ALM
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Alarm and CCTV"
+- code: CCH-SEC-ALM-01
+  moduleCode: CCH-SEC
+  name: "Alarm system tested and backed up"
+  path: CCH-SEC/CCH-SEC-ALM/CCH-SEC-ALM-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The chest has a burglar alarm with independent power backup, linked to the police or a monitoring agency, and tested periodically with each test recorded."
+# SME-REVIEW: confirm the current minimum CCTV recording retention period for currency chests
+- code: CCH-SEC-ALM-02
+  moduleCode: CCH-SEC
+  name: "CCTV covers chest with retained recordings"
+  path: CCH-SEC/CCH-SEC-ALM/CCH-SEC-ALM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "CCTV covers the strong room entrance, the note processing area and the chest premises entry, and recordings are retained for the period required by RBI instructions and the bank's policy."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-SEC-ALM-03
+  moduleCode: CCH-SEC
+  name: "CCTV footage reviewed and faults fixed"
+  path: CCH-SEC/CCH-SEC-ALM/CCH-SEC-ALM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "CCTV footage is reviewed periodically by an official other than the custodians, and camera or recorder failures are logged and rectified without delay."
+- code: CCH-SEC-GRD
+  moduleCode: CCH-SEC
+  name: "Guarding"
+  path: CCH-SEC/CCH-SEC-GRD
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Guarding"
+# SME-REVIEW: confirm current RBI requirements on armed guarding strength for currency chests
+- code: CCH-SEC-GRD-01
+  moduleCode: CCH-SEC
+  name: "Armed guards round the clock"
+  path: CCH-SEC/CCH-SEC-GRD/CCH-SEC-GRD-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The chest premises are guarded round the clock by armed guards in the strength required by the bank's security policy and RBI instructions."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-SEC-GRD-02
+  moduleCode: CCH-SEC
+  name: "Guards vetted with valid arms licences"
+  path: CCH-SEC/CCH-SEC-GRD/CCH-SEC-GRD-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Guards' antecedents are verified, their arms licences are valid and on file, and they are trained in handling the weapons issued."
+- code: CCH-SEC-GRD-03
+  moduleCode: CCH-SEC
+  name: "Security audit recommendations complied"
+  path: CCH-SEC/CCH-SEC-GRD/CCH-SEC-GRD-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Security audits of the chest by the police or the bank's security function are carried out periodically, and their recommendations are complied with and recorded."
+- code: CCH-SEC-CIT
+  moduleCode: CCH-SEC
+  name: "Cash in Transit and Insurance"
+  path: CCH-SEC/CCH-SEC-CIT
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Cash in Transit and Insurance"
+- code: CCH-SEC-CIT-01
+  moduleCode: CCH-SEC
+  name: "Remittances escorted in secure vehicles"
+  path: CCH-SEC/CCH-SEC-CIT/CCH-SEC-CIT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Remittances to and from the RBI Issue Office and linked branches move in secure vehicles with armed escort, as the bank's policy and RBI instructions require."
+- code: CCH-SEC-CIT-02
+  moduleCode: CCH-SEC
+  name: "Cash in chest and transit insured"
+  path: CCH-SEC/CCH-SEC-CIT/CCH-SEC-CIT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Cash in the chest and cash in transit are insured, the sum insured covers peak balances and the largest remittance, and the policies are current."
+# SME-REVIEW: confirm which RBI instructions on cash-in-transit and outsourcing of cash management apply to UCBs
+- code: CCH-SEC-CIT-03
+  moduleCode: CCH-SEC
+  name: "Cash-in-transit agencies under written agreement"
+  path: CCH-SEC/CCH-SEC-CIT/CCH-SEC-CIT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Any cash-in-transit or cash management agency used operates under a written agreement that sets out security standards, liability and audit rights, and its compliance is reviewed periodically."
+- code: CCH-SEC-CIT-04
+  moduleCode: CCH-SEC
+  name: "Per-remittance limits observed"
+  path: CCH-SEC/CCH-SEC-CIT/CCH-SEC-CIT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Each remittance stays within the per-trip limit set by the bank's Board-approved policy and the insurance cover."
+- code: CCH-SEC-VER
+  moduleCode: CCH-SEC
+  name: "Surprise Verification"
+  path: CCH-SEC/CCH-SEC-VER
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Surprise Verification"
+- code: CCH-SEC-VER-01
+  moduleCode: CCH-SEC
+  name: "Surprise verification by non-custodians"
+  path: CCH-SEC/CCH-SEC-VER/CCH-SEC-VER-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The chest balance is verified by surprise, at the frequency set by the bank's policy and RBI instructions, by officials other than the custodians, with a full count of notes and coins."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-SEC-VER-02
+  moduleCode: CCH-SEC
+  name: "Verification differences reported and closed"
+  path: CCH-SEC/CCH-SEC-VER/CCH-SEC-VER-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Differences found on verification are reported to the controlling office and, where RBI requires, to the RBI Issue Office the same day, and are closed with documented reasons."
+- code: CCH-SEC-VER-03
+  moduleCode: CCH-SEC
+  name: "RBI inspection findings complied"
+  path: CCH-SEC/CCH-SEC-VER/CCH-SEC-VER-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Observations from RBI inspections of the chest are complied with within the time RBI allows, and compliance is reported to RBI and to the Board or its Audit Committee."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-SEC-DUC
+  moduleCode: CCH-SEC
+  name: "Dual Control and Key Registers"
+  path: CCH-SEC/CCH-SEC-DUC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Dual Control and Key Registers"
+- code: CCH-SEC-DUC-01
+  moduleCode: CCH-SEC
+  name: "Joint presence at every opening"
+  path: CCH-SEC/CCH-SEC-DUC/CCH-SEC-DUC-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The chest is opened and closed only in the joint presence of both custodians, and each opening and closing is recorded with time and both signatures in the chest opening register."
+  regulatoryRef: "RBI instructions on currency chest operations"
+- code: CCH-SEC-DUC-02
+  moduleCode: CCH-SEC
+  name: "Key-holder register maintained"
+  path: CCH-SEC/CCH-SEC-DUC/CCH-SEC-DUC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A key-holder register records every handover of chest keys, with date, time, reason and the signatures of both the handing and receiving officials."
+- code: CCH-SEC-DUC-03
+  moduleCode: CCH-SEC
+  name: "Lock combinations changed on custodian change"
+  path: CCH-SEC/CCH-SEC-DUC/CCH-SEC-DUC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Lock combinations are changed whenever a custodian changes and at the intervals set by the bank's policy, with the change recorded."
+- code: CCH-SEC-DUC-04
+  moduleCode: CCH-SEC
+  name: "Chest area access restricted"
+  path: CCH-SEC/CCH-SEC-DUC/CCH-SEC-DUC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Entry to the strong room and note processing area is restricted to authorised staff, and every other entry is recorded in a visitors' register."

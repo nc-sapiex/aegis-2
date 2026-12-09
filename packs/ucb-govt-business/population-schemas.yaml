@@ -1,0 +1,15 @@
+# packs/ucb-govt-business/population-schemas.yaml
+- moduleCode: GOV-TAX
+  columnMapping:
+    recordKey: "CIN"
+    displayName: "Name of Taxpayer"
+    amount: "Challan Amount"
+    date: "Date of Deposit"
+    classification: "Major Head"
+- moduleCode: GOV-PEN
+  columnMapping:
+    recordKey: "Pension Account No"
+    displayName: "Pensioner Name"
+    amount: "Monthly Pension Amount"
+    date: "Last Life Certificate Date"
+    classification: "Pension Category"

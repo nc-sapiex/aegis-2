@@ -1,0 +1,23 @@
+# packs/ucb-deposits-kyc/population-schemas.yaml
+# Canonical columns mapped to typical UCB CBS export headers (spec §6.5).
+- moduleCode: DEP-CASA
+  columnMapping:
+    recordKey: "Account No"
+    displayName: "Customer Name"
+    amount: "Ledger Balance"
+    date: "Account Open Date"
+    classification: "Scheme Code"
+- moduleCode: DEP-TD
+  columnMapping:
+    recordKey: "Deposit Account No"
+    displayName: "Depositor Name"
+    amount: "Deposit Amount"
+    date: "Value Date"
+    classification: "Deposit Scheme"
+- moduleCode: KYC-CDD
+  columnMapping:
+    recordKey: "Customer ID"
+    displayName: "Customer Name"
+    amount: "Total Balance"
+    date: "Last KYC Update Date"
+    classification: "Risk Category"

@@ -1,0 +1,37 @@
+# packs/ucb-credit-core/modules.yaml (content pack library, spec 2026-12-09 §6)
+- code: CRD-APR
+  name: "Credit Appraisal and Sanction"
+  domain: CREDIT
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 11
+- code: CRD-DOC
+  name: "Documentation and Security Creation"
+  domain: CREDIT
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 9
+- code: CRD-MON
+  name: "Post-Sanction Monitoring"
+  domain: CREDIT
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 10
+- code: CRD-NPA
+  name: "Asset Classification, Provisioning and Recovery"
+  domain: CREDIT
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 12
+- code: CRD-EXP
+  name: "Exposure Norms and Restricted Lending"
+  domain: CREDIT
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 9
+- code: CRD-PSL
+  name: "Priority Sector Lending"
+  domain: CREDIT
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 8

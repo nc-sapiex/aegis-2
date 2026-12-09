@@ -1,0 +1,7 @@
+id: ucb-branch-operations
+version: 1.0.0
+name: UCB Branch Operations
+publisher: Nexly
+requiresFramework: "^2.0.0"
+dependsOn: []
+provides: [OPS-CASH, OPS-CLR, OPS-REM, OPS-STN, OPS-HKP]

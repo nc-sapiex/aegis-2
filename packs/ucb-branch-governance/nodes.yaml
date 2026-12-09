@@ -1,0 +1,1288 @@
+# packs/ucb-branch-governance/nodes.yaml
+# Spec: docs/superpowers/specs/2026-12-09-content-pack-library-design.md §6.
+
+# ---- OPS-CSG Customer Service and Grievance Redressal
+- code: OPS-CSG
+  moduleCode: OPS-CSG
+  name: "Customer Service and Grievance Redressal"
+  path: OPS-CSG
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Recording and resolution of customer complaints, Ombudsman arrangements, mandatory displays, fair practices and facilities for vulnerable customers at the branch."
+- code: OPS-CSG-GRV
+  moduleCode: OPS-CSG
+  name: "Grievance Redressal Mechanism"
+  path: OPS-CSG/OPS-CSG-GRV
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Complaints are recorded, resolved within the Board-approved turnaround time and escalated as the escalation matrix requires."
+- code: OPS-CSG-GRV-01
+  moduleCode: OPS-CSG
+  name: "Every complaint recorded with a reference"
+  path: OPS-CSG/OPS-CSG-GRV/OPS-CSG-GRV-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: true
+  description: "Every complaint received at the branch, whether in writing, by email, through the bank's portal or orally, is entered in the complaint register or grievance system with date and nature, and the customer is given a reference number."
+# SME-REVIEW: Confirm the bank's grievance redressal policy prescribes acknowledgement and resolution timelines; do not hard-code a day count.
+- code: OPS-CSG-GRV-02
+  moduleCode: OPS-CSG
+  name: "Complaints resolved within policy turnaround time"
+  path: OPS-CSG/OPS-CSG-GRV/OPS-CSG-GRV-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Complaints are acknowledged and resolved within the turnaround time set in the bank's Board-approved grievance redressal policy, and complaints that cross it are escalated to Head Office."
+- code: OPS-CSG-GRV-03
+  moduleCode: OPS-CSG
+  name: "Escalation matrix displayed and followed"
+  path: OPS-CSG/OPS-CSG-GRV/OPS-CSG-GRV-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The escalation matrix naming the branch manager and the Head Office grievance officer, with contact details, is displayed in the banking hall, and unresolved complaints move up it as stated."
+- code: OPS-CSG-GRV-04
+  moduleCode: OPS-CSG
+  name: "Final reply issued before closure"
+  path: OPS-CSG/OPS-CSG-GRV/OPS-CSG-GRV-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "No complaint is closed without a recorded final reply to the customer, and the reply tells the customer of the next escalation avenue if not satisfied."
+- code: OPS-CSG-GRV-05
+  moduleCode: OPS-CSG
+  name: "Complaint data analysed and reported"
+  path: OPS-CSG/OPS-CSG-GRV/OPS-CSG-GRV-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch reports complaint statistics to Head Office at the frequency the policy sets, and recurring complaints are analysed for root cause and corrected."
+- code: OPS-CSG-OMB
+  moduleCode: OPS-CSG
+  name: "Ombudsman and Principal Nodal Officer"
+  path: OPS-CSG/OPS-CSG-OMB
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Arrangements the bank must keep at branch level under the Reserve Bank Integrated Ombudsman Scheme, where the bank is covered by it."
+# SME-REVIEW: Confirm the RB-IOS 2021 coverage threshold for non-scheduled UCBs (deposit size) and whether this bank is covered.
+- code: OPS-CSG-OMB-01
+  moduleCode: OPS-CSG
+  name: "Principal Nodal Officer details displayed"
+  path: OPS-CSG/OPS-CSG-OMB/OPS-CSG-OMB-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where the bank is covered by the Integrated Ombudsman Scheme, the name and contact details of the bank's Principal Nodal Officer are displayed at the branch and are current."
+  regulatoryRef: "Reserve Bank – Integrated Ombudsman Scheme, 2021"
+# SME-REVIEW: Confirm display and language requirements of RB-IOS 2021 and the bank's coverage.
+- code: OPS-CSG-OMB-02
+  moduleCode: OPS-CSG
+  name: "Ombudsman scheme features displayed"
+  path: OPS-CSG/OPS-CSG-OMB/OPS-CSG-OMB-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where the bank is covered, the salient features of the Integrated Ombudsman Scheme and the RBI complaint portal address are displayed prominently in English, Hindi and the regional language."
+  regulatoryRef: "Reserve Bank – Integrated Ombudsman Scheme, 2021"
+# SME-REVIEW: Confirm response timelines under RB-IOS 2021 as they apply to the bank.
+- code: OPS-CSG-OMB-03
+  moduleCode: OPS-CSG
+  name: "Ombudsman references answered and awards complied"
+  path: OPS-CSG/OPS-CSG-OMB/OPS-CSG-OMB-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Complaints referred by the RBI Ombudsman are tracked, documents are furnished to Head Office within the time the scheme allows, and awards or advisories are complied with and recorded."
+  regulatoryRef: "Reserve Bank – Integrated Ombudsman Scheme, 2021"
+- code: OPS-CSG-DSP
+  moduleCode: OPS-CSG
+  name: "Mandatory Displays and Disclosures"
+  path: OPS-CSG/OPS-CSG-DSP
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Notices and information the branch must display or make available to customers."
+- code: OPS-CSG-DSP-01
+  moduleCode: OPS-CSG
+  name: "Service charges displayed and correctly applied"
+  path: OPS-CSG/OPS-CSG-DSP/OPS-CSG-DSP-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The Board-approved schedule of service charges is displayed and available to customers, and the charges levied in CBS match the schedule."
+- code: OPS-CSG-DSP-02
+  moduleCode: OPS-CSG
+  name: "Interest rates displayed and current"
+  path: OPS-CSG/OPS-CSG-DSP/OPS-CSG-DSP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Current deposit and lending interest rates are displayed in the banking hall and agree with the rates configured in CBS on the date of audit."
+- code: OPS-CSG-DSP-03
+  moduleCode: OPS-CSG
+  name: "DICGC deposit insurance cover displayed"
+  path: OPS-CSG/OPS-CSG-DSP/OPS-CSG-DSP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The notice on deposit insurance cover by DICGC, showing the current insured amount per depositor, is displayed prominently in the banking hall."
+  regulatoryRef: "Deposit Insurance and Credit Guarantee Corporation Act, 1961"
+- code: OPS-CSG-DSP-04
+  moduleCode: OPS-CSG
+  name: "Business hours and holiday list displayed"
+  path: OPS-CSG/OPS-CSG-DSP/OPS-CSG-DSP-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Business hours, the weekly off and the holiday list for the year are displayed at the entrance, and the branch keeps to them."
+- code: OPS-CSG-DSP-05
+  moduleCode: OPS-CSG
+  name: "Customer policies available on request"
+  path: OPS-CSG/OPS-CSG-DSP/OPS-CSG-DSP-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The grievance redressal policy, customer compensation policy, list of KYC documents and other customer policies are available at the branch and a notice says so."
+- code: OPS-CSG-FPC
+  moduleCode: OPS-CSG
+  name: "Fair Practices and Customer Protection"
+  path: OPS-CSG/OPS-CSG-FPC
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Fair treatment of borrowers and depositors, compensation, deceased claims and protection against unauthorised electronic transactions."
+- code: OPS-CSG-FPC-01
+  moduleCode: OPS-CSG
+  name: "Fair practices code followed for borrowers"
+  path: OPS-CSG/OPS-CSG-FPC/OPS-CSG-FPC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Loan applications are acknowledged, reasons for rejection are communicated in writing, and loan terms and charges are disclosed in a language the borrower understands, as the bank's Board-approved Fair Practices Code requires."
+- code: OPS-CSG-FPC-02
+  moduleCode: OPS-CSG
+  name: "Compensation paid as per policy"
+  path: OPS-CSG/OPS-CSG-FPC/OPS-CSG-FPC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Customers are compensated as the Board-approved customer compensation policy provides, for example for delayed collection or wrong debits, without the customer having to ask."
+# SME-REVIEW: Confirm the shadow-credit and resolution day counts and customer liability caps in the current RBI framework for co-operative banks and the bank's policy.
+- code: OPS-CSG-FPC-03
+  moduleCode: OPS-CSG
+  name: "Unauthorised electronic transactions handled per framework"
+  path: OPS-CSG/OPS-CSG-FPC/OPS-CSG-FPC-03
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Customer reports of unauthorised electronic banking transactions are recorded, shadow-credited and resolved within the timelines and liability rules of the bank's Board-approved policy framed under the RBI framework for co-operative banks."
+  regulatoryRef: "RBI – Customer Protection – Limiting Liability of Customers of Co-operative Banks in Unauthorised Electronic Banking Transactions"
+- code: OPS-CSG-FPC-04
+  moduleCode: OPS-CSG
+  name: "Customers registered for transaction alerts"
+  path: OPS-CSG/OPS-CSG-FPC/OPS-CSG-FPC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Customers using electronic banking are registered for SMS alerts on their mobile number, and alerts are sent for every electronic debit, as the framework on customer liability requires."
+  regulatoryRef: "RBI – Customer Protection – Limiting Liability of Customers of Co-operative Banks in Unauthorised Electronic Banking Transactions"
+# SME-REVIEW: Confirm the claim settlement timeline in the current RBI instructions for co-operative banks and the bank's policy.
+- code: OPS-CSG-FPC-05
+  moduleCode: OPS-CSG
+  name: "Deceased depositors' claims settled promptly"
+  path: OPS-CSG/OPS-CSG-FPC/OPS-CSG-FPC-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Claims on accounts of deceased depositors are settled in favour of nominees or survivors within the time set in the bank's Board-approved policy, with simplified documentation where a nomination exists."
+- code: OPS-CSG-INC
+  moduleCode: OPS-CSG
+  name: "Senior Citizens and Persons with Disabilities"
+  path: OPS-CSG/OPS-CSG-INC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Facilities that make banking accessible to senior citizens, persons with disabilities and other vulnerable customers."
+- code: OPS-CSG-INC-01
+  moduleCode: OPS-CSG
+  name: "Senior citizens given priority service"
+  path: OPS-CSG/OPS-CSG-INC/OPS-CSG-INC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Senior citizens are given priority at counters or a dedicated counter, and doorstep or assisted services the bank's policy provides are offered and recorded."
+- code: OPS-CSG-INC-02
+  moduleCode: OPS-CSG
+  name: "Persons with disabilities served without discrimination"
+  path: OPS-CSG/OPS-CSG-INC/OPS-CSG-INC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Visually impaired and other customers with disabilities can open and operate accounts, including cheque books and ATM cards, without discrimination, using the witnessed thumb impression procedure where needed."
+- code: OPS-CSG-INC-03
+  moduleCode: OPS-CSG
+  name: "Branch premises accessible"
+  path: OPS-CSG/OPS-CSG-INC/OPS-CSG-INC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch has a ramp or step-free access to the banking hall where feasible, and seating and drinking water are available to customers."
+- code: OPS-CSG-INC-04
+  moduleCode: OPS-CSG
+  name: "Customer meetings held and minuted"
+  path: OPS-CSG/OPS-CSG-INC/OPS-CSG-INC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Branch customer meetings are held at the frequency the bank's policy sets, and suggestions raised are minuted and acted upon."
+
+# ---- OPS-ADM General Administration and Premises
+- code: OPS-ADM
+  moduleCode: OPS-ADM
+  name: "General Administration and Premises"
+  path: OPS-ADM
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Premises, fire safety, security, insurance, fixed assets, records, licences, expenditure and continuity at the branch."
+- code: OPS-ADM-PRM
+  moduleCode: OPS-ADM
+  name: "Premises and Fire Safety"
+  path: OPS-ADM/OPS-ADM-PRM
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Physical condition of the branch premises and preparedness for fire."
+- code: OPS-ADM-PRM-01
+  moduleCode: OPS-ADM
+  name: "Premises and wiring in safe condition"
+  path: OPS-ADM/OPS-ADM-PRM/OPS-ADM-PRM-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch premises, strong room walls and electrical wiring are in sound condition, and defects noted in periodic inspections are reported to Head Office and repaired."
+- code: OPS-ADM-PRM-02
+  moduleCode: OPS-ADM
+  name: "Fire extinguishers valid and staff trained"
+  path: OPS-ADM/OPS-ADM-PRM/OPS-ADM-PRM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Fire extinguishers of the right type are installed near the strong room, server rack and banking hall, refilled before expiry, and staff know how to use them."
+- code: OPS-ADM-PRM-03
+  moduleCode: OPS-ADM
+  name: "Fire drills held and exits clear"
+  path: OPS-ADM/OPS-ADM-PRM/OPS-ADM-PRM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Fire and evacuation drills are held at the frequency the bank's policy sets and recorded, and emergency exits are marked and unobstructed."
+- code: OPS-ADM-SEC
+  moduleCode: OPS-ADM
+  name: "Security Arrangements"
+  path: OPS-ADM/OPS-ADM-SEC
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Alarm, CCTV, guarding and periodic security review of the branch."
+- code: OPS-ADM-SEC-01
+  moduleCode: OPS-ADM
+  name: "Burglar alarm working and tested"
+  path: OPS-ADM/OPS-ADM-SEC/OPS-ADM-SEC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: true
+  description: "The burglar alarm covers the strong room and cash area, is linked to designated staff or the police, and is tested at the frequency the policy sets with results recorded."
+# SME-REVIEW: Confirm the CCTV recording retention period in the bank's security policy and any RBI or police advisory.
+- code: OPS-ADM-SEC-02
+  moduleCode: OPS-ADM
+  name: "CCTV operational with recordings retained"
+  path: OPS-ADM/OPS-ADM-SEC/OPS-ADM-SEC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "CCTV cameras cover the entrance, cash counters and strong room, are working on the day of audit, and recordings are retained for the period set in the bank's Board-approved security policy."
+- code: OPS-ADM-SEC-03
+  moduleCode: OPS-ADM
+  name: "Security guards deployed as prescribed"
+  path: OPS-ADM/OPS-ADM-SEC/OPS-ADM-SEC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Security guards are deployed as the bank's security policy prescribes, arms licences of armed guards are valid, and the guarding agency agreement is current."
+- code: OPS-ADM-SEC-04
+  moduleCode: OPS-ADM
+  name: "Security arrangements reviewed periodically"
+  path: OPS-ADM/OPS-ADM-SEC/OPS-ADM-SEC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch's security arrangements are reviewed by the Head Office security officer at the interval the policy sets, and observations, including local police advice, are complied with."
+- code: OPS-ADM-INS
+  moduleCode: OPS-ADM
+  name: "Insurance of Assets and Cash"
+  path: OPS-ADM/OPS-ADM-INS
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Insurance of cash, premises, fixed assets and staff fidelity."
+- code: OPS-ADM-INS-01
+  moduleCode: OPS-ADM
+  name: "Cash insured up to retention limit"
+  path: OPS-ADM/OPS-ADM-INS/OPS-ADM-INS-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Cash in safe, cash in transit and cash at counters are insured, the sum insured covers the branch's approved cash retention limit, and policies are current."
+- code: OPS-ADM-INS-02
+  moduleCode: OPS-ADM
+  name: "Premises and fixed assets insured"
+  path: OPS-ADM/OPS-ADM-INS/OPS-ADM-INS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Owned premises, furniture, computers and other fixed assets are insured against fire and allied perils for adequate value, and renewals are made before expiry."
+- code: OPS-ADM-INS-03
+  moduleCode: OPS-ADM
+  name: "Fidelity cover held and claims lodged"
+  path: OPS-ADM/OPS-ADM-INS/OPS-ADM-INS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Fidelity guarantee cover is held for staff as the policy requires, and insurance claims for losses are lodged promptly and followed up to settlement."
+- code: OPS-ADM-FAR
+  moduleCode: OPS-ADM
+  name: "Fixed Assets"
+  path: OPS-ADM/OPS-ADM-FAR
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Recording, verification and disposal of the branch's fixed assets."
+- code: OPS-ADM-FAR-01
+  moduleCode: OPS-ADM
+  name: "Fixed asset register complete and reconciled"
+  path: OPS-ADM/OPS-ADM-FAR/OPS-ADM-FAR-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The fixed asset register records each asset with tag number, cost, date of purchase and location, and its totals agree with the general ledger."
+- code: OPS-ADM-FAR-02
+  moduleCode: OPS-ADM
+  name: "Fixed assets physically verified"
+  path: OPS-ADM/OPS-ADM-FAR/OPS-ADM-FAR-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Fixed assets are physically verified at the interval set in the bank's Board-approved policy, and shortages or unserviceable items are reported to Head Office."
+- code: OPS-ADM-FAR-03
+  moduleCode: OPS-ADM
+  name: "Asset disposals authorised and accounted"
+  path: OPS-ADM/OPS-ADM-FAR/OPS-ADM-FAR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Disposal or write-off of fixed assets is approved by the competent authority, sale proceeds are credited to the bank, and the register is updated."
+- code: OPS-ADM-REC
+  moduleCode: OPS-ADM
+  name: "Records, Licences and Correspondence"
+  path: OPS-ADM/OPS-ADM-REC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Preservation of records, statutory licences and control over inward and outward correspondence."
+# SME-REVIEW: Confirm retention periods in the bank's record retention policy and current PML Rules.
+- code: OPS-ADM-REC-01
+  moduleCode: OPS-ADM
+  name: "Records preserved and destroyed per policy"
+  path: OPS-ADM/OPS-ADM-REC/OPS-ADM-REC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Books, vouchers and registers are preserved for the periods in the bank's Board-approved record retention policy, KYC and transaction records for at least the period the PML Rules require, and destruction is authorised and recorded."
+  regulatoryRef: "Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+# SME-REVIEW: Confirm which licences and registrations the branch must display (RBI authorisation, Co-operative Societies Act registration, state shop and establishment law) and whether s.22/s.23 is the right citation.
+- code: OPS-ADM-REC-02
+  moduleCode: OPS-ADM
+  name: "Statutory licences and registrations displayed"
+  path: OPS-ADM/OPS-ADM-REC/OPS-ADM-REC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A copy of the RBI licence or branch authorisation, the bank's certificate of registration under the State or Multi-State Co-operative Societies Act, and shop and establishment registration where the state requires it are displayed and valid, and the registration particulars agree with the records of the Registrar of Co-operative Societies."
+  regulatoryRef: "Banking Regulation Act, 1949 – s.22 and s.23, as applicable to co-operative societies (s.56)"
+- code: OPS-ADM-REC-03
+  moduleCode: OPS-ADM
+  name: "Inward and outward correspondence controlled"
+  path: OPS-ADM/OPS-ADM-REC/OPS-ADM-REC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Inward and outward correspondence is entered in a dak register, important letters are put up to the branch manager the same day, and replies are tracked to completion."
+- code: OPS-ADM-REC-04
+  moduleCode: OPS-ADM
+  name: "Head Office circulars filed and acted upon"
+  path: OPS-ADM/OPS-ADM-REC/OPS-ADM-REC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Head Office circulars are filed serially, read and acknowledged by the staff concerned, and the instructions in them are implemented at the branch."
+- code: OPS-ADM-EXP
+  moduleCode: OPS-ADM
+  name: "Expenditure and Leases"
+  path: OPS-ADM/OPS-ADM-EXP
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Branch expenditure within delegated powers and management of leased premises."
+- code: OPS-ADM-EXP-01
+  moduleCode: OPS-ADM
+  name: "Expenditure within delegated financial powers"
+  path: OPS-ADM/OPS-ADM-EXP/OPS-ADM-EXP-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: true
+  description: "Every revenue and capital expenditure is sanctioned within the branch manager's delegated financial powers, and expenditure beyond them is approved by Head Office before it is incurred."
+- code: OPS-ADM-EXP-02
+  moduleCode: OPS-ADM
+  name: "Expenditure vouchers supported and not split"
+  path: OPS-ADM/OPS-ADM-EXP/OPS-ADM-EXP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Expenditure vouchers are supported by original bills or tax invoices and passed by the competent authority, and bills are not split to stay within a delegated limit."
+- code: OPS-ADM-EXP-03
+  moduleCode: OPS-ADM
+  name: "Lease agreements valid and renewed in time"
+  path: OPS-ADM/OPS-ADM-EXP/OPS-ADM-EXP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Lease or rent agreements for the premises are executed, stamped and registered as the law requires, and renewal is taken up with Head Office before expiry."
+- code: OPS-ADM-EXP-04
+  moduleCode: OPS-ADM
+  name: "Rent paid per agreement with tax deducted"
+  path: OPS-ADM/OPS-ADM-EXP/OPS-ADM-EXP-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Rent is paid at the rate and on the terms of the agreement, enhancements are approved, and tax is deducted at source and remitted."
+- code: OPS-ADM-BCP
+  moduleCode: OPS-ADM
+  name: "Branch Business Continuity"
+  path: OPS-ADM/OPS-ADM-BCP
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Preparedness to keep or restore branch services after a disruption."
+- code: OPS-ADM-BCP-01
+  moduleCode: OPS-ADM
+  name: "Branch continuity plan documented and tested"
+  path: OPS-ADM/OPS-ADM-BCP/OPS-ADM-BCP-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch has a business continuity plan covering power, network and premises failure, including the fallback arrangements Head Office prescribes, and it is tested at the interval the policy sets."
+- code: OPS-ADM-BCP-02
+  moduleCode: OPS-ADM
+  name: "Emergency contact list displayed and current"
+  path: OPS-ADM/OPS-ADM-BCP/OPS-ADM-BCP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A list of emergency contacts, including police, fire service, hospital, Head Office and key staff, is displayed and kept current."
+- code: OPS-ADM-BCP-03
+  moduleCode: OPS-ADM
+  name: "Duplicate keys held under sealed cover"
+  path: OPS-ADM/OPS-ADM-BCP/OPS-ADM-BCP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Duplicate keys of the strong room, safes and cash boxes are held in sealed cover at the designated branch or Head Office, recorded in a register, and verified periodically."
+
+# ---- OPS-STF Staff Accountability and HR Controls
+- code: OPS-STF
+  moduleCode: OPS-STF
+  name: "Staff Accountability and HR Controls"
+  path: OPS-STF
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Rotation and leave for sensitive posts, staff-account monitoring, accountability for NPAs and frauds, delegated powers, declarations, staff loans, training and disciplinary follow-up."
+- code: OPS-STF-ROT
+  moduleCode: OPS-STF
+  name: "Job Rotation and Mandatory Leave"
+  path: OPS-STF/OPS-STF-ROT
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Rotation, mandatory leave and transfer of staff holding sensitive positions."
+# SME-REVIEW: Confirm the rotation interval for sensitive desks in the bank's HR policy.
+- code: OPS-STF-ROT-01
+  moduleCode: OPS-STF
+  name: "Sensitive desks rotated per policy"
+  path: OPS-STF/OPS-STF-ROT/OPS-STF-ROT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Staff on sensitive desks such as cash, clearing, loans and CBS administration are rotated at the interval set in the bank's Board-approved policy, with rotation orders on record."
+# SME-REVIEW: Confirm the mandatory leave duration and the list of sensitive posts in the bank's policy.
+- code: OPS-STF-ROT-02
+  moduleCode: OPS-STF
+  name: "Mandatory leave availed by sensitive-post staff"
+  path: OPS-STF/OPS-STF-ROT/OPS-STF-ROT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Staff in sensitive positions take the mandatory block leave the bank's Board-approved policy prescribes, and their duties are performed by another officer during the absence."
+- code: OPS-STF-ROT-03
+  moduleCode: OPS-STF
+  name: "Long-serving staff transferred per policy"
+  path: OPS-STF/OPS-STF-ROT/OPS-STF-ROT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Officers are not retained at the same branch or desk beyond the period in the bank's transfer policy, and exceptions are approved by Head Office in writing."
+- code: OPS-STF-SAC
+  moduleCode: OPS-STF
+  name: "Staff Accounts Monitoring"
+  path: OPS-STF/OPS-STF-SAC
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Identification and review of accounts of staff and their relatives."
+- code: OPS-STF-SAC-01
+  moduleCode: OPS-STF
+  name: "Staff accounts flagged in CBS"
+  path: OPS-STF/OPS-STF-SAC/OPS-STF-SAC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "All accounts of staff and, where the policy requires, their relatives are flagged as staff accounts in CBS, and the list agrees with the branch's staff strength."
+- code: OPS-STF-SAC-02
+  moduleCode: OPS-STF
+  name: "Staff account transactions reviewed periodically"
+  path: OPS-STF/OPS-STF-SAC/OPS-STF-SAC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The branch manager reviews staff account transactions at the frequency the policy sets for credits disproportionate to salary, cash deposits and dealings with customers, and the review is recorded."
+- code: OPS-STF-SAC-03
+  moduleCode: OPS-STF
+  name: "Staff do not post own transactions"
+  path: OPS-STF/OPS-STF-SAC/OPS-STF-SAC-03
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Staff do not post or authorise transactions in their own or relatives' accounts, and CBS restrictions prevent it."
+- code: OPS-STF-SAC-04
+  moduleCode: OPS-STF
+  name: "Staff hold no customer mandates"
+  path: OPS-STF/OPS-STF-SAC/OPS-STF-SAC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Staff do not hold mandates or powers of attorney on customer accounts, or act as nominees or guarantors for customers, except as the conduct rules permit."
+- code: OPS-STF-ACC
+  moduleCode: OPS-STF
+  name: "Staff Accountability and Fraud Reporting"
+  path: OPS-STF/OPS-STF-ACC
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Accountability examination for NPAs and frauds, reporting of frauds to Head Office, and disciplinary follow-up."
+# SME-REVIEW: Confirm the NPA amount threshold and the completion timeline for staff accountability in the bank's policy.
+- code: OPS-STF-ACC-01
+  moduleCode: OPS-STF
+  name: "Staff accountability examined for NPAs"
+  path: OPS-STF/OPS-STF-ACC/OPS-STF-ACC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Staff accountability is examined for accounts that turn NPA above the threshold in the bank's Board-approved policy, within the time it sets, and the findings are acted upon."
+# SME-REVIEW: Confirm the RBI fraud reporting timelines and thresholds that apply to UCBs under the current Master Directions.
+- code: OPS-STF-ACC-02
+  moduleCode: OPS-STF
+  name: "Frauds reported to Head Office immediately"
+  path: OPS-STF/OPS-STF-ACC/OPS-STF-ACC-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Every fraud or suspected fraud detected at the branch is reported to Head Office immediately with full particulars, so that the bank can report it to RBI and the police within the regulatory timelines."
+  regulatoryRef: "RBI Master Directions on Fraud Risk Management for UCBs"
+- code: OPS-STF-ACC-03
+  moduleCode: OPS-STF
+  name: "Early warning signals reported"
+  path: OPS-STF/OPS-STF-ACC/OPS-STF-ACC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Early warning signals and red-flag indicators observed in accounts at the branch are reported to Head Office as the bank's fraud risk management policy requires."
+  regulatoryRef: "RBI Master Directions on Fraud Risk Management for UCBs"
+- code: OPS-STF-ACC-04
+  moduleCode: OPS-STF
+  name: "Fraud cases followed up to closure"
+  path: OPS-STF/OPS-STF-ACC/OPS-STF-ACC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "For each fraud, a police complaint is lodged where required, recovery and staff accountability are tracked, and the case is closed only with Head Office approval."
+- code: OPS-STF-ACC-05
+  moduleCode: OPS-STF
+  name: "Disciplinary proceedings tracked to conclusion"
+  path: OPS-STF/OPS-STF-ACC/OPS-STF-ACC-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Disciplinary proceedings arising from audit, fraud or accountability findings are initiated and followed to conclusion, and the outcome is recorded in the staff member's file."
+- code: OPS-STF-DOP
+  moduleCode: OPS-STF
+  name: "Delegated Powers and Conduct"
+  path: OPS-STF/OPS-STF-DOP
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Use of delegated powers, declarations of interest and loans to staff and directors."
+- code: OPS-STF-DOP-01
+  moduleCode: OPS-STF
+  name: "Sanctions within delegated powers"
+  path: OPS-STF/OPS-STF-DOP/OPS-STF-DOP-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Loans, overdrafts, waivers and concessions are sanctioned within the delegated powers of the sanctioning official, reported to the next higher authority, and confirmed where the delegation requires."
+- code: OPS-STF-DOP-02
+  moduleCode: OPS-STF
+  name: "Declarations of assets and interest filed"
+  path: OPS-STF/OPS-STF-DOP/OPS-STF-DOP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Staff file the declarations of assets, liabilities and interests the service rules require, on time, and the branch keeps them on record."
+- code: OPS-STF-DOP-03
+  moduleCode: OPS-STF
+  name: "Staff loans per Board-approved scheme"
+  path: OPS-STF/OPS-STF-DOP/OPS-STF-DOP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Loans to staff are sanctioned only under the Board-approved staff loan scheme, within eligibility, and recovered through salary deduction."
+# SME-REVIEW: Confirm the current RBI restrictions on loans to directors and relatives for UCBs and how s.20 applies via s.56.
+- code: OPS-STF-DOP-04
+  moduleCode: OPS-STF
+  name: "Director-related loans comply with restrictions"
+  path: OPS-STF/OPS-STF-DOP/OPS-STF-DOP-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "No loan or advance is sanctioned at the branch to a director of the bank, a relative of a director, or a concern in which they are interested, except as RBI directions and the bank's Board-approved policy permit."
+  regulatoryRef: "Banking Regulation Act, 1949 – s.20, as applicable to co-operative societies (s.56)"
+- code: OPS-STF-TRN
+  moduleCode: OPS-STF
+  name: "Training and Staff Records"
+  path: OPS-STF/OPS-STF-TRN
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Training, attendance and duty allocation records at the branch."
+- code: OPS-STF-TRN-01
+  moduleCode: OPS-STF
+  name: "Training records maintained"
+  path: OPS-STF/OPS-STF-TRN/OPS-STF-TRN-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Training attended by staff, including KYC and AML, cyber security and credit, is recorded, and staff are trained before posting to sensitive desks."
+- code: OPS-STF-TRN-02
+  moduleCode: OPS-STF
+  name: "Attendance and leave records maintained"
+  path: OPS-STF/OPS-STF-TRN/OPS-STF-TRN-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Attendance, leave and overtime records are maintained and authorised, and leave sanctioned agrees with the leave register."
+- code: OPS-STF-TRN-03
+  moduleCode: OPS-STF
+  name: "Duty allocation documented and acknowledged"
+  path: OPS-STF/OPS-STF-TRN/OPS-STF-TRN-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Duties are allotted by a written office order signed by each staff member, updated on every change, and key handovers are recorded."
+
+# ---- OPS-TPP Third-Party Products
+- code: OPS-TPP
+  moduleCode: OPS-TPP
+  name: "Third-Party Products"
+  path: OPS-TPP
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Distribution of insurance, mutual funds and other third-party products at the branch: authorisation, conduct of sale, commission and complaints."
+- code: OPS-TPP-AUT
+  moduleCode: OPS-TPP
+  name: "Authorisation and Eligibility"
+  path: OPS-TPP/OPS-TPP-AUT
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "The bank's authority to distribute each product and the certification of the staff who sell it."
+# SME-REVIEW: Confirm the current RBI conditions for UCBs to distribute insurance, mutual funds and other products, and whether the bank meets them.
+- code: OPS-TPP-AUT-01
+  moduleCode: OPS-TPP
+  name: "Only permitted products distributed"
+  path: OPS-TPP/OPS-TPP-AUT/OPS-TPP-AUT-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The branch distributes only third-party products approved by Head Office under the Board-approved policy and permitted to UCBs by RBI, and no product of an unapproved entity is offered."
+# SME-REVIEW: Confirm the IRDAI regulation currently governing corporate agents and the bank's registration validity.
+- code: OPS-TPP-AUT-02
+  moduleCode: OPS-TPP
+  name: "Insurance sold under valid corporate agency"
+  path: OPS-TPP/OPS-TPP-AUT/OPS-TPP-AUT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Insurance is distributed under the bank's valid IRDAI corporate agency registration, a copy is available at the branch, and only products of the insurers the bank has tied up with are sold."
+- code: OPS-TPP-AUT-03
+  moduleCode: OPS-TPP
+  name: "Mutual funds sold under valid ARN"
+  path: OPS-TPP/OPS-TPP-AUT/OPS-TPP-AUT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Mutual fund units are distributed under the bank's valid AMFI Registration Number, and each transaction carries the employee unique identification number of the staff member who sold it."
+- code: OPS-TPP-AUT-04
+  moduleCode: OPS-TPP
+  name: "Selling staff hold valid certification"
+  path: OPS-TPP/OPS-TPP-AUT/OPS-TPP-AUT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Staff who sell insurance are certified as the IRDAI framework requires, staff who sell mutual funds hold valid NISM certification, and certificates are on file and current."
+- code: OPS-TPP-SAL
+  moduleCode: OPS-TPP
+  name: "Sales Conduct and Suitability"
+  path: OPS-TPP/OPS-TPP-SAL
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Fair selling: no tie-ins, suitability, disclosure and customer consent."
+- code: OPS-TPP-SAL-01
+  moduleCode: OPS-TPP
+  name: "No tied-in or forced selling"
+  path: OPS-TPP/OPS-TPP-SAL/OPS-TPP-SAL-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "No loan, locker, deposit or other banking service is made conditional on the customer buying a third-party product, and loan files contain no such condition."
+- code: OPS-TPP-SAL-02
+  moduleCode: OPS-TPP
+  name: "Suitability assessed before investment sales"
+  path: OPS-TPP/OPS-TPP-SAL/OPS-TPP-SAL-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The customer's needs and risk profile are assessed and recorded before an investment-linked product is sold, and such products are not sold to customers for whom they are unsuitable."
+- code: OPS-TPP-SAL-03
+  moduleCode: OPS-TPP
+  name: "Features and charges disclosed"
+  path: OPS-TPP/OPS-TPP-SAL/OPS-TPP-SAL-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Product features, charges and the free-look period are explained to the customer before sale, and the customer's signed acknowledgement is on file."
+- code: OPS-TPP-SAL-04
+  moduleCode: OPS-TPP
+  name: "Bank's agency role disclosed"
+  path: OPS-TPP/OPS-TPP-SAL/OPS-TPP-SAL-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The customer is told in writing that the bank acts only as distributor, that the product is not a bank deposit and is not covered by DICGC insurance, and that the bank does not guarantee returns."
+- code: OPS-TPP-SAL-05
+  moduleCode: OPS-TPP
+  name: "Premium debited only on written mandate"
+  path: OPS-TPP/OPS-TPP-SAL/OPS-TPP-SAL-05
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Premiums and investment amounts are debited to the customer's account only on the customer's signed mandate, and no debit is made without it."
+- code: OPS-TPP-COM
+  moduleCode: OPS-TPP
+  name: "Commission and Accounting"
+  path: OPS-TPP/OPS-TPP-COM
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Accounting for commission and incentives from product providers."
+- code: OPS-TPP-COM-01
+  moduleCode: OPS-TPP
+  name: "Commission credited to bank's income"
+  path: OPS-TPP/OPS-TPP-COM/OPS-TPP-COM-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "All commission and fees from product providers are credited to the bank's income account and none is paid to or retained by staff."
+- code: OPS-TPP-COM-02
+  moduleCode: OPS-TPP
+  name: "Commission receivable reconciled"
+  path: OPS-TPP/OPS-TPP-COM/OPS-TPP-COM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Commission received is reconciled with the provider's statements at the frequency the policy sets, and amounts outstanding are followed up."
+- code: OPS-TPP-COM-03
+  moduleCode: OPS-TPP
+  name: "No direct incentives to staff"
+  path: OPS-TPP/OPS-TPP-COM/OPS-TPP-COM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Staff do not accept cash, gifts or incentives from product providers beyond what the bank's Board-approved policy allows."
+- code: OPS-TPP-CMP
+  moduleCode: OPS-TPP
+  name: "Complaints and Records"
+  path: OPS-TPP/OPS-TPP-CMP
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Handling of mis-selling complaints and records of each sale."
+- code: OPS-TPP-CMP-01
+  moduleCode: OPS-TPP
+  name: "Mis-selling complaints recorded and resolved"
+  path: OPS-TPP/OPS-TPP-CMP/OPS-TPP-CMP-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Complaints about third-party products, including mis-selling, are entered in the branch grievance register, taken up with the provider and Head Office, and resolved, with refunds where the sale was improper."
+- code: OPS-TPP-CMP-02
+  moduleCode: OPS-TPP
+  name: "Sale documents retained and delivered"
+  path: OPS-TPP/OPS-TPP-CMP/OPS-TPP-CMP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Copies of proposal or application forms, KYC and consent are retained, and the policy document or account statement is delivered to the customer."
+- code: OPS-TPP-CMP-03
+  moduleCode: OPS-TPP
+  name: "Free-look cancellations processed promptly"
+  path: OPS-TPP/OPS-TPP-CMP/OPS-TPP-CMP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Free-look cancellation requests are forwarded to the provider without delay, and refunds are credited to the customer's account."
+- code: OPS-TPP-OPC
+  moduleCode: OPS-TPP
+  name: "Operational Controls"
+  path: OPS-TPP/OPS-TPP-OPC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Handling of funds and applications and reporting of third-party product business."
+- code: OPS-TPP-OPC-01
+  moduleCode: OPS-TPP
+  name: "Applications and funds forwarded on time"
+  path: OPS-TPP/OPS-TPP-OPC/OPS-TPP-OPC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Applications and funds collected are forwarded to the provider within the timelines in the tie-up agreement, and are not parked in suspense or staff accounts."
+- code: OPS-TPP-OPC-02
+  moduleCode: OPS-TPP
+  name: "Third-party product register maintained"
+  path: OPS-TPP/OPS-TPP-OPC/OPS-TPP-OPC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A register or CBS report of third-party products sold shows the customer, product, amount, date, selling staff and commission for each sale."
+- code: OPS-TPP-OPC-03
+  moduleCode: OPS-TPP
+  name: "Business reported to Head Office"
+  path: OPS-TPP/OPS-TPP-OPC/OPS-TPP-OPC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch reports third-party product business and complaints to Head Office at the frequency the policy sets."
+
+# ---- OPS-ITC Branch IT and CBS Controls
+- code: OPS-ITC
+  moduleCode: OPS-ITC
+  name: "Branch IT and CBS Controls"
+  path: OPS-ITC
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "CBS user management, authentication, maker-checker, parameter changes, exception reports, daily operations, endpoint and network security, and cyber-incident reporting at the branch."
+- code: OPS-ITC-USR
+  moduleCode: OPS-ITC
+  name: "CBS User Access Management"
+  path: OPS-ITC/OPS-ITC-USR
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Creation, modification, deletion and review of CBS user IDs."
+- code: OPS-ITC-USR-01
+  moduleCode: OPS-ITC
+  name: "User IDs created on approved request"
+  path: OPS-ITC/OPS-ITC-USR/OPS-ITC-USR-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "CBS user IDs are created only on a written request approved by the competent authority, with access rights matching the user's documented duties."
+  regulatoryRef: "RBI – Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks – A Graded Approach (2019)"
+- code: OPS-ITC-USR-02
+  moduleCode: OPS-ITC
+  name: "User IDs disabled on transfer or exit"
+  path: OPS-ITC/OPS-ITC-USR/OPS-ITC-USR-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "User IDs of staff who are transferred, retire, resign or go on long leave are disabled or deleted from the date of relief, and role changes are made the same day."
+  regulatoryRef: "RBI – Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks – A Graded Approach (2019)"
+- code: OPS-ITC-USR-03
+  moduleCode: OPS-ITC
+  name: "No shared or generic user IDs"
+  path: OPS-ITC/OPS-ITC-USR/OPS-ITC-USR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every user has a unique ID, passwords are not shared, and generic or vendor IDs are disabled or used only under recorded supervision."
+- code: OPS-ITC-USR-04
+  moduleCode: OPS-ITC
+  name: "User access reviewed periodically"
+  path: OPS-ITC/OPS-ITC-USR/OPS-ITC-USR-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch reviews the list of active CBS users and their roles against current staff and duties at the interval the policy sets, and certifies the review to Head Office."
+- code: OPS-ITC-PWD
+  moduleCode: OPS-ITC
+  name: "Authentication and Session Controls"
+  path: OPS-ITC/OPS-ITC-PWD
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Passwords, session timeouts and custody of privileged credentials."
+- code: OPS-ITC-PWD-01
+  moduleCode: OPS-ITC
+  name: "Password rules enforced by CBS"
+  path: OPS-ITC/OPS-ITC-PWD/OPS-ITC-PWD-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "CBS enforces password length, complexity, expiry and history as the bank's Board-approved information security policy sets."
+  regulatoryRef: "RBI – Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks – A Graded Approach (2019)"
+- code: OPS-ITC-PWD-02
+  moduleCode: OPS-ITC
+  name: "Session timeout and lockout configured"
+  path: OPS-ITC/OPS-ITC-PWD/OPS-ITC-PWD-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Idle CBS sessions time out and user IDs lock after repeated failed log-ins, and unattended terminals are locked."
+- code: OPS-ITC-PWD-03
+  moduleCode: OPS-ITC
+  name: "Privileged passwords sealed and use logged"
+  path: OPS-ITC/OPS-ITC-PWD/OPS-ITC-PWD-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Administrator and super-user passwords are kept in sealed cover with the branch manager, and each use is recorded and the password changed afterwards."
+- code: OPS-ITC-TXN
+  moduleCode: OPS-ITC
+  name: "Transaction and Parameter Controls"
+  path: OPS-ITC/OPS-ITC-TXN
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Maker-checker, parameter changes and review of CBS exception reports."
+- code: OPS-ITC-TXN-01
+  moduleCode: OPS-ITC
+  name: "Maker-checker enforced in CBS"
+  path: OPS-ITC/OPS-ITC-TXN/OPS-ITC-TXN-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Every financial transaction above the limit set by the bank is authorised by a user other than the one who entered it, and CBS does not allow self-authorisation."
+- code: OPS-ITC-TXN-02
+  moduleCode: OPS-ITC
+  name: "Parameter changes authorised by Head Office"
+  path: OPS-ITC/OPS-ITC-TXN/OPS-ITC-TXN-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Changes to interest rates, charges, limits and account-level parameters are made only on documented Head Office authorisation and verified after the change."
+- code: OPS-ITC-TXN-03
+  moduleCode: OPS-ITC
+  name: "Exception reports reviewed daily"
+  path: OPS-ITC/OPS-ITC-TXN/OPS-ITC-TXN-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: true
+  description: "CBS exception reports, such as large cash transactions, back-valued entries, excess drawings, dormant-account activity and parameter changes, are reviewed, signed and acted upon by the branch manager every day."
+- code: OPS-ITC-OPS
+  moduleCode: OPS-ITC
+  name: "Daily Operations and Backups"
+  path: OPS-ITC/OPS-ITC-OPS
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Beginning- and end-of-day processing, backups and log retention."
+- code: OPS-ITC-OPS-01
+  moduleCode: OPS-ITC
+  name: "BOD and EOD run per schedule"
+  path: OPS-ITC/OPS-ITC-OPS/OPS-ITC-OPS-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Beginning-of-day and end-of-day processes are run as Head Office schedules, their reports are generated and kept, and failures are escalated to the IT department."
+- code: OPS-ITC-OPS-02
+  moduleCode: OPS-ITC
+  name: "Local data backed up and restorable"
+  path: OPS-ITC/OPS-ITC-OPS/OPS-ITC-OPS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where the branch holds local data or servers, backups are taken as the bank's policy requires, stored away from the branch, and restoration is tested."
+- code: OPS-ITC-OPS-03
+  moduleCode: OPS-ITC
+  name: "System logs retained and reviewed"
+  path: OPS-ITC/OPS-ITC-OPS/OPS-ITC-OPS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "CBS and local system logs are retained for the period the policy sets, and unusual log-in or access activity is reported to Head Office."
+- code: OPS-ITC-END
+  moduleCode: OPS-ITC
+  name: "Endpoint and Network Security"
+  path: OPS-ITC/OPS-ITC-END
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Antivirus, patching, removable media, software and network equipment at the branch."
+- code: OPS-ITC-END-01
+  moduleCode: OPS-ITC
+  name: "Antivirus and patches up to date"
+  path: OPS-ITC/OPS-ITC-END/OPS-ITC-END-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every branch computer has current antivirus signatures and operating system patches applied as Head Office schedules, and no unsupported operating system is in use."
+  regulatoryRef: "RBI – Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks – A Graded Approach (2019)"
+- code: OPS-ITC-END-02
+  moduleCode: OPS-ITC
+  name: "Removable media blocked or controlled"
+  path: OPS-ITC/OPS-ITC-END/OPS-ITC-END-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "USB ports and other removable media are disabled on branch computers except where Head Office has authorised use, and authorised use is logged."
+- code: OPS-ITC-END-03
+  moduleCode: OPS-ITC
+  name: "Network equipment secured"
+  path: OPS-ITC/OPS-ITC-END/OPS-ITC-END-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Routers, switches and firewalls are kept in a locked rack, default passwords are changed, and no unauthorised connection or wireless access point is attached to the branch network."
+- code: OPS-ITC-END-04
+  moduleCode: OPS-ITC
+  name: "Internet and email use restricted"
+  path: OPS-ITC/OPS-ITC-END/OPS-ITC-END-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "CBS terminals are not used for general internet browsing or personal email, as the bank's information security policy requires."
+- code: OPS-ITC-END-05
+  moduleCode: OPS-ITC
+  name: "Only licensed, authorised software installed"
+  path: OPS-ITC/OPS-ITC-END/OPS-ITC-END-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Only licensed software approved by Head Office is installed on branch computers, and users do not have administrator rights."
+- code: OPS-ITC-CYB
+  moduleCode: OPS-ITC
+  name: "Cyber Security and Incident Reporting"
+  path: OPS-ITC/OPS-ITC-CYB
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Reporting of cyber incidents, staff awareness and control of physical and vendor access."
+# SME-REVIEW: Confirm the cyber-incident reporting timeline to RBI that applies to the bank's level under the graded framework.
+- code: OPS-ITC-CYB-01
+  moduleCode: OPS-ITC
+  name: "Cyber incidents reported to Head Office"
+  path: OPS-ITC/OPS-ITC-CYB/OPS-ITC-CYB-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every cyber incident at the branch, such as malware, phishing or unauthorised access, is reported to Head Office IT immediately so that the bank can report it to RBI within the regulatory timeline."
+  regulatoryRef: "RBI – Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks – A Graded Approach (2019)"
+- code: OPS-ITC-CYB-02
+  moduleCode: OPS-ITC
+  name: "Staff trained in cyber hygiene"
+  path: OPS-ITC/OPS-ITC-CYB/OPS-ITC-CYB-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Staff have received cyber security awareness training, including phishing and password hygiene, at the frequency the policy sets."
+  regulatoryRef: "RBI – Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks – A Graded Approach (2019)"
+- code: OPS-ITC-CYB-03
+  moduleCode: OPS-ITC
+  name: "Server and network room access restricted"
+  path: OPS-ITC/OPS-ITC-CYB/OPS-ITC-CYB-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Access to the server or network equipment area is restricted to authorised persons and recorded."
+- code: OPS-ITC-CYB-04
+  moduleCode: OPS-ITC
+  name: "Vendor access supervised and logged"
+  path: OPS-ITC/OPS-ITC-CYB/OPS-ITC-CYB-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Vendor and maintenance engineers work on branch systems only under staff supervision, their visits are logged, and remote access is allowed only with Head Office approval."

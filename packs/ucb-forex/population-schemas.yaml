@@ -1,0 +1,14 @@
+- moduleCode: FX-REM
+  columnMapping:
+    recordKey: Transaction Reference No
+    displayName: Remitter / Beneficiary Name
+    amount: INR Equivalent
+    date: Value Date
+    classification: Purpose Code
+- moduleCode: FX-TRD
+  columnMapping:
+    recordKey: Bill Reference No
+    displayName: Exporter / Importer Name
+    amount: Bill Amount (INR Equivalent)
+    date: Shipment / Payment Date
+    classification: Transaction Type

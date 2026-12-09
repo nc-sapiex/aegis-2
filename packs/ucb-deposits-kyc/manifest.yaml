@@ -1,0 +1,8 @@
+# packs/ucb-deposits-kyc/manifest.yaml
+id: ucb-deposits-kyc
+version: 1.0.0
+name: UCB Deposits and KYC
+publisher: Nexly
+requiresFramework: "^2.0.0"
+dependsOn: []
+provides: [DEP-CASA, DEP-TD, DEP-UNC, KYC-CDD, KYC-AML]

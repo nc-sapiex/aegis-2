@@ -1,0 +1,31 @@
+# packs/ucb-deposits-kyc/modules.yaml
+- code: DEP-CASA
+  name: "Savings and Current Accounts"
+  domain: DEPOSITS
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: {}
+  weight: 7
+- code: DEP-TD
+  name: "Term Deposits"
+  domain: DEPOSITS
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: {}
+  weight: 6
+- code: DEP-UNC
+  name: "Inoperative and Unclaimed Deposits"
+  domain: DEPOSITS
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 5
+- code: KYC-CDD
+  name: "KYC and Customer Due Diligence"
+  domain: KYC
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: {}
+  weight: 8
+- code: KYC-AML
+  name: "AML Monitoring and Reporting"
+  domain: KYC
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 7

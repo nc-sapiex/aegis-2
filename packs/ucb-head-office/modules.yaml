@@ -1,0 +1,32 @@
+# Head-office modules. applicability {} with the modules installed switched off:
+# they are enabled only for head-office audits (spec §4).
+- code: HO-INV
+  name: Investment Portfolio
+  domain: TREASURY
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 8
+- code: HO-ALM
+  name: Liquidity and Asset-Liability Management
+  domain: TREASURY
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 6
+- code: HO-CAP
+  name: Capital Adequacy and Financial Reporting
+  domain: OTHER
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 6
+- code: HO-GOV
+  name: Board Governance and Oversight
+  domain: ADMIN
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 6
+- code: HO-FRM
+  name: Fraud Risk Management
+  domain: OTHER
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 6

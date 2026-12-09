@@ -1,0 +1,1590 @@
+# UCB Foreign Exchange: examination tree (spec 2026-12-09 §6).
+# Statements hold for a UCB Authorised Dealer branch; '# SME-REVIEW' marks
+# items that depend on the bank's permission scope or a figure to re-check.
+
+# ---- FX-ADB AD Licence and FEMA Compliance ----
+- code: FX-ADB
+  moduleCode: FX-ADB
+  name: AD Licence and FEMA Compliance
+  path: FX-ADB
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: Conduct of forex business at the branch within the bank's
+    Authorised Dealer licence and FEMA, 1999.
+- code: FX-ADB-LIC
+  moduleCode: FX-ADB
+  name: Licence, Authorisation and Staffing
+  path: FX-ADB/FX-ADB-LIC
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: Forex business is confined to the licence category, authorised
+    branches and designated staff.
+# SME-REVIEW: Confirm the bank's AD category (I or II) or FFMC status and the exact product scope RBI permitted; UCB permissions differ bank to bank.
+- code: FX-ADB-LIC-01
+  moduleCode: FX-ADB
+  name: Operations within licence category
+  path: FX-ADB/FX-ADB-LIC/FX-ADB-LIC-01
+  depth: 3
+  isLeaf: true
+  weight: 2
+  isCritical: true
+  description:
+    The branch undertakes only the forex transactions permitted by the
+    bank's Authorised Dealer licence category and the specific permissions RBI
+    granted the bank as an urban co-operative bank, and a copy of the licence
+    and permission letters is held at the branch.
+  regulatoryRef: Foreign Exchange Management Act, 1999, section 10
+- code: FX-ADB-LIC-02
+  moduleCode: FX-ADB
+  name: Branch authorised for forex business
+  path: FX-ADB/FX-ADB-LIC/FX-ADB-LIC-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: The branch is on the bank's list of branches authorised to handle
+    forex, and non-authorised branches route forex requests only through the
+    designated link branch.
+- code: FX-ADB-LIC-03
+  moduleCode: FX-ADB
+  name: Designated forex officials
+  path: FX-ADB/FX-ADB-LIC/FX-ADB-LIC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: Forex transactions are processed and authorised only by officials
+    designated in writing by the competent authority, within delegated powers
+    recorded in the bank's delegation of powers.
+- code: FX-ADB-LIC-04
+  moduleCode: FX-ADB
+  name: Forex staff training
+  path: FX-ADB/FX-ADB-LIC/FX-ADB-LIC-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Officials handling forex have completed FEMA, trade and AML
+    training at the intervals set in the bank's Board-approved policy, and
+    training records are on file.
+- code: FX-ADB-LIC-05
+  moduleCode: FX-ADB
+  name: Board-approved forex policy followed
+  path: FX-ADB/FX-ADB-LIC/FX-ADB-LIC-05
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    The branch works to the forex policy and operations manual approved
+    by the bank's Board of Directors, and local practice does not depart from it
+    without documented approval.
+- code: FX-ADB-LIC-06
+  moduleCode: FX-ADB
+  name: Current directions available to staff
+  path: FX-ADB/FX-ADB-LIC/FX-ADB-LIC-06
+  depth: 3
+  isLeaf: true
+  weight: 0.5
+  isCritical: false
+  description: Current RBI Master Directions and A.P. (DIR Series) circulars
+    relevant to the bank's permissions are accessible at the branch, and staff
+    acknowledge receipt of updates.
+- code: FX-ADB-KYC
+  moduleCode: FX-ADB
+  name: KYC and AML for Forex Customers
+  path: FX-ADB/FX-ADB-KYC
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description:
+    Customer due diligence, screening and reporting on forex customers
+    and transactions.
+- code: FX-ADB-KYC-01
+  moduleCode: FX-ADB
+  name: KYC complete before forex transactions
+  path: FX-ADB/FX-ADB-KYC/FX-ADB-KYC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: Every forex customer is identified and verified under the RBI KYC
+    Direction before a transaction is put through, and walk-in customers are
+    served only to the extent the bank's policy allows.
+  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+- code: FX-ADB-KYC-02
+  moduleCode: FX-ADB
+  name: Risk categorisation of forex customers
+  path: FX-ADB/FX-ADB-KYC/FX-ADB-KYC-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Exporters, importers, frequent remitters and NRI customers are
+    risk-categorised, and those rated high risk are subject to enhanced due
+    diligence and periodic review.
+  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+- code: FX-ADB-KYC-03
+  moduleCode: FX-ADB
+  name: Sanctions screening before processing
+  path: FX-ADB/FX-ADB-KYC/FX-ADB-KYC-03
+  depth: 3
+  isLeaf: true
+  weight: 2
+  isCritical: true
+  description: Customers, counterparties, beneficiaries, banks and countries in
+    every forex transaction are screened against the UN Security Council lists
+    and the other lists the bank is required to screen, before the transaction
+    is processed.
+  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+- code: FX-ADB-KYC-04
+  moduleCode: FX-ADB
+  name: Complete wire transfer information
+  path: FX-ADB/FX-ADB-KYC/FX-ADB-KYC-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Cross-border wire transfers carry complete originator and
+    beneficiary information as the KYC Direction requires, and messages with
+    missing information are held until completed.
+  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+- code: FX-ADB-KYC-05
+  moduleCode: FX-ADB
+  name: Forex alerts reviewed and reported
+  path: FX-ADB/FX-ADB-KYC/FX-ADB-KYC-05
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description:
+    AML alerts on forex transactions are reviewed and closed within the
+    bank's timelines, and suspicious transactions are reported to FIU-IND
+    through the bank's Principal Officer.
+  regulatoryRef: Prevention of Money-laundering Act, 2002
+- code: FX-ADB-KYC-06
+  moduleCode: FX-ADB
+  name: Structuring across linked customers detected
+  path: FX-ADB/FX-ADB-KYC/FX-ADB-KYC-06
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Remittances split across dates, family members or linked accounts
+    in a way that appears to avoid limits or reporting are identified and
+    escalated.
+- code: FX-ADB-RAT
+  moduleCode: FX-ADB
+  name: Exchange Rates and Charges
+  path: FX-ADB/FX-ADB-RAT
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: Application of card rates, quoted rates and the schedule of charges.
+- code: FX-ADB-RAT-01
+  moduleCode: FX-ADB
+  name: Card rates displayed and applied
+  path: FX-ADB/FX-ADB-RAT/FX-ADB-RAT-01
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: The day's card rates received from the bank's treasury or
+    correspondent bank are displayed at the branch and applied to every customer
+    transaction not covered by a quoted rate.
+- code: FX-ADB-RAT-02
+  moduleCode: FX-ADB
+  name: Fine rates quoted by dealing desk
+  path: FX-ADB/FX-ADB-RAT/FX-ADB-RAT-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Any rate finer than the card rate is quoted by the treasury or
+    correspondent dealing desk and recorded with its deal reference; branch
+    staff do not fix rates themselves.
+- code: FX-ADB-RAT-03
+  moduleCode: FX-ADB
+  name: Charges as per schedule
+  path: FX-ADB/FX-ADB-RAT/FX-ADB-RAT-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Commission and service charges on forex transactions match the
+    bank's Board-approved schedule of charges and are disclosed to the customer
+    before the transaction.
+- code: FX-ADB-RAT-04
+  moduleCode: FX-ADB
+  name: Conversion correctly computed in CBS
+  path: FX-ADB/FX-ADB-RAT/FX-ADB-RAT-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Rupee equivalents in CBS are computed at the applicable rate, and
+    test-checked transactions show no under- or over-recovery from customers.
+- code: FX-ADB-REC
+  moduleCode: FX-ADB
+  name: Nostro and Correspondent Reconciliation
+  path: FX-ADB/FX-ADB-REC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: Reconciliation of nostro and mirror accounts held directly or
+    through a correspondent bank.
+- code: FX-ADB-REC-01
+  moduleCode: FX-ADB
+  name: Nostro accounts reconciled on time
+  path: FX-ADB/FX-ADB-REC/FX-ADB-REC-01
+  depth: 3
+  isLeaf: true
+  weight: 2
+  isCritical: true
+  description: Nostro accounts, held directly or through the correspondent
+    Category I AD bank, are reconciled with the account statements at the
+    frequency set by the bank's policy, with the reconciliation reviewed and
+    signed.
+- code: FX-ADB-REC-02
+  moduleCode: FX-ADB
+  name: Mirror accounts agree with statements
+  path: FX-ADB/FX-ADB-REC/FX-ADB-REC-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Mirror account balances in CBS agree with the nostro or
+    correspondent statements, and every difference is identified by entry.
+- code: FX-ADB-REC-03
+  moduleCode: FX-ADB
+  name: Unreconciled entries aged and cleared
+  path: FX-ADB/FX-ADB-REC/FX-ADB-REC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description:
+    Unmatched nostro and mirror entries are aged, followed up with the
+    correspondent, and long-outstanding items are reported to the controlling
+    office.
+# SME-REVIEW: Confirm which UCB AD categories must route forex through a Category I correspondent, and the scope of that arrangement.
+- code: FX-ADB-REC-04
+  moduleCode: FX-ADB
+  name: Correspondent arrangement documented
+  path: FX-ADB/FX-ADB-REC/FX-ADB-REC-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Where the bank routes forex business through a correspondent or
+    sponsor AD bank, the arrangement is documented and the branch follows its
+    message, cut-off and settlement procedures.
+- code: FX-ADB-REC-05
+  moduleCode: FX-ADB
+  name: Payment messaging access controlled
+  path: FX-ADB/FX-ADB-REC/FX-ADB-REC-05
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Access to SWIFT or the correspondent's payment platform is
+    restricted to authorised users under maker-checker, and messages sent are
+    reconciled with CBS entries daily.
+- code: FX-ADB-RPT
+  moduleCode: FX-ADB
+  name: Regulatory Returns and Reporting
+  path: FX-ADB/FX-ADB-RPT
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: Returns to RBI on forex transactions and their accuracy.
+# SME-REVIEW: Confirm the current reporting regime for a UCB AD (FETERS / R-returns, any successor system) and which returns the branch feeds.
+- code: FX-ADB-RPT-01
+  moduleCode: FX-ADB
+  name: Forex transactions reported to RBI
+  path: FX-ADB/FX-ADB-RPT/FX-ADB-RPT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description:
+    Forex transactions are reported to RBI in the returns applicable to
+    the bank's AD category within the prescribed timelines, and the branch
+    submits its data to the reporting office on time.
+  regulatoryRef: "RBI Master Direction – Compilation of R-Returns: Reporting under FETERS"
+- code: FX-ADB-RPT-02
+  moduleCode: FX-ADB
+  name: Correct purpose codes recorded
+  path: FX-ADB/FX-ADB-RPT/FX-ADB-RPT-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Every forex transaction carries the purpose code that matches its
+    underlying documents, both in CBS and in the data reported to RBI.
+# SME-REVIEW: List the specific statements a UCB AD branch must submit (LRS daily reporting, EDPMS/IDPMS-related statements, others) for this bank's permission scope.
+- code: FX-ADB-RPT-03
+  moduleCode: FX-ADB
+  name: Other prescribed statements submitted
+  path: FX-ADB/FX-ADB-RPT/FX-ADB-RPT-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Other statements required for the bank's permissions, such as LRS
+    transaction reporting and statements of outstanding export and import items,
+    are submitted on time and agree with branch records.
+- code: FX-ADB-RPT-04
+  moduleCode: FX-ADB
+  name: Returns agree with ledgers
+  path: FX-ADB/FX-ADB-RPT/FX-ADB-RPT-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Figures reported agree with CBS ledgers, and errors pointed out by
+    RBI or the reporting office are corrected and resubmitted.
+- code: FX-ADB-LIM
+  moduleCode: FX-ADB
+  name: Position, Dealing and Holding Limits
+  path: FX-ADB/FX-ADB-LIM
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: Branch forex holdings, dealing authority and customer hedging within limits.
+- code: FX-ADB-LIM-01
+  moduleCode: FX-ADB
+  name: Foreign currency holdings within limits
+  path: FX-ADB/FX-ADB-LIM/FX-ADB-LIM-01
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Foreign currency notes and other forex holdings at the branch stay
+    within limits set by the bank's treasury, and any excess is reported the
+    same day.
+- code: FX-ADB-LIM-02
+  moduleCode: FX-ADB
+  name: Deals within delegated limits
+  path: FX-ADB/FX-ADB-LIM/FX-ADB-LIM-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Branch officials book deals only within limits delegated by
+    treasury, and every deal is confirmed with the dealing desk on the day it is
+    struck.
+- code: FX-ADB-LIM-03
+  moduleCode: FX-ADB
+  name: Foreign currency notes under joint custody
+  path: FX-ADB/FX-ADB-LIM/FX-ADB-LIM-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Foreign currency notes are held under joint custody, recorded
+    denomination-wise in the currency register, and physically verified at the
+    intervals set in the bank's policy.
+# SME-REVIEW: Confirm whether the bank's AD permission covers booking hedges for customers; delete or mark not applicable if not.
+- code: FX-ADB-LIM-04
+  moduleCode: FX-ADB
+  name: Customer forward contracts properly supported
+  path: FX-ADB/FX-ADB-LIM/FX-ADB-LIM-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Forward contracts booked for customers are supported by evidence of
+    underlying exposure, and cancellations, rollovers and gains are handled as
+    the regulations and the bank's policy require.
+  regulatoryRef: RBI Master Direction – Risk Management and Inter-Bank Dealings
+- code: FX-ADB-AUD
+  moduleCode: FX-ADB
+  name: Concurrent Audit and Oversight
+  path: FX-ADB/FX-ADB-AUD
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: Independent review of forex business and closure of earlier findings.
+# SME-REVIEW: Confirm the concurrent audit requirement for forex business at UCB AD branches and the bank's Board-approved coverage.
+- code: FX-ADB-AUD-01
+  moduleCode: FX-ADB
+  name: Forex covered by concurrent audit
+  path: FX-ADB/FX-ADB-AUD/FX-ADB-AUD-01
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Forex business at the branch is covered by concurrent audit where
+    the bank's policy or RBI guidance requires it, and the auditor's scope
+    includes FEMA compliance.
+- code: FX-ADB-AUD-02
+  moduleCode: FX-ADB
+  name: Earlier forex observations complied with
+  path: FX-ADB/FX-ADB-AUD/FX-ADB-AUD-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Observations on forex from concurrent audit, internal audit and RBI
+    inspection are complied with within the set time, and compliance is verified
+    by the controlling office.
+- code: FX-ADB-AUD-03
+  moduleCode: FX-ADB
+  name: FEMA contraventions reported, not concealed
+  path: FX-ADB/FX-ADB-AUD/FX-ADB-AUD-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: Delayed or irregular transactions that may contravene FEMA are
+    reported to the controlling office for regularisation or compounding with
+    RBI and are not concealed.
+  regulatoryRef: Foreign Exchange Management Act, 1999
+
+# ---- FX-REM Outward and Inward Forex Remittances ----
+- code: FX-REM
+  moduleCode: FX-REM
+  name: Outward and Inward Forex Remittances
+  path: FX-REM
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description:
+    Outward remittances under LRS and the current account rules, inward
+    remittances and MTSS agency business.
+- code: FX-REM-LRS
+  moduleCode: FX-REM
+  name: Liberalised Remittance Scheme Compliance
+  path: FX-REM/FX-REM-LRS
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description:
+    Eligibility, limits and purposes of outward remittances by resident
+    individuals.
+# SME-REVIEW: Confirm the current LRS limit per financial year and the method of counting remittances across banks.
+- code: FX-REM-LRS-01
+  moduleCode: FX-REM
+  name: Remittances within LRS limit
+  path: FX-REM/FX-REM-LRS/FX-REM-LRS-01
+  depth: 3
+  isLeaf: true
+  weight: 2
+  isCritical: true
+  description:
+    Remittances under LRS stay within the regulatory limit per resident
+    individual per financial year, counting all remittances the remitter
+    declares across banks.
+  regulatoryRef: RBI Master Direction – Liberalised Remittance Scheme (LRS)
+- code: FX-REM-LRS-02
+  moduleCode: FX-REM
+  name: Only eligible resident individuals remit
+  path: FX-REM/FX-REM-LRS/FX-REM-LRS-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: LRS remittances are made only for resident individuals, including
+    minors through their natural guardians, and not for firms, companies or
+    trusts.
+  regulatoryRef: RBI Master Direction – Liberalised Remittance Scheme (LRS)
+- code: FX-REM-LRS-03
+  moduleCode: FX-REM
+  name: Purpose permissible and not prohibited
+  path: FX-REM/FX-REM-LRS/FX-REM-LRS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: Each remittance is for a permissible current or capital account
+    purpose, and prohibited purposes such as lottery, racing, banned
+    publications and margin trading on overseas exchanges are refused.
+  regulatoryRef: RBI Master Direction – Liberalised Remittance Scheme (LRS)
+- code: FX-REM-LRS-04
+  moduleCode: FX-REM
+  name: Remitter's banking relationship established
+  path: FX-REM/FX-REM-LRS/FX-REM-LRS-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Remittances are funded from the remitter's own funds through an
+    account with the bank, and due diligence on a new banking relationship is
+    carried out as the LRS direction requires.
+  regulatoryRef: RBI Master Direction – Liberalised Remittance Scheme (LRS)
+# SME-REVIEW: Confirm whether the bank's AD permission covers capital account remittances under LRS.
+- code: FX-REM-LRS-05
+  moduleCode: FX-REM
+  name: Capital account remittances meet conditions
+  path: FX-REM/FX-REM-LRS/FX-REM-LRS-05
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Capital account remittances, such as overseas investment, property
+    purchase or deposits abroad, satisfy the conditions of the applicable FEMA
+    rules and regulations, including the overseas investment rules.
+  regulatoryRef: Foreign Exchange Management (Overseas Investment) Rules, 2022
+- code: FX-REM-LRS-06
+  moduleCode: FX-REM
+  name: Current account rules applied
+  path: FX-REM/FX-REM-LRS/FX-REM-LRS-06
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Current account remittances outside LRS, and those needing
+    documentation or prior approval, are handled under the Current Account
+    Transactions Rules.
+  regulatoryRef: Foreign Exchange Management (Current Account Transactions) Rules, 2000
+- code: FX-REM-DOC
+  moduleCode: FX-REM
+  name: Forms, Declarations and Records
+  path: FX-REM/FX-REM-DOC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: Application forms, supporting documents and record keeping for remittances.
+- code: FX-REM-DOC-01
+  moduleCode: FX-REM
+  name: Form A2 on file
+  path: FX-REM/FX-REM-DOC/FX-REM-DOC-01
+  depth: 3
+  isLeaf: true
+  weight: 2
+  isCritical: true
+  description: Every outward remittance is supported by Form A2 signed by the
+    remitter, with the LRS declaration completed where the remittance is under
+    LRS.
+  regulatoryRef: RBI Master Direction – Liberalised Remittance Scheme (LRS)
+- code: FX-REM-DOC-02
+  moduleCode: FX-REM
+  name: Purpose documents verified
+  path: FX-REM/FX-REM-DOC/FX-REM-DOC-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Documents supporting the stated purpose, such as admission letters,
+    medical estimates or invoices, are verified and retained in proportion to
+    the purpose and amount.
+- code: FX-REM-DOC-03
+  moduleCode: FX-REM
+  name: Remittance records retained
+  path: FX-REM/FX-REM-DOC/FX-REM-DOC-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Remittance records, including payment messages and customer
+    declarations, are retained for the period required under PMLA and the bank's
+    record retention policy.
+  regulatoryRef: Prevention of Money-laundering Act, 2002
+- code: FX-REM-DOC-04
+  moduleCode: FX-REM
+  name: Customer advised of transaction details
+  path: FX-REM/FX-REM-DOC/FX-REM-DOC-04
+  depth: 3
+  isLeaf: true
+  weight: 0.5
+  isCritical: false
+  description: The customer receives an advice showing amount, rate, charges and
+    tax collected, and complaints on remittances are recorded and resolved.
+- code: FX-REM-TAX
+  moduleCode: FX-REM
+  name: PAN and Tax Collection at Source
+  path: FX-REM/FX-REM-TAX
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: PAN, TCS and tax forms on outward remittances.
+- code: FX-REM-TAX-01
+  moduleCode: FX-REM
+  name: Remitter PAN obtained and verified
+  path: FX-REM/FX-REM-TAX/FX-REM-TAX-01
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: The remitter's PAN is obtained and verified for every LRS
+    remittance and for other remittances where the bank's policy requires it.
+  regulatoryRef: RBI Master Direction – Liberalised Remittance Scheme (LRS)
+# SME-REVIEW: Check current TCS thresholds, rates and section numbering under the Income-tax Act in force.
+- code: FX-REM-TAX-02
+  moduleCode: FX-REM
+  name: TCS collected at applicable rate
+  path: FX-REM/FX-REM-TAX/FX-REM-TAX-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: Tax is collected at source on LRS remittances at the rates and
+    above the thresholds applicable under the Income-tax Act, and reduced rates
+    are applied only on documentary evidence of the qualifying purpose.
+  regulatoryRef: Income-tax Act
+- code: FX-REM-TAX-03
+  moduleCode: FX-REM
+  name: TCS deposited and certificates issued
+  path: FX-REM/FX-REM-TAX/FX-REM-TAX-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Tax collected is deposited and reported in TCS statements within
+    due dates, and certificates are issued to remitters.
+  regulatoryRef: Income-tax Act
+# SME-REVIEW: Confirm the current form numbers (Form 15CA/15CB or successors) and exemptions under the Income-tax Act in force.
+- code: FX-REM-TAX-04
+  moduleCode: FX-REM
+  name: Tax forms for non-resident payments
+  path: FX-REM/FX-REM-TAX/FX-REM-TAX-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Payments to non-residents that are chargeable to tax in India are
+    released only on the tax form required under the Income-tax Act, with a
+    chartered accountant's certificate where required.
+  regulatoryRef: Income-tax Act
+- code: FX-REM-SCR
+  moduleCode: FX-REM
+  name: Screening and Transaction Monitoring
+  path: FX-REM/FX-REM-SCR
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: Sanctions screening and monitoring of remittances.
+- code: FX-REM-SCR-01
+  moduleCode: FX-REM
+  name: Beneficiary screened before release
+  path: FX-REM/FX-REM-SCR/FX-REM-SCR-01
+  depth: 3
+  isLeaf: true
+  weight: 2
+  isCritical: true
+  description:
+    Remitter, beneficiary, beneficiary bank and destination country are
+    screened against sanctions lists before release, and true matches are
+    stopped and reported.
+  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+- code: FX-REM-SCR-02
+  moduleCode: FX-REM
+  name: High-risk jurisdictions get enhanced scrutiny
+  path: FX-REM/FX-REM-SCR/FX-REM-SCR-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Remittances to or from jurisdictions identified by FATF as high
+    risk receive enhanced scrutiny and approval as the bank's policy requires.
+  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+- code: FX-REM-SCR-03
+  moduleCode: FX-REM
+  name: Remittances consistent with customer profile
+  path: FX-REM/FX-REM-SCR/FX-REM-SCR-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Remittances inconsistent with the customer's income, occupation or
+    history are flagged and reviewed before processing, and the review is
+    documented.
+- code: FX-REM-SCR-04
+  moduleCode: FX-REM
+  name: Cross-border wire transfers reported
+  path: FX-REM/FX-REM-SCR/FX-REM-SCR-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Cross-border wire transfers that meet the reporting criteria are
+    captured in the bank's reports to FIU-IND.
+  regulatoryRef: Prevention of Money-laundering Act, 2002
+- code: FX-REM-INW
+  moduleCode: FX-REM
+  name: Inward Remittances and Certificates
+  path: FX-REM/FX-REM-INW
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: Purpose, credit and certification of inward remittances.
+- code: FX-REM-INW-01
+  moduleCode: FX-REM
+  name: Inward purpose ascertained before credit
+  path: FX-REM/FX-REM-INW/FX-REM-INW-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: Every inward remittance is credited only after its purpose is
+    ascertained and the purpose code recorded, with remitter details captured
+    from the payment message.
+- code: FX-REM-INW-02
+  moduleCode: FX-REM
+  name: Credited to eligible account type
+  path: FX-REM/FX-REM-INW/FX-REM-INW-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Inward remittances are credited only to account types eligible to
+    receive them, such as export proceeds to the exporter's account or EEFC
+    account and NRI remittances to NRE or NRO accounts as permitted.
+  regulatoryRef: RBI Master Direction – Deposits and Accounts
+- code: FX-REM-INW-03
+  moduleCode: FX-REM
+  name: Prompt credit and unapplied funds followed
+  path: FX-REM/FX-REM-INW/FX-REM-INW-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Inward remittances are credited within the bank's service
+    standards, and unapplied receipts are parked in a designated account and
+    followed up until applied or returned.
+# SME-REVIEW: Confirm current practice on FIRC/FIRA versus system-generated advices and e-BRC for the bank.
+- code: FX-REM-INW-04
+  moduleCode: FX-REM
+  name: Inward remittance certificates properly issued
+  path: FX-REM/FX-REM-INW/FX-REM-INW-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Foreign inward remittance certificates or advices are issued from
+    the system on request, and duplicates are issued only under control and
+    marked as duplicate.
+- code: FX-REM-INW-05
+  moduleCode: FX-REM
+  name: Prize and lottery receipts scrutinised
+  path: FX-REM/FX-REM-INW/FX-REM-INW-05
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Large or unusual inward remittances to individual accounts are
+    checked for lottery, prize-money or other prohibited receipts and reported
+    where suspicious.
+- code: FX-REM-MTS
+  moduleCode: FX-REM
+  name: Money Transfer Service Scheme Agency
+  path: FX-REM/FX-REM-MTS
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: Payouts made where the branch acts as a sub-agent under MTSS.
+# SME-REVIEW: Confirm whether this UCB acts as an MTSS Indian Agent or sub-agent; mark not applicable if not.
+- code: FX-REM-MTS-01
+  moduleCode: FX-REM
+  name: MTSS arrangement approved and documented
+  path: FX-REM/FX-REM-MTS/FX-REM-MTS-01
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Where the branch acts as an agent under the Money Transfer Service
+    Scheme, the arrangement with the Indian Agent and Overseas Principal is
+    approved and documented as the scheme requires.
+  regulatoryRef: RBI Master Direction – Money Transfer Service Scheme
+# SME-REVIEW: Confirm current MTSS per-remittance cap, annual number cap and cash payout ceiling.
+- code: FX-REM-MTS-02
+  moduleCode: FX-REM
+  name: MTSS payouts within scheme caps
+  path: FX-REM/FX-REM-MTS/FX-REM-MTS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: MTSS payouts stay within the per-transaction and annual caps per
+    beneficiary, and cash payouts are limited to the regulatory ceiling with the
+    balance credited to a bank account.
+  regulatoryRef: RBI Master Direction – Money Transfer Service Scheme
+- code: FX-REM-MTS-03
+  moduleCode: FX-REM
+  name: MTSS beneficiary KYC and settlement
+  path: FX-REM/FX-REM-MTS/FX-REM-MTS-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: MTSS beneficiaries are identified under the KYC Direction, and
+    payout records are reconciled with the Indian Agent's settlement statement.
+  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+
+# ---- FX-TRD Export and Import Transactions ----
+- code: FX-TRD
+  moduleCode: FX-TRD
+  name: Export and Import Transactions
+  path: FX-TRD
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: Handling of export and import transactions, realisation and
+    evidence-of-import follow-up in EDPMS and IDPMS.
+- code: FX-TRD-EXP
+  moduleCode: FX-TRD
+  name: Export Documentation
+  path: FX-TRD/FX-TRD-EXP
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: Scrutiny and handling of export documents.
+# SME-REVIEW: Confirm the current period for submission of export documents by the exporter and by the AD bank.
+- code: FX-TRD-EXP-01
+  moduleCode: FX-TRD
+  name: Export documents handled on time
+  path: FX-TRD/FX-TRD-EXP/FX-TRD-EXP-01
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Export documents are scrutinised against the contract or letter of
+    credit and submitted or dispatched within the period the Export Master
+    Direction allows.
+  regulatoryRef: RBI Master Direction – Export of Goods and Services
+- code: FX-TRD-EXP-02
+  moduleCode: FX-TRD
+  name: Exporter IEC and KYC verified
+  path: FX-TRD/FX-TRD-EXP/FX-TRD-EXP-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Exporters hold a valid Importer-Exporter Code and are KYC-compliant
+    customers of the bank before their documents are handled.
+  regulatoryRef: RBI Master Direction – Export of Goods and Services
+- code: FX-TRD-EXP-03
+  moduleCode: FX-TRD
+  name: Export declaration matches documents
+  path: FX-TRD/FX-TRD-EXP/FX-TRD-EXP-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Shipping bill or SOFTEX details agree with the invoice and
+    transport documents, and the declared value is consistent across them.
+  regulatoryRef: RBI Master Direction – Export of Goods and Services
+- code: FX-TRD-EXP-04
+  moduleCode: FX-TRD
+  name: Third-party export receipts conditioned
+  path: FX-TRD/FX-TRD-EXP/FX-TRD-EXP-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Export proceeds received from a third party meet the conditions of
+    the Export Master Direction and are documented.
+  regulatoryRef: RBI Master Direction – Export of Goods and Services
+- code: FX-TRD-EDP
+  moduleCode: FX-TRD
+  name: Export Realisation and EDPMS
+  path: FX-TRD/FX-TRD-EDP
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: Realisation of export proceeds and maintenance of EDPMS records.
+- code: FX-TRD-EDP-01
+  moduleCode: FX-TRD
+  name: EDPMS shipping bills marked off
+  path: FX-TRD/FX-TRD-EDP/FX-TRD-EDP-01
+  depth: 3
+  isLeaf: true
+  weight: 2
+  isCritical: true
+  description:
+    Shipping bills in EDPMS reported against the bank are marked off on
+    realisation, and the bank's EDPMS data agrees with CBS.
+  regulatoryRef: RBI Master Direction – Export of Goods and Services
+# SME-REVIEW: Confirm the current export realisation and repatriation period.
+- code: FX-TRD-EDP-02
+  moduleCode: FX-TRD
+  name: Proceeds realised within prescribed period
+  path: FX-TRD/FX-TRD-EDP/FX-TRD-EDP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: Export proceeds are realised and repatriated within the period
+    prescribed under FEMA, or within an extension granted by the competent
+    authority.
+  regulatoryRef: RBI Master Direction – Export of Goods and Services
+- code: FX-TRD-EDP-03
+  moduleCode: FX-TRD
+  name: Overdue export bills followed up
+  path: FX-TRD/FX-TRD-EDP/FX-TRD-EDP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: Export bills outstanding beyond the due date are listed, the
+    exporter is followed up in writing, and persistent defaults are reported as
+    the direction requires.
+  regulatoryRef: RBI Master Direction – Export of Goods and Services
+# SME-REVIEW: Confirm the current e-BRC / realisation certificate flow between EDPMS and DGFT.
+- code: FX-TRD-EDP-04
+  moduleCode: FX-TRD
+  name: Realisation reported for certificates
+  path: FX-TRD/FX-TRD-EDP/FX-TRD-EDP-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Realisation is reported through EDPMS so that electronic
+    realisation certificates are generated, with no manual certificate issued
+    outside the system.
+- code: FX-TRD-EDP-05
+  moduleCode: FX-TRD
+  name: Export receipts linked to shipping bills
+  path: FX-TRD/FX-TRD-EDP/FX-TRD-EDP-05
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Each export inward remittance is linked to its shipping bill or
+    recorded as an advance against exports and followed up for shipment.
+  regulatoryRef: RBI Master Direction – Export of Goods and Services
+- code: FX-TRD-IMP
+  moduleCode: FX-TRD
+  name: Import Payments
+  path: FX-TRD/FX-TRD-IMP
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: Documentation and timing of import payments.
+- code: FX-TRD-IMP-01
+  moduleCode: FX-TRD
+  name: Import payments documented
+  path: FX-TRD/FX-TRD-IMP/FX-TRD-IMP-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: Import payments are made on the importer's signed Form A1 request
+    supported by invoice and transport documents establishing the import.
+  regulatoryRef: RBI Master Direction – Import of Goods and Services
+- code: FX-TRD-IMP-02
+  moduleCode: FX-TRD
+  name: Importer IEC verified
+  path: FX-TRD/FX-TRD-IMP/FX-TRD-IMP-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Import payments are made only for importers with a valid
+    Importer-Exporter Code, except where the direction exempts the importer.
+  regulatoryRef: RBI Master Direction – Import of Goods and Services
+# SME-REVIEW: Confirm current time limits for import payments and the AD's powers for delayed payments.
+- code: FX-TRD-IMP-03
+  moduleCode: FX-TRD
+  name: Import payments made on time
+  path: FX-TRD/FX-TRD-IMP/FX-TRD-IMP-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Import payments are made within the time the Import Master
+    Direction allows, and delayed payments carry approval within the bank's
+    delegated powers.
+  regulatoryRef: RBI Master Direction – Import of Goods and Services
+- code: FX-TRD-IMP-04
+  moduleCode: FX-TRD
+  name: Payment to named overseas supplier
+  path: FX-TRD/FX-TRD-IMP/FX-TRD-IMP-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Import payments go to the overseas supplier named in the documents,
+    and any third-party payment meets the conditions of the Import Master
+    Direction.
+  regulatoryRef: RBI Master Direction – Import of Goods and Services
+- code: FX-TRD-IDP
+  moduleCode: FX-TRD
+  name: Evidence of Import and IDPMS
+  path: FX-TRD/FX-TRD-IDP
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: Bill of entry follow-up and IDPMS record keeping.
+# SME-REVIEW: Confirm the current period for submission of evidence of import.
+- code: FX-TRD-IDP-01
+  moduleCode: FX-TRD
+  name: Evidence of import obtained
+  path: FX-TRD/FX-TRD-IDP/FX-TRD-IDP-01
+  depth: 3
+  isLeaf: true
+  weight: 2
+  isCritical: true
+  description:
+    Evidence of import, a bill of entry or other permitted document, is
+    obtained or matched in IDPMS for every import payment within the prescribed
+    period.
+  regulatoryRef: RBI Master Direction – Import of Goods and Services
+- code: FX-TRD-IDP-02
+  moduleCode: FX-TRD
+  name: IDPMS remittance messages closed
+  path: FX-TRD/FX-TRD-IDP/FX-TRD-IDP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: Outward remittance entries in IDPMS are closed against matched
+    bills of entry, and open entries are followed up with importers.
+  regulatoryRef: RBI Master Direction – Import of Goods and Services
+- code: FX-TRD-IDP-03
+  moduleCode: FX-TRD
+  name: Overdue bills of entry followed up
+  path: FX-TRD/FX-TRD-IDP/FX-TRD-IDP-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Importers with overdue evidence of import are followed up in
+    writing, and persistent defaulters are reported or caution-flagged as the
+    direction requires.
+  regulatoryRef: RBI Master Direction – Import of Goods and Services
+- code: FX-TRD-IDP-04
+  moduleCode: FX-TRD
+  name: IDPMS agrees with branch records
+  path: FX-TRD/FX-TRD-IDP/FX-TRD-IDP-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Outstanding items in IDPMS agree with the branch's import register
+    and CBS records.
+- code: FX-TRD-ADV
+  moduleCode: FX-TRD
+  name: Advance Remittances and Guarantees
+  path: FX-TRD/FX-TRD-ADV
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: Advance payments for imports and advance receipts against exports.
+# SME-REVIEW: Confirm the current threshold for unsecured advance import remittances and permitted exemptions.
+- code: FX-TRD-ADV-01
+  moduleCode: FX-TRD
+  name: Import advances backed by guarantee
+  path: FX-TRD/FX-TRD-ADV/FX-TRD-ADV-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: Advance remittances for imports above the threshold set in the
+    Import Master Direction are backed by a guarantee or standby letter of
+    credit from an international bank, unless the direction permits otherwise.
+  regulatoryRef: RBI Master Direction – Import of Goods and Services
+- code: FX-TRD-ADV-02
+  moduleCode: FX-TRD
+  name: Import advances tracked to goods
+  path: FX-TRD/FX-TRD-ADV/FX-TRD-ADV-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Each advance remittance for imports is tracked to receipt of goods
+    and evidence of import, and non-receipt is followed up for refund.
+  regulatoryRef: RBI Master Direction – Import of Goods and Services
+- code: FX-TRD-ADV-03
+  moduleCode: FX-TRD
+  name: Export advances tracked to shipment
+  path: FX-TRD/FX-TRD-ADV/FX-TRD-ADV-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Advances received against exports are tracked to shipment within
+    the permitted period, and unshipped advances are refunded or reported.
+  regulatoryRef: RBI Master Direction – Export of Goods and Services
+- code: FX-TRD-CAU
+  moduleCode: FX-TRD
+  name: Caution List and Counterparty Checks
+  path: FX-TRD/FX-TRD-CAU
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: Caution-listed exporters, sanctions on counterparties and
+    trade-based money laundering.
+- code: FX-TRD-CAU-01
+  moduleCode: FX-TRD
+  name: Caution list checked before handling
+  path: FX-TRD/FX-TRD-CAU/FX-TRD-CAU-01
+  depth: 3
+  isLeaf: true
+  weight: 2
+  isCritical: true
+  description: Exporters and importers are checked against RBI's exporters'
+    caution and de-caution list before documents are handled or payments made,
+    and caution-listed exporters are dealt with only on the terms the direction
+    allows.
+  regulatoryRef: RBI Master Direction – Export of Goods and Services
+- code: FX-TRD-CAU-02
+  moduleCode: FX-TRD
+  name: Overseas counterparties screened
+  path: FX-TRD/FX-TRD-CAU/FX-TRD-CAU-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Overseas buyers, suppliers and their banks are screened against
+    sanctions lists, and export buyers are checked against the ECGC Specific
+    Approval List.
+  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+- code: FX-TRD-CAU-03
+  moduleCode: FX-TRD
+  name: Trade-based laundering indicators escalated
+  path: FX-TRD/FX-TRD-CAU/FX-TRD-CAU-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Over- or under-invoicing, unusual routing, and goods descriptions
+    inconsistent with the customer's business are flagged as possible
+    trade-based money laundering and escalated.
+  regulatoryRef: Prevention of Money-laundering Act, 2002
+- code: FX-TRD-DEL
+  moduleCode: FX-TRD
+  name: Extensions and Write-offs
+  path: FX-TRD/FX-TRD-DEL
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: Use of delegated powers for extensions, write-offs and references to RBI.
+# SME-REVIEW: Confirm the AD bank's current delegated powers for extensions on EDPMS and IDPMS items.
+- code: FX-TRD-DEL-01
+  moduleCode: FX-TRD
+  name: Extensions within delegated powers
+  path: FX-TRD/FX-TRD-DEL/FX-TRD-DEL-01
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Extensions of the export realisation or evidence-of-import period
+    are granted only within the AD bank's delegated powers, with reasons
+    recorded.
+  regulatoryRef: RBI Master Direction – Export of Goods and Services
+# SME-REVIEW: Confirm current write-off limits and conditions for export and import items.
+- code: FX-TRD-DEL-02
+  moduleCode: FX-TRD
+  name: Write-offs within delegated powers
+  path: FX-TRD/FX-TRD-DEL/FX-TRD-DEL-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description:
+    Write-off of unrealised export bills or closure of unmatched import
+    items is permitted only within the delegated limits and conditions of the
+    Master Directions, with supporting evidence.
+  regulatoryRef: RBI Master Direction – Export of Goods and Services
+- code: FX-TRD-DEL-03
+  moduleCode: FX-TRD
+  name: Cases beyond powers referred to RBI
+  path: FX-TRD/FX-TRD-DEL/FX-TRD-DEL-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Cases beyond the bank's delegated powers are referred to RBI
+    through the controlling office, and pending references are tracked to
+    disposal.
+
+# ---- FX-NRI Non-Resident Deposit Accounts ----
+- code: FX-NRI
+  moduleCode: FX-NRI
+  name: Non-Resident Deposit Accounts
+  path: FX-NRI
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description:
+    Opening, operation, repatriation, interest and taxation of NRE, NRO
+    and FCNR(B) accounts.
+- code: FX-NRI-OPN
+  moduleCode: FX-NRI
+  name: Account Opening and Residential Status
+  path: FX-NRI/FX-NRI-OPN
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: Eligibility, status evidence and KYC on opening non-resident accounts.
+- code: FX-NRI-OPN-01
+  moduleCode: FX-NRI
+  name: Non-resident status evidenced
+  path: FX-NRI/FX-NRI-OPN/FX-NRI-OPN-01
+  depth: 3
+  isLeaf: true
+  weight: 2
+  isCritical: true
+  description: NRE, NRO and FCNR(B) accounts are opened only on evidence of
+    non-resident status, such as passport with visa or overseas residence permit
+    and overseas address proof, and NRI, PIO or OCI status is recorded in CBS.
+  regulatoryRef: Foreign Exchange Management (Deposit) Regulations
+- code: FX-NRI-OPN-02
+  moduleCode: FX-NRI
+  name: Non-resident KYC completed
+  path: FX-NRI/FX-NRI-OPN/FX-NRI-OPN-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Account opening follows the KYC Direction for non-resident
+    customers, including certification of copies by persons the Direction
+    permits where the customer is not present.
+  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+# SME-REVIEW: Confirm whether this UCB is permitted to maintain NRE and FCNR(B) accounts or NRO accounts only.
+- code: FX-NRI-OPN-03
+  moduleCode: FX-NRI
+  name: Account types within bank's permission
+  path: FX-NRI/FX-NRI-OPN/FX-NRI-OPN-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: The branch opens NRE and FCNR(B) accounts only if the bank's AD
+    licence and RBI permission allow it, and otherwise offers only the accounts
+    it is permitted to maintain.
+  regulatoryRef: Foreign Exchange Management (Deposit) Regulations
+- code: FX-NRI-OPN-04
+  moduleCode: FX-NRI
+  name: Joint holding conditions met
+  path: FX-NRI/FX-NRI-OPN/FX-NRI-OPN-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Joint holders on each account type satisfy the conditions of the
+    Deposit Regulations, including the basis on which a resident relative may be
+    a joint holder.
+  regulatoryRef: Foreign Exchange Management (Deposit) Regulations
+- code: FX-NRI-OPN-05
+  moduleCode: FX-NRI
+  name: Mandates and powers of attorney controlled
+  path: FX-NRI/FX-NRI-OPN/FX-NRI-OPN-05
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Mandates and powers of attorney on NRI accounts are recorded, and
+    the holder's operations stay within the permitted scope, with no
+    repatriation except to the account holder.
+  regulatoryRef: RBI Master Direction – Deposits and Accounts
+- code: FX-NRI-OPS
+  moduleCode: FX-NRI
+  name: Permissible Credits and Debits
+  path: FX-NRI/FX-NRI-OPS
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: Sources of credit and uses of funds in non-resident accounts.
+- code: FX-NRI-OPS-01
+  moduleCode: FX-NRI
+  name: NRE and FCNR credits permissible
+  path: FX-NRI/FX-NRI-OPS/FX-NRI-OPS-01
+  depth: 3
+  isLeaf: true
+  weight: 2
+  isCritical: true
+  description:
+    Credits to NRE and FCNR(B) accounts are limited to the permissible
+    sources, such as inward remittances and transfers from other repatriable
+    accounts, and local rupee credits not allowed by the regulations are
+    refused.
+  regulatoryRef: Foreign Exchange Management (Deposit) Regulations
+- code: FX-NRI-OPS-02
+  moduleCode: FX-NRI
+  name: NRO credits from permissible sources
+  path: FX-NRI/FX-NRI-OPS/FX-NRI-OPS-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Credits to NRO accounts are from permissible sources, such as
+    current income in India, inward remittances and transfers, and are recorded
+    with the correct source.
+  regulatoryRef: Foreign Exchange Management (Deposit) Regulations
+- code: FX-NRI-OPS-03
+  moduleCode: FX-NRI
+  name: Debits for permissible purposes
+  path: FX-NRI/FX-NRI-OPS/FX-NRI-OPS-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Debits to NRE, NRO and FCNR(B) accounts are for permissible
+    purposes, and loans against these deposits are within the conditions of the
+    Deposit Regulations and the bank's policy.
+  regulatoryRef: Foreign Exchange Management (Deposit) Regulations
+- code: FX-NRI-OPS-04
+  moduleCode: FX-NRI
+  name: Foreign currency note deposits controlled
+  path: FX-NRI/FX-NRI-OPS/FX-NRI-OPS-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Foreign currency notes deposited into NRE accounts are accepted
+    only from the account holder during a visit to India, with a currency
+    declaration where required.
+  regulatoryRef: RBI Master Direction – Deposits and Accounts
+- code: FX-NRI-OPS-05
+  moduleCode: FX-NRI
+  name: Unusual NRI account activity reviewed
+  path: FX-NRI/FX-NRI-OPS/FX-NRI-OPS-05
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Transactions inconsistent with the account holder's profile,
+    including large third-party credits, are reviewed and reported where
+    suspicious.
+  regulatoryRef: Prevention of Money-laundering Act, 2002
+- code: FX-NRI-REP
+  moduleCode: FX-NRI
+  name: Repatriation of Funds
+  path: FX-NRI/FX-NRI-REP
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: Repatriation from repatriable and non-repatriable accounts.
+- code: FX-NRI-REP-01
+  moduleCode: FX-NRI
+  name: NRE and FCNR balances repatriated freely
+  path: FX-NRI/FX-NRI-REP/FX-NRI-REP-01
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    Balances in NRE and FCNR(B) accounts, including maturity proceeds,
+    are repatriated on request without undue delay and paid in the currency the
+    regulations allow.
+  regulatoryRef: RBI Master Direction – Deposits and Accounts
+# SME-REVIEW: Confirm the current annual limit on remittances from NRO balances.
+- code: FX-NRI-REP-02
+  moduleCode: FX-NRI
+  name: NRO repatriation within limit
+  path: FX-NRI/FX-NRI-REP/FX-NRI-REP-02
+  depth: 3
+  isLeaf: true
+  weight: 2
+  isCritical: true
+  description: Remittances and transfers from NRO balances stay within the
+    regulatory limit per financial year and are made only after tax compliance
+    is evidenced.
+  regulatoryRef: RBI Master Direction – Deposits and Accounts
+- code: FX-NRI-REP-03
+  moduleCode: FX-NRI
+  name: Property sale proceeds repatriated correctly
+  path: FX-NRI/FX-NRI-REP/FX-NRI-REP-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Repatriation of sale proceeds of immovable property follows the
+    conditions of the applicable FEMA regulations and is counted against the NRO
+    limit where it applies.
+  regulatoryRef: Foreign Exchange Management Act, 1999
+- code: FX-NRI-INT
+  moduleCode: FX-NRI
+  name: Interest Rates and Tenors
+  path: FX-NRI/FX-NRI-INT
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: Interest rates within the ceiling and correct application in CBS.
+# SME-REVIEW: Confirm the current ceiling on NRE and FCNR(B) deposit rates applicable to UCBs.
+- code: FX-NRI-INT-01
+  moduleCode: FX-NRI
+  name: Rates within regulatory ceiling
+  path: FX-NRI/FX-NRI-INT/FX-NRI-INT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description:
+    Interest rates on NRE term deposits and FCNR(B) deposits are within
+    the regulatory ceiling and the bank's Board-approved rate card.
+  regulatoryRef: RBI Master Direction – Co-operative Banks (Interest Rate on
+    Deposits) Directions
+- code: FX-NRI-INT-02
+  moduleCode: FX-NRI
+  name: Rates correctly applied in CBS
+  path: FX-NRI/FX-NRI-INT/FX-NRI-INT-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Interest rates on NRE, NRO and FCNR(B) accounts are set up in CBS
+    as per the rate card, and test-checked accruals are correct.
+- code: FX-NRI-INT-03
+  moduleCode: FX-NRI
+  name: FCNR(B) tenors and currencies permitted
+  path: FX-NRI/FX-NRI-INT/FX-NRI-INT-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    FCNR(B) deposits are accepted only in the permitted currencies and
+    tenors, and premature withdrawal penalties follow the bank's policy.
+  regulatoryRef: Foreign Exchange Management (Deposit) Regulations
+- code: FX-NRI-INT-04
+  moduleCode: FX-NRI
+  name: FCNR(B) interest paid in deposit currency
+  path: FX-NRI/FX-NRI-INT/FX-NRI-INT-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Interest on FCNR(B) deposits is calculated on the basis RBI
+    prescribes and paid in the deposit currency.
+  regulatoryRef: RBI Master Direction – Deposits and Accounts
+- code: FX-NRI-RDS
+  moduleCode: FX-NRI
+  name: Re-designation on Change of Status
+  path: FX-NRI/FX-NRI-RDS
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: Re-designation of accounts when the holder's residential status changes.
+- code: FX-NRI-RDS-01
+  moduleCode: FX-NRI
+  name: Returning NRI accounts re-designated
+  path: FX-NRI/FX-NRI-RDS/FX-NRI-RDS-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: When a non-resident returns to India for residence, NRE and NRO
+    accounts are re-designated as resident or RFC accounts promptly, and FCNR(B)
+    deposits are handled as the regulations allow until maturity.
+  regulatoryRef: Foreign Exchange Management (Deposit) Regulations
+- code: FX-NRI-RDS-02
+  moduleCode: FX-NRI
+  name: Emigrating residents' accounts re-designated
+  path: FX-NRI/FX-NRI-RDS/FX-NRI-RDS-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description:
+    When a resident customer becomes non-resident, the resident account
+    is re-designated as an NRO account promptly.
+  regulatoryRef: Foreign Exchange Management (Deposit) Regulations
+- code: FX-NRI-RDS-03
+  moduleCode: FX-NRI
+  name: Residential status periodically confirmed
+  path: FX-NRI/FX-NRI-RDS/FX-NRI-RDS-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: The residential status of NRI account holders is confirmed at the
+    intervals set in the bank's policy, and accounts with doubtful status are
+    reviewed.
+- code: FX-NRI-TAX
+  moduleCode: FX-NRI
+  name: TDS and Tax Forms
+  path: FX-NRI/FX-NRI-TAX
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: Tax deduction on NRO interest and tax forms for remittances.
+# SME-REVIEW: Confirm TDS provisions, treaty-relief documents and form numbers under the Income-tax Act in force.
+- code: FX-NRI-TAX-01
+  moduleCode: FX-NRI
+  name: TDS on NRO interest deducted
+  path: FX-NRI/FX-NRI-TAX/FX-NRI-TAX-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: Tax is deducted at source on NRO interest at the rate under the
+    Income-tax Act, or the treaty rate where a valid Tax Residency Certificate
+    and the prescribed declaration are on file.
+  regulatoryRef: Income-tax Act
+# SME-REVIEW: Confirm the current exemption conditions for NRE and FCNR(B) interest under the Income-tax Act in force.
+- code: FX-NRI-TAX-02
+  moduleCode: FX-NRI
+  name: NRE and FCNR exemption tracked
+  path: FX-NRI/FX-NRI-TAX/FX-NRI-TAX-02
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Interest on NRE and FCNR(B) deposits is treated as exempt only
+    while the holder qualifies for the exemption, and tax is deducted once
+    status changes.
+  regulatoryRef: Income-tax Act
+# SME-REVIEW: Confirm the current form numbers (Form 15CA/15CB or successors) under the Income-tax Act in force.
+- code: FX-NRI-TAX-03
+  moduleCode: FX-NRI
+  name: Tax forms for NRO remittances
+  path: FX-NRI/FX-NRI-TAX/FX-NRI-TAX-03
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Remittances from NRO accounts are made only on the tax form
+    required under the Income-tax Act, with a chartered accountant's certificate
+    where required.
+  regulatoryRef: Income-tax Act
+- code: FX-NRI-TAX-04
+  moduleCode: FX-NRI
+  name: TDS deposited and certificates issued
+  path: FX-NRI/FX-NRI-TAX/FX-NRI-TAX-04
+  depth: 3
+  isLeaf: true
+  weight: 1
+  isCritical: false
+  description: Tax deducted on NRI accounts is deposited, reported in TDS
+    statements and certified to the account holder within due dates.
+  regulatoryRef: Income-tax Act

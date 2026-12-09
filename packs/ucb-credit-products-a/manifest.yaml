@@ -1,0 +1,8 @@
+# packs/ucb-credit-products-a/manifest.yaml
+id: ucb-credit-products-a
+version: 1.0.0
+name: "UCB Credit Products: Term Loans, Cash Credit, Gold Loans"
+publisher: Nexly
+requiresFramework: "^2.0.0"
+dependsOn: []
+provides: [CRD-TL, CRD-CC, CRD-GL]

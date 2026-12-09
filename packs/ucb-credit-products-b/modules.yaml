@@ -1,0 +1,31 @@
+# packs/ucb-credit-products-b/modules.yaml
+- code: CRD-VEH
+  name: "Vehicle Loans"
+  domain: CREDIT
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: { loanProducts: { contains: VEHICLE } }
+  weight: 6
+- code: CRD-PER
+  name: "Personal and Consumer Loans"
+  domain: CREDIT
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: { loanProducts: { contains: PERSONAL } }
+  weight: 6
+- code: CRD-MSE
+  name: "MSME Loans"
+  domain: CREDIT
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: { loanProducts: { contains: MSME } }
+  weight: 8
+- code: CRD-LAD
+  name: "Loans Against Deposits"
+  domain: CREDIT
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: { loanProducts: { contains: LAD } }
+  weight: 4
+- code: CRD-NFB
+  name: "Bank Guarantees and Letters of Credit"
+  domain: CREDIT
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: { loanProducts: { contains: NFB } }
+  weight: 6

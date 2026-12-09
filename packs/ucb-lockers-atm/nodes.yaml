@@ -1,0 +1,701 @@
+# packs/ucb-lockers-atm/nodes.yaml
+# Tree per spec 2026-12-09 §6.1: module root (depth 1), sections (depth 2),
+# statements (depth 3). Core 1.0.0 owns ATM-36..ATM-48; every code here
+# starts LKR-OPS or ATM-OPS so none can collide.
+
+# ---------------------------------------------------------------------------
+# LKR-OPS  Safe Deposit Lockers
+# ---------------------------------------------------------------------------
+- code: LKR-OPS
+  moduleCode: LKR-OPS
+  name: Safe Deposit Lockers
+  path: LKR-OPS
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Allotment, agreements, rent, access, security, nomination and break-open of safe deposit lockers at the branch."
+  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+
+- code: LKR-OPS-ALT
+  moduleCode: LKR-OPS
+  name: Allotment and Locker Agreement
+  path: LKR-OPS/LKR-OPS-ALT
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Lockers are allotted transparently to hirers whose KYC is complete, under an executed agreement in the model form."
+
+- code: LKR-OPS-ALT-01
+  moduleCode: LKR-OPS
+  name: Wait-list maintained with acknowledgement
+  path: LKR-OPS/LKR-OPS-ALT/LKR-OPS-ALT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every locker application is acknowledged and, where no locker is vacant, given a wait-list number; vacant lockers are allotted strictly in wait-list order and the wait-list is open to applicants."
+  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+- code: LKR-OPS-ALT-02
+  moduleCode: LKR-OPS
+  name: KYC of all hirers complete
+  path: LKR-OPS/LKR-OPS-ALT/LKR-OPS-ALT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Customer due diligence is completed for every hirer, joint hirer and mandate holder before allotment, and re-KYC is kept current at the periodicity applicable to the customer's risk category."
+  regulatoryRef: RBI Master Direction – Know Your Customer (KYC) Direction, 2016
+- code: LKR-OPS-ALT-03
+  moduleCode: LKR-OPS
+  name: Agreement in model form on stamped paper
+  path: LKR-OPS/LKR-OPS-ALT/LKR-OPS-ALT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every locker is held under an agreement in the bank's Board-approved form based on the model agreement, executed by all hirers on stamped paper of the value the State stamp law requires, with a copy handed to the hirer against acknowledgement."
+  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+# SME-REVIEW: confirm the bank's liability under the 2021 instructions is still 100 times the prevailing annual rent, and the events it covers.
+- code: LKR-OPS-ALT-04
+  moduleCode: LKR-OPS
+  name: Liability clause matches RBI instructions
+  path: LKR-OPS/LKR-OPS-ALT/LKR-OPS-ALT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The agreement states the bank's liability for loss of locker contents due to fire, theft, burglary, building collapse or fraud by its employees at the multiple of annual rent the RBI instructions set, and contains no clause that lowers it."
+  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+- code: LKR-OPS-ALT-05
+  moduleCode: LKR-OPS
+  name: Locker register agrees with CBS
+  path: LKR-OPS/LKR-OPS-ALT/LKR-OPS-ALT-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The locker allotment register, the CBS locker master and the physical lockers agree on locker number, size, key number, hirers and operating instructions, and vacant lockers are shown as vacant in all three."
+
+- code: LKR-OPS-RNT
+  moduleCode: LKR-OPS
+  name: Rent and Security Deposit
+  path: LKR-OPS/LKR-OPS-RNT
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Locker rent is charged at the approved schedule and any term deposit taken as security stays within the permitted limit."
+
+- code: LKR-OPS-RNT-01
+  moduleCode: LKR-OPS
+  name: Rent charged per approved schedule
+  path: LKR-OPS/LKR-OPS-RNT/LKR-OPS-RNT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Rent is recovered at the rate in the Board-approved schedule of charges for the locker's size and location, and any waiver or concession is sanctioned by the authority the policy names."
+# SME-REVIEW: confirm the term deposit ceiling (three years' rent plus break-open charges in the 2021 instructions) is unchanged.
+- code: LKR-OPS-RNT-02
+  moduleCode: LKR-OPS
+  name: Term deposit security within limit
+  path: LKR-OPS/LKR-OPS-RNT/LKR-OPS-RNT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Any term deposit taken at allotment does not exceed the regulatory limit for rent and break-open charges, is lien-marked in CBS, and allotment is not made conditional on any larger deposit or other product."
+  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+- code: LKR-OPS-RNT-03
+  moduleCode: LKR-OPS
+  name: Rent arrears followed up
+  path: LKR-OPS/LKR-OPS-RNT/LKR-OPS-RNT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "An arrears list of lockers with unpaid rent is generated from CBS each quarter, reminders are sent and recorded, and arrears are recovered or escalated as the bank's policy provides."
+- code: LKR-OPS-RNT-04
+  moduleCode: LKR-OPS
+  name: Advance rent refunded on surrender
+  path: LKR-OPS/LKR-OPS-RNT/LKR-OPS-RNT-04
+  depth: 3
+  isLeaf: true
+  weight: 0.8
+  isCritical: false
+  description: "When a locker is surrendered, the proportionate rent collected in advance is refunded to the hirer and the term deposit lien is released promptly."
+  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+
+- code: LKR-OPS-ACC
+  moduleCode: LKR-OPS
+  name: Access and Key Control
+  path: LKR-OPS/LKR-OPS-ACC
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Only identified, authorised hirers reach a locker, every visit is recorded and alerted, and master and spare keys are under joint custody."
+
+- code: LKR-OPS-ACC-01
+  moduleCode: LKR-OPS
+  name: Hirer identified before every access
+  path: LKR-OPS/LKR-OPS-ACC/LKR-OPS-ACC-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Before each access the custodian verifies the visitor's identity and signature against the hirer records and the operating instructions, and access by a mandate or power-of-attorney holder is allowed only on a verified authority on file."
+- code: LKR-OPS-ACC-02
+  moduleCode: LKR-OPS
+  name: Access register complete
+  path: LKR-OPS/LKR-OPS-ACC/LKR-OPS-ACC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every visit is entered in the locker access register, or the CBS access module, with date, time in and out, and the hirer's and custodian's signatures, and the register is reviewed by an officer other than the custodian."
+- code: LKR-OPS-ACC-03
+  moduleCode: LKR-OPS
+  name: SMS and email alert on access
+  path: LKR-OPS/LKR-OPS-ACC/LKR-OPS-ACC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "An SMS and email alert giving the date and time of each locker operation is sent to the hirer's registered mobile number and email address, and failed alerts are followed up."
+  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+- code: LKR-OPS-ACC-04
+  moduleCode: LKR-OPS
+  name: Master and spare keys in joint custody
+  path: LKR-OPS/LKR-OPS-ACC/LKR-OPS-ACC-04
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The master key, the keys of vacant lockers and any spare or duplicate keys are held under joint custody of two officials in the strong room or a safe, recorded in a key register, and balanced at each change of custodian."
+- code: LKR-OPS-ACC-05
+  moduleCode: LKR-OPS
+  name: Hirer privacy during operation
+  path: LKR-OPS/LKR-OPS-ACC/LKR-OPS-ACC-05
+  depth: 3
+  isLeaf: true
+  weight: 0.8
+  isCritical: false
+  description: "After unlocking with the master key the bank official leaves the hirer to operate the locker in private, and checks that the locker is properly closed once the hirer leaves."
+- code: LKR-OPS-ACC-06
+  moduleCode: LKR-OPS
+  name: Surrender with key return and lock change
+  path: LKR-OPS/LKR-OPS-ACC/LKR-OPS-ACC-06
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "On surrender the hirer returns all keys against acknowledgement, the empty locker is checked in the hirer's presence, and the lock is changed or the keys re-secured before the locker is allotted again."
+
+- code: LKR-OPS-SEC
+  moduleCode: LKR-OPS
+  name: Strong Room Security and Condition
+  path: LKR-OPS/LKR-OPS-SEC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "The locker room is under working surveillance and alarms, and the locker cabinets are inspected and kept in sound condition."
+
+# SME-REVIEW: confirm the CCTV recording retention period (180 days in the 2021 instructions) is still current.
+- code: LKR-OPS-SEC-01
+  moduleCode: LKR-OPS
+  name: CCTV covers locker room entry
+  path: LKR-OPS/LKR-OPS-SEC/LKR-OPS-SEC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "CCTV cameras cover the entry and exit of the strong room and the common areas of the locker room, and recordings are preserved for at least the period the RBI instructions prescribe and are retrievable on demand."
+  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+- code: LKR-OPS-SEC-02
+  moduleCode: LKR-OPS
+  name: Alarms and fire protection tested
+  path: LKR-OPS/LKR-OPS-SEC/LKR-OPS-SEC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The strong room burglar alarm and fire detection and fighting equipment are working, tested at the frequency the bank's security policy sets, and the test results recorded."
+- code: LKR-OPS-SEC-03
+  moduleCode: LKR-OPS
+  name: Periodic inspection of locker cabinets
+  path: LKR-OPS/LKR-OPS-SEC/LKR-OPS-SEC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Locker cabinets, hinges, locks and the strong room structure are inspected periodically for damage, dampness, seepage and pest entry, and defects are repaired and recorded."
+# SME-REVIEW: confirm the 2021 instructions still bar banks from offering insurance of locker contents.
+- code: LKR-OPS-SEC-04
+  moduleCode: LKR-OPS
+  name: No insurance of contents tied to lockers
+  path: LKR-OPS/LKR-OPS-SEC/LKR-OPS-SEC-04
+  depth: 3
+  isLeaf: true
+  weight: 0.8
+  isCritical: false
+  description: "The branch does not sell or bundle any insurance product covering locker contents with the locker facility."
+  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+
+- code: LKR-OPS-NOM
+  moduleCode: LKR-OPS
+  name: Nomination and Claim Settlement
+  path: LKR-OPS/LKR-OPS-NOM
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Nominations are recorded for lockers and claims on a hirer's death are settled to nominees or survivors within the bank's timeline."
+
+- code: LKR-OPS-NOM-01
+  moduleCode: LKR-OPS
+  name: Nomination recorded and acknowledged
+  path: LKR-OPS/LKR-OPS-NOM/LKR-OPS-NOM-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Hirers are offered nomination at allotment; the nomination, or the hirer's written decision not to nominate, is recorded in CBS and acknowledged to the hirer."
+  regulatoryRef: Banking Regulation Act, 1949, ss.45ZC–45ZF read with s.56; Co-operative Banks (Nomination) Rules, 1985
+# SME-REVIEW: confirm the claim settlement timeline (15 days from receipt of claim in the 2021 instructions).
+- code: LKR-OPS-NOM-02
+  moduleCode: LKR-OPS
+  name: Claims settled within timeline
+  path: LKR-OPS/LKR-OPS-NOM/LKR-OPS-NOM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Claims from nominees or surviving joint hirers are settled within the timeline in the RBI instructions and the bank's Board-approved policy, counted from receipt of the claim with proof of death and identity."
+  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+- code: LKR-OPS-NOM-03
+  moduleCode: LKR-OPS
+  name: Inventory taken on release of contents
+  path: LKR-OPS/LKR-OPS-NOM/LKR-OPS-NOM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "When contents are released to a nominee, survivor or legal heir, an inventory is prepared in their presence and signed by them and the bank officials, and kept on record."
+- code: LKR-OPS-NOM-04
+  moduleCode: LKR-OPS
+  name: Claims register maintained
+  path: LKR-OPS/LKR-OPS-NOM/LKR-OPS-NOM-04
+  depth: 3
+  isLeaf: true
+  weight: 0.8
+  isCritical: false
+  description: "A register of deceased-hirer claims records the date each claim was received and settled, and delays beyond the timeline are explained and reported to the controlling office."
+
+- code: LKR-OPS-BRK
+  moduleCode: LKR-OPS
+  name: Break-Open and Inoperative Lockers
+  path: LKR-OPS/LKR-OPS-BRK
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Lockers are broken open only after due notice and under a witnessed, recorded procedure, and contents are safeguarded until returned."
+
+# SME-REVIEW: confirm the rent default period and inoperative-locker period that trigger break-open (three years' unpaid rent and seven years' inoperation in the 2021 instructions).
+- code: LKR-OPS-BRK-01
+  moduleCode: LKR-OPS
+  name: Notice served before break-open
+  path: LKR-OPS/LKR-OPS-BRK/LKR-OPS-BRK-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Before a locker is broken open for unpaid rent or long inoperation, the hirer is notified by letter, email and SMS, a public notice is issued where the hirer cannot be traced, and the periods the RBI instructions set have elapsed."
+  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+- code: LKR-OPS-BRK-02
+  moduleCode: LKR-OPS
+  name: Witnessed and recorded break-open
+  path: LKR-OPS/LKR-OPS-BRK/LKR-OPS-BRK-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Every break-open is authorised in writing by the competent authority and done in the presence of two bank officials and an independent witness, video-recorded, with a detailed inventory signed by all present."
+  regulatoryRef: RBI – Safe Deposit Locker / Safe Custody Article Facility provided by the banks – Revised Instructions, 2021
+- code: LKR-OPS-BRK-03
+  moduleCode: LKR-OPS
+  name: Contents sealed and held securely
+  path: LKR-OPS/LKR-OPS-BRK/LKR-OPS-BRK-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Contents removed from a broken-open locker are kept in a sealed cover bearing the inventory reference, in a fireproof safe under joint custody, and returned to the hirer or claimant only against acknowledgement."
+- code: LKR-OPS-BRK-04
+  moduleCode: LKR-OPS
+  name: Inoperative lockers reviewed
+  path: LKR-OPS/LKR-OPS-BRK/LKR-OPS-BRK-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Lockers not operated for a year or more are listed from CBS at least annually, hirers are contacted and asked to operate or surrender, and the results are recorded."
+- code: LKR-OPS-BRK-05
+  moduleCode: LKR-OPS
+  name: Break-open register maintained
+  path: LKR-OPS/LKR-OPS-BRK/LKR-OPS-BRK-05
+  depth: 3
+  isLeaf: true
+  weight: 0.8
+  isCritical: false
+  description: "A register records every locker broken open, including those opened on a court or law-enforcement order, with the reason, authority, witnesses, inventory reference and the eventual disposal of contents."
+
+# ---------------------------------------------------------------------------
+# ATM-OPS  ATM Operations
+# ---------------------------------------------------------------------------
+- code: ATM-OPS
+  moduleCode: ATM-OPS
+  name: ATM Operations
+  path: ATM-OPS
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Cash replenishment, reconciliation, failed transactions, availability, site security and debit card issuance for the branch's ATMs."
+
+- code: ATM-OPS-CSH
+  moduleCode: ATM-OPS
+  name: Cash Replenishment and Custody
+  path: ATM-OPS/ATM-OPS-CSH
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "ATM cash is indented, handed over and loaded under dual custody, by a cash-in-transit agency held to a written contract and SLA."
+
+- code: ATM-OPS-CSH-01
+  moduleCode: ATM-OPS
+  name: Replenishment under dual custody
+  path: ATM-OPS/ATM-OPS-CSH/ATM-OPS-CSH-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Every ATM cash load and cassette removal is done under dual custody, with the cash counted, the admin balance printed before and after, and the replenishment record signed by both custodians or both CIT custodians."
+- code: ATM-OPS-CSH-02
+  moduleCode: ATM-OPS
+  name: Indent and handover documented
+  path: ATM-OPS/ATM-OPS-CSH/ATM-OPS-CSH-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Each cash indent is approved by an authorised officer, and cash released to the CIT agency is handed over against a signed challan showing denomination, amount, ATM ID and the CIT staff's identity."
+- code: ATM-OPS-CSH-03
+  moduleCode: ATM-OPS
+  name: CIT contract and SLA in force
+  path: ATM-OPS/ATM-OPS-CSH/ATM-OPS-CSH-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The CIT agency works under a current written contract approved by the competent authority that covers security standards, cash-in-transit insurance, indemnity, staff verification, reconciliation and service levels, and its performance is reviewed against the SLA."
+- code: ATM-OPS-CSH-04
+  moduleCode: ATM-OPS
+  name: Combinations and keys controlled
+  path: ATM-OPS/ATM-OPS-CSH/ATM-OPS-CSH-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The ATM safe combination is split between two custodians, changed at each change of custodian or CIT staff and at the interval the bank's policy sets, and the change is recorded; ATM keys are held in joint custody."
+- code: ATM-OPS-CSH-05
+  moduleCode: ATM-OPS
+  name: ATM cash held within limit
+  path: ATM-OPS/ATM-OPS-CSH/ATM-OPS-CSH-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cash loaded in each ATM stays within the cash-holding limit the bank's policy and the insurance cover allow, and the ATM cash general ledger balance agrees with the cash in the machines."
+- code: ATM-OPS-CSH-06
+  moduleCode: ATM-OPS
+  name: Rejected and retracted notes handled
+  path: ATM-OPS/ATM-OPS-CSH/ATM-OPS-CSH-06
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Notes in the purge or reject bin and retracted cash are counted under dual custody at each replenishment, recorded, and taken into the reconciliation before any customer claim is settled."
+
+- code: ATM-OPS-REC
+  moduleCode: ATM-OPS
+  name: Reconciliation and Settlement
+  path: ATM-OPS/ATM-OPS-REC
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "ATM cash is balanced every day across the machine, the switch and CBS, and differences are cleared, not parked."
+
+- code: ATM-OPS-REC-01
+  moduleCode: ATM-OPS
+  name: Daily three-way reconciliation
+  path: ATM-OPS/ATM-OPS-REC/ATM-OPS-REC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The ATM admin balance, the electronic journal, the switch report and the CBS ATM cash account are reconciled every working day, and the reconciliation is signed by the preparer and checked by another officer."
+- code: ATM-OPS-REC-02
+  moduleCode: ATM-OPS
+  name: Shortages and overages promptly resolved
+  path: ATM-OPS/ATM-OPS-REC/ATM-OPS-REC-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Every cash shortage is reported to the controlling office the day it is found and recovered from the accountable party or the CIT agency under the contract, and every overage is held in an overage account pending customer claims, never taken to income or set off against a shortage."
+- code: ATM-OPS-REC-03
+  moduleCode: ATM-OPS
+  name: ATM suspense entries cleared promptly
+  path: ATM-OPS/ATM-OPS-REC/ATM-OPS-REC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Entries in ATM receivable, payable and settlement suspense accounts are reviewed daily, aged, and cleared within the period the bank's policy sets, with old items escalated to the controlling office."
+- code: ATM-OPS-REC-04
+  moduleCode: ATM-OPS
+  name: Sponsor bank or switch settlement reconciled
+  path: ATM-OPS/ATM-OPS-REC/ATM-OPS-REC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Where the bank reaches the national ATM network as a sub-member, the settlement account with the sponsor bank and the switch settlement reports are reconciled every working day, and differences are taken up with the sponsor bank in writing."
+# SME-REVIEW: confirm the electronic journal retention period the bank's policy and record-retention rules require.
+- code: ATM-OPS-REC-05
+  moduleCode: ATM-OPS
+  name: Electronic journals retained
+  path: ATM-OPS/ATM-OPS-REC/ATM-OPS-REC-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Electronic journals and journal rolls are pulled at each replenishment, backed up off the machine, and retained for the period in the bank's Board-approved record-retention policy."
+
+- code: ATM-OPS-DSP
+  moduleCode: ATM-OPS
+  name: Failed Transactions and Disputes
+  path: ATM-OPS/ATM-OPS-DSP
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Failed ATM transactions are reversed within the RBI turnaround time, compensation is paid when due, and every dispute is tracked to closure."
+
+- code: ATM-OPS-DSP-01
+  moduleCode: ATM-OPS
+  name: Failed transactions reversed within TAT
+  path: ATM-OPS/ATM-OPS-DSP/ATM-OPS-DSP-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: false
+  description: "Customer accounts debited for ATM transactions where cash was not dispensed are re-credited within the turnaround time of the harmonised TAT framework, whether or not the customer complains."
+  regulatoryRef: RBI – Harmonisation of Turn Around Time (TAT) and customer compensation for failed transactions using authorised Payment Systems, 2019
+- code: ATM-OPS-DSP-02
+  moduleCode: ATM-OPS
+  name: Compensation paid for delayed reversal
+  path: ATM-OPS/ATM-OPS-DSP/ATM-OPS-DSP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Where a reversal is made after the TAT, the compensation the framework prescribes is credited to the customer suo motu, without waiting for a claim, and is recovered from the sponsor bank, acquirer or CIT agency where they were at fault."
+  regulatoryRef: RBI – Harmonisation of Turn Around Time (TAT) and customer compensation for failed transactions using authorised Payment Systems, 2019
+- code: ATM-OPS-DSP-03
+  moduleCode: ATM-OPS
+  name: Dispute register maintained
+  path: ATM-OPS/ATM-OPS-DSP/ATM-OPS-DSP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every ATM complaint is entered in a dispute register or the complaint system with the date received, transaction reference, action taken, date closed and compensation paid, and open items are reviewed weekly by the branch head."
+- code: ATM-OPS-DSP-04
+  moduleCode: ATM-OPS
+  name: Chargebacks raised within network timelines
+  path: ATM-OPS/ATM-OPS-DSP/ATM-OPS-DSP-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Disputes on the bank's cardholders' transactions at other banks' ATMs are raised as chargebacks with the network, directly or through the sponsor bank, within the network's dispute timelines, and the outcome is followed up."
+- code: ATM-OPS-DSP-05
+  moduleCode: ATM-OPS
+  name: Claims settled using EJ and CCTV evidence
+  path: ATM-OPS/ATM-OPS-DSP/ATM-OPS-DSP-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Customer claims on the branch's own ATMs are decided on the electronic journal, the reconciliation result and CCTV footage, and the evidence is kept with the claim record."
+
+- code: ATM-OPS-AVL
+  moduleCode: ATM-OPS
+  name: Availability and Cash-out Monitoring
+  path: ATM-OPS/ATM-OPS-AVL
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "ATM uptime and cash levels are monitored so that machines are neither out of service nor out of cash for long."
+
+- code: ATM-OPS-AVL-01
+  moduleCode: ATM-OPS
+  name: Uptime monitored and downtime escalated
+  path: ATM-OPS/ATM-OPS-AVL/ATM-OPS-AVL-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "ATM uptime is monitored daily through the switch or monitoring console, faults are logged with the vendor against a ticket, and downtime beyond the vendor SLA is escalated and penalised as the contract provides."
+# SME-REVIEW: confirm the RBI Scheme of Penalty for non-replenishment of ATMs is still in force, its cash-out threshold and penalty, and how a sponsor bank passes it on to a sub-member UCB.
+- code: ATM-OPS-AVL-02
+  moduleCode: ATM-OPS
+  name: Cash-out monitored and prevented
+  path: ATM-OPS/ATM-OPS-AVL/ATM-OPS-AVL-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Cash levels are tracked against a replenishment forecast, cash-out alerts reach the branch and CIT agency, and cash-out hours are recorded monthly per ATM so that cash-outs stay within the threshold of the RBI penalty scheme."
+  regulatoryRef: RBI – Scheme of Penalty for non-replenishment of ATMs, 2021
+- code: ATM-OPS-AVL-03
+  moduleCode: ATM-OPS
+  name: Downtime and cash-out reported upward
+  path: ATM-OPS/ATM-OPS-AVL/ATM-OPS-AVL-03
+  depth: 3
+  isLeaf: true
+  weight: 0.8
+  isCritical: false
+  description: "A monthly report of uptime, cash-out hours and any penalty levied or passed on by the sponsor bank is sent to the controlling office, with reasons and corrective action."
+
+- code: ATM-OPS-SEC
+  moduleCode: ATM-OPS
+  name: Site Security and Insurance
+  path: ATM-OPS/ATM-OPS-SEC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "ATM sites are physically secured, watched and checked for tampering, and the machines and cash are insured."
+
+- code: ATM-OPS-SEC-01
+  moduleCode: ATM-OPS
+  name: CCTV coverage and recording retention
+  path: ATM-OPS/ATM-OPS-SEC/ATM-OPS-SEC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every ATM site has working CCTV covering the machine and the cabin entrance without capturing the PIN pad, and recordings are retained for the period in the bank's security policy and retrievable for disputes."
+- code: ATM-OPS-SEC-02
+  moduleCode: ATM-OPS
+  name: Anti-skimming checks performed
+  path: ATM-OPS/ATM-OPS-SEC/ATM-OPS-SEC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Anti-skimming devices are fitted where the bank's policy requires, and branch staff inspect the card slot, keypad and fascia for skimmers and hidden cameras at each visit, with the checks logged."
+- code: ATM-OPS-SEC-03
+  moduleCode: ATM-OPS
+  name: Lighting, guard and alarm per policy
+  path: ATM-OPS/ATM-OPS-SEC/ATM-OPS-SEC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "ATM sites are well lit, have a working alarm or vibration sensor linked to monitoring, and are guarded where the bank's Board-approved security policy requires it, with guard attendance verified."
+- code: ATM-OPS-SEC-04
+  moduleCode: ATM-OPS
+  name: Periodic site visits recorded
+  path: ATM-OPS/ATM-OPS-SEC/ATM-OPS-SEC-04
+  depth: 3
+  isLeaf: true
+  weight: 0.8
+  isCritical: false
+  description: "An officer visits each ATM at the frequency the bank's policy sets to check cleanliness, signage, grievance and hot-listing contact details, and the working of the AC, UPS and CCTV, and records the visit."
+- code: ATM-OPS-SEC-05
+  moduleCode: ATM-OPS
+  name: ATM and cash insurance current
+  path: ATM-OPS/ATM-OPS-SEC/ATM-OPS-SEC-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The ATM machines and the cash in them and in transit are covered by current insurance policies whose sum insured is not less than the maximum cash held, and claims are lodged promptly after any loss."
+
+- code: ATM-OPS-CRD
+  moduleCode: ATM-OPS
+  name: Debit Card and PIN Issuance
+  path: ATM-OPS/ATM-OPS-CRD
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Debit cards are issued only on request, cards and PINs reach customers separately, and lost cards are hot-listed at once."
+
+- code: ATM-OPS-CRD-01
+  moduleCode: ATM-OPS
+  name: Cards issued only on request
+  path: ATM-OPS/ATM-OPS-CRD/ATM-OPS-CRD-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Debit cards are issued only against a written or digital request from an account holder whose KYC is complete, and each issue is linked to the request in CBS."
+- code: ATM-OPS-CRD-02
+  moduleCode: ATM-OPS
+  name: Card and PIN delivered separately
+  path: ATM-OPS/ATM-OPS-CRD/ATM-OPS-CRD-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Cards and PIN mailers, or the green-PIN process, reach the customer through separate channels or separate custodians, and card stock and PIN mailers are held under dual custody with a stock register balanced daily."
+- code: ATM-OPS-CRD-03
+  moduleCode: ATM-OPS
+  name: Undelivered cards and PINs destroyed
+  path: ATM-OPS/ATM-OPS-CRD/ATM-OPS-CRD-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cards and PIN mailers not collected within the period the bank's policy sets are deactivated in the card system and destroyed under dual custody, with the destruction recorded."
+- code: ATM-OPS-CRD-04
+  moduleCode: ATM-OPS
+  name: Hot-listing on request without delay
+  path: ATM-OPS/ATM-OPS-CRD/ATM-OPS-CRD-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Customers can hot-list a card at any time through a channel the bank publicises, the card is blocked as soon as the request is received, and the customer gets an acknowledgement with the date and time of blocking."
+- code: ATM-OPS-CRD-05
+  moduleCode: ATM-OPS
+  name: Card usage controls set at issue
+  path: ATM-OPS/ATM-OPS-CRD/ATM-OPS-CRD-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "New and reissued cards are enabled only for domestic ATM and point-of-sale use, with online, international and contactless use switched on at the customer's request, and customers can set and change their own limits."
+  regulatoryRef: RBI – Enhancing Security of Card Transactions, 2020

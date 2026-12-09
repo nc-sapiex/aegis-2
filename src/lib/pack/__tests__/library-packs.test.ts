@@ -176,7 +176,10 @@ describe.each(libraryPackIds)("library pack %s", (id) => {
       }
       const children = childCount.get(node.path) ?? 0;
       if (node.isLeaf) expect(children, `${where} leaf has children`).toBe(0);
-      else expect(children, `${where} non-leaf has no children`).toBeGreaterThan(0);
+      else
+        expect(children, `${where} non-leaf has no children`).toBeGreaterThan(
+          0,
+        );
     }
 
     for (const code of moduleCodes) {
@@ -191,9 +194,10 @@ describe.each(libraryPackIds)("library pack %s", (id) => {
       const sum = pack.nodes
         .filter((n) => n.moduleCode === code && n.depth === 2)
         .reduce((s, n) => s + n.weight, 0);
-      expect(Math.abs(sum - 1), `${code} section weights sum ${sum}`).toBeLessThan(
-        0.011,
-      );
+      expect(
+        Math.abs(sum - 1),
+        `${code} section weights sum ${sum}`,
+      ).toBeLessThan(0.011);
     }
   });
 
@@ -258,7 +262,8 @@ describe("pack library as a whole", () => {
     const clashes: string[] = [];
     const claim = (kind: keyof typeof owners, code: string, id: string) => {
       const prior = owners[kind].get(code);
-      if (prior !== undefined) clashes.push(`${kind} ${code}: ${prior} and ${id}`);
+      if (prior !== undefined)
+        clashes.push(`${kind} ${code}: ${prior} and ${id}`);
       else owners[kind].set(code, id);
     };
     for (const id of packIds) {
@@ -276,7 +281,10 @@ describe("pack library as a whole", () => {
     ) as Array<{ packCode: string; version: string; name: string }>;
     expect(catalog.map((e) => e.packCode).sort()).toEqual(packIds);
     for (const entry of catalog) {
-      const manifest = readYaml(join(PACKS_DIR, entry.packCode), "manifest.yaml") as {
+      const manifest = readYaml(
+        join(PACKS_DIR, entry.packCode),
+        "manifest.yaml",
+      ) as {
         version: string;
       };
       expect(entry.version, entry.packCode).toBe(manifest.version);

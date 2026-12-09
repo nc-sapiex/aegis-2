@@ -1,0 +1,160 @@
+import { generateKeyPairSync } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { installPack } from "@/data-access/pack-install";
+import { readPackArchive } from "@/lib/pack/inspect";
+import type { Actor } from "@/lib/session-context";
+import {
+  integrationOwner,
+  createTenant,
+  createUser,
+  resetDatabase,
+  withFixtures,
+} from "../../../tests/integration/harness";
+
+/**
+ * Installs core and then every library pack (docs/superpowers/specs/
+ * 2026-12-09-content-pack-library-design.md) into one tenant, built and
+ * signed by the real CLI. Proves the design's two install-time assumptions:
+ * no pack's codes land on another pack's rows, and the installer rebuilds
+ * the root → section → statement tree from paths.
+ */
+
+const LIBRARY_PREFIX = "ucb-";
+
+let tenantId: string;
+let userId: string;
+let workDir: string;
+let publicKeyPem: string;
+const archives = new Map<string, string>();
+let libraryPackIds: string[] = [];
+
+beforeAll(async () => {
+  await resetDatabase();
+  await withFixtures(async () => {
+    tenantId = (await createTenant("Library Pack Bank")).id;
+    userId = (await createUser(tenantId, ["SYSTEM_ADMIN"])).id;
+  });
+
+  workDir = await mkdtemp(join(tmpdir(), "library-packs-"));
+  const { publicKey, privateKey } = generateKeyPairSync("ed25519");
+  const privateKeyPath = join(workDir, "private.pem");
+  await writeFile(
+    privateKeyPath,
+    privateKey.export({ type: "pkcs8", format: "pem" }),
+  );
+  publicKeyPem = publicKey.export({ type: "spki", format: "pem" }).toString();
+
+  libraryPackIds = (await readdir("packs", { withFileTypes: true }))
+    .filter((d) => d.isDirectory() && d.name.startsWith(LIBRARY_PREFIX))
+    .map((d) => d.name)
+    .sort();
+
+  for (const id of ["core", ...libraryPackIds]) {
+    const file = join(workDir, `${id}.aegispack`);
+    execFileSync("npx", [
+      "tsx",
+      "scripts/aegis-pack/cli.ts",
+      "build",
+      `packs/${id}`,
+      "--out",
+      file,
+    ]);
+    execFileSync("npx", [
+      "tsx",
+      "scripts/aegis-pack/cli.ts",
+      "sign",
+      file,
+      "--key",
+      privateKeyPath,
+    ]);
+    archives.set(id, file);
+  }
+}, 180_000);
+
+afterAll(async () => {
+  await rm(workDir, { recursive: true, force: true });
+  await integrationOwner.$disconnect();
+});
+
+describe("content pack library, installed over core", () => {
+  it("installs core and every library pack", async () => {
+    expect(libraryPackIds.length).toBeGreaterThan(0);
+    const actor: Actor = { kind: "user", userId, tenantId };
+    const features = libraryPackIds.map((id) => `pack:${id}@^1.0.0`);
+    for (const id of ["core", ...libraryPackIds]) {
+      const result = await installPack(
+        tenantId,
+        actor,
+        archives.get(id)!,
+        publicKeyPem,
+        features,
+      );
+      expect(result, id).toEqual({
+        success: true,
+        data: { packCode: id, version: "1.0.0" },
+      });
+    }
+  }, 120_000);
+
+  it("every pack's modules, nodes and questions land under that pack and nowhere else", async () => {
+    for (const id of ["core", ...libraryPackIds]) {
+      const files = await readPackArchive(archives.get(id)!);
+      const install = await integrationOwner.contentPackInstall.findFirst({
+        where: { tenantId, packCode: id },
+      });
+      expect(install, id).not.toBeNull();
+
+      const modules = await integrationOwner.auditModule.findMany({
+        where: { tenantId, code: { in: files.modules.map((m) => m.code) } },
+      });
+      expect(modules, id).toHaveLength(files.modules.length);
+      expect(
+        modules.every((m) => m.packId === install!.id),
+        id,
+      ).toBe(true);
+      const moduleIds = new Set(modules.map((m) => m.id));
+
+      const nodes = await integrationOwner.examinationNode.findMany({
+        where: { tenantId, code: { in: files.nodes.map((n) => n.code) } },
+      });
+      expect(nodes, id).toHaveLength(files.nodes.length);
+      expect(
+        nodes.every((n) => moduleIds.has(n.moduleId!)),
+        id,
+      ).toBe(true);
+
+      const questionCount = await integrationOwner.examinationQuestion.count({
+        where: { tenantId, moduleId: { in: [...moduleIds] } },
+      });
+      expect(questionCount, id).toBe(files.questions.length);
+    }
+  });
+
+  it("every library section and statement has its parent linked", async () => {
+    const libraryInstalls = await integrationOwner.contentPackInstall.findMany({
+      where: { tenantId, packCode: { in: libraryPackIds } },
+      select: { id: true },
+    });
+    const orphans = await integrationOwner.examinationNode.findMany({
+      where: {
+        tenantId,
+        depth: { gte: 2 },
+        parentId: null,
+        module: { packId: { in: libraryInstalls.map((i) => i.id) } },
+      },
+      select: { code: true },
+    });
+    expect(orphans.map((n) => n.code)).toEqual([]);
+  });
+
+  it("add-on modules carry their branch-profile applicability", async () => {
+    const forex = await integrationOwner.auditModule.findFirst({
+      where: { tenantId, code: "FX-ADB" },
+    });
+    expect(forex?.applicability).toEqual({ hasForex: true });
+  });
+});

@@ -31,6 +31,7 @@ branch profile already models (`hasForex`, `hasCurrencyChest`,
 head-office pack.
 
 **Out.**
+
 - `packs/core` stays untouched. It is generated ("do not hand-edit") and
   §7.3 forbids rewording a statement in place. Integration tests and seeds
   depend on it.
@@ -54,19 +55,19 @@ deactivate codes a new version drops. That is follow-up work (§9).
 
 ## 4. Pack portfolio
 
-| Pack id | Applies when | Modules |
-|---|---|---|
-| `ucb-branch-operations` | always | OPS-CASH, OPS-CLR, OPS-REM, OPS-STN, OPS-HKP |
-| `ucb-deposits-kyc` | always | DEP-CASA, DEP-TD, DEP-UNC, KYC-CDD, KYC-AML |
-| `ucb-branch-governance` | always | OPS-CSG, OPS-ADM, OPS-STF, OPS-TPP, OPS-ITC |
-| `ucb-credit-core` | always (lending branches) | CRD-APR, CRD-DOC, CRD-MON, CRD-NPA, CRD-EXP, CRD-PSL |
-| `ucb-credit-products-a` | per `loanProducts` | CRD-TL, CRD-CC, CRD-GL |
-| `ucb-credit-products-b` | per `loanProducts` | CRD-VEH, CRD-PER, CRD-MSE, CRD-LAD, CRD-NFB |
-| `ucb-forex` | `hasForex` | FX-ADB, FX-REM, FX-TRD, FX-NRI |
-| `ucb-currency-chest` | `hasCurrencyChest` | CCH-OPS, CCH-NOT, CCH-SEC |
-| `ucb-govt-business` | `hasGovtBusiness` | GOV-TAX, GOV-SSS, GOV-PEN, GOV-SSC |
-| `ucb-lockers-atm` | `hasLockers` / `hasAtm` | LKR-OPS, ATM-OPS |
-| `ucb-head-office` | head-office audits | HO-INV, HO-ALM, HO-CAP, HO-GOV, HO-FRM |
+| Pack id                 | Applies when              | Modules                                              |
+| ----------------------- | ------------------------- | ---------------------------------------------------- |
+| `ucb-branch-operations` | always                    | OPS-CASH, OPS-CLR, OPS-REM, OPS-STN, OPS-HKP         |
+| `ucb-deposits-kyc`      | always                    | DEP-CASA, DEP-TD, DEP-UNC, KYC-CDD, KYC-AML          |
+| `ucb-branch-governance` | always                    | OPS-CSG, OPS-ADM, OPS-STF, OPS-TPP, OPS-ITC          |
+| `ucb-credit-core`       | always (lending branches) | CRD-APR, CRD-DOC, CRD-MON, CRD-NPA, CRD-EXP, CRD-PSL |
+| `ucb-credit-products-a` | per `loanProducts`        | CRD-TL, CRD-CC, CRD-GL                               |
+| `ucb-credit-products-b` | per `loanProducts`        | CRD-VEH, CRD-PER, CRD-MSE, CRD-LAD, CRD-NFB          |
+| `ucb-forex`             | `hasForex`                | FX-ADB, FX-REM, FX-TRD, FX-NRI                       |
+| `ucb-currency-chest`    | `hasCurrencyChest`        | CCH-OPS, CCH-NOT, CCH-SEC                            |
+| `ucb-govt-business`     | `hasGovtBusiness`         | GOV-TAX, GOV-SSS, GOV-PEN, GOV-SSC                   |
+| `ucb-lockers-atm`       | `hasLockers` / `hasAtm`   | LKR-OPS, ATM-OPS                                     |
+| `ucb-head-office`       | head-office audits        | HO-INV, HO-ALM, HO-CAP, HO-GOV, HO-FRM               |
 
 `ucb-head-office`: spec 2026-09-12 §6.2 (Q13) keeps head-office RBIA
 engagements out of 2.0. The pack is authored now so the content exists;
@@ -79,34 +80,34 @@ vocabulary; `HOUSING`, `GOLD`, `VEHICLE` already appear in tests):
 
 ## 5. Crosswalk from core 1.0.0
 
-| Core area(s) | Library module |
-|---|---|
-| CASH | OPS-CASH |
-| CLEARING | OPS-CLR |
-| REMITTANCES | OPS-REM |
-| SECURITY_STATIONERY, DELIVERABLES_MANAGEMENT | OPS-STN |
-| HOUSEKEEPING, CUSTOMER_SERVICE (suspense and reversal items) | OPS-HKP |
-| CUSTOMER_SERVICE | OPS-CSG |
-| GENERAL_ADMINISTRATION | OPS-ADM |
-| STAFF_ACCOUNTABILITY | OPS-STF |
-| THIRD_PARTY_PRODUCTS, INSURANCE | OPS-TPP |
-| DEPOSITS, RETAIL_LIABILITIES, RETAIL_SERVICES | DEP-CASA, DEP-TD, DEP-UNC |
-| KYC_AML_COMPLIANCE, KYC_AML_DETAILED | KYC-CDD, KYC-AML |
-| CREDIT_PRE-SANCTION, CREDIT_ADVANCES | CRD-APR |
-| CREDIT_POST-SANCTION | CRD-DOC, CRD-MON |
-| CREDIT_MONITORING_&_RECOVERY | CRD-MON, CRD-NPA |
-| NPA_MANAGEMENT | CRD-NPA |
-| PRIORITY_SECTOR_LENDING, PRIORITY_SECTOR_ADVANCES | CRD-PSL |
-| GOLD_LOANS | CRD-GL |
-| RETAIL_ASSETS | CRD-VEH, CRD-PER |
-| NON_FUND_BASED | CRD-NFB |
-| FOREIGN_EXCHANGE, FEMA_COMPLIANCE, TRADE_FINANCE | FX-ADB, FX-REM, FX-TRD, FX-NRI |
-| GOVERNMENT_TRANSACTIONS, GOVERNMENT_BUSINESS, PENSION | GOV-TAX, GOV-SSS, GOV-PEN, GOV-SSC |
-| LOCKERS_SAFE_DEPOSIT | LKR-OPS |
-| ATM | ATM-OPS |
-| INVESTMENT_TREASURY | HO-INV, HO-ALM |
-| CRD-HLN | unchanged, stays in core |
-| AREA_37, AREA_38, OTHER, MISCELLANEOUS | dropped: placeholders with no content |
+| Core area(s)                                                 | Library module                        |
+| ------------------------------------------------------------ | ------------------------------------- |
+| CASH                                                         | OPS-CASH                              |
+| CLEARING                                                     | OPS-CLR                               |
+| REMITTANCES                                                  | OPS-REM                               |
+| SECURITY_STATIONERY, DELIVERABLES_MANAGEMENT                 | OPS-STN                               |
+| HOUSEKEEPING, CUSTOMER_SERVICE (suspense and reversal items) | OPS-HKP                               |
+| CUSTOMER_SERVICE                                             | OPS-CSG                               |
+| GENERAL_ADMINISTRATION                                       | OPS-ADM                               |
+| STAFF_ACCOUNTABILITY                                         | OPS-STF                               |
+| THIRD_PARTY_PRODUCTS, INSURANCE                              | OPS-TPP                               |
+| DEPOSITS, RETAIL_LIABILITIES, RETAIL_SERVICES                | DEP-CASA, DEP-TD, DEP-UNC             |
+| KYC_AML_COMPLIANCE, KYC_AML_DETAILED                         | KYC-CDD, KYC-AML                      |
+| CREDIT_PRE-SANCTION, CREDIT_ADVANCES                         | CRD-APR                               |
+| CREDIT_POST-SANCTION                                         | CRD-DOC, CRD-MON                      |
+| CREDIT_MONITORING_&_RECOVERY                                 | CRD-MON, CRD-NPA                      |
+| NPA_MANAGEMENT                                               | CRD-NPA                               |
+| PRIORITY_SECTOR_LENDING, PRIORITY_SECTOR_ADVANCES            | CRD-PSL                               |
+| GOLD_LOANS                                                   | CRD-GL                                |
+| RETAIL_ASSETS                                                | CRD-VEH, CRD-PER                      |
+| NON_FUND_BASED                                               | CRD-NFB                               |
+| FOREIGN_EXCHANGE, FEMA_COMPLIANCE, TRADE_FINANCE             | FX-ADB, FX-REM, FX-TRD, FX-NRI        |
+| GOVERNMENT_TRANSACTIONS, GOVERNMENT_BUSINESS, PENSION        | GOV-TAX, GOV-SSS, GOV-PEN, GOV-SSC    |
+| LOCKERS_SAFE_DEPOSIT                                         | LKR-OPS                               |
+| ATM                                                          | ATM-OPS                               |
+| INVESTMENT_TREASURY                                          | HO-INV, HO-ALM                        |
+| CRD-HLN                                                      | unchanged, stays in core              |
+| AREA_37, AREA_38, OTHER, MISCELLANEOUS                       | dropped: placeholders with no content |
 
 ## 6. Authoring contract
 
@@ -140,7 +141,7 @@ This is the housing-loans shape, the one freeze scores correctly since
 ### 6.2 Fields
 
 - `domain`: one of `CREDIT DEPOSITS FOREX CASH KYC IT HR ADMIN GOVT
-  TREASURY OTHER` (the `ModuleDomain` enum; Zod only checks it is a string,
+TREASURY OTHER` (the `ModuleDomain` enum; Zod only checks it is a string,
   the install cast fails on anything else).
 - `applicability`: only the six branch-profile keys. A boolean, or
   `{ contains: <loanProducts token> }`. An unknown key evaluates false and
