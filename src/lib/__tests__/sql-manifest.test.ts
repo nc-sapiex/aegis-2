@@ -1,7 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "fs";
 import { join } from "path";
-import { SQL_MANIFEST, REQUIRED_OBJECTS } from "../../../prisma/sql/manifest";
+import {
+  SQL_MANIFEST,
+  REQUIRED_OBJECTS,
+  APPEND_ONLY_TABLES,
+} from "../../../prisma/sql/manifest";
 import { AUDITED_TABLES } from "../audit-triggers";
 
 describe("SQL manifest", () => {
@@ -97,10 +101,45 @@ describe("audit chain", () => {
     expect(at("prisma/sql/090_audit_log_immutability.sql")).toBeGreaterThan(
       at("prisma/sql/010_audit_trigger_function.sql"),
     );
-    expect(REQUIRED_OBJECTS.rules).toEqual([
-      "audit_log_no_update",
-      "audit_log_no_delete",
+    expect(REQUIRED_OBJECTS.rules.slice(0, 2)).toEqual([
+      { table: "AuditLog", rule: "audit_log_no_update" },
+      { table: "AuditLog", rule: "audit_log_no_delete" },
     ]);
+  });
+
+  it("095 append-only rules apply after 090, cover the same tables, and db:verify requires them", () => {
+    const at = (file: string) =>
+      (SQL_MANIFEST as readonly string[]).indexOf(file);
+    expect(at("prisma/sql/095_append_only_tables.sql")).toBeGreaterThan(
+      at("prisma/sql/090_audit_log_immutability.sql"),
+    );
+
+    const sql = readFileSync(
+      join(process.cwd(), "prisma/sql/095_append_only_tables.sql"),
+      "utf8",
+    );
+    const arrayBlock = sql.slice(
+      sql.indexOf("append_only TEXT[] := ARRAY["),
+      sql.indexOf("];"),
+    );
+    const inSql = [...arrayBlock.matchAll(/'([A-Za-z]+)'/g)].map((m) => m[1]);
+    expect([...inSql].sort()).toEqual([...APPEND_ONLY_TABLES].sort());
+    expect(APPEND_ONLY_TABLES).toEqual(
+      expect.arrayContaining(["IracRun", "IracPosition", "IracException"]),
+    );
+    expect(sql).toContain("DO INSTEAD NOTHING");
+    expect(sql).toContain("ON UPDATE TO");
+    expect(sql).toContain("ON DELETE TO");
+    expect(sql).toContain("DROP RULE IF EXISTS");
+
+    for (const table of APPEND_ONLY_TABLES) {
+      for (const verb of ["update", "delete"]) {
+        expect(REQUIRED_OBJECTS.rules).toContainEqual({
+          table,
+          rule: `${table.toLowerCase()}_no_${verb}`,
+        });
+      }
+    }
   });
 });
 

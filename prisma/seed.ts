@@ -113,6 +113,11 @@ async function main() {
   // (prisma/sql/090_audit_log_immutability.sql) turns DELETE into a no-op.
   // AuditChainHead goes with it so no tenant's head points at a vanished row.
   await prisma.$executeRawUnsafe(`TRUNCATE "AuditLog", "AuditChainHead"`);
+  // Same for the append-only tables of prisma/sql/095_append_only_tables.sql:
+  // their DELETE rules would make the tenant cascade below fail.
+  await prisma.$executeRawUnsafe(
+    `TRUNCATE "IracException", "IracPosition", "IracRun"`,
+  );
   await prisma.emailLog.deleteMany();
   await prisma.dashboardSnapshot.deleteMany();
   await prisma.onboardingProgress.deleteMany();

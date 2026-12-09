@@ -48,6 +48,10 @@ export const MODULE_OFF = "Issue management is not enabled for this bank.";
  * then move the issue to the progress state the plans imply. Runs on the
  * caller's transaction. Terminal issues are left alone. A pending closure
  * request is withdrawn if the plans are no longer all complete.
+ *
+ * Writes Issue and ActionPlan, which carry audit_trigger: every caller passes
+ * the `tx` of its withAuditedMutation callback (src/actions/issues/
+ * action-plans.ts), so the trigger has the actor context it needs.
  */
 export async function syncIssueProgress(
   tx: Prisma.TransactionClient,

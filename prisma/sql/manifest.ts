@@ -23,6 +23,18 @@ export const SQL_MANIFEST = [
   "prisma/sql/080_rbia_branch_required.sql",
   // After 010: its backfill UPDATEs AuditLog, which these rules would swallow.
   "prisma/sql/090_audit_log_immutability.sql",
+  // Same rule technique as 090, for the append-only module tables below.
+  "prisma/sql/095_append_only_tables.sql",
+] as const;
+
+/**
+ * Tables made append-only by 095_append_only_tables.sql: rules turn UPDATE and
+ * DELETE into no-ops, INSERT is allowed. Must match the array in that file.
+ */
+export const APPEND_ONLY_TABLES = [
+  "IracRun",
+  "IracPosition",
+  "IracException",
 ] as const;
 
 /**
@@ -65,6 +77,25 @@ const AUDIT_TRIGGER_TABLES = [
   "AnnualAuditPlan",
   "DataRequisition",
   "DataRequisitionItem",
+  // SDD module wave: M12, M9, M19, M18, M16 (writes use withAuditedMutation)
+  "Issue",
+  "ActionPlan",
+  "ActionPlanMilestone",
+  "ControlLibrary",
+  "TestProcedure",
+  "WorkProgramItem",
+  "RegulatoryObservation",
+  "RegulatoryParaAction",
+  "RegulatoryAtrEvent",
+  "ApplicationInventory",
+  "VendorRiskAssessment",
+  "IsAuditChecklist",
+  "IsDrDrill",
+  "IracImport",
+  "IracLoanRecord",
+  "IracRun",
+  "IracPosition",
+  "IracException",
 ] as const;
 
 export interface RequiredObjects {
@@ -73,7 +104,7 @@ export interface RequiredObjects {
   triggers: readonly string[];
   constraints: readonly string[];
   policies: readonly string[]; // tables that must have policy tenant_isolation
-  rules: readonly string[]; // enabled rules on AuditLog
+  rules: readonly { table: string; rule: string }[]; // must exist, enabled
 }
 
 export const REQUIRED_OBJECTS: RequiredObjects = {
@@ -103,5 +134,14 @@ export const REQUIRED_OBJECTS: RequiredObjects = {
     "rbia_requires_branch",
   ],
   policies: RLS_TABLES,
-  rules: ["audit_log_no_update", "audit_log_no_delete"],
+  rules: [
+    // 090
+    { table: "AuditLog", rule: "audit_log_no_update" },
+    { table: "AuditLog", rule: "audit_log_no_delete" },
+    // 095: <lower-cased table>_no_update / _no_delete
+    ...APPEND_ONLY_TABLES.flatMap((table) => [
+      { table, rule: `${table.toLowerCase()}_no_update` },
+      { table, rule: `${table.toLowerCase()}_no_delete` },
+    ]),
+  ],
 };

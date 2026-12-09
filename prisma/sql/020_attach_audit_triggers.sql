@@ -29,7 +29,13 @@ DECLARE
     'ExaminationResponse', 'EngagementSectionNa', 'AccountExamResponse', 'PopulationRecord',
     'ContentPackInstall',
     -- Core-cycle gaps (2026-12-09): plan approval and pre-audit requisition.
-    'AnnualAuditPlan', 'DataRequisition', 'DataRequisitionItem'
+    'AnnualAuditPlan', 'DataRequisition', 'DataRequisitionItem',
+    -- SDD module wave: M12, M9, M19, M18, M16 (writes use withAuditedMutation)
+    'Issue', 'ActionPlan', 'ActionPlanMilestone', 'ControlLibrary',
+    'TestProcedure', 'WorkProgramItem', 'RegulatoryObservation',
+    'RegulatoryParaAction', 'RegulatoryAtrEvent', 'ApplicationInventory',
+    'VendorRiskAssessment', 'IsAuditChecklist', 'IsDrDrill', 'IracImport',
+    'IracLoanRecord', 'IracRun', 'IracPosition', 'IracException'
   ];
 BEGIN
   FOREACH t IN ARRAY audited LOOP

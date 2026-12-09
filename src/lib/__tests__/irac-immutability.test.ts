@@ -6,8 +6,8 @@
  * are written once and never changed. No source file outside tests may call
  * an update, upsert or delete verb on those models. Triage state for an
  * exception, when it comes, belongs in its own table (or the issue register),
- * not in an edit of the run's output. A database-level rule (like
- * prisma/sql/090_audit_log_immutability.sql) is the integrator's follow-up.
+ * not in an edit of the run's output. The database-level wall for IracRun,
+ * IracPosition and IracException is prisma/sql/095_append_only_tables.sql.
  */
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";

@@ -52,6 +52,25 @@ export const AUDITED_TABLES = [
   "AnnualAuditPlan",
   "DataRequisition",
   "DataRequisitionItem",
+  // SDD module wave: M12, M9, M19, M18, M16 (writes use withAuditedMutation)
+  "Issue",
+  "ActionPlan",
+  "ActionPlanMilestone",
+  "ControlLibrary",
+  "TestProcedure",
+  "WorkProgramItem",
+  "RegulatoryObservation",
+  "RegulatoryParaAction",
+  "RegulatoryAtrEvent",
+  "ApplicationInventory",
+  "VendorRiskAssessment",
+  "IsAuditChecklist",
+  "IsDrDrill",
+  "IracImport",
+  "IracLoanRecord",
+  "IracRun",
+  "IracPosition",
+  "IracException",
 ] as const;
 
 export type AuditedTable = (typeof AUDITED_TABLES)[number];

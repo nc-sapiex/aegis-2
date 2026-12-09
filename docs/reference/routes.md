@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `8031d13` (feat/core-cycle-gaps)
+> Source commit: `865d79f` (feat/sdd-module-wave)
 
-Every addressable path in the application: **54 pages** and
-**12 HTTP endpoints**.
+Every addressable path in the application: **73 pages** and
+**14 HTTP endpoints**.
 
 Pages are React Server Components under the Next.js App Router. Route groups in
 parentheses — `(dashboard)`, `(auth)` — organise files without appearing in
@@ -41,6 +41,7 @@ the URL, so they are stripped here.
 | `/audit-execution/[engagementId]/rbia/requisition` | `src/app/(dashboard)/audit-execution/[engagementId]/rbia/requisition/page.tsx` |
 | `/audit-execution/[engagementId]/rbia/sampling` | `src/app/(dashboard)/audit-execution/[engagementId]/rbia/sampling/page.tsx` |
 | `/audit-execution/[engagementId]/rbia/score` | `src/app/(dashboard)/audit-execution/[engagementId]/rbia/score/page.tsx` |
+| `/audit-execution/[engagementId]/rbia/work-program` | `src/app/(dashboard)/audit-execution/[engagementId]/rbia/work-program/page.tsx` |
 | `/audit-execution/[engagementId]/report` | `src/app/(dashboard)/audit-execution/[engagementId]/report/page.tsx` |
 | `/audit-execution/create` | `src/app/(dashboard)/audit-execution/create/page.tsx` |
 | `/audit-plans` | `src/app/(dashboard)/audit-plans/page.tsx` |
@@ -54,16 +55,34 @@ the URL, so they are stripped here.
 | `/compliance` | `src/app/(dashboard)/compliance/page.tsx` |
 | `/compliance/acb` | `src/app/(dashboard)/compliance/acb/page.tsx` |
 | `/compliance/ace` | `src/app/(dashboard)/compliance/ace/page.tsx` |
+| `/controls` | `src/app/(dashboard)/controls/page.tsx` |
+| `/controls/[controlId]` | `src/app/(dashboard)/controls/[controlId]/page.tsx` |
+| `/controls/effectiveness` | `src/app/(dashboard)/controls/effectiveness/page.tsx` |
 | `/dashboard` | `src/app/(dashboard)/dashboard/page.tsx` |
 | `/findings` | `src/app/(dashboard)/findings/page.tsx` |
 | `/findings/[id]` | `src/app/(dashboard)/findings/[id]/page.tsx` |
 | `/findings/new` | `src/app/(dashboard)/findings/new/page.tsx` |
 | `/forgot-password` | `src/app/(auth)/forgot-password/page.tsx` |
+| `/irac` | `src/app/(dashboard)/irac/page.tsx` |
+| `/irac/parameters` | `src/app/(dashboard)/irac/parameters/page.tsx` |
+| `/irac/runs/[runId]` | `src/app/(dashboard)/irac/runs/[runId]/page.tsx` |
+| `/is-audit` | `src/app/(dashboard)/is-audit/page.tsx` |
+| `/is-audit/checklists` | `src/app/(dashboard)/is-audit/checklists/page.tsx` |
+| `/is-audit/checklists/[checklistId]` | `src/app/(dashboard)/is-audit/checklists/[checklistId]/page.tsx` |
+| `/is-audit/dr-drills` | `src/app/(dashboard)/is-audit/dr-drills/page.tsx` |
+| `/is-audit/gap-analysis` | `src/app/(dashboard)/is-audit/gap-analysis/page.tsx` |
+| `/is-audit/vendors` | `src/app/(dashboard)/is-audit/vendors/page.tsx` |
+| `/issues` | `src/app/(dashboard)/issues/page.tsx` |
+| `/issues/[id]` | `src/app/(dashboard)/issues/[id]/page.tsx` |
+| `/issues/new` | `src/app/(dashboard)/issues/new/page.tsx` |
 | `/login` | `src/app/(auth)/login/page.tsx` |
 | `/onboarding` | `src/app/(onboarding)/onboarding/page.tsx` |
 | `/pre-audit-profiling/[branchId]` | `src/app/(dashboard)/pre-audit-profiling/[branchId]/page.tsx` |
 | `/ram` | `src/app/(dashboard)/ram/page.tsx` |
 | `/ram/[assessmentId]` | `src/app/(dashboard)/ram/[assessmentId]/page.tsx` |
+| `/regulatory` | `src/app/(dashboard)/regulatory/page.tsx` |
+| `/regulatory/[id]` | `src/app/(dashboard)/regulatory/[id]/page.tsx` |
+| `/regulatory/new` | `src/app/(dashboard)/regulatory/new/page.tsx` |
 | `/reports` | `src/app/(dashboard)/reports/page.tsx` |
 | `/reset-password` | `src/app/(auth)/reset-password/page.tsx` |
 | `/settings` | `src/app/(dashboard)/settings/page.tsx` |
@@ -83,6 +102,8 @@ the URL, so they are stripped here.
 | `/api/exports/audit-plans` | GET | force-dynamic |  |
 | `/api/exports/compliance` | GET | force-dynamic |  |
 | `/api/exports/findings` | GET | force-dynamic |  |
+| `/api/exports/irac` | GET | force-dynamic | of exceptions, one branch-wise summary, one run log (hashes and parameter |
+| `/api/exports/regulatory-atr` | GET | force-dynamic | Action Taken Report export for the Regulatory Hub (SDD M19). Tenant from |
 | `/api/health` | GET | force-dynamic |  |
 | `/api/loan-portfolio/template` | GET | force-dynamic | Returns a downloadable Excel template for the specified loan module. |
 | `/api/notifications` | GET | force-dynamic | The session user's bell: unread count and the newest 20 notifications, or |

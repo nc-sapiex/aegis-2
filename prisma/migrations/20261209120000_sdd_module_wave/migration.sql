@@ -1,0 +1,448 @@
+-- CreateEnum
+CREATE TYPE "IracAssetClass" AS ENUM ('STANDARD', 'SUB_STANDARD', 'DOUBTFUL_1', 'DOUBTFUL_2', 'DOUBTFUL_3', 'LOSS');
+
+-- CreateEnum
+CREATE TYPE "IracFacilityType" AS ENUM ('TERM_LOAN', 'CC_OD', 'BILLS', 'AGRI_SHORT', 'AGRI_LONG');
+
+-- CreateEnum
+CREATE TYPE "IracSector" AS ENUM ('AGRICULTURE', 'SME', 'CRE', 'CRE_RH', 'HOUSING', 'OTHER');
+
+-- CreateEnum
+CREATE TYPE "IracDeviationType" AS ENUM ('DELAYED_NPA_RECOGNITION', 'UNDER_CLASSIFICATION', 'OVER_CLASSIFICATION', 'PROVISION_SHORTFALL');
+
+-- DropIndex
+DROP INDEX "RegulatoryObservation_tenantId_referenceNo_key";
+
+-- AlterTable
+ALTER TABLE "ControlLibrary" ADD COLUMN     "auditAreaId" UUID,
+ADD COLUMN     "branchTypes" TEXT[] DEFAULT ARRAY[]::TEXT[],
+ADD COLUMN     "controlObjective" TEXT,
+ADD COLUMN     "isActive" BOOLEAN NOT NULL DEFAULT true;
+
+-- AlterTable
+ALTER TABLE "TestProcedure" ADD COLUMN     "isActive" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN     "procedureCode" TEXT,
+ADD COLUMN     "sampleGuidance" TEXT,
+ADD COLUMN     "testType" TEXT NOT NULL DEFAULT 'OPERATING';
+
+-- AlterTable
+ALTER TABLE "WorkProgramItem" ADD COLUMN     "actualSampleSize" INTEGER,
+ADD COLUMN     "raisedObservationId" UUID,
+ADD COLUMN     "reviewedAt" TIMESTAMP(3),
+ADD COLUMN     "reviewedById" UUID,
+ADD COLUMN     "workpaperRef" TEXT;
+
+-- AlterTable
+ALTER TABLE "Issue" ADD COLUMN     "closedById" UUID,
+ADD COLUMN     "closureRemarks" TEXT,
+ADD COLUMN     "closureRequestedAt" TIMESTAMP(3),
+ADD COLUMN     "closureRequestedById" UUID,
+ADD COLUMN     "dueDate" DATE,
+ADD COLUMN     "issueCode" TEXT,
+ADD COLUMN     "raisedById" UUID,
+ADD COLUMN     "residualRiskAccepted" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "sourceReference" TEXT;
+
+-- AlterTable
+ALTER TABLE "ActionPlan" ADD COLUMN     "createdById" UUID,
+ADD COLUMN     "dueDateRevisions" JSONB NOT NULL DEFAULT '[]',
+ADD COLUMN     "priority" TEXT NOT NULL DEFAULT 'SHORT_TERM',
+ADD COLUMN     "revisedDueDate" TIMESTAMP(3),
+ALTER COLUMN "status" SET DEFAULT 'NOT_STARTED';
+
+-- AlterTable
+ALTER TABLE "RegulatoryObservation" ADD COLUMN     "atrApprovedAt" TIMESTAMP(3),
+ADD COLUMN     "atrApprovedById" UUID,
+ADD COLUMN     "atrPreparedById" UUID,
+ADD COLUMN     "atrReviewRequestedAt" TIMESTAMP(3),
+ADD COLUMN     "createdById" UUID,
+ADD COLUMN     "dateReceived" DATE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ADD COLUMN     "escalationLevel" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "rbiComments" TEXT,
+ADD COLUMN     "reopenCount" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "responseDueDate" DATE,
+ADD COLUMN     "riskCategory" TEXT,
+ADD COLUMN     "submissionReference" TEXT,
+ADD COLUMN     "submittedById" UUID;
+
+-- AlterTable
+ALTER TABLE "ApplicationInventory" ADD COLUMN     "appType" TEXT NOT NULL DEFAULT 'OTHER',
+ADD COLUMN     "internetFacing" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "isActive" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN     "slaRef" TEXT,
+ADD COLUMN     "visitorialRights" BOOLEAN NOT NULL DEFAULT false;
+
+-- AlterTable
+ALTER TABLE "VendorRiskAssessment" ADD COLUMN     "assessedById" UUID,
+ADD COLUMN     "bcpTested" BOOLEAN,
+ADD COLUMN     "dataLocalised" BOOLEAN,
+ADD COLUMN     "exitPlan" BOOLEAN,
+ADD COLUMN     "nextReviewDate" TIMESTAMP(3),
+ADD COLUMN     "rightToAudit" BOOLEAN,
+ADD COLUMN     "riskScore" INTEGER,
+ADD COLUMN     "securityCertified" BOOLEAN,
+ADD COLUMN     "subcontracting" BOOLEAN;
+
+-- AlterTable
+ALTER TABLE "IsAuditChecklist" ADD COLUMN     "applicationId" UUID,
+ADD COLUMN     "templateCode" TEXT,
+ADD COLUMN     "templateVersion" TEXT;
+
+-- CreateTable
+CREATE TABLE "ActionPlanMilestone" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "actionPlanId" UUID NOT NULL,
+    "sortOrder" INTEGER NOT NULL,
+    "title" TEXT NOT NULL,
+    "targetDate" DATE NOT NULL,
+    "weightPct" INTEGER NOT NULL,
+    "status" TEXT NOT NULL DEFAULT 'PENDING',
+    "completedAt" TIMESTAMP(3),
+    "completedById" UUID,
+    "overdueNotifiedAt" TIMESTAMP(3),
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "ActionPlanMilestone_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "RegulatoryParaAction" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "regulatoryObservationId" UUID NOT NULL,
+    "description" TEXT NOT NULL,
+    "ownerDepartment" TEXT,
+    "ownerBranchId" UUID,
+    "ownerUserId" UUID,
+    "targetDate" DATE,
+    "status" TEXT NOT NULL DEFAULT 'OPEN',
+    "completedAt" TIMESTAMP(3),
+    "completionNote" TEXT,
+    "linkedObservationId" UUID,
+    "linkedComplianceItemId" UUID,
+    "createdById" UUID,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "RegulatoryParaAction_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "RegulatoryAtrEvent" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "regulatoryObservationId" UUID NOT NULL,
+    "action" TEXT NOT NULL,
+    "fromStatus" TEXT NOT NULL,
+    "toStatus" TEXT NOT NULL,
+    "comment" TEXT,
+    "actorId" UUID,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "RegulatoryAtrEvent_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "IsDrDrill" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "applicationId" UUID NOT NULL,
+    "drillType" TEXT NOT NULL,
+    "scope" TEXT,
+    "status" TEXT NOT NULL DEFAULT 'PLANNED',
+    "plannedDate" TIMESTAMP(3) NOT NULL,
+    "conductedDate" TIMESTAMP(3),
+    "rtoTargetMinutes" INTEGER NOT NULL,
+    "rpoTargetMinutes" INTEGER NOT NULL,
+    "rtoAchievedMinutes" INTEGER,
+    "rpoAchievedMinutes" INTEGER,
+    "outcome" TEXT,
+    "issues" TEXT,
+    "createdById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "IsDrDrill_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "IracImport" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "asOnDate" DATE NOT NULL,
+    "fileName" TEXT NOT NULL,
+    "fileHash" TEXT NOT NULL,
+    "totalRows" INTEGER NOT NULL,
+    "acceptedRows" INTEGER NOT NULL,
+    "rejectedRows" INTEGER NOT NULL,
+    "validationErrors" JSONB,
+    "uploadedById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "IracImport_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "IracLoanRecord" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "importId" UUID NOT NULL,
+    "branchId" UUID NOT NULL,
+    "rowNumber" INTEGER NOT NULL,
+    "accountNo" TEXT NOT NULL,
+    "borrowerName" TEXT,
+    "product" TEXT NOT NULL,
+    "facilityType" "IracFacilityType" NOT NULL DEFAULT 'TERM_LOAN',
+    "sector" "IracSector" NOT NULL DEFAULT 'OTHER',
+    "sanctionLimit" DECIMAL(18,2) NOT NULL,
+    "outstanding" DECIMAL(18,2) NOT NULL,
+    "overdueSince" DATE,
+    "dpd" INTEGER NOT NULL,
+    "securityValue" DECIMAL(18,2) NOT NULL,
+    "bankClassification" "IracAssetClass" NOT NULL,
+    "bankProvision" DECIMAL(18,2) NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "IracLoanRecord_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "IracRun" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "importId" UUID NOT NULL,
+    "asOnDate" DATE NOT NULL,
+    "parameterVersion" INTEGER NOT NULL,
+    "parametersSnapshot" JSONB NOT NULL,
+    "inputsHash" TEXT NOT NULL,
+    "outputsHash" TEXT NOT NULL,
+    "outputsSummary" JSONB NOT NULL,
+    "accountCount" INTEGER NOT NULL,
+    "exceptionCount" INTEGER NOT NULL,
+    "runById" UUID NOT NULL,
+    "completedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "IracRun_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "IracPosition" (
+    "id" UUID NOT NULL,
+    "tenantId" UUID NOT NULL,
+    "runId" UUID NOT NULL,
+    "recordId" UUID NOT NULL,
+    "branchId" UUID NOT NULL,
+    "accountNo" TEXT NOT NULL,
+    "dpd" INTEGER NOT NULL,
+    "npaDate" DATE,
+    "computedClassification" "IracAssetClass" NOT NULL,
+    "computedProvision" DECIMAL(18,2) NOT NULL,
+    "securedPortion" DECIMAL(18,2) NOT NULL,
+    "unsecuredPortion" DECIMAL(18,2) NOT NULL,
+    "bankClassification" "IracAssetClass" NOT NULL,
+    "bankProvision" DECIMAL(18,2) NOT NULL,
+    "provisionShortfall" DECIMAL(18,2) NOT NULL,
+    "deviations" "IracDeviationType"[],
+
+    CONSTRAINT "IracPosition_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "IracException" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "runId" UUID NOT NULL,
+    "positionId" UUID NOT NULL,
+    "branchId" UUID NOT NULL,
+    "accountNo" TEXT NOT NULL,
+    "type" "IracDeviationType" NOT NULL,
+    "severity" "Severity" NOT NULL,
+    "amount" DECIMAL(18,2) NOT NULL,
+    "detail" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "IracException_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateIndex
+CREATE INDEX "ActionPlanMilestone_tenantId_idx" ON "ActionPlanMilestone"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "ActionPlanMilestone_actionPlanId_idx" ON "ActionPlanMilestone"("actionPlanId");
+
+-- CreateIndex
+CREATE INDEX "ActionPlanMilestone_tenantId_status_targetDate_idx" ON "ActionPlanMilestone"("tenantId", "status", "targetDate");
+
+-- CreateIndex
+CREATE INDEX "RegulatoryParaAction_tenantId_idx" ON "RegulatoryParaAction"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "RegulatoryParaAction_regulatoryObservationId_idx" ON "RegulatoryParaAction"("regulatoryObservationId");
+
+-- CreateIndex
+CREATE INDEX "RegulatoryParaAction_ownerUserId_idx" ON "RegulatoryParaAction"("ownerUserId");
+
+-- CreateIndex
+CREATE INDEX "RegulatoryAtrEvent_tenantId_idx" ON "RegulatoryAtrEvent"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "RegulatoryAtrEvent_regulatoryObservationId_createdAt_idx" ON "RegulatoryAtrEvent"("regulatoryObservationId", "createdAt");
+
+-- CreateIndex
+CREATE INDEX "IsDrDrill_tenantId_idx" ON "IsDrDrill"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "IsDrDrill_applicationId_idx" ON "IsDrDrill"("applicationId");
+
+-- CreateIndex
+CREATE INDEX "IsDrDrill_tenantId_plannedDate_idx" ON "IsDrDrill"("tenantId", "plannedDate");
+
+-- CreateIndex
+CREATE INDEX "IracImport_tenantId_asOnDate_idx" ON "IracImport"("tenantId", "asOnDate");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "IracImport_tenantId_id_key" ON "IracImport"("tenantId", "id");
+
+-- CreateIndex
+CREATE INDEX "IracLoanRecord_tenantId_idx" ON "IracLoanRecord"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "IracLoanRecord_importId_branchId_idx" ON "IracLoanRecord"("importId", "branchId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "IracLoanRecord_importId_accountNo_key" ON "IracLoanRecord"("importId", "accountNo");
+
+-- CreateIndex
+CREATE INDEX "IracRun_tenantId_completedAt_idx" ON "IracRun"("tenantId", "completedAt");
+
+-- CreateIndex
+CREATE INDEX "IracRun_importId_idx" ON "IracRun"("importId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "IracRun_tenantId_id_key" ON "IracRun"("tenantId", "id");
+
+-- CreateIndex
+CREATE INDEX "IracPosition_tenantId_idx" ON "IracPosition"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "IracPosition_runId_branchId_idx" ON "IracPosition"("runId", "branchId");
+
+-- CreateIndex
+CREATE INDEX "IracException_tenantId_idx" ON "IracException"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "IracException_runId_branchId_idx" ON "IracException"("runId", "branchId");
+
+-- CreateIndex
+CREATE INDEX "IracException_runId_type_idx" ON "IracException"("runId", "type");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "WorkProgramItem_engagementId_testProcedureId_key" ON "WorkProgramItem"("engagementId", "testProcedureId");
+
+-- CreateIndex
+CREATE INDEX "Issue_tenantId_status_idx" ON "Issue"("tenantId", "status");
+
+-- CreateIndex
+CREATE INDEX "Issue_observationId_idx" ON "Issue"("observationId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Issue_tenantId_issueCode_key" ON "Issue"("tenantId", "issueCode");
+
+-- CreateIndex
+CREATE INDEX "RegulatoryObservation_tenantId_referenceNo_idx" ON "RegulatoryObservation"("tenantId", "referenceNo");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "RegulatoryObservation_tenantId_source_referenceNo_paraNo_key" ON "RegulatoryObservation"("tenantId", "source", "referenceNo", "paraNo");
+
+-- CreateIndex
+CREATE INDEX "VendorRiskAssessment_applicationId_idx" ON "VendorRiskAssessment"("applicationId");
+
+-- CreateIndex
+CREATE INDEX "IsAuditChecklist_applicationId_idx" ON "IsAuditChecklist"("applicationId");
+
+-- AddForeignKey
+ALTER TABLE "Issue" ADD CONSTRAINT "Issue_ownerId_fkey" FOREIGN KEY ("ownerId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Issue" ADD CONSTRAINT "Issue_raisedById_fkey" FOREIGN KEY ("raisedById") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ActionPlan" ADD CONSTRAINT "ActionPlan_assignedToId_fkey" FOREIGN KEY ("assignedToId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IsAuditChecklist" ADD CONSTRAINT "IsAuditChecklist_applicationId_fkey" FOREIGN KEY ("applicationId") REFERENCES "ApplicationInventory"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ActionPlanMilestone" ADD CONSTRAINT "ActionPlanMilestone_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ActionPlanMilestone" ADD CONSTRAINT "ActionPlanMilestone_actionPlanId_fkey" FOREIGN KEY ("actionPlanId") REFERENCES "ActionPlan"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "RegulatoryParaAction" ADD CONSTRAINT "RegulatoryParaAction_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "RegulatoryParaAction" ADD CONSTRAINT "RegulatoryParaAction_regulatoryObservationId_fkey" FOREIGN KEY ("regulatoryObservationId") REFERENCES "RegulatoryObservation"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "RegulatoryParaAction" ADD CONSTRAINT "RegulatoryParaAction_ownerBranchId_fkey" FOREIGN KEY ("ownerBranchId") REFERENCES "Branch"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "RegulatoryParaAction" ADD CONSTRAINT "RegulatoryParaAction_ownerUserId_fkey" FOREIGN KEY ("ownerUserId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "RegulatoryParaAction" ADD CONSTRAINT "RegulatoryParaAction_linkedObservationId_fkey" FOREIGN KEY ("linkedObservationId") REFERENCES "Observation"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "RegulatoryParaAction" ADD CONSTRAINT "RegulatoryParaAction_linkedComplianceItemId_fkey" FOREIGN KEY ("linkedComplianceItemId") REFERENCES "ComplianceItem"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "RegulatoryAtrEvent" ADD CONSTRAINT "RegulatoryAtrEvent_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "RegulatoryAtrEvent" ADD CONSTRAINT "RegulatoryAtrEvent_regulatoryObservationId_fkey" FOREIGN KEY ("regulatoryObservationId") REFERENCES "RegulatoryObservation"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IsDrDrill" ADD CONSTRAINT "IsDrDrill_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IsDrDrill" ADD CONSTRAINT "IsDrDrill_applicationId_fkey" FOREIGN KEY ("applicationId") REFERENCES "ApplicationInventory"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IracImport" ADD CONSTRAINT "IracImport_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IracLoanRecord" ADD CONSTRAINT "IracLoanRecord_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IracLoanRecord" ADD CONSTRAINT "IracLoanRecord_importId_fkey" FOREIGN KEY ("importId") REFERENCES "IracImport"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IracLoanRecord" ADD CONSTRAINT "IracLoanRecord_branchId_fkey" FOREIGN KEY ("branchId") REFERENCES "Branch"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IracRun" ADD CONSTRAINT "IracRun_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IracRun" ADD CONSTRAINT "IracRun_importId_fkey" FOREIGN KEY ("importId") REFERENCES "IracImport"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IracPosition" ADD CONSTRAINT "IracPosition_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IracPosition" ADD CONSTRAINT "IracPosition_runId_fkey" FOREIGN KEY ("runId") REFERENCES "IracRun"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IracPosition" ADD CONSTRAINT "IracPosition_recordId_fkey" FOREIGN KEY ("recordId") REFERENCES "IracLoanRecord"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IracException" ADD CONSTRAINT "IracException_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IracException" ADD CONSTRAINT "IracException_runId_fkey" FOREIGN KEY ("runId") REFERENCES "IracRun"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "IracException" ADD CONSTRAINT "IracException_positionId_fkey" FOREIGN KEY ("positionId") REFERENCES "IracPosition"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+

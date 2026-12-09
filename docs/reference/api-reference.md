@@ -4,15 +4,15 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `8031d13` (feat/core-cycle-gaps)
+> Source commit: `865d79f` (feat/sdd-module-wave)
 
 AEGIS has two callable surfaces.
 
-**HTTP endpoints** (12) are conventional routes under `/api`, used
+**HTTP endpoints** (14) are conventional routes under `/api`, used
 for file downloads, streamed exports and health checks.
 
-**Server actions** (123 exported
-functions across 77 modules) are the primary surface. They are
+**Server actions** (171 exported
+functions across 96 modules) are the primary surface. They are
 invoked directly from React components rather than over HTTP, so they have no
 URL — the function signature is the contract. Every one runs on the server and
 derives the caller's tenant from the session.
@@ -62,6 +62,20 @@ Generate a presigned S3 download URL and redirect to it.
 ### `GET /api/exports/findings`
 
 - Source: `src/app/api/exports/findings/route.ts`
+- Rendering: `force-dynamic`
+
+### `GET /api/exports/irac`
+
+of exceptions, one branch-wise summary, one run log (hashes and parameter
+
+- Source: `src/app/api/exports/irac/route.ts`
+- Rendering: `force-dynamic`
+
+### `GET /api/exports/regulatory-atr`
+
+Action Taken Report export for the Regulatory Hub (SDD M19). Tenant from
+
+- Source: `src/app/api/exports/regulatory-atr/route.ts`
 - Rendering: `force-dynamic`
 
 ### `GET /api/health`
@@ -162,11 +176,45 @@ Generate XLSX gap analysis report from IS audit checklists (R104).
 | `compliance/submit-branch-response.ts` | — | `submitBranchResponse` | ComplianceItem |
 | `compliance/zac-review.ts` | — | `zacReviewCompliance` | ComplianceItem |
 
+### control-library
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `control-library/controls.ts` | yes | `saveControl`, `setControlActive` | AuditArea, ControlLibrary, RiskRegister |
+| `control-library/procedures.ts` | yes | `saveTestProcedure`, `removeTestProcedure` | ControlLibrary, TestProcedure, WorkProgramItem |
+| `control-library/work-program.ts` | yes | `generateWorkProgram`, `updateWorkProgramItem`, `removeWorkProgramItem`, `raiseObservationFromWorkProgramItem` | AuditEngagement, AuditModule, AuditTeamMember, ControlLibrary, Observation, ObservationTimeline, WorkProgramItem |
+
 ### examination-questions
 
 | Module | Audited | Exported functions | Tables touched |
 |---|---|---|---|
 | `examination-questions/manage-questions.ts` | — | `addQuestion`, `updateQuestion`, `deactivateQuestion`, `reactivateQuestion` | ExaminationQuestion |
+
+### irac
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `irac/import-loans.ts` | yes | `importIracLoans` | IracImport, IracLoanRecord |
+| `irac/publish-parameters.ts` | yes | `publishIracParameters` | Tenant |
+| `irac/run-irac.ts` | yes | `runIrac` | IracException, IracPosition, IracRun |
+
+### is-audit
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `is-audit/applications.ts` | yes | `saveApplication`, `setApplicationActive` | ApplicationInventory |
+| `is-audit/checklists.ts` | yes | `startChecklist`, `saveChecklistResponse`, `completeChecklist`, `raiseObservationFromItem` | ApplicationInventory, AuditEngagement, AuditModule, IsAuditChecklist, Observation, ObservationTimeline |
+| `is-audit/dr-drills.ts` | yes | `planDrDrill`, `recordDrDrillResult`, `cancelDrDrill` | ApplicationInventory, IsDrDrill |
+| `is-audit/guard.ts` | — | `guardIsAudit` | — |
+| `is-audit/vendors.ts` | yes | `saveVendorAssessment` | ApplicationInventory, VendorRiskAssessment |
+
+### issues
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `issues/action-plans.ts` | yes | `createActionPlan`, `assignActionPlanOwner`, `reviseActionPlanDueDate`, `cancelActionPlan`, `completeActionPlan`, `addMilestone`, `setMilestoneStatus` | ActionPlan, ActionPlanMilestone, Issue, User |
+| `issues/issues.ts` | yes | `createIssue`, `promoteObservationToIssue`, `assignIssueOwner`, `requestIssueClosure`, `approveIssueClosure`, `rejectIssueClosure`, `acceptIssueRisk` | Issue, Observation, User |
+| `issues/progress.ts` | — | `issuesSession`, `syncIssueProgress` | ActionPlan, Issue |
 
 ### loan-portfolio
 
@@ -224,6 +272,16 @@ Generate XLSX gap analysis report from IS audit checklists (R104).
 | `rbia/revise-score.ts` | yes | `reviseScore` | ExaminationResponse |
 | `rbia/score-statement.ts` | yes | `scoreStatement` | AuditEngagement, ExaminationResponse |
 | `rbia/section-not-applicable.ts` | yes | `setSectionNotApplicable` | AuditEngagement, EngagementSectionNa, ExaminationNode, ExaminationResponse |
+
+### regulatory
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `regulatory/atr.ts` | yes | `transitionAtr` | RegulatoryAtrEvent, RegulatoryObservation |
+| `regulatory/escalation.ts` | — | `runRegulatoryEscalation` | — |
+| `regulatory/observations.ts` | yes | `createRegulatoryObservation`, `bulkCreateRegulatoryParas`, `updateRegulatoryParaDetails`, `saveAtrDraft` | RegulatoryObservation |
+| `regulatory/para-actions.ts` | yes | `addParaAction`, `updateParaActionStatus` | Branch, ComplianceItem, Observation, RegulatoryObservation, RegulatoryParaAction, User |
+| `regulatory/shared.ts` | — | `regulatoryModuleGate`, `activeUserIdsWithRoles` | User |
 
 ### repeat-findings
 
