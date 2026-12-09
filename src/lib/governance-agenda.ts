@@ -186,15 +186,31 @@ export function percent(part: number, whole: number): number {
   return whole > 0 ? Math.round((part / whole) * 100) : 0;
 }
 
-/** "12 Sep 2026" (DESIGN.md date format), in India time; "" for null. */
+const MONTH_ABBR = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+const IST_OFFSET_MS = 330 * 60 * 1000;
+
+/**
+ * "12 Sep 2026" (DESIGN.md date format) in India time; "" for null.
+ * Built by hand: ICU's en-GB month abbreviations vary by Node version
+ * ("Sep" vs "Sept").
+ */
 export function formatDay(date: Date | string | null | undefined): string {
   if (!date) return "";
   const d = typeof date === "string" ? new Date(date) : date;
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "Asia/Kolkata",
-  });
+  const ist = new Date(d.getTime() + IST_OFFSET_MS);
+  return `${ist.getUTCDate()} ${MONTH_ABBR[ist.getUTCMonth()]} ${ist.getUTCFullYear()}`;
 }
