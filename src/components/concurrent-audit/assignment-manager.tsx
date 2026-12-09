@@ -245,6 +245,7 @@ export function AssignmentManager({
               <label className={labelClass}>
                 Branch
                 <select
+                  data-testid="assignment-branch"
                   value={form.branchId}
                   onChange={(e) =>
                     setForm({ ...form, branchId: e.target.value })

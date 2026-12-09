@@ -323,14 +323,26 @@ export async function getWorkbench(
   };
 }
 
-/** Open RBIA observations of a branch: the de-dup candidates. */
+/** Open RBIA observations of a branch: the de-duplication candidates. */
 export async function listDedupCandidates(
   tenantId: string,
   branchId: string,
 ): Promise<DedupCandidate[]> {
   const db = prismaForTenant(tenantId);
   const rows = await db.observation.findMany({
-    where: { tenantId, branchId, status: { not: "CLOSED" } },
+    where: {
+      tenantId,
+      branchId,
+      status: { not: "CLOSED" },
+      // RBIA observations: raised outside an engagement, or in an RBIA one
+      // (auditType defaults to RBIA). Concurrent, IS and statutory findings
+      // are not de-duplication targets.
+      OR: [
+        { engagementId: null },
+        { engagement: { auditType: "RBIA" } },
+        { engagement: { auditType: null } },
+      ],
+    },
     select: {
       id: true,
       tenantId: true,

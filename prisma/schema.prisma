@@ -2890,8 +2890,8 @@ model ConcurrentAuditEntry {
 }
 
 /// Append-only record of a serious-irregularity escalation. escalatedAt is
-/// the database clock at commit (RBI timestamp integrity); rows are never
-/// updated or deleted by the application.
+/// set server-side at insert, never supplied by the client (RBI timestamp
+/// integrity); rows are never updated or deleted by the application.
 model ConcurrentAuditEscalation {
   id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   tenantId String @db.Uuid

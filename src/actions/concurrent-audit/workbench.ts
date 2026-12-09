@@ -330,7 +330,9 @@ export async function saveConcurrentEntry(
       }
     }
 
-    revalidatePath(`/concurrent-audit/workbench/${v.assignmentId}`);
+    // No revalidatePath: a per-row save must not re-send the page's props,
+    // which would reset the workbench's open band and suggestions. The
+    // client holds the result; every concurrent audit page is dynamic.
     return {
       success: true,
       data: {
@@ -475,16 +477,26 @@ export async function submitConcurrentPeriod(
           where: { tenantId, id: { in: assignment.templateIds } },
           select: { id: true, checklistItems: true },
         });
-        const expected = templates.reduce(
-          (n, t) => n + parseChecklist(t.checklistItems).length,
+        // Compare keys, not counts: an entry for a checkpoint since removed
+        // from its template must not stand in for one still unanswered.
+        const entered = await tx.concurrentAuditEntry.findMany({
+          where: { tenantId, periodId: periodRow.id },
+          select: { templateId: true, checkpointCode: true },
+        });
+        const enteredKeys = new Set(
+          entered.map((e) => `${e.templateId}:${e.checkpointCode}`),
+        );
+        const missing = templates.reduce(
+          (n, t) =>
+            n +
+            parseChecklist(t.checklistItems).filter(
+              (c) => !enteredKeys.has(`${t.id}:${c.code}`),
+            ).length,
           0,
         );
-        const entered = await tx.concurrentAuditEntry.count({
-          where: { tenantId, periodId: periodRow.id },
-        });
-        if (entered < expected) {
+        if (missing > 0) {
           throw new WorkbenchError(
-            `${expected - entered} checkpoint(s) still have no result`,
+            `${missing} checkpoint(s) still have no result`,
           );
         }
         // Predicated on OPEN so two submits cannot both win.
@@ -542,7 +554,7 @@ export async function linkConcurrentEntry(
   const v = parsed.data;
 
   try {
-    const assignmentId = await withAuditedMutation(
+    await withAuditedMutation(
       userActor(session),
       v.observationId
         ? "concurrent_audit.entry_linked"
@@ -598,10 +610,9 @@ export async function linkConcurrentEntry(
               }
             : { linkedObservationId: null, linkedById: null, linkedAt: null },
         });
-        return assignment.id;
       },
     );
-    revalidatePath(`/concurrent-audit/workbench/${assignmentId}`);
+    // No revalidatePath, as in saveConcurrentEntry: the client updates the row.
     return { success: true, data: null };
   } catch (err) {
     if (err instanceof WorkbenchError) {

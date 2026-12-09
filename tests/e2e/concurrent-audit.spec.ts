@@ -36,7 +36,9 @@ async function db<T>(fn: (c: Client) => Promise<T>): Promise<T> {
   }
 }
 
-test.describe.configure({ mode: "serial" });
+// A retry would replay the whole serial block against data the first
+// attempt already changed (a locked CSH-02); fail once, legibly.
+test.describe.configure({ mode: "serial", retries: 0 });
 
 test.describe("Concurrent audit", () => {
   test.beforeEach(() => {
@@ -59,6 +61,22 @@ test.describe("Concurrent audit", () => {
                        COALESCE(t.settings::jsonb->'features', '[]'::jsonb)))
                      || ARRAY['concurrent_audit']) AS f))))
           WHERE t.id = (SELECT "tenantId" FROM "User" WHERE email = $1)`,
+        [AUDITOR_EMAIL],
+      );
+      // Start clean: drop this auditor's assignments from an earlier run
+      // (escalations first; they restrict deletion of their entry).
+      await c.query(
+        `DELETE FROM "ConcurrentAuditEscalation" WHERE "entryId" IN (
+           SELECT e.id FROM "ConcurrentAuditEntry" e
+             JOIN "ConcurrentAuditPeriod" p ON p.id = e."periodId"
+             JOIN "ConcurrentAuditAssignment" a ON a.id = p."assignmentId"
+             JOIN "User" u ON u.id = a."auditorId"
+            WHERE u.email = $1)`,
+        [AUDITOR_EMAIL],
+      );
+      await c.query(
+        `DELETE FROM "ConcurrentAuditAssignment" WHERE "auditorId" =
+           (SELECT id FROM "User" WHERE email = $1)`,
         [AUDITOR_EMAIL],
       );
       await c.query(
@@ -112,7 +130,7 @@ test.describe("Concurrent audit", () => {
         .locator("option", { hasText: AUDITOR_EMAIL })
         .getAttribute("value");
       await auditorSelect.selectOption(auditorValue ?? "");
-      await page.getByLabel("Branch", { exact: true }).selectOption({
+      await page.getByTestId("assignment-branch").selectOption({
         label: "BR012 · Wanowrie Branch",
       });
       await page.getByRole("button", { name: "Save assignment" }).click();
