@@ -15,6 +15,13 @@ CREATE POLICY tenant_isolation ON "ActionPlan"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
+ALTER TABLE "ActionPlanMilestone" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ActionPlanMilestone" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "ActionPlanMilestone";
+CREATE POLICY tenant_isolation ON "ActionPlanMilestone"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
 ALTER TABLE "ActionPoint" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "ActionPoint" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON "ActionPoint";

@@ -2,6 +2,7 @@
 export const RLS_TABLES = [
   "AccountExamResponse",
   "ActionPlan",
+  "ActionPlanMilestone",
   "ActionPoint",
   "AnnualAuditPlan",
   "ApplicationInventory",
