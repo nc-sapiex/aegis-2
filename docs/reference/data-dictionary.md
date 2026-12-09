@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `865d79f` (feat/sdd-module-wave)
+> Source commit: `6798313` (feat/sdd-module-wave)
 
 Every table AEGIS maintains, with its columns, types and relationships.
-**90 models** and **32 enumerations**.
+**91 models** and **32 enumerations**.
 
 Conventions used throughout the schema:
 
@@ -109,6 +109,7 @@ Conventions used throughout the schema:
 - [IracRun](#iracrun)
 - [IracPosition](#iracposition)
 - [IracException](#iracexception)
+- [AuditUniverseCoverage](#audituniversecoverage)
 - [Enumerations](#enumerations)
 
 ---
@@ -261,6 +262,7 @@ Conventions used throughout the schema:
 | `raisedIssues` | Issue[] | no | FK→Issue |  | relation |
 | `ownedActionPlans` | ActionPlan[] | no | FK→ActionPlan |  | relation |
 | `regulatoryParaActionsOwned` | RegulatoryParaAction[] | no | FK→RegulatoryParaAction |  | relation |
+| `ownedRisks` | RiskRegister[] | no | FK→RiskRegister |  | relation |
 
 Indexes and constraints:
 
@@ -970,10 +972,12 @@ Indexes and constraints:
 | `riskScore` | Decimal `@db.Decimal` | yes |  |  |  |
 | `lastAuditDate` | DateTime | yes |  |  |  |
 | `lastAuditRating` | String | yes |  |  |  |
+| `status` | String | no |  | `"ACTIVE"` | risk register (sdd wave): M14 entity lifecycle |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 | `riskRegisters` | RiskRegister[] | no | FK→RiskRegister |  |  |
 | `riskAuditLinkages` | RiskAuditLinkage[] | no | FK→RiskAuditLinkage |  |  |
+| `coverages` | AuditUniverseCoverage[] | no | FK→AuditUniverseCoverage |  |  |
 
 Indexes and constraints:
 
@@ -999,6 +1003,13 @@ Indexes and constraints:
 | `riskOwner` | String | yes |  |  |  |
 | `mitigationPlan` | String `@db.Text` | yes |  |  |  |
 | `status` | String | no |  | `"OPEN"` |  |
+| `likelihood` | Int | no |  | `3` | risk register (sdd wave): SDD p.42-43 scoring inputs and review dates. inherentScore = sqrt(likelihood x impact) on 1-5; controlScore holds the residual multiplier for controlEffectiveness; residualScore = product, floored at 1. All three are written from src/lib/risk-register-engine.ts. |
+| `impact` | Int | no |  | `3` |  |
+| `controlEffectiveness` | String | no |  | `"ADEQUATE"` |  |
+| `riskOwnerId` | String `@db.Uuid` | yes |  |  |  |
+| `riskOwnerUser` | User | yes | FK→User |  | relation |
+| `lastAuditedAt` | DateTime | yes |  |  |  |
+| `nextReviewDue` | DateTime | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 | `kris` | KeyRiskIndicator[] | no | FK→KeyRiskIndicator |  |  |
@@ -1030,6 +1041,8 @@ Indexes and constraints:
 | `breachStatus` | String | no |  | `"NORMAL"` |  |
 | `frequency` | String | no |  | `"MONTHLY"` |  |
 | `lastUpdated` | DateTime | yes |  |  |  |
+| `direction` | String | no |  | `"HIGHER_IS_WORSE"` | risk register (sdd wave): which side of the [thresholdLow, thresholdHigh] warning band is a breach. HIGHER_IS_WORSE (e.g. gross NPA %) breaches at >= thresholdHigh; LOWER_IS_WORSE (e.g. CRAR) breaches at <= thresholdLow. |
+| `unit` | String | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 
@@ -2698,6 +2711,31 @@ Indexes and constraints:
 - `@@index([tenantId])`
 - `@@index([runId, branchId])`
 - `@@index([runId, type])`
+
+## AuditUniverseCoverage
+
+/ M14: one row per (auditable entity, audit type) the entity is subject to. / The RBI-required periodicity is derived in src/lib/audit-universe-engine.ts / (RBIA from the entity's composite risk score; other types fixed); / frequencyOverride is the bank's planned periodicity when it differs.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `entityId` | String `@db.Uuid` | no |  |  |  |
+| `entity` | AuditUniverseEntity | no | FK→AuditUniverseEntity |  | relation |
+| `surpriseRequired` | Boolean | no |  | `false` |  |
+| `lastAuditDate` | DateTime | yes |  |  |  |
+| `lastAuditRating` | String | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@unique([entityId, auditType])`
+- `@@index([tenantId])`
 
 ---
 

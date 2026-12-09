@@ -93,6 +93,21 @@ export const navItems: NavItem[] = [
     icon: Calendar,
     requiredPermission: "calendar:manage",
   },
+  // Risk register (sdd wave): M8 risk register + M14 audit universe
+  {
+    title: "Risk Register",
+    href: "/risk-register",
+    icon: AlertTriangle,
+    requiredPermission: "risk_register:read",
+    requiredFeature: MODULE_FLAGS.riskRegister,
+  },
+  {
+    title: "Audit Universe",
+    href: "/audit-universe",
+    icon: Building2,
+    requiredPermission: "audit_universe:read",
+    requiredFeature: MODULE_FLAGS.riskRegister,
+  },
   {
     title: "Regulatory Hub",
     href: "/regulatory",
@@ -283,6 +298,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "control_library:read",
       // M19 regulatory hub (sdd wave)
       "regulatory:read",
+      "risk_register:read",
+      "audit_universe:read",
     ],
     CAE: [
       "observation:read",
@@ -309,6 +326,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "regulatory:read",
       // M18 EDP / IS audit (sdd wave)
       "is_audit:read",
+      "risk_register:read",
+      "audit_universe:read",
     ],
     CCO: [
       "compliance:read",

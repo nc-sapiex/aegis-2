@@ -363,6 +363,7 @@ model Tenant {
   iracRuns                 IracRun[]
   iracPositions            IracPosition[]
   iracExceptions           IracException[]
+  auditUniverseCoverages   AuditUniverseCoverage[] // risk register (sdd wave)
 }
 
 // ─── User ────────────────────────────────────────────────────────────────────
@@ -421,6 +422,7 @@ model User {
   raisedIssues         Issue[]           @relation("IssueRaisedBy")
   ownedActionPlans     ActionPlan[]      @relation("ActionPlanOwner")
   regulatoryParaActionsOwned RegulatoryParaAction[] @relation("RegulatoryParaActionOwner")
+  ownedRisks           RiskRegister[]    @relation("RiskRegisterOwner") // risk register (sdd wave)
 
   @@unique([email])
   @@index([tenantId])
@@ -1202,7 +1204,7 @@ model AuditUniverseEntity {
   tenantId String @db.Uuid
   tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  entityType        String  // "BRANCH", "DEPARTMENT", "PROCESS", "CHANNEL", "VENDOR"
+  entityType        String  // "BRANCH", "HO_DEPARTMENT", "PROCESS", "PRODUCT", "CHANNEL", "IT_SYSTEM", "VENDOR", "ZONE", "PROJECT"
   name              String
   description       String?  @db.Text
   branchId          String?  @db.Uuid
@@ -1212,11 +1214,15 @@ model AuditUniverseEntity {
   lastAuditRating   String?
   requiredFrequency Int?     // months between audits
 
+  // risk register (sdd wave): M14 entity lifecycle
+  status            String   @default("ACTIVE") // "ACTIVE", "INACTIVE", "MERGED"
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   riskRegisters      RiskRegister[]
   riskAuditLinkages  RiskAuditLinkage[]
+  coverages          AuditUniverseCoverage[]
 
   @@unique([tenantId, entityType, name])
   @@index([tenantId])
@@ -1241,6 +1247,18 @@ model RiskRegister {
   riskOwner       String?
   mitigationPlan  String? @db.Text
   status          String  @default("OPEN") // "OPEN", "MITIGATED", "ACCEPTED", "CLOSED"
+
+  // risk register (sdd wave): SDD p.42-43 scoring inputs and review dates.
+  // inherentScore = sqrt(likelihood x impact) on 1-5; controlScore holds the
+  // residual multiplier for controlEffectiveness; residualScore = product,
+  // floored at 1. All three are written from src/lib/risk-register-engine.ts.
+  likelihood           Int       @default(3) // 1-5
+  impact               Int       @default(3) // 1-5
+  controlEffectiveness String    @default("ADEQUATE") // "STRONG", "ADEQUATE", "WEAK", "NON_EXISTENT"
+  riskOwnerId          String?   @db.Uuid
+  riskOwnerUser        User?     @relation("RiskRegisterOwner", fields: [riskOwnerId], references: [id], onDelete: SetNull)
+  lastAuditedAt        DateTime?
+  nextReviewDue        DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1272,6 +1290,12 @@ model KeyRiskIndicator {
   breachStatus  String   @default("NORMAL") // "NORMAL", "WARNING", "BREACH"
   frequency     String   @default("MONTHLY") // "DAILY", "WEEKLY", "MONTHLY", "QUARTERLY"
   lastUpdated   DateTime?
+
+  // risk register (sdd wave): which side of the [thresholdLow, thresholdHigh]
+  // warning band is a breach. HIGHER_IS_WORSE (e.g. gross NPA %) breaches at
+  // >= thresholdHigh; LOWER_IS_WORSE (e.g. CRAR) breaches at <= thresholdLow.
+  direction     String   @default("HIGHER_IS_WORSE") // "HIGHER_IS_WORSE", "LOWER_IS_WORSE"
+  unit          String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -3197,4 +3221,32 @@ model IracException {
   @@index([tenantId])
   @@index([runId, branchId])
   @@index([runId, type])
+}
+
+// ─── risk register (sdd wave) ───────────────────────────────────────────────
+
+/// M14: one row per (auditable entity, audit type) the entity is subject to.
+/// The RBI-required periodicity is derived in src/lib/audit-universe-engine.ts
+/// (RBIA from the entity's composite risk score; other types fixed);
+/// frequencyOverride is the bank's planned periodicity when it differs.
+model AuditUniverseCoverage {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  entityId String              @db.Uuid
+  entity   AuditUniverseEntity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  auditType         String    // "RBIA", "INTERNAL_INSPECTION", "CONCURRENT", "IS_AUDIT", "STATUTORY"
+  frequencyOverride Int?      // months; null = RBI-required periodicity
+  surpriseRequired  Boolean   @default(false)
+  lastAuditDate     DateTime?
+  lastAuditRating   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, id])
+  @@unique([entityId, auditType])
+  @@index([tenantId])
 }

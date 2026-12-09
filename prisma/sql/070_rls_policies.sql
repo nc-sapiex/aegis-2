@@ -106,6 +106,13 @@ CREATE POLICY tenant_isolation ON "AuditTeamMember"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
+ALTER TABLE "AuditUniverseCoverage" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "AuditUniverseCoverage" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "AuditUniverseCoverage";
+CREATE POLICY tenant_isolation ON "AuditUniverseCoverage"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
 ALTER TABLE "AuditUniverseEntity" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "AuditUniverseEntity" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON "AuditUniverseEntity";

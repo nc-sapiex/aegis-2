@@ -4,9 +4,9 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `865d79f` (feat/sdd-module-wave)
+> Source commit: `6798313` (feat/sdd-module-wave)
 
-Every addressable path in the application: **73 pages** and
+Every addressable path in the application: **78 pages** and
 **14 HTTP endpoints**.
 
 Pages are React Server Components under the Next.js App Router. Route groups in
@@ -46,6 +46,8 @@ the URL, so they are stripped here.
 | `/audit-execution/create` | `src/app/(dashboard)/audit-execution/create/page.tsx` |
 | `/audit-plans` | `src/app/(dashboard)/audit-plans/page.tsx` |
 | `/audit-trail` | `src/app/(dashboard)/audit-trail/page.tsx` |
+| `/audit-universe` | `src/app/(dashboard)/audit-universe/page.tsx` |
+| `/audit-universe/[entityId]` | `src/app/(dashboard)/audit-universe/[entityId]/page.tsx` |
 | `/auditee` | `src/app/(dashboard)/auditee/page.tsx` |
 | `/auditee/[id]` | `src/app/(dashboard)/auditee/[id]/page.tsx` |
 | `/auditee/[id]/action-points` | `src/app/(dashboard)/auditee/[id]/action-points/page.tsx` |
@@ -85,6 +87,9 @@ the URL, so they are stripped here.
 | `/regulatory/new` | `src/app/(dashboard)/regulatory/new/page.tsx` |
 | `/reports` | `src/app/(dashboard)/reports/page.tsx` |
 | `/reset-password` | `src/app/(auth)/reset-password/page.tsx` |
+| `/risk-register` | `src/app/(dashboard)/risk-register/page.tsx` |
+| `/risk-register/[riskId]` | `src/app/(dashboard)/risk-register/[riskId]/page.tsx` |
+| `/risk-register/simulate` | `src/app/(dashboard)/risk-register/simulate/page.tsx` |
 | `/settings` | `src/app/(dashboard)/settings/page.tsx` |
 | `/settings/compliance` | `src/app/(dashboard)/settings/compliance/page.tsx` |
 | `/settings/modules` | `src/app/(dashboard)/settings/modules/page.tsx` |

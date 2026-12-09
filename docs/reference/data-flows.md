@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `865d79f` (feat/sdd-module-wave)
+> Source commit: `6798313` (feat/sdd-module-wave)
 
 Which processes read and write which tables.
 
@@ -23,6 +23,7 @@ reachability graph.
 | `admin` | 5 | `AuditCalendar`, `Branch`, `ReportTemplate`, `Zone` |
 | `audit-execution` | 6 | `AuditEngagement`, `AuditModule`, `AuditTeamMember`, `Branch`, `CashCheck`, `EngagementModule` |
 | `audit-plans` | 8 | `AnnualAuditPlan`, `AuditEngagement`, `AuditPlan`, `Branch`, `User` |
+| `audit-universe` | 2 | `AuditUniverseCoverage`, `AuditUniverseEntity`, `Branch` |
 | `compliance` | 5 | `BoardReport`, `ComplianceItem`, `NotificationQueue`, `User` |
 | `control-library` | 3 | `AuditArea`, `AuditEngagement`, `AuditModule`, `AuditTeamMember`, `ControlLibrary`, `Observation`, `ObservationTimeline`, `RiskRegister`, `TestProcedure`, `WorkProgramItem` |
 | `examination-questions` | 1 | `ExaminationQuestion` |
@@ -39,6 +40,7 @@ reachability graph.
 | `repeat-findings` | 2 | `Observation`, `ObservationTimeline` |
 | `reports` | 3 | `AuditEngagement`, `BoardReport`, `ReportTemplate` |
 | `requisitions` | 9 | `AuditEngagement`, `DataRequisition`, `DataRequisitionItem`, `Evidence`, `User` |
+| `risk-register` | 4 | `AuditEngagement`, `AuditUniverseEntity`, `KeyRiskIndicator`, `RiskAuditLinkage`, `RiskRegister`, `User` |
 | `sampling` | 2 | `PopulationRecord`, `SamplingConfig` |
 
 ## Background jobs
@@ -64,11 +66,11 @@ Tables reached from the greatest number of domains — the ones where a schema c
 
 | Table | Domains | Reached from |
 |---|---|---|
-| `AuditEngagement` | 9 | `account-examination`, `audit-execution`, `audit-plans`, `control-library`, `is-audit`, `loan-portfolio`, `rbia`, `reports`, `requisitions` |
+| `AuditEngagement` | 10 | `account-examination`, `audit-execution`, `audit-plans`, `control-library`, `is-audit`, `loan-portfolio`, `rbia`, `reports`, `requisitions`, `risk-register` |
 | `Observation` | 9 | `(root)`, `control-library`, `is-audit`, `issues`, `jobs`, `observations`, `rbia`, `regulatory`, `repeat-findings` |
-| `User` | 7 | `(root)`, `audit-plans`, `compliance`, `issues`, `jobs`, `regulatory`, `requisitions` |
+| `User` | 8 | `(root)`, `audit-plans`, `compliance`, `issues`, `jobs`, `regulatory`, `requisitions`, `risk-register` |
+| `Branch` | 6 | `admin`, `audit-execution`, `audit-plans`, `audit-universe`, `ram`, `regulatory` |
 | `AuditModule` | 6 | `audit-execution`, `control-library`, `is-audit`, `loan-portfolio`, `module-admin`, `rbia` |
-| `Branch` | 5 | `admin`, `audit-execution`, `audit-plans`, `ram`, `regulatory` |
 | `ObservationTimeline` | 5 | `(root)`, `control-library`, `is-audit`, `observations`, `repeat-findings` |
 | `PopulationRecord` | 3 | `account-examination`, `loan-portfolio`, `sampling` |
 | `Evidence` | 3 | `(root)`, `rbia`, `requisitions` |
@@ -77,8 +79,8 @@ Tables reached from the greatest number of domains — the ones where a schema c
 | `ReportTemplate` | 2 | `admin`, `reports` |
 | `AuditTeamMember` | 2 | `audit-execution`, `control-library` |
 | `EngagementModule` | 2 | `audit-execution`, `rbia` |
+| `AuditUniverseEntity` | 2 | `audit-universe`, `risk-register` |
 | `BoardReport` | 2 | `compliance`, `reports` |
-| `NotificationQueue` | 2 | `compliance`, `jobs` |
 
 ### Domain access graph
 
@@ -90,8 +92,8 @@ flowchart LR
         T_AuditEngagement["AuditEngagement"]
         T_Observation["Observation"]
         T_User["User"]
-        T_AuditModule["AuditModule"]
         T_Branch["Branch"]
+        T_AuditModule["AuditModule"]
         T_ObservationTimeline["ObservationTimeline"]
     end
     D_account_examination["account-examination"]
@@ -112,6 +114,8 @@ flowchart LR
     D_reports --> T_AuditEngagement
     D_requisitions["requisitions"]
     D_requisitions --> T_AuditEngagement
+    D_risk_register["risk-register"]
+    D_risk_register --> T_AuditEngagement
     D__root_["(root)"]
     D__root_ --> T_Observation
     D_control_library --> T_Observation
@@ -135,6 +139,16 @@ flowchart LR
     D_jobs --> T_User
     D_regulatory --> T_User
     D_requisitions --> T_User
+    D_risk_register --> T_User
+    D_admin["admin"]
+    D_admin --> T_Branch
+    D_audit_execution --> T_Branch
+    D_audit_plans --> T_Branch
+    D_audit_universe["audit-universe"]
+    D_audit_universe --> T_Branch
+    D_ram["ram"]
+    D_ram --> T_Branch
+    D_regulatory --> T_Branch
     D_audit_execution --> T_AuditModule
     D_control_library --> T_AuditModule
     D_is_audit --> T_AuditModule
@@ -142,13 +156,6 @@ flowchart LR
     D_module_admin["module-admin"]
     D_module_admin --> T_AuditModule
     D_rbia --> T_AuditModule
-    D_admin["admin"]
-    D_admin --> T_Branch
-    D_audit_execution --> T_Branch
-    D_audit_plans --> T_Branch
-    D_ram["ram"]
-    D_ram --> T_Branch
-    D_regulatory --> T_Branch
     D__root_ --> T_ObservationTimeline
     D_control_library --> T_ObservationTimeline
     D_is_audit --> T_ObservationTimeline

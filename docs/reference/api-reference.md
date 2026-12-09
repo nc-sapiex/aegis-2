@@ -4,15 +4,15 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `865d79f` (feat/sdd-module-wave)
+> Source commit: `6798313` (feat/sdd-module-wave)
 
 AEGIS has two callable surfaces.
 
 **HTTP endpoints** (14) are conventional routes under `/api`, used
 for file downloads, streamed exports and health checks.
 
-**Server actions** (171 exported
-functions across 96 modules) are the primary surface. They are
+**Server actions** (184 exported
+functions across 102 modules) are the primary surface. They are
 invoked directly from React components rather than over HTTP, so they have no
 URL — the function signature is the contract. Every one runs on the server and
 derives the caller's tenant from the session.
@@ -166,6 +166,13 @@ Generate XLSX gap analysis report from IS audit checklists (R104).
 | `audit-plans/simulate-plan.ts` | — | `simulatePlan` | Branch |
 | `audit-plans/submit-annual-plan.ts` | yes | `submitAnnualPlan` | AuditEngagement, User |
 
+### audit-universe
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `audit-universe/coverage.ts` | yes | `saveCoverage`, `removeCoverage` | AuditUniverseCoverage, AuditUniverseEntity |
+| `audit-universe/entities.ts` | yes | `createUniverseEntity`, `updateUniverseEntity`, `syncBranchesToUniverse` | AuditUniverseEntity, Branch |
+
 ### compliance
 
 | Module | Audited | Exported functions | Tables touched |
@@ -311,6 +318,15 @@ Generate XLSX gap analysis report from IS audit checklists (R104).
 | `requisitions/shared.ts` | — | `loadItemContext`, `loadRequisitionContext`, `branchHeadIds`, `requireEngagementScope` | DataRequisition, DataRequisitionItem, User |
 | `requisitions/template.ts` | — | `saveRequisitionTemplate` | — |
 | `requisitions/update-items.ts` | yes | `updateRequisitionDraft`, `addRequisitionItem` | DataRequisition, DataRequisitionItem |
+
+### risk-register
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `risk-register/authorize.ts` | — | `moduleDisabledError` | — |
+| `risk-register/kris.ts` | yes | `createKri`, `recordKriValue`, `updateKriThresholds` | KeyRiskIndicator, RiskRegister |
+| `risk-register/linkages.ts` | yes | `linkRiskToEngagement`, `unlinkRiskFromEngagement` | AuditEngagement, RiskAuditLinkage, RiskRegister |
+| `risk-register/risks.ts` | yes | `createRisk`, `updateRisk` | AuditUniverseEntity, RiskRegister, User |
 
 ### sampling
 

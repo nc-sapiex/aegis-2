@@ -15,6 +15,7 @@ export const RLS_TABLES = [
   "AuditModule",
   "AuditPlan",
   "AuditTeamMember",
+  "AuditUniverseCoverage",
   "AuditUniverseEntity",
   "AuditeeResponse",
   "BmResponseBatch",
