@@ -29,8 +29,13 @@ test.describe("AI insights", () => {
 
     test("the sidebar has no Insights entry", async ({ page }) => {
       await page.goto("/dashboard");
-      await expect(page.getByRole("link", { name: "Findings" })).toBeVisible();
-      await expect(page.getByRole("link", { name: "Insights" })).toHaveCount(0);
+      const sidebar = page.locator('[data-sidebar="sidebar"]');
+      await expect(
+        sidebar.getByRole("link", { name: "Findings", exact: true }),
+      ).toBeVisible();
+      await expect(
+        sidebar.getByRole("link", { name: "Insights", exact: true }),
+      ).toHaveCount(0);
     });
   });
 
@@ -39,7 +44,10 @@ test.describe("AI insights", () => {
 
     test("the Insights page shows its three registers", async ({ page }) => {
       await page.goto("/dashboard");
-      await page.getByRole("link", { name: "Insights" }).click();
+      await page
+        .locator('[data-sidebar="sidebar"]')
+        .getByRole("link", { name: "Insights", exact: true })
+        .click();
       await expect(page).toHaveURL(/\/insights$/);
       await expect(
         page.getByRole("heading", { level: 1, name: "Insights" }),

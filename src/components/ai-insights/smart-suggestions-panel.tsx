@@ -29,7 +29,7 @@ function percent(value: number) {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="text-muted-foreground text-[12px] font-medium tracking-[0.06em] uppercase">
+    <h3 className="text-muted-foreground text-[12.5px] font-medium tracking-[0.06em] uppercase">
       {children}
     </h3>
   );
