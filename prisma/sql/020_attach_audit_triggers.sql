@@ -48,7 +48,9 @@ DECLARE
     'InvestmentRecord', 'TreasuryLimitConfig', 'TreasuryBalanceFigure',
     'ApprovedBroker', 'TreasuryDeal', 'TreasuryReconciliation',
     'TreasuryReconciliationLine', 'TreasuryCertification', 'TreasuryBreachNote',
-    'InterbankCounterparty', 'InterbankExposure'
+    'InterbankCounterparty', 'InterbankExposure',
+    -- SDD module wave: housekeeping KPIs, risk MIS
+    'HousekeepingMetric', 'HousekeepingThreshold', 'RegulatoryMetric'
   ];
 BEGIN
   FOREACH t IN ARRAY audited LOOP

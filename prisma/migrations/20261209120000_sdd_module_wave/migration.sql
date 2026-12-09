@@ -606,6 +606,38 @@ CREATE TABLE "InterbankExposure" (
     CONSTRAINT "InterbankExposure_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "RegulatoryMetric" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "fiscalYear" INTEGER NOT NULL,
+    "quarter" "Quarter" NOT NULL,
+    "metricKey" TEXT NOT NULL,
+    "value" DECIMAL(18,4) NOT NULL,
+    "remarks" TEXT,
+    "source" TEXT NOT NULL DEFAULT 'MANUAL',
+    "enteredById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "RegulatoryMetric_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "HousekeepingThreshold" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "metricType" TEXT NOT NULL,
+    "measure" TEXT NOT NULL,
+    "amber" DECIMAL(18,2) NOT NULL,
+    "red" DECIMAL(18,2) NOT NULL,
+    "updatedById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "HousekeepingThreshold_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE INDEX "ActionPlanMilestone_tenantId_idx" ON "ActionPlanMilestone"("tenantId");
 
@@ -803,6 +835,18 @@ CREATE INDEX "InterbankExposure_tenantId_asOfDate_idx" ON "InterbankExposure"("t
 
 -- CreateIndex
 CREATE INDEX "InterbankExposure_counterpartyId_idx" ON "InterbankExposure"("counterpartyId");
+
+-- CreateIndex
+CREATE INDEX "RegulatoryMetric_tenantId_idx" ON "RegulatoryMetric"("tenantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "RegulatoryMetric_tenantId_fiscalYear_quarter_metricKey_key" ON "RegulatoryMetric"("tenantId", "fiscalYear", "quarter", "metricKey");
+
+-- CreateIndex
+CREATE INDEX "HousekeepingThreshold_tenantId_idx" ON "HousekeepingThreshold"("tenantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "HousekeepingThreshold_tenantId_metricType_measure_key" ON "HousekeepingThreshold"("tenantId", "metricType", "measure");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "WorkProgramItem_engagementId_testProcedureId_key" ON "WorkProgramItem"("engagementId", "testProcedureId");
@@ -1013,4 +1057,10 @@ ALTER TABLE "InterbankExposure" ADD CONSTRAINT "InterbankExposure_tenantId_fkey"
 
 -- AddForeignKey
 ALTER TABLE "InterbankExposure" ADD CONSTRAINT "InterbankExposure_counterpartyId_fkey" FOREIGN KEY ("counterpartyId") REFERENCES "InterbankCounterparty"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "RegulatoryMetric" ADD CONSTRAINT "RegulatoryMetric_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "HousekeepingThreshold" ADD CONSTRAINT "HousekeepingThreshold_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 

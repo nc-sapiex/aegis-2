@@ -99,6 +99,10 @@ export const AUDITED_TABLES = [
   "TreasuryBreachNote",
   "InterbankCounterparty",
   "InterbankExposure",
+  // SDD module wave: housekeeping KPIs, risk MIS
+  "HousekeepingMetric",
+  "HousekeepingThreshold",
+  "RegulatoryMetric",
 ] as const;
 
 export type AuditedTable = (typeof AUDITED_TABLES)[number];

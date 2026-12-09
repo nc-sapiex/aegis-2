@@ -125,6 +125,10 @@ const AUDIT_TRIGGER_TABLES = [
   "TreasuryBreachNote",
   "InterbankCounterparty",
   "InterbankExposure",
+  // SDD module wave: housekeeping KPIs, risk MIS
+  "HousekeepingMetric",
+  "HousekeepingThreshold",
+  "RegulatoryMetric",
 ] as const;
 
 export interface RequiredObjects {

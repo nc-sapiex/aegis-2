@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `7a9aa04` (feat/sdd-module-wave)
+> Source commit: `036657e` (feat/sdd-module-wave)
 
 Every table AEGIS maintains, with its columns, types and relationships.
 **109 models** and **38 enumerations**.
