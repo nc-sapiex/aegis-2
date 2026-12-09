@@ -35,7 +35,10 @@ DECLARE
     'TestProcedure', 'WorkProgramItem', 'RegulatoryObservation',
     'RegulatoryParaAction', 'RegulatoryAtrEvent', 'ApplicationInventory',
     'VendorRiskAssessment', 'IsAuditChecklist', 'IsDrDrill', 'IracImport',
-    'IracLoanRecord', 'IracRun', 'IracPosition', 'IracException'
+    'IracLoanRecord', 'IracRun', 'IracPosition', 'IracException',
+    -- SDD module wave: M8 risk register, M14 audit universe
+    'RiskRegister', 'KeyRiskIndicator', 'RiskAuditLinkage',
+    'AuditUniverseEntity', 'AuditUniverseCoverage'
   ];
 BEGIN
   FOREACH t IN ARRAY audited LOOP

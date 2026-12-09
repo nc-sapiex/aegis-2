@@ -14,6 +14,21 @@ CREATE TYPE "IracDeviationType" AS ENUM ('DELAYED_NPA_RECOGNITION', 'UNDER_CLASS
 DROP INDEX "RegulatoryObservation_tenantId_referenceNo_key";
 
 -- AlterTable
+ALTER TABLE "AuditUniverseEntity" ADD COLUMN     "status" TEXT NOT NULL DEFAULT 'ACTIVE';
+
+-- AlterTable
+ALTER TABLE "RiskRegister" ADD COLUMN     "controlEffectiveness" TEXT NOT NULL DEFAULT 'ADEQUATE',
+ADD COLUMN     "impact" INTEGER NOT NULL DEFAULT 3,
+ADD COLUMN     "lastAuditedAt" TIMESTAMP(3),
+ADD COLUMN     "likelihood" INTEGER NOT NULL DEFAULT 3,
+ADD COLUMN     "nextReviewDue" TIMESTAMP(3),
+ADD COLUMN     "riskOwnerId" UUID;
+
+-- AlterTable
+ALTER TABLE "KeyRiskIndicator" ADD COLUMN     "direction" TEXT NOT NULL DEFAULT 'HIGHER_IS_WORSE',
+ADD COLUMN     "unit" TEXT;
+
+-- AlterTable
 ALTER TABLE "ControlLibrary" ADD COLUMN     "auditAreaId" UUID,
 ADD COLUMN     "branchTypes" TEXT[] DEFAULT ARRAY[]::TEXT[],
 ADD COLUMN     "controlObjective" TEXT,
@@ -266,6 +281,22 @@ CREATE TABLE "IracException" (
     CONSTRAINT "IracException_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "AuditUniverseCoverage" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "entityId" UUID NOT NULL,
+    "auditType" TEXT NOT NULL,
+    "frequencyOverride" INTEGER,
+    "surpriseRequired" BOOLEAN NOT NULL DEFAULT false,
+    "lastAuditDate" TIMESTAMP(3),
+    "lastAuditRating" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "AuditUniverseCoverage_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE INDEX "ActionPlanMilestone_tenantId_idx" ON "ActionPlanMilestone"("tenantId");
 
@@ -339,6 +370,15 @@ CREATE INDEX "IracException_runId_branchId_idx" ON "IracException"("runId", "bra
 CREATE INDEX "IracException_runId_type_idx" ON "IracException"("runId", "type");
 
 -- CreateIndex
+CREATE INDEX "AuditUniverseCoverage_tenantId_idx" ON "AuditUniverseCoverage"("tenantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "AuditUniverseCoverage_tenantId_id_key" ON "AuditUniverseCoverage"("tenantId", "id");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "AuditUniverseCoverage_entityId_auditType_key" ON "AuditUniverseCoverage"("entityId", "auditType");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "WorkProgramItem_engagementId_testProcedureId_key" ON "WorkProgramItem"("engagementId", "testProcedureId");
 
 -- CreateIndex
@@ -361,6 +401,9 @@ CREATE INDEX "VendorRiskAssessment_applicationId_idx" ON "VendorRiskAssessment"(
 
 -- CreateIndex
 CREATE INDEX "IsAuditChecklist_applicationId_idx" ON "IsAuditChecklist"("applicationId");
+
+-- AddForeignKey
+ALTER TABLE "RiskRegister" ADD CONSTRAINT "RiskRegister_riskOwnerId_fkey" FOREIGN KEY ("riskOwnerId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Issue" ADD CONSTRAINT "Issue_ownerId_fkey" FOREIGN KEY ("ownerId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
@@ -445,4 +488,10 @@ ALTER TABLE "IracException" ADD CONSTRAINT "IracException_runId_fkey" FOREIGN KE
 
 -- AddForeignKey
 ALTER TABLE "IracException" ADD CONSTRAINT "IracException_positionId_fkey" FOREIGN KEY ("positionId") REFERENCES "IracPosition"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "AuditUniverseCoverage" ADD CONSTRAINT "AuditUniverseCoverage_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "AuditUniverseCoverage" ADD CONSTRAINT "AuditUniverseCoverage_entityId_fkey" FOREIGN KEY ("entityId") REFERENCES "AuditUniverseEntity"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 

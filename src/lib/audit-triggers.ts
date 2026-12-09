@@ -71,6 +71,12 @@ export const AUDITED_TABLES = [
   "IracRun",
   "IracPosition",
   "IracException",
+  // SDD module wave: M8 risk register, M14 audit universe
+  "RiskRegister",
+  "KeyRiskIndicator",
+  "RiskAuditLinkage",
+  "AuditUniverseEntity",
+  "AuditUniverseCoverage",
 ] as const;
 
 export type AuditedTable = (typeof AUDITED_TABLES)[number];

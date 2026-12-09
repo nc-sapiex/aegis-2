@@ -96,6 +96,12 @@ const AUDIT_TRIGGER_TABLES = [
   "IracRun",
   "IracPosition",
   "IracException",
+  // SDD module wave: M8 risk register, M14 audit universe
+  "RiskRegister",
+  "KeyRiskIndicator",
+  "RiskAuditLinkage",
+  "AuditUniverseEntity",
+  "AuditUniverseCoverage",
 ] as const;
 
 export interface RequiredObjects {
