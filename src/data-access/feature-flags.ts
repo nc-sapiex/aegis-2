@@ -26,8 +26,12 @@ export const getEnabledFeatures = cache(
   async (tenantId: string): Promise<Set<string>> => {
     const tenant = await prismaForTenant(tenantId).tenant.findFirst({
       where: { id: tenantId },
-      select: { settings: true },
+      select: { id: true, settings: true },
     });
+    // Step 4: runtime assertion — the row is the session's tenant.
+    if (tenant && tenant.id !== tenantId) {
+      throw new Error("Data isolation violation detected");
+    }
     return getFeatureFlags(tenant ?? { settings: null }, currentLicense());
   },
 );
