@@ -123,7 +123,10 @@ export type Permission =
   | "audit_plan:approve"
   | "requisition:read"
   | "requisition:manage"
-  | "requisition:respond";
+  | "requisition:respond"
+  // M16 IRAC & Provisioning Engine (sdd wave)
+  | "irac:read"
+  | "irac:run";
 
 /**
  * Role-to-permission mapping.
@@ -173,6 +176,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // M16 IRAC (sdd wave)
+    "irac:read",
+    "irac:run",
   ],
   CAE: [
     "audit_plan:submit",
@@ -223,6 +229,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // M16 IRAC (sdd wave)
+    "irac:read",
+    "irac:run",
   ],
   CCO: [
     "compliance:read",
@@ -288,6 +297,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:examine",
     "rbia:revise_score",
     "action_point:manage",
+    // M16 IRAC (sdd wave)
+    "irac:read",
   ],
   FIELD_AUDITOR: [
     "requisition:read",
@@ -342,6 +353,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "qa_assessment:manage",
     "audit_universe:read",
     "dashboard:cae",
+    // M16 IRAC (sdd wave)
+    "irac:read",
   ],
   CONCURRENT_AUDITOR: [
     "observation:create",
@@ -385,6 +398,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "policy:read",
     "housekeeping:read",
     "dashboard:risk_head",
+    // M16 IRAC (sdd wave)
+    "irac:read",
   ],
   ACB_MEMBER: [
     "board:workspace",
@@ -400,6 +415,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "committee:read",
     "regulatory:read",
     "dashboard:ceo",
+    // M16 IRAC (sdd wave)
+    "irac:read",
   ],
   SYSTEM_ADMIN: [
     "admin:system",

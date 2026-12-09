@@ -23,7 +23,8 @@ import {
   Monitor,
   LayoutGrid,
 } from "@/lib/icons";
-import type { Permission, Role } from "./permissions";
+import { hasPermission, type Permission, type Role } from "./permissions";
+import { MODULE_FLAGS, type ModuleFlag } from "./module-flags";
 import {
   DASHBOARD_PERMISSIONS,
   isBranchScopedObservationReader,
@@ -37,6 +38,12 @@ export interface NavItem {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   requiredPermission: Permission;
+  /**
+   * Non-core module flag (src/lib/module-flags.ts). An item carrying one is
+   * shown only when the flag is enabled for the tenant, and its permission
+   * is checked against ROLE_PERMISSIONS in permissions.ts directly.
+   */
+  requiredFeature?: ModuleFlag;
 }
 
 /**
@@ -110,6 +117,14 @@ export const navItems: NavItem[] = [
     icon: Activity,
     requiredPermission: "audit_execution:read",
   },
+  // M16 IRAC & Provisioning Engine (sdd wave)
+  {
+    title: "IRAC",
+    href: "/irac",
+    icon: Landmark,
+    requiredPermission: "irac:read",
+    requiredFeature: MODULE_FLAGS.irac,
+  },
   {
     title: "Audit Trail",
     href: "/audit-trail",
@@ -148,9 +163,14 @@ export const navItems: NavItem[] = [
  * - User with [BOARD_OBSERVER] → sees Dashboard, Findings, and Reports (read-only)
  *
  * @param roles - Array of roles held by the user
+ * @param enabledFeatures - Feature keys enabled for the tenant (from the
+ *   server layout's getEnabledFeatures); module items need theirs listed
  * @returns Filtered array of nav items user can access
  */
-export function filterNavByRoles(roles: Role[]): NavItem[] {
+export function filterNavByRoles(
+  roles: Role[],
+  enabledFeatures: readonly string[] = [],
+): NavItem[] {
   const permissions = new Set<Permission>();
 
   // Collect all permissions from all user's roles
@@ -162,6 +182,13 @@ export function filterNavByRoles(roles: Role[]): NavItem[] {
 
   // Filter nav items: user needs at least one permission that matches nav item's requirement
   return navItems.filter((item) => {
+    if (item.requiredFeature) {
+      return (
+        enabledFeatures.includes(item.requiredFeature) &&
+        hasPermission(roles, item.requiredPermission)
+      );
+    }
+
     // Special case: Dashboard has multiple role-specific permissions
     if (item.title === "Dashboard") {
       return DASHBOARD_PERMISSIONS.some((permission) =>
