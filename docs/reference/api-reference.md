@@ -4,15 +4,15 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `d272440` (feat/core-cycle-gaps)
+> Source commit: `8031d13` (feat/core-cycle-gaps)
 
 AEGIS has two callable surfaces.
 
-**HTTP endpoints** (10) are conventional routes under `/api`, used
+**HTTP endpoints** (12) are conventional routes under `/api`, used
 for file downloads, streamed exports and health checks.
 
-**Server actions** (101 exported
-functions across 62 modules) are the primary surface. They are
+**Server actions** (123 exported
+functions across 77 modules) are the primary surface. They are
 invoked directly from React components rather than over HTTP, so they have no
 URL — the function signature is the contract. Every one runs on the server and
 derives the caller's tenant from the session.
@@ -42,6 +42,13 @@ Generate a presigned S3 download URL and redirect to it.
 - Source: `src/app/api/download/route.ts`
 - Rendering: `force-dynamic`
 
+### `GET /api/exports/annual-plan`
+
+"Export for Board": one version's engagement schedule as XLSX — the frozen
+
+- Source: `src/app/api/exports/annual-plan/route.ts`
+- Rendering: `force-dynamic`
+
 ### `GET /api/exports/audit-plans`
 
 - Source: `src/app/api/exports/audit-plans/route.ts`
@@ -67,6 +74,13 @@ Generate a presigned S3 download URL and redirect to it.
 Returns a downloadable Excel template for the specified loan module.
 
 - Source: `src/app/api/loan-portfolio/template/route.ts`
+- Rendering: `force-dynamic`
+
+### `GET /api/notifications`
+
+The session user's bell: unread count and the newest 20 notifications, or
+
+- Source: `src/app/api/notifications/route.ts`
 - Rendering: `force-dynamic`
 
 ### `POST / GET /api/reports/board-report`
@@ -129,9 +143,14 @@ Generate XLSX gap analysis report from IS audit checklists (R104).
 
 | Module | Audited | Exported functions | Tables touched |
 |---|---|---|---|
-| `audit-plans/generate-annual-plan.ts` | — | `generateAnnualPlan` | AuditEngagement, AuditPlan |
+| `audit-plans/approve-annual-plan.ts` | yes | `approveAnnualPlan` | — |
+| `audit-plans/generate-annual-plan.ts` | yes | `generateAnnualPlan` | AnnualAuditPlan, AuditEngagement, AuditPlan |
+| `audit-plans/record-board-approval.ts` | yes | `recordBoardApproval` | — |
+| `audit-plans/return-annual-plan.ts` | yes | `returnAnnualPlan` | — |
+| `audit-plans/revise-annual-plan.ts` | yes | `reviseAnnualPlan` | AnnualAuditPlan, AuditPlan |
 | `audit-plans/schedule-surprise-audit.ts` | — | `scheduleSurpriseAudit` | AuditEngagement, AuditPlan, Branch |
 | `audit-plans/simulate-plan.ts` | — | `simulatePlan` | Branch |
+| `audit-plans/submit-annual-plan.ts` | yes | `submitAnnualPlan` | AuditEngagement, User |
 
 ### compliance
 
@@ -169,6 +188,12 @@ Generate XLSX gap analysis report from IS audit checklists (R104).
 | `module-admin/toggle-module.ts` | yes | `toggleModule` | AuditModule |
 | `module-admin/uninstall-pack.ts` | yes | `uninstallPackAction` | — |
 | `module-admin/upload-pack.ts` | — | `uploadPackAction` | — |
+
+### notifications
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `notifications/mark-read.ts` | — | `markNotificationRead`, `markAllNotificationsRead` | — |
 
 ### observations
 
@@ -214,6 +239,20 @@ Generate XLSX gap analysis report from IS audit checklists (R104).
 | `reports/generate-pdf.ts` | yes | `generatePdfReport` | BoardReport, ReportTemplate |
 | `reports/generate-xlsx.ts` | yes | `generateXlsxReport` | BoardReport, ReportTemplate |
 | `reports/transition-report.ts` | — | `transitionReportStatus` | AuditEngagement |
+
+### requisitions
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `requisitions/close.ts` | yes | `closeRequisition` | DataRequisition |
+| `requisitions/create-from-template.ts` | yes | `createRequisitionFromTemplate` | AuditEngagement, DataRequisition, DataRequisitionItem |
+| `requisitions/evidence.ts` | yes | `requestRequisitionEvidenceUpload`, `confirmRequisitionEvidenceUpload`, `getRequisitionEvidenceDownloadUrl` | DataRequisitionItem, Evidence |
+| `requisitions/respond-item.ts` | yes | `respondToRequisitionItem` | DataRequisitionItem |
+| `requisitions/review-item.ts` | yes | `reviewRequisitionItem` | DataRequisitionItem |
+| `requisitions/send.ts` | yes | `sendRequisition` | DataRequisition, DataRequisitionItem |
+| `requisitions/shared.ts` | — | `loadItemContext`, `loadRequisitionContext`, `branchHeadIds`, `requireEngagementScope` | DataRequisition, DataRequisitionItem, User |
+| `requisitions/template.ts` | — | `saveRequisitionTemplate` | — |
+| `requisitions/update-items.ts` | yes | `updateRequisitionDraft`, `addRequisitionItem` | DataRequisition, DataRequisitionItem |
 
 ### sampling
 

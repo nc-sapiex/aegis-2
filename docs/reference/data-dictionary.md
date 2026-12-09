@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `d272440` (feat/core-cycle-gaps)
+> Source commit: `8031d13` (feat/core-cycle-gaps)
 
 Every table AEGIS maintains, with its columns, types and relationships.
 **81 models** and **28 enumerations**.
@@ -2433,7 +2433,7 @@ Indian Financial Year quarters (D16) Q1 = Apr-Jun, Q2 = Jul-Sep, Q3 = Oct-Dec, Q
 
 ### NotificationType
 
-`OBSERVATION_ASSIGNED` · `RESPONSE_SUBMITTED` · `DEADLINE_REMINDER_7D` · `DEADLINE_REMINDER_3D` · `DEADLINE_REMINDER_1D` · `OVERDUE_ESCALATION` · `WEEKLY_DIGEST` · `BULK_DIGEST` · `REQUISITION_SENT` · `INVITATION` · `AUDIT_CHAIN_TAMPER_DETECTED`
+`OBSERVATION_ASSIGNED` · `RESPONSE_SUBMITTED` · `DEADLINE_REMINDER_7D` · `DEADLINE_REMINDER_3D` · `DEADLINE_REMINDER_1D` · `OVERDUE_ESCALATION` · `WEEKLY_DIGEST` · `BULK_DIGEST` · `REQUISITION_SENT` · `BM_BATCH_OVERDUE` · `INVITATION` · `AUDIT_CHAIN_TAMPER_DETECTED`
 
 ### NotificationStatus
 
