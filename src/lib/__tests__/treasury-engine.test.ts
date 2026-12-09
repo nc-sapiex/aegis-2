@@ -213,6 +213,33 @@ describe("evaluateBrokerShares", () => {
     expect(gamma.breached && beta.breached).toBe(true);
   });
 
+  it("keeps deals before a withdrawal date approved", () => {
+    const withdrawn = [
+      {
+        name: "Alpha Securities",
+        approvedOn: new Date("2026-04-01T00:00:00Z"),
+        validUntil: new Date("2026-06-30T00:00:00Z"),
+        active: false,
+      },
+    ];
+    const r = evaluateBrokerShares(
+      [
+        d(9980, null),
+        d(10, "Alpha Securities", "OTHER", "2026-06-15"),
+        d(10, "Alpha Securities", "OTHER", "2026-07-15"),
+      ],
+      withdrawn,
+      L,
+    );
+    expect(r.rows[0].unapprovedDeals).toBe(1);
+    const openEnded = evaluateBrokerShares(
+      [d(9990, null), d(10, "Alpha Securities", "OTHER", "2026-06-15")],
+      [{ ...withdrawn[0], validUntil: null }],
+      L,
+    );
+    expect(openEnded.rows[0].unapprovedDeals).toBe(1);
+  });
+
   it("flags broker intermediation in an inter-bank deal", () => {
     const r = evaluateBrokerShares(
       [d(9990, null), d(10, "Alpha Securities", "BANK")],
@@ -335,6 +362,32 @@ describe("evaluateInterbankExposure", () => {
     expect(r.rows[0].provisionShortfall).toBe(10);
     expect(r.weakBankExposure).toBe(100);
     expect(r.breaches.map((b) => b.kind)).toEqual(["WEAK_BANK_PROVISION"]);
+  });
+
+  it("measures single-bank and aggregate limits on net worth when so configured", () => {
+    const onNetWorth = {
+      ...L,
+      singleBankBasis: "NET_WORTH" as const,
+      aggregateInterbankBasis: "NET_WORTH" as const,
+    };
+    // net worth 1,000: single 5% = 50, aggregate 20% = 200
+    const r = evaluateInterbankExposure(
+      [
+        e({ counterpartyId: "c1", amount: 51 }),
+        e({ counterpartyId: "c2", counterpartyName: "Bank Two", amount: 50 }),
+        e({ counterpartyId: "c3", counterpartyName: "Bank Three", amount: 50 }),
+        e({ counterpartyId: "c4", counterpartyName: "Bank Four", amount: 50 }),
+      ],
+      base,
+      onNetWorth,
+    );
+    expect(r.rows[0]).toMatchObject({ singleLimit: 50, overSingleLimit: true });
+    expect(r.rows[0].pctOfBasis).toBe(5.1);
+    expect(r.aggregate).toEqual({ exposure: 201, limit: 200, breached: true });
+    expect(r.breaches.map((b) => b.kind).sort()).toEqual([
+      "AGGREGATE",
+      "SINGLE_BANK",
+    ]);
   });
 
   it("reports limits it cannot evaluate without a basis", () => {

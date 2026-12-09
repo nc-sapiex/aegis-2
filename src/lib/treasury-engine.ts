@@ -325,7 +325,9 @@ function isApprovedOn(
   date: Date,
 ): boolean {
   const approval = approvals.get(brokerKey(name));
-  if (!approval || !approval.active) return false;
+  if (!approval) return false;
+  // A withdrawn approval with an end date still covers deals before it.
+  if (!approval.active && !approval.validUntil) return false;
   if (date.getTime() < approval.approvedOn.getTime()) return false;
   if (approval.validUntil && date.getTime() > approval.validUntil.getTime()) {
     return false;

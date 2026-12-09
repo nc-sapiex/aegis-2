@@ -60,11 +60,23 @@ export async function saveApprovedBroker(
     };
   }
 
+  // Withdrawing an open-ended approval closes it today, so deals made while
+  // the broker was approved stay approved.
+  const today = new Date(
+    `${new Date().toISOString().slice(0, 10)}T00:00:00.000Z`,
+  );
+  const effectiveUntil =
+    !input.active && !validUntil
+      ? today.getTime() < approvedOn.getTime()
+        ? approvedOn
+        : today
+      : validUntil;
+
   const data = {
     name,
     registrationNo: input.registrationNo?.trim() || null,
     approvedOn,
-    validUntil,
+    validUntil: effectiveUntil,
     active: input.active,
     remark: input.remark?.trim() || null,
   };
