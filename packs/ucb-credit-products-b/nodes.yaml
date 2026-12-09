@@ -361,7 +361,7 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "No personal loan is granted to a director except within the exceptions to section 20 that RBI's Credit Risk Management Directions for UCBs list, such as staff-director loans or personal loans up to employee limits. In a Tier 1 to 3 bank no loan goes to a director's relative except against government securities, LIC policies or deposits in the relative's own name; in a Tier 4 bank such loans stay within the related-party policy limit, are sanctioned by the Board above the materiality threshold for the tier, and the interested director is recused."
+  description: "No personal loan is granted to a director except within the exceptions to section 20 that RBI's Credit Risk Management Directions for UCBs list, such as staff-director loans or personal loans up to employee limits. In a Tier 1 to 3 bank no loan goes to a director's relative except against government securities, LIC policies or deposits in the relative's own name; in a Tier 4 bank such loans stay within the related-party policy limit, are sanctioned by the Board above the threshold in the bank's policy (set within the ceiling for its tier), and the interested director is recused."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
 - code: CRD-PER-LIM-03
   moduleCode: CRD-PER

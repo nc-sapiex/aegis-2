@@ -1134,7 +1134,7 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Loans to related parties above the Board-sanction threshold for the bank's tier (₹10 lakh Tier 1, ₹25 lakh Tier 2, ₹75 lakh Tier 3, ₹1 crore Tier 4) are sanctioned by the Board, except loans fully secured by cash or liquid securities, and all permitted loans to directors and related parties are reported to the Board periodically."
+  description: "Loans to related parties above the Board-sanction threshold in the bank's policy, which is set at or below the ceiling for its tier (₹10 lakh Tier 1, ₹25 lakh Tier 2, ₹75 lakh Tier 3, ₹1 crore Tier 4), are sanctioned by the Board, except loans fully secured by cash or liquid securities, and all permitted loans to directors and related parties are reported to the Board periodically."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025"
 - code: HO-GOV-DIR-03
   moduleCode: HO-GOV

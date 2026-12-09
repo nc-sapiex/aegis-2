@@ -198,7 +198,7 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Customer reports of unauthorised electronic banking transactions are recorded, shadow-credited within 10 working days and resolved within 90 days, with zero customer liability for third-party breaches reported within 3 working days and liability otherwise as the RBI Responsible Business Conduct Directions for UCBs and the bank's Board-approved policy provide."
+  description: "Customer reports of unauthorised electronic banking transactions are recorded, shadow-credited within 10 working days and resolved within 90 days, with zero customer liability where the bank is at fault (whether or not the customer reports it) and for third-party breaches reported within 3 working days, and liability otherwise as the RBI Responsible Business Conduct Directions for UCBs and the bank's Board-approved policy provide."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. IV, Section C)"
 - code: OPS-CSG-FPC-04
   moduleCode: OPS-CSG

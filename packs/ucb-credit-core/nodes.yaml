@@ -243,7 +243,7 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "A declaration on the borrower's relationship with directors, their relatives and concerns in which they are interested is on file, and any such loan is permitted within the restrictions applicable to the bank's tier, is sanctioned by the Board where it exceeds the Board-sanction threshold for that tier, and is decided with the interested director recused."
+  description: "A declaration on the borrower's relationship with directors, their relatives and concerns in which they are interested is on file, and any such loan is permitted within the restrictions applicable to the bank's tier, is sanctioned by the Board where it exceeds the Board-sanction threshold in the bank's policy (set within the ceiling for its tier), and is decided with the interested director recused."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025"
 - code: CRD-APR-SAN-03
   moduleCode: CRD-APR
@@ -1176,7 +1176,7 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Loans to directors, their relatives or their concerns that the directions permit for the bank's tier, such as loans against government securities, life insurance policies or the borrower's own fixed deposits, are sanctioned by the Board where they exceed the Board-sanction threshold for that tier, with the interested director recused, and are recorded with the security that makes them permissible."
+  description: "Loans to directors, their relatives or their concerns that the directions permit for the bank's tier, such as loans against government securities, life insurance policies or the borrower's own fixed deposits, are sanctioned by the Board where they exceed the Board-sanction threshold in the bank's policy (set within the ceiling for its tier), with the interested director recused, and are recorded with the security that makes them permissible."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025"
 # SME-REVIEW: research found no general bar on relatives standing surety; Tier I–III UCBs may not lend to firms or companies for which relatives stood surety (Credit Risk Management Directions paras 14G–14H); confirm the position on directors as guarantors
 - code: CRD-EXP-DIR-03

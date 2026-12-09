@@ -260,6 +260,16 @@ had changed:
   works under a related-party policy.
 - Nomination falls under the Banking Companies (Nomination) Rules, 2025.
 
+How far the figures are verified: the research agent read each one on an
+rbi.org.in page, and the fix-up agents copied them from its map. A third
+agent then re-fetched the 13 most consequential figures from RBI's pages
+without seeing the map (`docs/content-packs/figure-check.md`). It
+confirmed 12. On the thirteenth, related-party lending, it showed that the
+Tier 1–3 bar has a security exception and that the ₹10 lakh to ₹1 crore
+amounts are tier ceilings within which each bank sets its own threshold.
+Those statements were corrected. Figures outside the 13 rest on a single
+read and are not independently confirmed.
+
 Every remaining uncertainty is a `# SME-REVIEW` comment, collected into
 `docs/content-packs/sme-review-register.md` by
 `scripts/sme-review-register.ts`.
