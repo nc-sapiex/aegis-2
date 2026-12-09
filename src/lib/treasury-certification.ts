@@ -20,11 +20,12 @@ export interface ChecklistItemDef {
   text: string;
 }
 
-export interface ChecklistEntry {
+// A type alias (not an interface) so it is assignable to Prisma JSON input.
+export type ChecklistEntry = {
   key: string;
   answer: ChecklistAnswer | null;
   remark: string;
-}
+};
 
 /** The standing checklist. Keys are stored; text may be reworded. */
 export const CERTIFICATION_CHECKLIST: readonly ChecklistItemDef[] = [
