@@ -288,6 +288,13 @@ CREATE POLICY tenant_isolation ON "HousekeepingMetric"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
+ALTER TABLE "HousekeepingThreshold" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "HousekeepingThreshold" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "HousekeepingThreshold";
+CREATE POLICY tenant_isolation ON "HousekeepingThreshold"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
 ALTER TABLE "InAppNotification" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "InAppNotification" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON "InAppNotification";
@@ -397,6 +404,13 @@ ALTER TABLE "RamParameterConfig" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "RamParameterConfig" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON "RamParameterConfig";
 CREATE POLICY tenant_isolation ON "RamParameterConfig"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "RegulatoryMetric" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "RegulatoryMetric" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "RegulatoryMetric";
+CREATE POLICY tenant_isolation ON "RegulatoryMetric"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 

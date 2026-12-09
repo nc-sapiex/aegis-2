@@ -349,6 +349,9 @@ model Tenant {
   dataRequisitions         DataRequisition[]
   dataRequisitionItems     DataRequisitionItem[]
   inAppNotifications       InAppNotification[]
+  // Risk MIS (sdd wave)
+  regulatoryMetrics        RegulatoryMetric[]
+  housekeepingThresholds   HousekeepingThreshold[]
 }
 
 // ─── User ────────────────────────────────────────────────────────────────────
@@ -2751,4 +2754,54 @@ model InAppNotification {
 
   @@index([tenantId])
   @@index([recipientId, readAt, createdAt])
+}
+
+// ─── Risk MIS (sdd wave) ───
+
+/// Quarterly RMC/Board risk input (SDD p70 regulatory_metrics): CRAR, NPA
+/// ratios, concentration ratios and the like, entered where no source system
+/// feed exists. One value per tenant, fiscal-year quarter and metric key; the
+/// catalogue of keys lives in src/lib/risk-mis-engine.ts.
+model RegulatoryMetric {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  /// First calendar year of the fiscal year: 2026 means FY 2026-27.
+  fiscalYear Int
+  quarter    Quarter
+  metricKey  String
+  value      Decimal @db.Decimal(18, 4)
+  remarks    String? @db.Text
+  /// "MANUAL" (entered on the inputs page), "CSV", or "FEED" (future MIS feed).
+  source     String  @default("MANUAL")
+
+  enteredById String   @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, fiscalYear, quarter, metricKey])
+  @@index([tenantId])
+}
+
+/// Bank-specific RAG threshold for one housekeeping measure, overriding the
+/// default in src/lib/housekeeping-engine.ts. A value at or above `amber` is
+/// amber, at or above `red` is red.
+model HousekeepingThreshold {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  metricType String
+  /// "COUNT", "AMOUNT" or "AGE_DAYS"
+  measure    String
+  amber      Decimal @db.Decimal(18, 2)
+  red        Decimal @db.Decimal(18, 2)
+
+  updatedById String   @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, metricType, measure])
+  @@index([tenantId])
 }
