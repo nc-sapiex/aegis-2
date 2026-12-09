@@ -131,6 +131,13 @@ export const navItems: NavItem[] = [
     requiredFeature: MODULE_FLAGS.issues,
   },
   {
+    title: "Controls",
+    href: "/controls",
+    icon: ShieldCheck,
+    requiredPermission: "control_library:read",
+    requiredFeature: MODULE_FLAGS.controlLibrary,
+  },
+  {
     title: "Audit Trail",
     href: "/audit-trail",
     icon: Clock,
@@ -250,6 +257,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "report:read",
       "dashboard:manager",
       "module:manage",
+      // control library (sdd wave)
+      "control_library:read",
     ],
     CAE: [
       "observation:read",
@@ -270,6 +279,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "calendar:manage",
       "dashboard:cae",
       "module:manage",
+      // control library (sdd wave)
+      "control_library:read",
     ],
     CCO: [
       "compliance:read",
@@ -283,6 +294,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "report:read",
       "observation:read",
       "compliance:read",
+      // control library (sdd wave)
+      "control_library:read",
     ],
     AUDITEE: ["observation:read"],
     // Kept in sync with ROLE_PERMISSIONS in permissions.ts (DE9).
@@ -299,6 +312,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "examination:read",
       "ram:read",
       "dashboard:auditor",
+      // control library (sdd wave)
+      "control_library:read",
     ],
     FIELD_AUDITOR: [
       "observation:create",
@@ -310,6 +325,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "examination:read",
       "ram:read",
       "dashboard:auditor",
+      // control library (sdd wave)
+      "control_library:read",
     ],
     BRANCH_HEAD: [
       "observation:read",

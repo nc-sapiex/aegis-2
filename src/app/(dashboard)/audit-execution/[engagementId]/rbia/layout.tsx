@@ -6,6 +6,8 @@ import {
   getRequisitionProgress,
 } from "@/data-access/engagement-readiness";
 import { progressLabel } from "@/lib/requisition-rules";
+import { isFeatureEnabled } from "@/data-access/feature-flags";
+import { MODULE_FLAGS } from "@/lib/module-flags";
 import { hasPermission } from "@/lib/permissions";
 import { redirect, notFound } from "next/navigation";
 import { ChevronLeft } from "@/lib/icons";
@@ -153,6 +155,16 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
     ? await getRequisitionProgress(session.user.tenantId, engagementId)
     : null;
 
+  // Work program tab (SDD M9) — only when the control_library module is on.
+  // isFeatureEnabled, not requireFeature: the flag gates this tab, not the
+  // whole RBIA layout.
+  const showWorkProgram =
+    hasPermission(userRoles, "work_program:read") &&
+    (await isFeatureEnabled(
+      session.user.tenantId,
+      MODULE_FLAGS.controlLibrary,
+    ));
+
   return (
     <div className="space-y-4">
       {/* Back link */}
@@ -272,6 +284,15 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
             label: "Account Exam",
             href: `${basePath}/examination/CRD-HLN`,
           },
+          ...(showWorkProgram
+            ? [
+                {
+                  key: "work-program",
+                  label: "Work Program",
+                  href: `${basePath}/work-program`,
+                },
+              ]
+            : []),
           {
             key: "findings",
             label: "Findings",
