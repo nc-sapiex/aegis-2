@@ -44,6 +44,7 @@ export const RLS_TABLES = [
   "InAppNotification",
   "InvestmentRecord",
   "IsAuditChecklist",
+  "IsDrDrill",
   "Issue",
   "KeyRiskIndicator",
   "NotificationPreference",
