@@ -24,6 +24,7 @@ import {
   LayoutGrid,
 } from "@/lib/icons";
 import type { Permission, Role } from "./permissions";
+import { MODULE_FLAGS, type ModuleFlag } from "./module-flags";
 import {
   DASHBOARD_PERMISSIONS,
   isBranchScopedObservationReader,
@@ -37,6 +38,8 @@ export interface NavItem {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   requiredPermission: Permission;
+  /** Non-core module: shown only when this flag is enabled for the tenant. */
+  featureFlag?: ModuleFlag;
 }
 
 /**
@@ -85,6 +88,13 @@ export const navItems: NavItem[] = [
     href: "/calendar",
     icon: Calendar,
     requiredPermission: "calendar:manage",
+  },
+  {
+    title: "Regulatory Hub",
+    href: "/regulatory",
+    icon: Landmark,
+    requiredPermission: "regulatory:read",
+    featureFlag: MODULE_FLAGS.regulatoryHub,
   },
   {
     title: "Reports",
@@ -148,9 +158,13 @@ export const navItems: NavItem[] = [
  * - User with [BOARD_OBSERVER] → sees Dashboard, Findings, and Reports (read-only)
  *
  * @param roles - Array of roles held by the user
+ * @param enabledFeatures - Feature flags enabled for the tenant (module items)
  * @returns Filtered array of nav items user can access
  */
-export function filterNavByRoles(roles: Role[]): NavItem[] {
+export function filterNavByRoles(
+  roles: Role[],
+  enabledFeatures: readonly string[] = [],
+): NavItem[] {
   const permissions = new Set<Permission>();
 
   // Collect all permissions from all user's roles
@@ -162,6 +176,11 @@ export function filterNavByRoles(roles: Role[]): NavItem[] {
 
   // Filter nav items: user needs at least one permission that matches nav item's requirement
   return navItems.filter((item) => {
+    // Non-core modules stay hidden until their flag is on for the tenant.
+    if (item.featureFlag && !enabledFeatures.includes(item.featureFlag)) {
+      return false;
+    }
+
     // Special case: Dashboard has multiple role-specific permissions
     if (item.title === "Dashboard") {
       return DASHBOARD_PERMISSIONS.some((permission) =>
@@ -218,6 +237,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "report:read",
       "dashboard:manager",
       "module:manage",
+      // M19 regulatory hub (sdd wave)
+      "regulatory:read",
     ],
     CAE: [
       "observation:read",
@@ -238,6 +259,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "calendar:manage",
       "dashboard:cae",
       "module:manage",
+      // M19 regulatory hub (sdd wave)
+      "regulatory:read",
     ],
     CCO: [
       "compliance:read",
@@ -245,6 +268,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "observation:read",
       "report:read",
       "dashboard:cco",
+      // M19 regulatory hub (sdd wave)
+      "regulatory:read",
     ],
     CEO: [
       "dashboard:ceo",
