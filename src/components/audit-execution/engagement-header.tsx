@@ -36,6 +36,10 @@ interface EngagementHeaderProps {
     } | null;
   };
   availableTransitions?: AvailableEngagementTransition[];
+  /** Primary transition the user may not take yet, shown disabled with why. */
+  blockedTransition?: { label: string; reason: string };
+  /** The engagement sits outside any annual plan. */
+  adHoc?: boolean;
 }
 
 const STATUS_COLORS: Record<string, string> = {
@@ -64,6 +68,8 @@ function formatDate(date: Date | string | null | undefined): string {
 export function EngagementHeader({
   engagement,
   availableTransitions = [],
+  blockedTransition,
+  adHoc = false,
 }: EngagementHeaderProps) {
   const router = useRouter();
   const [isPending, startTransition] = React.useTransition();
@@ -104,6 +110,11 @@ export function EngagementHeader({
                 {engagement.auditNumber ?? "Draft"} •{" "}
                 {engagement.auditType?.replace(/_/g, " ") ?? "Audit"} • Visit{" "}
                 {engagement.visitNumber ?? 1}
+                {adHoc && (
+                  <span className="ml-2 inline-block rounded-[2px] border border-[color:var(--border-strong)] px-1.5 align-middle text-[11px] tracking-[0.06em] text-[color:var(--muted-foreground)] uppercase">
+                    Ad hoc
+                  </span>
+                )}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -126,6 +137,19 @@ export function EngagementHeader({
                   )}
                   {isPending ? "Updating..." : primaryTransition.label}
                 </Button>
+              )}
+              {!primaryTransition && blockedTransition && (
+                <span className="flex flex-col items-end gap-1">
+                  <Button size="sm" disabled aria-describedby="blocked-reason">
+                    {blockedTransition.label}
+                  </Button>
+                  <span
+                    id="blocked-reason"
+                    className="text-[12.5px] text-[color:var(--muted-foreground)]"
+                  >
+                    {blockedTransition.reason}
+                  </span>
+                </span>
               )}
               {cancelTransition && (
                 <Button

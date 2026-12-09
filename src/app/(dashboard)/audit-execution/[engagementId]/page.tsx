@@ -7,7 +7,10 @@ import { requirePermission } from "@/lib/guards";
 import { redirect, notFound } from "next/navigation";
 import { ChevronLeft } from "@/lib/icons";
 import {
+  annualPlanGate,
   getAvailableEngagementTransitions,
+  getBlockedEngagementTransition,
+  isAdHocEngagement,
   type EngagementContext,
 } from "@/lib/engagement-state-machine";
 
@@ -47,6 +50,7 @@ export default async function AuditExecutionPage({ params }: PageProps) {
       (meeting) => meeting.meetingType === "EXIT" && meeting.signedOff,
     ),
     hasFrozenScore: engagement.branchRbiaScore?.frozenAt != null,
+    ...annualPlanGate(engagement),
   };
   const availableStatusTransitions = canManageStatus
     ? getAvailableEngagementTransitions(
@@ -55,6 +59,15 @@ export default async function AuditExecutionPage({ params }: PageProps) {
         transitionContext,
       )
     : [];
+  // A blocked transition keeps its button, disabled, with the reason (for a
+  // PLANNED engagement this is the annual plan gate or the team count).
+  const blockedTransition = canManageStatus
+    ? (getBlockedEngagementTransition(
+        engagement.status,
+        userRoles as Role[],
+        transitionContext,
+      ) ?? undefined)
+    : undefined;
 
   // Fetch available auditors for team assignment (R13)
   const tenantId = session.user.tenantId;
@@ -81,6 +94,8 @@ export default async function AuditExecutionPage({ params }: PageProps) {
         <EngagementHeader
           engagement={engagement as any}
           availableTransitions={availableStatusTransitions}
+          blockedTransition={blockedTransition}
+          adHoc={isAdHocEngagement(engagement)}
         />
       </div>
 

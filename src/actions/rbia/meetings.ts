@@ -7,6 +7,7 @@ import { setAuditContext } from "@/data-access/audit-context";
 import { hasPermission } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
 import {
+  annualPlanGate,
   canTransitionEngagement,
   type EngagementContext,
 } from "@/lib/engagement-state-machine";
@@ -78,6 +79,13 @@ export async function recordMeeting(
           id: true,
           status: true,
           branchId: true,
+          auditType: true,
+          auditPlan: {
+            select: {
+              annualPlanId: true,
+              annualPlan: { select: { fiscalYear: true, status: true } },
+            },
+          },
           teamMembers: { select: { id: true } },
           meetings: { select: { meetingType: true, signedOff: true } },
           branchRbiaScore: { select: { frozenAt: true } },
@@ -113,6 +121,7 @@ export async function recordMeeting(
           hasFrozenScore:
             engagement.branchRbiaScore !== null &&
             engagement.branchRbiaScore?.frozenAt !== null,
+          ...annualPlanGate(engagement),
         };
         const transitionResult = canTransitionEngagement(
           engagement.status,
