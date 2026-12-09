@@ -15,6 +15,7 @@ import {
   type ChecklistItem,
 } from "@/lib/is-checklist-engine";
 import { getChecklistTemplate } from "@/lib/is-checklist-templates";
+import { hasPermission } from "@/lib/permissions";
 import { guardIsAudit } from "./guard";
 import {
   ChecklistResponseSchema,
@@ -44,7 +45,9 @@ function toJson(items: ChecklistItem[]): Prisma.InputJsonValue {
 export async function startChecklist(
   input: StartChecklistInput,
 ): Promise<Result<{ id: string }>> {
-  const guard = await guardIsAudit();
+  const guard = await guardIsAudit((roles) =>
+    hasPermission(roles, "is_audit:manage"),
+  );
   if (!guard.ok) return { success: false, error: guard.error };
   const { session } = guard;
   const tenantId = session.user.tenantId;
@@ -117,7 +120,9 @@ export async function startChecklist(
 export async function saveChecklistResponse(
   input: ChecklistResponseInput,
 ): Promise<Result<null>> {
-  const guard = await guardIsAudit();
+  const guard = await guardIsAudit((roles) =>
+    hasPermission(roles, "is_audit:manage"),
+  );
   if (!guard.ok) return { success: false, error: guard.error };
   const { session } = guard;
   const tenantId = session.user.tenantId;
@@ -170,7 +175,9 @@ export async function saveChecklistResponse(
 export async function completeChecklist(
   checklistId: string,
 ): Promise<Result<{ overallRating: string }>> {
-  const guard = await guardIsAudit();
+  const guard = await guardIsAudit((roles) =>
+    hasPermission(roles, "is_audit:manage"),
+  );
   if (!guard.ok) return { success: false, error: guard.error };
   const { session } = guard;
   const tenantId = session.user.tenantId;
@@ -237,7 +244,11 @@ export async function completeChecklist(
 export async function raiseObservationFromItem(
   input: RaiseObservationInput,
 ): Promise<Result<{ observationId: string }>> {
-  const guard = await guardIsAudit(["is_audit:manage", "observation:create"]);
+  const guard = await guardIsAudit(
+    (roles) =>
+      hasPermission(roles, "is_audit:manage") &&
+      hasPermission(roles, "observation:create"),
+  );
   if (!guard.ok) return { success: false, error: guard.error };
   const { session } = guard;
   const tenantId = session.user.tenantId;

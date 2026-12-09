@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { prismaForTenant } from "@/data-access/prisma";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
 import { scoreVendor } from "@/lib/is-risk-engine";
+import { hasPermission } from "@/lib/permissions";
 import { guardIsAudit } from "./guard";
 import {
   VendorAssessmentSchema,
@@ -20,7 +21,9 @@ type Result<T> = { success: true; data: T } | { success: false; error: string };
 export async function saveVendorAssessment(
   input: VendorAssessmentInput,
 ): Promise<Result<{ id: string; riskRating: string; riskScore: number }>> {
-  const guard = await guardIsAudit();
+  const guard = await guardIsAudit((roles) =>
+    hasPermission(roles, "is_audit:manage"),
+  );
   if (!guard.ok) return { success: false, error: guard.error };
   const { session } = guard;
   const tenantId = session.user.tenantId;

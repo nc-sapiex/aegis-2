@@ -1,7 +1,7 @@
 import "server-only";
 import { getRequiredSession } from "@/data-access/session";
 import { isFeatureEnabled } from "@/data-access/feature-flags";
-import { hasPermission, type Permission } from "@/lib/permissions";
+import type { Role } from "@/lib/permissions";
 import { MODULE_FLAGS } from "@/lib/module-flags";
 
 type Session = Awaited<ReturnType<typeof getRequiredSession>>;
@@ -10,14 +10,15 @@ export type GuardResult =
   { ok: true; session: Session } | { ok: false; error: string };
 
 /**
- * Write guard for every M18 action: the permission (is_audit:manage unless
- * stated), then the module flag for the session's tenant.
+ * Write guard for every M18 action. The caller passes its permission check
+ * (`(roles) => hasPermission(roles, "is_audit:manage")`) so each action file
+ * states the permission it needs; the module flag is checked after it.
  */
 export async function guardIsAudit(
-  permissions: Permission[] = ["is_audit:manage"],
+  isAllowed: (roles: Role[]) => boolean,
 ): Promise<GuardResult> {
   const session = await getRequiredSession();
-  if (!permissions.every((p) => hasPermission(session.user.roles, p))) {
+  if (!isAllowed(session.user.roles)) {
     return {
       ok: false,
       error: "You do not have permission to change IS audit records.",
