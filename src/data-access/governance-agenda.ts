@@ -475,6 +475,7 @@ async function boardCalendar(
       title: i.title,
       frequency: i.frequency as ReviewFrequency,
       dueDayOffset: i.dueDayOffset,
+      activeFrom: i.createdAt,
     })),
     completions,
     {

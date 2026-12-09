@@ -8,6 +8,7 @@ import { captureMetricsSnapshot } from "./snapshot-metrics";
 import { processComplianceEscalation } from "./compliance-escalation";
 import { verifyAuditChain } from "./verify-audit-chain";
 import { processGenerateBoardReport } from "./generate-board-report";
+import { processGovernanceReminders } from "./governance-reminders";
 import { logger } from "@/lib/logger";
 
 // Job names (duplicated from job-queue.ts to avoid server-only import)
@@ -20,6 +21,7 @@ const JOBS = {
   COMPLIANCE_ESCALATION: "compliance-escalation",
   VERIFY_AUDIT_CHAIN: "verify-audit-chain",
   VERIFY_AUDIT_CHAIN_FULL: "verify-audit-chain-full",
+  GOVERNANCE_REMINDERS: "governance-reminders",
 } as const;
 
 /**
@@ -104,6 +106,12 @@ export async function registerJobs(boss: PgBoss): Promise<void> {
   // re-hashes rows behind its checkpoint
   await boss.work(JOBS.VERIFY_AUDIT_CHAIN_FULL, async () => {
     await verifyAuditChain({ full: true });
+  });
+
+  // M20 governance reminders (06:15 IST): policy reviews, mandated Board
+  // reviews, overdue committee actions. Skips tenants with the flag off.
+  await boss.work(JOBS.GOVERNANCE_REMINDERS, async () => {
+    await processGovernanceReminders();
   });
 
   logger.info(

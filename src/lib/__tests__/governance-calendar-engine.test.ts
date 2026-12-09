@@ -143,6 +143,15 @@ describe("buildReviewCalendar", () => {
     });
   });
 
+  it("skips occurrences due before the item became active", () => {
+    const rows = buildReviewCalendar(
+      [{ ...items[0], activeFrom: d("2026-08-14") }],
+      [],
+      { from: d("2026-04-01"), to: d("2026-12-31"), today: d("2026-11-20") },
+    );
+    expect(rows.map((r) => r.periodKey)).toEqual(["2026-Q1", "2026-Q2"]);
+  });
+
   it("returns nothing for an empty window", () => {
     expect(
       buildReviewCalendar(items, [], {

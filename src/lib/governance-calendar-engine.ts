@@ -173,6 +173,12 @@ export interface ReviewItemInput {
   frequency: ReviewFrequency;
   dueDayOffset: number;
   isActive?: boolean;
+  /**
+   * Occurrences due before this day are not tracked (typically the day the
+   * item was added), so a new item does not arrive with a year of overdue
+   * history.
+   */
+  activeFrom?: Date | null;
 }
 
 export interface ReviewCompletionInput {
@@ -236,7 +242,8 @@ export function buildReviewCalendar(
     for (let i = 0; i < 1000; i++) {
       const dueDate = addDays(period.end, item.dueDayOffset);
       if (dueDate > to) break;
-      if (dueDate >= from) {
+      const tracked = !item.activeFrom || dueDate >= toDay(item.activeFrom);
+      if (dueDate >= from && tracked) {
         const completedAt = done.get(`${item.id}|${period.key}`) ?? null;
         const status = reviewStatus(
           dueDate,
