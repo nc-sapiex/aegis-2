@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `4b0fda2` (feat/sdd-module-wave)
+> Source commit: `7a9aa04` (feat/sdd-module-wave)
 
 Which processes read and write which tables.
 
@@ -43,6 +43,7 @@ reachability graph.
 | `repeat-findings` | 2 | `Observation`, `ObservationTimeline` |
 | `reports` | 3 | `AuditEngagement`, `BoardReport`, `ReportTemplate` |
 | `requisitions` | 9 | `AuditEngagement`, `DataRequisition`, `DataRequisitionItem`, `Evidence`, `User` |
+| `risk-mis` | 2 | `HousekeepingMetric`, `User` |
 | `risk-register` | 4 | `AuditEngagement`, `AuditUniverseEntity`, `KeyRiskIndicator`, `RiskAuditLinkage`, `RiskRegister`, `User` |
 | `sampling` | 2 | `PopulationRecord`, `SamplingConfig` |
 | `treasury` | 7 | `ApprovedBroker`, `InterbankCounterparty`, `InterbankExposure`, `InvestmentRecord`, `TreasuryBalanceFigure`, `TreasuryBreachNote`, `TreasuryCertification`, `TreasuryDeal`, `TreasuryLimitConfig`, `TreasuryReconciliation`, `TreasuryReconciliationLine`, `User` |
@@ -70,7 +71,7 @@ Tables reached from the greatest number of domains — the ones where a schema c
 
 | Table | Domains | Reached from |
 |---|---|---|
-| `User` | 11 | `(root)`, `audit-plans`, `compliance`, `concurrent-audit`, `issues`, `jobs`, `quality`, `regulatory`, `requisitions`, `risk-register`, `treasury` |
+| `User` | 12 | `(root)`, `audit-plans`, `compliance`, `concurrent-audit`, `issues`, `jobs`, `quality`, `regulatory`, `requisitions`, `risk-mis`, `risk-register`, `treasury` |
 | `AuditEngagement` | 10 | `account-examination`, `audit-execution`, `audit-plans`, `control-library`, `is-audit`, `loan-portfolio`, `rbia`, `reports`, `requisitions`, `risk-register` |
 | `Observation` | 10 | `(root)`, `concurrent-audit`, `control-library`, `is-audit`, `issues`, `jobs`, `observations`, `rbia`, `regulatory`, `repeat-findings` |
 | `Branch` | 7 | `admin`, `audit-execution`, `audit-plans`, `audit-universe`, `concurrent-audit`, `ram`, `regulatory` |
@@ -118,6 +119,8 @@ flowchart LR
     D_regulatory --> T_User
     D_requisitions["requisitions"]
     D_requisitions --> T_User
+    D_risk_mis["risk-mis"]
+    D_risk_mis --> T_User
     D_risk_register["risk-register"]
     D_risk_register --> T_User
     D_treasury["treasury"]

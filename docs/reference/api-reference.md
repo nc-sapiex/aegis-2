@@ -4,15 +4,15 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `4b0fda2` (feat/sdd-module-wave)
+> Source commit: `7a9aa04` (feat/sdd-module-wave)
 
 AEGIS has two callable surfaces.
 
-**HTTP endpoints** (15) are conventional routes under `/api`, used
+**HTTP endpoints** (16) are conventional routes under `/api`, used
 for file downloads, streamed exports and health checks.
 
-**Server actions** (213 exported
-functions across 118 modules) are the primary surface. They are
+**Server actions** (218 exported
+functions across 120 modules) are the primary surface. They are
 invoked directly from React components rather than over HTTP, so they have no
 URL — the function signature is the contract. Every one runs on the server and
 derives the caller's tenant from the session.
@@ -116,6 +116,13 @@ Generate a PDF board report, store in S3, create audit trail record.
 Generate XLSX gap analysis report from IS audit checklists (R104).
 
 - Source: `src/app/api/reports/gap-analysis/route.ts`
+- Rendering: `force-dynamic`
+
+### `GET /api/risk-mis/inspection-pack`
+
+One-click RBI Inspection Support Pack (SDD p69). "zip" (default) bundles
+
+- Source: `src/app/api/risk-mis/inspection-pack/route.ts`
 - Rendering: `force-dynamic`
 
 ## Server actions
@@ -349,6 +356,13 @@ Generate XLSX gap analysis report from IS audit checklists (R104).
 | `requisitions/shared.ts` | — | `loadItemContext`, `loadRequisitionContext`, `branchHeadIds`, `requireEngagementScope` | DataRequisition, DataRequisitionItem, User |
 | `requisitions/template.ts` | — | `saveRequisitionTemplate` | — |
 | `requisitions/update-items.ts` | yes | `updateRequisitionDraft`, `addRequisitionItem` | DataRequisition, DataRequisitionItem |
+
+### risk-mis
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `risk-mis/housekeeping.ts` | yes | `saveHousekeepingReadings`, `importHousekeepingCsv`, `saveHousekeepingThreshold`, `resetHousekeepingThreshold` | HousekeepingMetric, User |
+| `risk-mis/regulatory-metrics.ts` | yes | `saveRegulatoryMetrics` | — |
 
 ### risk-register
 

@@ -136,7 +136,9 @@ export type Permission =
   // Treasury (sdd wave): M17 investment & treasury, inter-bank exposure
   | "treasury:read"
   | "treasury:manage"
-  | "treasury:certify";
+  | "treasury:certify"
+  // Risk MIS (sdd wave): quarterly RMC/Board risk inputs
+  | "risk_mis:manage";
 
 /**
  * Role-to-permission mapping.
@@ -200,6 +202,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     // Treasury (sdd wave)
     "treasury:read",
     "treasury:manage",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
+    "housekeeping:manage",
   ],
   CAE: [
     "audit_plan:submit",
@@ -269,6 +274,11 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "treasury:read",
     "treasury:manage",
     "treasury:certify",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
+    "housekeeping:manage",
+    "risk_mis:read",
+    "risk_mis:manage",
   ],
   CCO: [
     "compliance:read",
@@ -342,6 +352,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "irac:read",
     // M11 AI & Advanced Analytics (sdd wave)
     "ai_insights:read",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
+    "housekeeping:manage",
   ],
   FIELD_AUDITOR: [
     "requisition:read",
@@ -402,6 +415,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "irac:read",
     // Treasury (sdd wave)
     "treasury:read",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
   ],
   CONCURRENT_AUDITOR: [
     "observation:create",
@@ -455,6 +470,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "ai_insights:read",
     // Treasury (sdd wave)
     "treasury:read",
+    // Risk MIS (sdd wave)
+    "risk_mis:manage",
   ],
   ACB_MEMBER: [
     "board:workspace",
@@ -476,6 +493,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "concurrent_audit:read",
     // Treasury (sdd wave)
     "treasury:read",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
   ],
   SYSTEM_ADMIN: [
     "admin:system",

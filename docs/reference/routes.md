@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `4b0fda2` (feat/sdd-module-wave)
+> Source commit: `7a9aa04` (feat/sdd-module-wave)
 
-Every addressable path in the application: **95 pages** and
-**15 HTTP endpoints**.
+Every addressable path in the application: **100 pages** and
+**16 HTTP endpoints**.
 
 Pages are React Server Components under the Next.js App Router. Route groups in
 parentheses — `(dashboard)`, `(auth)` — organise files without appearing in
@@ -95,6 +95,11 @@ the URL, so they are stripped here.
 | `/regulatory/new` | `src/app/(dashboard)/regulatory/new/page.tsx` |
 | `/reports` | `src/app/(dashboard)/reports/page.tsx` |
 | `/reset-password` | `src/app/(auth)/reset-password/page.tsx` |
+| `/risk-mis` | `src/app/(dashboard)/risk-mis/page.tsx` |
+| `/risk-mis/dashboards` | `src/app/(dashboard)/risk-mis/dashboards/page.tsx` |
+| `/risk-mis/dashboards/inputs` | `src/app/(dashboard)/risk-mis/dashboards/inputs/page.tsx` |
+| `/risk-mis/housekeeping` | `src/app/(dashboard)/risk-mis/housekeeping/page.tsx` |
+| `/risk-mis/inspection-pack` | `src/app/(dashboard)/risk-mis/inspection-pack/page.tsx` |
 | `/risk-register` | `src/app/(dashboard)/risk-register/page.tsx` |
 | `/risk-register/[riskId]` | `src/app/(dashboard)/risk-register/[riskId]/page.tsx` |
 | `/risk-register/simulate` | `src/app/(dashboard)/risk-register/simulate/page.tsx` |
@@ -132,3 +137,4 @@ the URL, so they are stripped here.
 | `/api/notifications` | GET | force-dynamic | The session user's bell: unread count and the newest 20 notifications, or |
 | `/api/reports/board-report` | POST, GET | force-dynamic | Generate a PDF board report, store in S3, create audit trail record. |
 | `/api/reports/gap-analysis` | GET | force-dynamic | Generate XLSX gap analysis report from IS audit checklists (R104). |
+| `/api/risk-mis/inspection-pack` | GET | force-dynamic | One-click RBI Inspection Support Pack (SDD p69). "zip" (default) bundles |

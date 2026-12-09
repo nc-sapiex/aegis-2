@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `4b0fda2` (feat/sdd-module-wave)
+> Source commit: `7a9aa04` (feat/sdd-module-wave)
 
 Every table AEGIS maintains, with its columns, types and relationships.
-**107 models** and **38 enumerations**.
+**109 models** and **38 enumerations**.
 
 Conventions used throughout the schema:
 
@@ -126,6 +126,8 @@ Conventions used throughout the schema:
 - [TreasuryBreachNote](#treasurybreachnote)
 - [InterbankCounterparty](#interbankcounterparty)
 - [InterbankExposure](#interbankexposure)
+- [RegulatoryMetric](#regulatorymetric)
+- [HousekeepingThreshold](#housekeepingthreshold)
 - [Enumerations](#enumerations)
 
 ---
@@ -249,6 +251,8 @@ Conventions used throughout the schema:
 | `treasuryBreachNotes` | TreasuryBreachNote[] | no | FK→TreasuryBreachNote |  |  |
 | `interbankCounterparties` | InterbankCounterparty[] | no | FK→InterbankCounterparty |  |  |
 | `interbankExposures` | InterbankExposure[] | no | FK→InterbankExposure |  |  |
+| `regulatoryMetrics` | RegulatoryMetric[] | no | FK→RegulatoryMetric |  | Risk MIS (sdd wave) |
+| `housekeepingThresholds` | HousekeepingThreshold[] | no | FK→HousekeepingThreshold |  |  |
 
 ## User
 
@@ -3203,6 +3207,56 @@ Indexes and constraints:
 
 - `@@index([tenantId, asOfDate])`
 - `@@index([counterpartyId])`
+
+## RegulatoryMetric
+
+/ Quarterly RMC/Board risk input (SDD p70 regulatory_metrics): CRAR, NPA / ratios, concentration ratios and the like, entered where no source system / feed exists. One value per tenant, fiscal-year quarter and metric key; the / catalogue of keys lives in src/lib/risk-mis-engine.ts.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `fiscalYear` | Int | no |  |  | / First calendar year of the fiscal year: 2026 means FY 2026-27. |
+| `quarter` | Quarter | no |  |  |  |
+| `metricKey` | String | no |  |  |  |
+| `value` | Decimal `@db.Decimal` | no |  |  |  |
+| `remarks` | String `@db.Text` | yes |  |  |  |
+| `source` | String | no |  | `"MANUAL"` | / "MANUAL" (entered on the inputs page), "CSV", or "FEED" (future MIS feed). |
+| `enteredById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, fiscalYear, quarter, metricKey])`
+- `@@index([tenantId])`
+
+## HousekeepingThreshold
+
+/ Bank-specific RAG threshold for one housekeeping measure, overriding the / default in src/lib/housekeeping-engine.ts. A value at or above `amber` is / amber, at or above `red` is red.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `metricType` | String | no |  |  |  |
+| `measure` | String | no |  |  | / "COUNT", "AMOUNT" or "AGE_DAYS" |
+| `amber` | Decimal `@db.Decimal` | no |  |  |  |
+| `red` | Decimal `@db.Decimal` | no |  |  |  |
+| `updatedById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, metricType, measure])`
+- `@@index([tenantId])`
 
 ---
 

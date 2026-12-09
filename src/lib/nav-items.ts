@@ -46,6 +46,11 @@ export interface NavItem {
    * the full ROLE_PERMISSIONS map rather than the core-only map below.
    */
   requiredFeature?: ModuleFlag;
+  /**
+   * Shown when the user holds any of these (checked against the full
+   * ROLE_PERMISSIONS map in permissions.ts), instead of requiredPermission.
+   */
+  anyOfPermissions?: Permission[];
 }
 
 /**
@@ -229,6 +234,15 @@ export const navItems: NavItem[] = [
     requiredPermission: "ai_insights:read",
     requiredFeature: MODULE_FLAGS.aiAnalytics,
   },
+  // Risk MIS (sdd wave)
+  {
+    title: "Risk MIS",
+    href: "/risk-mis",
+    icon: TrendingUp,
+    requiredPermission: "risk_mis:read",
+    requiredFeature: MODULE_FLAGS.riskMis,
+    anyOfPermissions: ["risk_mis:read", "housekeeping:read", "report:generate"],
+  },
 ];
 
 /**
@@ -263,10 +277,11 @@ export function filterNavByRoles(
   // Filter nav items: user needs at least one permission that matches nav item's requirement
   return navItems.filter((item) => {
     if (item.requiredFeature) {
-      return (
-        enabledFeatures.includes(item.requiredFeature) &&
-        hasPermission(roles, item.requiredPermission)
-      );
+      if (!enabledFeatures.includes(item.requiredFeature)) return false;
+      if (item.anyOfPermissions) {
+        return item.anyOfPermissions.some((p) => hasPermission(roles, p));
+      }
+      return hasPermission(roles, item.requiredPermission);
     }
 
     // Special case: Dashboard has multiple role-specific permissions
