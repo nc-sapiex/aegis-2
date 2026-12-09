@@ -286,8 +286,12 @@ test.describe.serial("@smoke core cycle", () => {
       // table is stale until a reload. Assert the persisted row, not the DOM
       // that was already on screen.
       await page.reload();
+      // The commit files engagements by quarter, so the year now owns all
+      // four quarter rows: any one of them proves the persisted plan.
       await expect(
-        page.getByRole("cell", { name: new RegExp(`^FY ${FY_LABEL}$`) }),
+        page
+          .getByRole("cell", { name: new RegExp(`^FY ${FY_LABEL}$`) })
+          .first(),
       ).toBeVisible();
     });
 

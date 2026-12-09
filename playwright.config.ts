@@ -16,8 +16,11 @@ import { defineConfig, devices } from "@playwright/test";
  * Alphabetical file order inside that project puts core-cycle before
  * tenant-isolation, which is what the isolation assertion needs — it must read
  * tenant B *after* tenant A's cycle has mutated the database.
+ * annual-plan-approval runs first and drives next fiscal year's plan, so it
+ * never collides with the current-year plan core-cycle commits.
  */
-const CORE_CYCLE_SPECS = /(core-cycle|tenant-isolation)\.spec\.ts/;
+const CORE_CYCLE_SPECS =
+  /(annual-plan-approval|core-cycle|tenant-isolation)\.spec\.ts/;
 
 export default defineConfig({
   testDir: "./tests",

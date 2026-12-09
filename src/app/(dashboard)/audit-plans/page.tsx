@@ -1,5 +1,14 @@
 import { prismaForTenant } from "@/data-access/prisma";
-import { requirePermission } from "@/lib/guards";
+import { requireAnyPermission } from "@/lib/guards";
+import { getAnnualPlanYears } from "@/data-access/annual-plans";
+import {
+  getAvailableAnnualPlanActions,
+  getBlockedAnnualPlanActions,
+} from "@/lib/annual-plan-state-machine";
+import {
+  AnnualPlanRegister,
+  type AnnualPlanYearRow,
+} from "@/components/audit-plans/annual-plan-register";
 import { PlanGenerator } from "@/components/audit-plans/plan-generator";
 import { WhatIfSimulator } from "@/components/audit-plans/what-if-simulator";
 import { SurpriseAuditScheduler } from "@/components/audit-plans/surprise-audit-scheduler";
@@ -50,9 +59,40 @@ function getStatusVariant(
  * - List of existing audit plans with engagement counts
  */
 export default async function AuditPlansPage() {
-  const session = await requirePermission("audit_plan:read");
+  // audit_plan:submit admits the Audit Manager, who drafts and submits the
+  // annual plan but holds no audit_plan:read grant.
+  const session = await requireAnyPermission([
+    "audit_plan:read",
+    "audit_plan:submit",
+  ]);
   const tenantId = session.user.tenantId;
   const db = prismaForTenant(tenantId);
+
+  // Annual plan approval: the one action the viewer may take per fiscal year,
+  // derived from the state machine on the server.
+  const annualPlanYears: AnnualPlanYearRow[] = (
+    await getAnnualPlanYears(session)
+  ).map((year) => {
+    const ctx = {
+      actorId: session.user.id,
+      submittedById: year.current.submittedBy?.id ?? null,
+      engagementCount: year.current.engagementCount,
+    };
+    const blocked = getBlockedAnnualPlanActions(
+      year.current.status,
+      session.user.roles,
+      ctx,
+    );
+    return {
+      ...year,
+      actions: getAvailableAnnualPlanActions(
+        year.current.status,
+        session.user.roles,
+        ctx,
+      ).map(({ action, label }) => ({ action, label })),
+      blockedReason: blocked[0]?.reason ?? null,
+    };
+  });
 
   // Fetch branches for what-if simulator (R53)
   const branches = await db.branch.findMany({
@@ -113,6 +153,8 @@ export default async function AuditPlansPage() {
           frequency
         </p>
       </div>
+
+      <AnnualPlanRegister years={annualPlanYears} />
 
       {/* Plan Generator */}
       <Card>

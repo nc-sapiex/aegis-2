@@ -156,8 +156,8 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
       </a>
 
       {adHoc && (
-        <p className="text-[12.5px] text-[color:var(--muted-foreground)]">
-          <span className="mr-2 inline-block rounded-[2px] border border-[color:var(--border-strong)] px-1.5 text-[11px] tracking-[0.06em] uppercase">
+        <p className="text-[12.5px] text-[color:hsl(var(--muted-foreground))]">
+          <span className="mr-2 inline-block rounded-[2px] border border-[color:hsl(var(--border-strong))] px-1.5 text-[11px] tracking-[0.06em] uppercase">
             Ad hoc
           </span>
           Outside the annual audit plan
@@ -214,7 +214,7 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
               prerequisiteMessage={prerequisiteMessage}
             />
             {canManageStatus && plannedBlock && (
-              <span className="text-[12.5px] text-[color:var(--muted-foreground)]">
+              <span className="text-[12.5px] text-[color:hsl(var(--muted-foreground))]">
                 {plannedBlock.reason}
               </span>
             )}

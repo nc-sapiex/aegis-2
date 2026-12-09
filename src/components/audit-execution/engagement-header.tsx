@@ -111,7 +111,7 @@ export function EngagementHeader({
                 {engagement.auditType?.replace(/_/g, " ") ?? "Audit"} • Visit{" "}
                 {engagement.visitNumber ?? 1}
                 {adHoc && (
-                  <span className="ml-2 inline-block rounded-[2px] border border-[color:var(--border-strong)] px-1.5 align-middle text-[11px] tracking-[0.06em] text-[color:var(--muted-foreground)] uppercase">
+                  <span className="ml-2 inline-block rounded-[2px] border border-[color:hsl(var(--border-strong))] px-1.5 align-middle text-[11px] tracking-[0.06em] text-[color:hsl(var(--muted-foreground))] uppercase">
                     Ad hoc
                   </span>
                 )}
@@ -145,7 +145,7 @@ export function EngagementHeader({
                   </Button>
                   <span
                     id="blocked-reason"
-                    className="text-[12.5px] text-[color:var(--muted-foreground)]"
+                    className="text-[12.5px] text-[color:hsl(var(--muted-foreground))]"
                   >
                     {blockedTransition.reason}
                   </span>
