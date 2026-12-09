@@ -36,12 +36,11 @@ e2e spec (`@smoke`).
 ## Task 2: Data requisition (agent B, worktree)
 
 Template JSON + settings panel; pure status rules `src/lib/requisition-rules.ts`
-
-- tests; DAL `src/data-access/requisitions.ts`; actions
-  `src/actions/requisitions/*`; Requisition tab on the engagement; auditee list +
-  detail with evidence upload (`REQUISITION_ITEM` purpose through the existing
-  upload-intent flow); readiness count; `REQUISITION_SENT` email template;
-  in-app notifications; integration test; e2e spec.
+with tests; DAL `src/data-access/requisitions.ts`; actions
+`src/actions/requisitions/*`; Requisition tab on the engagement; auditee list
+and detail with evidence upload (`REQUISITION_ITEM` purpose through the
+existing upload-intent flow); readiness count; `REQUISITION_SENT` email
+template; in-app notifications; integration test; e2e spec.
 
 ## Task 3: Notification bell (agent C, worktree)
 
