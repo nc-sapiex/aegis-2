@@ -22,8 +22,10 @@ import {
   TrendingUp,
   Monitor,
   LayoutGrid,
+  Zap,
 } from "@/lib/icons";
 import type { Permission, Role } from "./permissions";
+import type { ModuleFlag } from "./module-flags";
 import {
   DASHBOARD_PERMISSIONS,
   isBranchScopedObservationReader,
@@ -37,6 +39,8 @@ export interface NavItem {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   requiredPermission: Permission;
+  /** Non-core module flag; the item shows only when the tenant has it on. */
+  requiredFlag?: ModuleFlag;
 }
 
 /**
@@ -134,6 +138,13 @@ export const navItems: NavItem[] = [
     icon: LayoutGrid,
     requiredPermission: "module:manage",
   },
+  {
+    title: "Continuous Auditing",
+    href: "/continuous-auditing",
+    icon: Zap,
+    requiredPermission: "ca:read",
+    requiredFlag: "continuous_auditing",
+  },
 ];
 
 /**
@@ -148,9 +159,14 @@ export const navItems: NavItem[] = [
  * - User with [BOARD_OBSERVER] → sees Dashboard, Findings, and Reports (read-only)
  *
  * @param roles - Array of roles held by the user
+ * @param enabledFeatures - Feature keys on for the tenant; items with a
+ *   requiredFlag not in this list are hidden
  * @returns Filtered array of nav items user can access
  */
-export function filterNavByRoles(roles: Role[]): NavItem[] {
+export function filterNavByRoles(
+  roles: Role[],
+  enabledFeatures: readonly string[] = [],
+): NavItem[] {
   const permissions = new Set<Permission>();
 
   // Collect all permissions from all user's roles
@@ -162,6 +178,10 @@ export function filterNavByRoles(roles: Role[]): NavItem[] {
 
   // Filter nav items: user needs at least one permission that matches nav item's requirement
   return navItems.filter((item) => {
+    if (item.requiredFlag && !enabledFeatures.includes(item.requiredFlag)) {
+      return false;
+    }
+
     // Special case: Dashboard has multiple role-specific permissions
     if (item.title === "Dashboard") {
       return DASHBOARD_PERMISSIONS.some((permission) =>
@@ -218,6 +238,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "report:read",
       "dashboard:manager",
       "module:manage",
+      "ca:read", // Continuous auditing (M10)
     ],
     CAE: [
       "observation:read",
@@ -238,6 +259,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "calendar:manage",
       "dashboard:cae",
       "module:manage",
+      "ca:read", // Continuous auditing (M10)
     ],
     CCO: [
       "compliance:read",
@@ -267,6 +289,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "examination:read",
       "ram:read",
       "dashboard:auditor",
+      "ca:read", // Continuous auditing (M10)
     ],
     FIELD_AUDITOR: [
       "observation:create",
@@ -310,6 +333,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "qa_assessment:manage",
       "audit_universe:read",
       "dashboard:cae",
+      "ca:read", // Continuous auditing (M10)
     ],
     CONCURRENT_AUDITOR: [
       "observation:create",
@@ -353,6 +377,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "policy:read",
       "housekeeping:read",
       "dashboard:risk_head",
+      "ca:read", // Continuous auditing (M10)
     ],
     ACB_MEMBER: [
       "board:workspace",

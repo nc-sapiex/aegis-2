@@ -123,7 +123,11 @@ export type Permission =
   | "audit_plan:approve"
   | "requisition:read"
   | "requisition:manage"
-  | "requisition:respond";
+  | "requisition:respond"
+  // Continuous auditing (M10, sdd wave)
+  | "ca:read"
+  | "ca:manage"
+  | "ca:triage";
 
 /**
  * Role-to-permission mapping.
@@ -173,6 +177,10 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // Continuous auditing (M10)
+    "ca:read",
+    "ca:manage",
+    "ca:triage",
   ],
   CAE: [
     "audit_plan:submit",
@@ -223,6 +231,10 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // Continuous auditing (M10)
+    "ca:read",
+    "ca:manage",
+    "ca:triage",
   ],
   CCO: [
     "compliance:read",
@@ -288,6 +300,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:examine",
     "rbia:revise_score",
     "action_point:manage",
+    // Continuous auditing (M10)
+    "ca:read",
+    "ca:triage",
   ],
   FIELD_AUDITOR: [
     "requisition:read",
@@ -342,6 +357,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "qa_assessment:manage",
     "audit_universe:read",
     "dashboard:cae",
+    // Continuous auditing (M10)
+    "ca:read",
   ],
   CONCURRENT_AUDITOR: [
     "observation:create",
@@ -385,6 +402,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "policy:read",
     "housekeeping:read",
     "dashboard:risk_head",
+    // Continuous auditing (M10)
+    "ca:read",
   ],
   ACB_MEMBER: [
     "board:workspace",
