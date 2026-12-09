@@ -1303,6 +1303,12 @@ model ControlLibrary {
   riskRegisterId   String?       @db.Uuid
   riskRegister     RiskRegister? @relation(fields: [riskRegisterId], references: [id])
 
+  // ─── control library (sdd wave) ───
+  controlObjective String?  @db.Text // what the control aims to achieve (SDD M9)
+  isActive         Boolean  @default(true) // retired controls stay for history; never deleted
+  auditAreaId      String?  @db.Uuid // optional AuditArea link; plain id, no relation
+  branchTypes      String[] @default([]) // Branch.type values this applies to; empty = every branch
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -1332,6 +1338,12 @@ model TestProcedure {
   expectedEvidence String?        @db.Text
   passCriteria     String?        @db.Text
 
+  // ─── control library (sdd wave) ───
+  procedureCode    String? // e.g. CASH-CTL-012-OE1
+  testType         String  @default("OPERATING") // "DESIGN" | "OPERATING" effectiveness
+  sampleGuidance   String? @db.Text // free-text sample size guidance shown to the tester
+  isActive         Boolean @default(true)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -1360,9 +1372,19 @@ model WorkProgramItem {
   evidence        String[]         // S3 keys
   completedAt     DateTime?
 
+  // ─── control library (sdd wave) ───
+  // result is concluded as "EFFECTIVE" | "INEFFECTIVE" | "NOT_TESTED"
+  // (legacy "PARTIALLY_EFFECTIVE" rows count as ineffective in analytics).
+  actualSampleSize    Int?
+  workpaperRef        String? // evidence link (http/https URL) or workpaper reference
+  reviewedById        String?   @db.Uuid
+  reviewedAt          DateTime?
+  raisedObservationId String?   @db.Uuid // Observation raised from an ineffective conclusion; plain id
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@unique([engagementId, testProcedureId])
   @@index([tenantId])
   @@index([engagementId])
   @@index([status])
