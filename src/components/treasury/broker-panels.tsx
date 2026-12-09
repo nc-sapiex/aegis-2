@@ -115,7 +115,11 @@ export function ToggleBrokerButton({ broker }: { broker: ApprovedBrokerRow }) {
             name: broker.name,
             registrationNo: broker.registrationNo ?? undefined,
             approvedOn: dayValue(broker.approvedOn),
-            validUntil: dayValue(broker.validUntil) || undefined,
+            // Restoring reopens the approval; withdrawing closes it today
+            // (server side) unless an end date is already set.
+            validUntil: broker.active
+              ? dayValue(broker.validUntil) || undefined
+              : undefined,
             active: !broker.active,
             remark: broker.remark ?? undefined,
           });
