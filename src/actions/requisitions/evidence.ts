@@ -3,7 +3,10 @@
 import { getRequiredSession } from "@/data-access/session";
 import { prismaForTenant } from "@/data-access/prisma";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
-import { requireBranchAssignment } from "@/data-access/access-guards";
+import {
+  requireBranchAssignment,
+  requireTeamMembership,
+} from "@/data-access/access-guards";
 import {
   recordUploadIntent,
   consumeUploadIntent,
@@ -11,7 +14,7 @@ import {
 } from "@/data-access/upload-intents";
 import {
   validateFileType,
-  generateS3Key,
+  generateRequisitionEvidenceS3Key,
   generateUploadUrl,
   generateDownloadUrl,
   verifyUpload,
@@ -29,7 +32,12 @@ import {
   RequisitionError,
   type ActionResult,
 } from "./schemas";
-import { failure, loadItemContext, revalidateRequisition } from "./shared";
+import {
+  failure,
+  isTenantWideAuditRole,
+  loadItemContext,
+  revalidateRequisition,
+} from "./shared";
 
 /**
  * Evidence for a requisition item, through the server-issued upload intent
@@ -112,7 +120,11 @@ export async function requestRequisitionEvidenceUpload(input: {
       };
     }
 
-    const s3Key = generateS3Key(tenantId, itemId, fileType.extension);
+    const s3Key = generateRequisitionEvidenceS3Key(
+      tenantId,
+      itemId,
+      fileType.extension,
+    );
     const presignedUrl = await generateUploadUrl(
       s3Key,
       fileType.mimeType,
@@ -297,6 +309,7 @@ export async function getRequisitionEvidenceDownloadUrl(input: {
             requisition: {
               select: {
                 status: true,
+                engagementId: true,
                 engagement: { select: { branchId: true } },
               },
             },
@@ -309,15 +322,34 @@ export async function getRequisitionEvidenceDownloadUrl(input: {
       return { success: false, error: "File not found." };
     }
 
+    // Scope: CAE / Audit Manager tenant-wide; a branch-scoped reader only
+    // for an assigned branch's sent requisition; anyone else only as a member
+    // of the engagement's audit team (or, holding BRANCH_HEAD too, an
+    // assigned branch).
+    const actor = { userId: session.user.id, tenantId };
     if (isBranchScopedRequisitionReader(session.user.roles)) {
       if (requisition.status === "DRAFT") {
         return { success: false, error: "File not found." };
       }
       const branchGuard = await requireBranchAssignment(
-        { userId: session.user.id, tenantId },
+        actor,
         requisition.engagement.branchId,
       );
       if (!branchGuard.ok) return { success: false, error: "File not found." };
+    } else if (!isTenantWideAuditRole(session.user.roles)) {
+      const team = await requireTeamMembership(actor, requisition.engagementId);
+      const branch =
+        !team.ok &&
+        session.user.roles.includes("BRANCH_HEAD") &&
+        requisition.status !== "DRAFT"
+          ? await requireBranchAssignment(
+              actor,
+              requisition.engagement.branchId,
+            )
+          : null;
+      if (!team.ok && !branch?.ok) {
+        return { success: false, error: "File not found." };
+      }
     }
 
     const downloadUrl = await generateDownloadUrl(evidence.s3Key);

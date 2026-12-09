@@ -14,7 +14,12 @@ import {
   isPastDueDate,
   type ActionResult,
 } from "./schemas";
-import { failure, revalidateRequisition } from "./shared";
+import {
+  failure,
+  loadRequisitionContext,
+  requireEngagementScope,
+  revalidateRequisition,
+} from "./shared";
 
 /**
  * Send a draft requisition to the branch. Locks the list (items may only be
@@ -53,6 +58,14 @@ export async function sendRequisition(input: {
     itemCount: number;
   };
   try {
+    const context = await loadRequisitionContext(
+      session,
+      parsed.data.requisitionId,
+    );
+    if (!context) return { success: false, error: "Requisition not found." };
+    const scope = await requireEngagementScope(session, context.engagementId);
+    if (!scope.ok) return { success: false, error: scope.error };
+
     sent = await withAuditedMutation(
       userActor(session),
       "requisition.sent",

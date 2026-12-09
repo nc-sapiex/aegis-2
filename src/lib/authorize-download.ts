@@ -9,6 +9,11 @@
 //   ${tenantId}/is-audit/${checklistId}/${controlId}/...      actions/investment
 //   ${tenantId}/minutes/${meetingId}/${uuid}.${ext}           actions/governance
 //
+// Deliberately absent: ${tenantId}/requisition-evidence/... (src/lib/s3.ts).
+// Those files need branch or team scope, which this tenant-only check cannot
+// give, so /api/download refuses them and getRequisitionEvidenceDownloadUrl
+// (actions/requisitions/evidence.ts) serves them.
+//
 // One legacy layout predates the tenant-first convention and is tenant-SECOND:
 //
 //   audit-reports/${tenantId}/${auditNumber}_...              actions/reports/generate-pdf.ts,

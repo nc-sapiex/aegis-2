@@ -16,6 +16,7 @@ vi.mock("@/data-access/audited-mutation", () => ({
 }));
 vi.mock("@/data-access/access-guards", () => ({
   requireBranchAssignment: vi.fn(),
+  requireTeamMembership: vi.fn(),
 }));
 vi.mock("@/data-access/in-app-notifications", () => ({
   createInAppNotification: vi.fn(),
@@ -23,7 +24,7 @@ vi.mock("@/data-access/in-app-notifications", () => ({
 }));
 vi.mock("@/lib/s3", () => ({
   validateFileType: vi.fn(),
-  generateS3Key: vi.fn(),
+  generateRequisitionEvidenceS3Key: vi.fn(),
   generateUploadUrl: vi.fn(),
   generateDownloadUrl: vi.fn(),
   verifyUpload: vi.fn(),
@@ -43,14 +44,17 @@ import { getRequiredSession } from "@/data-access/session";
 import { prismaForTenant } from "@/data-access/prisma";
 import { prismaForTenant as libPrismaForTenant } from "@/lib/prisma";
 import { withAuditedMutation } from "@/data-access/audited-mutation";
-import { requireBranchAssignment } from "@/data-access/access-guards";
+import {
+  requireBranchAssignment,
+  requireTeamMembership,
+} from "@/data-access/access-guards";
 import {
   createInAppNotification,
   createInAppNotifications,
 } from "@/data-access/in-app-notifications";
 import {
   generateDownloadUrl,
-  generateS3Key,
+  generateRequisitionEvidenceS3Key,
   generateUploadUrl,
   validateFileType,
   verifyUpload,
@@ -69,7 +73,7 @@ const REQUISITION_A = "61616161-6161-4161-8161-616161616161";
 const ITEM_A = "62626262-6262-4262-8262-626262626262";
 const EVIDENCE_A = "63636363-6363-4363-8363-636363636363";
 const BRANCH_HEAD_C = "71717171-7171-4171-8171-717171717171";
-const KEY = `${TENANT_A}/evidence/${ITEM_A}/server-chosen.pdf`;
+const KEY = `${TENANT_A}/requisition-evidence/${ITEM_A}/server-chosen.pdf`;
 
 const NOT_ASSIGNED = {
   ok: false as const,
@@ -139,9 +143,15 @@ function itemTx(status: string, requisitionStatus = "SENT") {
   };
 }
 
+const NOT_ON_TEAM = {
+  ok: false as const,
+  error: "You are not on the audit team for this engagement.",
+};
+
 beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(requireBranchAssignment).mockResolvedValue({ ok: true });
+  vi.mocked(requireTeamMembership).mockResolvedValue({ ok: true });
 });
 
 // ─── respondToRequisitionItem ──────────────────────────────────────────────
@@ -278,6 +288,90 @@ describe("respondToRequisitionItem", () => {
 // ─── reviewRequisitionItem ─────────────────────────────────────────────────
 
 describe("reviewRequisitionItem", () => {
+  // Reviewers hold no assignment to the branch they review.
+  beforeEach(() => {
+    vi.mocked(requireBranchAssignment).mockResolvedValue(NOT_ASSIGNED);
+  });
+
+  it("refuses a lead auditor who is not on the engagement team", async () => {
+    signIn(["LEAD_AUDITOR"]);
+    contextDb(contextRow({ status: "SUBMITTED" }));
+    vi.mocked(requireTeamMembership).mockResolvedValue(NOT_ON_TEAM);
+
+    const result = await reviewRequisitionItem({
+      itemId: ITEM_A,
+      status: "ACCEPTED",
+    });
+
+    expect(result).toEqual({ success: false, error: NOT_ON_TEAM.error });
+    expect(requireTeamMembership).toHaveBeenCalledWith(
+      { userId: USER_A, tenantId: TENANT_A },
+      ENGAGEMENT_A,
+    );
+    expect(withAuditedMutation).not.toHaveBeenCalled();
+  });
+
+  it("does not ask team membership of an audit manager", async () => {
+    signIn(["AUDIT_MANAGER"]);
+    contextDb(contextRow({ status: "SUBMITTED" }));
+    runTx(itemTx("SUBMITTED"));
+
+    const result = await reviewRequisitionItem({
+      itemId: ITEM_A,
+      status: "ACCEPTED",
+    });
+
+    expect(result.success).toBe(true);
+    expect(requireTeamMembership).not.toHaveBeenCalled();
+  });
+
+  it("refuses a reviewer assigned to the engagement's branch", async () => {
+    signIn(["LEAD_AUDITOR", "BRANCH_HEAD"]);
+    contextDb(contextRow({ status: "SUBMITTED" }));
+    vi.mocked(requireBranchAssignment).mockResolvedValue({ ok: true });
+
+    const result = await reviewRequisitionItem({
+      itemId: ITEM_A,
+      status: "ACCEPTED",
+    });
+
+    expect(result).toEqual({
+      success: false,
+      error:
+        "You are assigned to this branch, so you cannot review its requisition items.",
+    });
+    expect(requireBranchAssignment).toHaveBeenCalledWith(
+      { userId: USER_A, tenantId: TENANT_A },
+      BRANCH_A,
+    );
+    expect(withAuditedMutation).not.toHaveBeenCalled();
+  });
+
+  it("refuses the user who answered the item (re-read in the transaction)", async () => {
+    signIn(["LEAD_AUDITOR"]);
+    contextDb(contextRow({ status: "SUBMITTED" }));
+    const tx = itemTx("SUBMITTED");
+    tx.dataRequisitionItem.findFirst.mockResolvedValue({
+      id: ITEM_A,
+      status: "SUBMITTED",
+      respondedById: USER_A,
+      requisition: { status: "SENT" },
+    });
+    runTx(tx);
+
+    const result = await reviewRequisitionItem({
+      itemId: ITEM_A,
+      status: "ACCEPTED",
+    });
+
+    expect(result).toEqual({
+      success: false,
+      error:
+        "You answered this item for the branch; a different user must review it.",
+    });
+    expect(tx.dataRequisitionItem.updateMany).not.toHaveBeenCalled();
+  });
+
   it("refuses a branch head", async () => {
     signIn(["BRANCH_HEAD"]);
     const result = await reviewRequisitionItem({
@@ -378,7 +472,7 @@ describe("requestRequisitionEvidenceUpload", () => {
       mimeType: "application/pdf",
       extension: "pdf",
     });
-    vi.mocked(generateS3Key).mockReturnValue(KEY);
+    vi.mocked(generateRequisitionEvidenceS3Key).mockReturnValue(KEY);
     vi.mocked(generateUploadUrl).mockResolvedValue("https://store/put");
   });
 
@@ -428,7 +522,11 @@ describe("requestRequisitionEvidenceUpload", () => {
         contentType: "application/pdf",
       },
     });
-    expect(generateS3Key).toHaveBeenCalledWith(TENANT_A, ITEM_A, "pdf");
+    expect(generateRequisitionEvidenceS3Key).toHaveBeenCalledWith(
+      TENANT_A,
+      ITEM_A,
+      "pdf",
+    );
     expect(create).toHaveBeenCalledWith({
       data: expect.objectContaining({
         tenantId: TENANT_A,
@@ -629,7 +727,11 @@ describe("getRequisitionEvidenceDownloadUrl", () => {
           findFirst: vi.fn().mockResolvedValue({
             s3Key: KEY,
             requisitionItem: {
-              requisition: { status, engagement: { branchId: BRANCH_A } },
+              requisition: {
+                status,
+                engagementId: ENGAGEMENT_A,
+                engagement: { branchId: BRANCH_A },
+              },
             },
           }),
         },
@@ -641,7 +743,7 @@ describe("getRequisitionEvidenceDownloadUrl", () => {
     vi.mocked(generateDownloadUrl).mockResolvedValue("https://store/get");
   });
 
-  it("lets a team role download without a branch check", async () => {
+  it("lets a member of the engagement team download", async () => {
     signIn(["LEAD_AUDITOR"]);
     evidenceDb();
 
@@ -653,7 +755,47 @@ describe("getRequisitionEvidenceDownloadUrl", () => {
       success: true,
       data: { downloadUrl: "https://store/get" },
     });
+    expect(requireTeamMembership).toHaveBeenCalledWith(
+      { userId: USER_A, tenantId: TENANT_A },
+      ENGAGEMENT_A,
+    );
+  });
+
+  it("refuses a team role who is not on the engagement team", async () => {
+    signIn(["FIELD_AUDITOR"]);
+    evidenceDb();
+    vi.mocked(requireTeamMembership).mockResolvedValue(NOT_ON_TEAM);
+
+    const result = await getRequisitionEvidenceDownloadUrl({
+      evidenceId: EVIDENCE_A,
+    });
+
+    expect(result).toEqual({ success: false, error: "File not found." });
+    expect(generateDownloadUrl).not.toHaveBeenCalled();
+  });
+
+  it("lets the CAE download without a team or branch check", async () => {
+    signIn(["CAE"]);
+    evidenceDb();
+
+    const result = await getRequisitionEvidenceDownloadUrl({
+      evidenceId: EVIDENCE_A,
+    });
+
+    expect(result.success).toBe(true);
+    expect(requireTeamMembership).not.toHaveBeenCalled();
     expect(requireBranchAssignment).not.toHaveBeenCalled();
+  });
+
+  it("refuses a branch head while the requisition is a draft", async () => {
+    signIn(["BRANCH_HEAD"]);
+    evidenceDb("DRAFT");
+
+    const result = await getRequisitionEvidenceDownloadUrl({
+      evidenceId: EVIDENCE_A,
+    });
+
+    expect(result).toEqual({ success: false, error: "File not found." });
   });
 
   it("refuses a branch head of another branch", async () => {

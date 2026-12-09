@@ -9,7 +9,12 @@ import {
   RequisitionIdSchema,
   type ActionResult,
 } from "./schemas";
-import { failure, revalidateRequisition } from "./shared";
+import {
+  failure,
+  loadRequisitionContext,
+  requireEngagementScope,
+  revalidateRequisition,
+} from "./shared";
 
 /** Close a sent requisition once every item is accepted or not available. */
 export async function closeRequisition(input: {
@@ -31,6 +36,14 @@ export async function closeRequisition(input: {
   }
 
   try {
+    const context = await loadRequisitionContext(
+      session,
+      parsed.data.requisitionId,
+    );
+    if (!context) return { success: false, error: "Requisition not found." };
+    const scope = await requireEngagementScope(session, context.engagementId);
+    if (!scope.ok) return { success: false, error: scope.error };
+
     const closed = await withAuditedMutation(
       userActor(session),
       "requisition.closed",

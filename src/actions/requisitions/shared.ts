@@ -1,6 +1,10 @@
 import "server-only";
 import { revalidatePath } from "next/cache";
 import { prismaForTenant } from "@/data-access/prisma";
+import {
+  requireTeamMembership,
+  type GuardResult,
+} from "@/data-access/access-guards";
 import type { AuthSession as Session } from "@/lib/auth";
 import type { Prisma } from "@/generated/prisma/client";
 import { logger } from "@/lib/logger";
@@ -120,4 +124,29 @@ export async function branchHeadIds(
     select: { id: true },
   });
   return users.map((u) => u.id).filter((id) => id !== actorId);
+}
+
+/**
+ * Tenant-wide oversight roles. They are not enrolled on each engagement's
+ * team, so engagement scope is not asked of them (the same treatment
+ * countersignBhCertificate gives AUDIT_MANAGER).
+ */
+export function isTenantWideAuditRole(roles: readonly string[]): boolean {
+  return roles.includes("CAE") || roles.includes("AUDIT_MANAGER");
+}
+
+/**
+ * Engagement scope for requisition:manage. A LEAD_AUDITOR manages only the
+ * requisitions of engagements whose audit team they are on. Runs before the
+ * audited transaction: the guard reads through prismaForTenant.
+ */
+export async function requireEngagementScope(
+  session: Session,
+  engagementId: string,
+): Promise<GuardResult> {
+  if (isTenantWideAuditRole(session.user.roles)) return { ok: true };
+  return requireTeamMembership(
+    { userId: session.user.id, tenantId: session.user.tenantId },
+    engagementId,
+  );
 }

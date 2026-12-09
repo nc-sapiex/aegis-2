@@ -12,7 +12,11 @@ import {
   parseDueDate,
   type ActionResult,
 } from "./schemas";
-import { failure, revalidateRequisition } from "./shared";
+import {
+  failure,
+  requireEngagementScope,
+  revalidateRequisition,
+} from "./shared";
 
 /**
  * Start the engagement's requisition as a DRAFT, pre-filled from the tenant's
@@ -42,6 +46,12 @@ export async function createRequisitionFromTemplate(input: {
   }
 
   try {
+    const scope = await requireEngagementScope(
+      session,
+      parsed.data.engagementId,
+    );
+    if (!scope.ok) return { success: false, error: scope.error };
+
     const template = await getRequisitionTemplate(session);
 
     const created = await withAuditedMutation(

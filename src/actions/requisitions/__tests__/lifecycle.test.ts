@@ -11,6 +11,10 @@ vi.mock("@/data-access/audited-mutation", () => ({
     tenantId: s.user.tenantId,
   })),
 }));
+vi.mock("@/data-access/access-guards", () => ({
+  requireTeamMembership: vi.fn(),
+  requireBranchAssignment: vi.fn(),
+}));
 vi.mock("@/data-access/notifications", () => ({
   createNotification: vi.fn(),
 }));
@@ -31,6 +35,8 @@ import { addRequisitionItem, updateRequisitionDraft } from "../update-items";
 import { sendRequisition } from "../send";
 import { closeRequisition } from "../close";
 import { getRequiredSession } from "@/data-access/session";
+import { prismaForTenant } from "@/data-access/prisma";
+import { requireTeamMembership } from "@/data-access/access-guards";
 import { withAuditedMutation } from "@/data-access/audited-mutation";
 import { createNotification } from "@/data-access/notifications";
 import { createInAppNotifications } from "@/data-access/in-app-notifications";
@@ -44,6 +50,7 @@ import {
   TENANT_A,
   USER_A,
   USER_B,
+  fakeDb,
   fakeSession,
 } from "@/test/factories";
 
@@ -68,8 +75,108 @@ function signIn(roles: string[], userId = USER_A) {
   );
 }
 
+const NOT_ON_TEAM = {
+  ok: false as const,
+  error: "You are not on the audit team for this engagement.",
+};
+
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.mocked(requireTeamMembership).mockResolvedValue({ ok: true });
+  // loadRequisitionContext: the pre-transaction read the scope guard needs.
+  vi.mocked(prismaForTenant).mockReturnValue(
+    fakeDb({
+      dataRequisition: {
+        findFirst: vi.fn().mockResolvedValue({
+          id: REQUISITION_A,
+          status: "DRAFT",
+          engagementId: ENGAGEMENT_A,
+          engagement: { branchId: BRANCH_A, branch: { name: "Kothrud" } },
+        }),
+      },
+    }),
+  );
+});
+
+// ─── Engagement scope ──────────────────────────────────────────────────────
+
+describe("engagement scope for requisition:manage", () => {
+  const calls: [string, () => Promise<{ success: boolean }>][] = [
+    [
+      "createRequisitionFromTemplate",
+      () =>
+        createRequisitionFromTemplate({
+          engagementId: ENGAGEMENT_A,
+          dueDate: FUTURE,
+        }),
+    ],
+    [
+      "updateRequisitionDraft",
+      () =>
+        updateRequisitionDraft({
+          requisitionId: REQUISITION_A,
+          dueDate: FUTURE,
+          items: [{ title: "A" }],
+        }),
+    ],
+    [
+      "addRequisitionItem",
+      () =>
+        addRequisitionItem({
+          requisitionId: REQUISITION_A,
+          item: { title: "A" },
+        }),
+    ],
+    [
+      "sendRequisition",
+      () => sendRequisition({ requisitionId: REQUISITION_A }),
+    ],
+    [
+      "closeRequisition",
+      () => closeRequisition({ requisitionId: REQUISITION_A }),
+    ],
+  ];
+
+  it.each(calls)(
+    "%s refuses a lead auditor who is not on the engagement team",
+    async (_name, call) => {
+      signIn(["LEAD_AUDITOR"]);
+      vi.mocked(requireTeamMembership).mockResolvedValue(NOT_ON_TEAM);
+
+      const result = await call();
+
+      expect(result).toEqual({ success: false, error: NOT_ON_TEAM.error });
+      expect(requireTeamMembership).toHaveBeenCalledWith(
+        { userId: USER_A, tenantId: TENANT_A },
+        ENGAGEMENT_A,
+      );
+      expect(withAuditedMutation).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(["CAE", "AUDIT_MANAGER"])(
+    "does not ask team membership of %s",
+    async (role) => {
+      signIn([role]);
+      vi.mocked(requireTeamMembership).mockResolvedValue(NOT_ON_TEAM);
+      runTx({
+        dataRequisition: {
+          findFirst: vi.fn().mockResolvedValue({
+            id: REQUISITION_A,
+            status: "SENT",
+            engagementId: ENGAGEMENT_A,
+            items: [{ status: "ACCEPTED" }],
+          }),
+          updateMany: vi.fn().mockResolvedValue({ count: 1 }),
+        },
+      });
+
+      const result = await closeRequisition({ requisitionId: REQUISITION_A });
+
+      expect(result.success).toBe(true);
+      expect(requireTeamMembership).not.toHaveBeenCalled();
+    },
+  );
 });
 
 // ─── createRequisitionFromTemplate ─────────────────────────────────────────

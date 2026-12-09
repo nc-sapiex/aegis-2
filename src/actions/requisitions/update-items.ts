@@ -17,6 +17,8 @@ import {
   branchHeadIds,
   branchHref,
   failure,
+  loadRequisitionContext,
+  requireEngagementScope,
   revalidateRequisition,
 } from "./shared";
 
@@ -50,6 +52,14 @@ export async function updateRequisitionDraft(input: {
   }
 
   try {
+    const context = await loadRequisitionContext(
+      session,
+      parsed.data.requisitionId,
+    );
+    if (!context) return { success: false, error: "Requisition not found." };
+    const scope = await requireEngagementScope(session, context.engagementId);
+    if (!scope.ok) return { success: false, error: scope.error };
+
     const saved = await withAuditedMutation(
       userActor(session),
       "requisition.draft_updated",
@@ -129,6 +139,14 @@ export async function addRequisitionItem(input: {
   }
 
   try {
+    const context = await loadRequisitionContext(
+      session,
+      parsed.data.requisitionId,
+    );
+    if (!context) return { success: false, error: "Requisition not found." };
+    const scope = await requireEngagementScope(session, context.engagementId);
+    if (!scope.ok) return { success: false, error: scope.error };
+
     const added = await withAuditedMutation(
       userActor(session),
       "requisition.item_added",
