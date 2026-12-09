@@ -314,6 +314,8 @@ model Tenant {
   // Phase 4
   concurrentAuditTemplates   ConcurrentAuditTemplate[]
   regulatoryObservations     RegulatoryObservation[]
+  regulatoryParaActions      RegulatoryParaAction[]
+  regulatoryAtrEvents        RegulatoryAtrEvent[]
   policyDocuments            PolicyDocument[]
   committees                 Committee[]
   committeeMeetings          CommitteeMeeting[]
@@ -402,6 +404,7 @@ model User {
   auditTeamMemberships AuditTeamMember[]
   committeeMemberships CommitteeMember[]
   verifiedActionPlans  ActionPlan[]      @relation("ActionPlanVerifier")
+  regulatoryParaActionsOwned RegulatoryParaAction[] @relation("RegulatoryParaActionOwner")
 
   @@unique([email])
   @@index([tenantId])
@@ -535,6 +538,7 @@ model Observation {
   rbiCirculars           ObservationRbiCircular[]
   complianceItem         ComplianceItem?
   issues                 Issue[]
+  regulatoryParaActions  RegulatoryParaAction[]
 
   @@index([tenantId])
   @@index([severity])
@@ -756,6 +760,7 @@ model Branch {
   calendarEvents          AuditCalendar[]
   auditUniverseEntities   AuditUniverseEntity[]
   housekeepingMetrics     HousekeepingMetric[]
+  regulatoryParaActions   RegulatoryParaAction[]
 
   @@unique([tenantId, code])
   @@unique([tenantId, id])
@@ -1103,6 +1108,8 @@ model ComplianceItem {
 
   closedAt                DateTime?
   closedById              String?   @db.Uuid
+
+  regulatoryParaActions   RegulatoryParaAction[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1487,18 +1494,22 @@ model ConcurrentAuditTemplate {
 }
 
 // ─── M19: Regulatory Observation (R77) ──────────────────────────────────────
+// One row per para of an assurance-source report (RBI inspection, statutory,
+// concurrent or internal audit). Extended by the regulatory hub (sdd wave):
+// para-to-action rows live in RegulatoryParaAction, ATR history in
+// RegulatoryAtrEvent; status values are owned by src/lib/atr-state-machine.ts.
 
 model RegulatoryObservation {
   id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   tenantId String @db.Uuid
   tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  source        String  // "RBI_INSPECTION", "NABARD", "STATUTORY_AUDITOR", "EXTERNAL"
-  referenceNo   String
+  source        String  // REGULATORY_SOURCES in src/lib/regulatory-hub.ts: "RBI_INSPECTION", "STATUTORY_AUDIT", "CONCURRENT_AUDIT", "INTERNAL_AUDIT", "NABARD_INSPECTION", "OTHER"
+  referenceNo   String  // inspection reference / RBI letter no. / audit report reference
   paraNo        String?
   description   String  @db.Text
   severity      String  // "CRITICAL", "HIGH", "MEDIUM", "LOW"
-  atrStatus     String  @default("DRAFT") // "DRAFT", "SUBMITTED", "ACCEPTED", "FURTHER_INFO", "CLOSED"
+  atrStatus     String  @default("DRAFT") // ATR_STATUSES in src/lib/atr-state-machine.ts
   atrText       String? @db.Text
   submittedAt   DateTime?
   acceptedAt    DateTime?
@@ -1507,13 +1518,32 @@ model RegulatoryObservation {
   issueId       String? @db.Uuid
   issue         Issue?  @relation(fields: [issueId], references: [id])
 
+  // ── regulatory hub (sdd wave) ──
+  riskCategory        String?   // RBI inspection risk category, REGULATORY_RISK_CATEGORIES
+  dateReceived        DateTime  @default(now()) @db.Date
+  responseDueDate     DateTime? @db.Date
+  createdById         String?   @db.Uuid
+  atrPreparedById     String?   @db.Uuid // maker: sent the ATR for review
+  atrReviewRequestedAt DateTime?
+  atrApprovedById     String?   @db.Uuid // checker: CAE approval
+  atrApprovedAt       DateTime?
+  submittedById       String?   @db.Uuid
+  submissionReference String?   // forwarding letter no. to RBI / authority
+  rbiComments         String?   @db.Text // latest comments received on reopen
+  reopenCount         Int       @default(0)
+  escalationLevel     Int       @default(0) // highest escalation already notified, 0–3
+
+  paraActions RegulatoryParaAction[]
+  atrEvents   RegulatoryAtrEvent[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([tenantId, referenceNo])
+  @@unique([tenantId, source, referenceNo, paraNo])
   @@index([tenantId])
   @@index([atrStatus])
   @@index([source])
+  @@index([tenantId, referenceNo])
 }
 
 // ─── M20: Policy Document (R84) ─────────────────────────────────────────────
@@ -2751,4 +2781,64 @@ model InAppNotification {
 
   @@index([tenantId])
   @@index([recipientId, readAt, createdAt])
+}
+
+// ─── regulatory hub (sdd wave) ──────────────────────────────────────────────
+
+/// Para-to-action mapping: what the bank will do about one regulatory para,
+/// who owns it (department and/or branch, optionally a named officer), and
+/// which internal record it rides on, if any.
+model RegulatoryParaAction {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  regulatoryObservationId String                @db.Uuid
+  regulatoryObservation   RegulatoryObservation @relation(fields: [regulatoryObservationId], references: [id], onDelete: Cascade)
+
+  description     String    @db.Text
+  ownerDepartment String?   // REGULATORY_DEPARTMENTS in src/lib/regulatory-hub.ts
+  ownerBranchId   String?   @db.Uuid
+  ownerBranch     Branch?   @relation(fields: [ownerBranchId], references: [id], onDelete: SetNull)
+  ownerUserId     String?   @db.Uuid
+  ownerUser       User?     @relation("RegulatoryParaActionOwner", fields: [ownerUserId], references: [id], onDelete: SetNull)
+  targetDate      DateTime? @db.Date
+  status          String    @default("OPEN") // "OPEN", "IN_PROGRESS", "DONE"
+  completedAt     DateTime?
+  completionNote  String?   @db.Text
+
+  linkedObservationId    String?         @db.Uuid
+  linkedObservation      Observation?    @relation(fields: [linkedObservationId], references: [id], onDelete: SetNull)
+  linkedComplianceItemId String?         @db.Uuid
+  linkedComplianceItem   ComplianceItem? @relation(fields: [linkedComplianceItemId], references: [id], onDelete: SetNull)
+
+  createdById String?  @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([regulatoryObservationId])
+  @@index([ownerUserId])
+}
+
+/// One row per ATR workflow step (src/lib/atr-state-machine.ts), with the
+/// actor and the remark or RBI comment that came with it. Append-only.
+model RegulatoryAtrEvent {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  regulatoryObservationId String                @db.Uuid
+  regulatoryObservation   RegulatoryObservation @relation(fields: [regulatoryObservationId], references: [id], onDelete: Cascade)
+
+  action     String  // AtrAction
+  fromStatus String
+  toStatus   String
+  comment    String? @db.Text
+  actorId    String? @db.Uuid
+
+  createdAt DateTime @default(now())
+
+  @@index([tenantId])
+  @@index([regulatoryObservationId, createdAt])
 }
