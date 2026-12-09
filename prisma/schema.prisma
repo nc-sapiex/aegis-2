@@ -349,6 +349,12 @@ model Tenant {
   dataRequisitions         DataRequisition[]
   dataRequisitionItems     DataRequisitionItem[]
   inAppNotifications       InAppNotification[]
+  // M16 IRAC (sdd wave)
+  iracImports              IracImport[]
+  iracLoanRecords          IracLoanRecord[]
+  iracRuns                 IracRun[]
+  iracPositions            IracPosition[]
+  iracExceptions           IracException[]
 }
 
 // ─── User ────────────────────────────────────────────────────────────────────
@@ -756,6 +762,7 @@ model Branch {
   calendarEvents          AuditCalendar[]
   auditUniverseEntities   AuditUniverseEntity[]
   housekeepingMetrics     HousekeepingMetric[]
+  iracLoanRecords         IracLoanRecord[] // M16 IRAC (sdd wave)
 
   @@unique([tenantId, code])
   @@unique([tenantId, id])
@@ -2751,4 +2758,193 @@ model InAppNotification {
 
   @@index([tenantId])
   @@index([recipientId, readAt, createdAt])
+}
+
+// ─── irac (sdd wave) ───
+// M16 IRAC & Provisioning Engine (SDD p.61, NFR p.71–72). CBS loan data is
+// imported as an as-on-date batch (IracImport + IracLoanRecord, the SDD's
+// loan_raw_imports), recomputed by the pure engine in src/lib/irac-engine.ts
+// (IracRun + IracPosition, the SDD's irac_computed_positions), and every
+// mismatch becomes an IracException. A run is written once, in one
+// transaction, and never updated: it stores the inputs hash, the parameter
+// version and snapshot, and an outputs summary + hash for RBI examination.
+
+enum IracAssetClass {
+  STANDARD
+  SUB_STANDARD
+  DOUBTFUL_1
+  DOUBTFUL_2
+  DOUBTFUL_3
+  LOSS
+}
+
+enum IracFacilityType {
+  TERM_LOAN
+  CC_OD
+  BILLS
+  AGRI_SHORT
+  AGRI_LONG
+}
+
+enum IracSector {
+  AGRICULTURE
+  SME
+  CRE
+  CRE_RH
+  HOUSING
+  OTHER
+}
+
+enum IracDeviationType {
+  DELAYED_NPA_RECOGNITION
+  UNDER_CLASSIFICATION
+  OVER_CLASSIFICATION
+  PROVISION_SHORTFALL
+}
+
+/// One CBS loan-data upload for an as-on date. Rows rejected by schema
+/// validation are counted and their first errors kept in validationErrors.
+model IracImport {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  asOnDate         DateTime @db.Date
+  fileName         String
+  fileHash         String // sha256 of the uploaded file text
+  totalRows        Int
+  acceptedRows     Int
+  rejectedRows     Int
+  validationErrors Json? // [{ rowNumber, field, message }], first 200
+
+  uploadedById String   @db.Uuid
+  createdAt    DateTime @default(now())
+
+  records IracLoanRecord[]
+  runs    IracRun[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId, asOnDate])
+}
+
+/// One loan account row of an import (SDD loan_raw_imports). Never edited.
+model IracLoanRecord {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  importId String     @db.Uuid
+  import   IracImport @relation(fields: [importId], references: [id], onDelete: Restrict)
+
+  branchId String @db.Uuid
+  branch   Branch @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  rowNumber          Int
+  accountNo          String
+  borrowerName       String?
+  product            String
+  facilityType       IracFacilityType @default(TERM_LOAN)
+  sector             IracSector       @default(OTHER)
+  sanctionLimit      Decimal          @db.Decimal(18, 2)
+  outstanding        Decimal          @db.Decimal(18, 2)
+  overdueSince       DateTime?        @db.Date // first unpaid due / out-of-order date
+  dpd                Int // days past due as on the import's asOnDate
+  securityValue      Decimal          @db.Decimal(18, 2) // realisable value of security
+  bankClassification IracAssetClass
+  bankProvision      Decimal          @db.Decimal(18, 2)
+
+  createdAt DateTime @default(now())
+
+  positions IracPosition[]
+
+  @@unique([importId, accountNo])
+  @@index([tenantId])
+  @@index([importId, branchId])
+}
+
+/// Immutable log of one IRAC recomputation. Created complete; never updated.
+model IracRun {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  importId String     @db.Uuid
+  import   IracImport @relation(fields: [importId], references: [id], onDelete: Restrict)
+
+  asOnDate           DateTime @db.Date
+  parameterVersion   Int
+  parametersSnapshot Json // the exact parameter set the engine used
+  inputsHash         String // sha256 of the canonical engine input
+  outputsHash        String // sha256 of the canonical per-account output
+  outputsSummary     Json // totals, by class, by deviation type, by branch
+  accountCount       Int
+  exceptionCount     Int
+
+  runById     String   @db.Uuid
+  completedAt DateTime @default(now())
+
+  positions  IracPosition[]
+  exceptions IracException[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId, completedAt])
+  @@index([importId])
+}
+
+/// Per-account engine output of a run (SDD irac_computed_positions).
+model IracPosition {
+  id       String @id @db.Uuid // assigned by the run action so exceptions can reference it in one batch
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  runId String  @db.Uuid
+  run   IracRun @relation(fields: [runId], references: [id], onDelete: Restrict)
+
+  recordId String         @db.Uuid
+  record   IracLoanRecord @relation(fields: [recordId], references: [id], onDelete: Restrict)
+
+  branchId  String @db.Uuid
+  accountNo String
+
+  dpd                    Int
+  npaDate                DateTime?           @db.Date
+  computedClassification IracAssetClass
+  computedProvision      Decimal             @db.Decimal(18, 2)
+  securedPortion         Decimal             @db.Decimal(18, 2)
+  unsecuredPortion       Decimal             @db.Decimal(18, 2)
+  bankClassification     IracAssetClass
+  bankProvision          Decimal             @db.Decimal(18, 2)
+  provisionShortfall     Decimal             @db.Decimal(18, 2) // max(0, computed - bank)
+  deviations             IracDeviationType[]
+
+  exceptions IracException[]
+
+  @@index([tenantId])
+  @@index([runId, branchId])
+}
+
+/// Audit exception raised by a run for a classification or provision deviation.
+model IracException {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  runId String  @db.Uuid
+  run   IracRun @relation(fields: [runId], references: [id], onDelete: Restrict)
+
+  positionId String       @db.Uuid
+  position   IracPosition @relation(fields: [positionId], references: [id], onDelete: Restrict)
+
+  branchId  String            @db.Uuid
+  accountNo String
+  type      IracDeviationType
+  severity  Severity
+  amount    Decimal           @db.Decimal(18, 2) // provision shortfall at the run (0 for classification-only)
+  detail    String            @db.Text
+
+  createdAt DateTime @default(now())
+
+  @@index([tenantId])
+  @@index([runId, branchId])
+  @@index([runId, type])
 }
