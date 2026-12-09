@@ -316,6 +316,13 @@ CREATE POLICY tenant_isolation ON "IsAuditChecklist"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
+ALTER TABLE "IsDrDrill" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "IsDrDrill" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "IsDrDrill";
+CREATE POLICY tenant_isolation ON "IsDrDrill"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
 ALTER TABLE "Issue" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "Issue" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON "Issue";

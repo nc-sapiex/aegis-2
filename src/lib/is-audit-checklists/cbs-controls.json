@@ -1,0 +1,70 @@
+{
+  "code": "IS-CBS",
+  "version": "1.0",
+  "category": "CBS",
+  "name": "Core banking system controls",
+  "description": "CBS parameter audit: interest rates, product masters, user privileges, interfaces and end-of-day processing.",
+  "reference": "RBI IT governance and IS audit expectations for UCBs",
+  "items": [
+    {
+      "code": "CBS-01",
+      "area": "Parameters",
+      "question": "Interest rate parameters in CBS agree with the latest approved rate circulars for deposit and loan products.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "CBS-02",
+      "area": "Parameters",
+      "question": "Product master changes are authorised under maker-checker and logged with the approver's identity.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CBS-03",
+      "area": "Parameters",
+      "question": "Charges, penal interest and TDS parameters are reviewed against Board-approved schedules at least once a year.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CBS-04",
+      "area": "Exceptions",
+      "question": "Exception reports (overdrawn accounts, excess drawings, back-dated entries) are generated daily and reviewed by branch officials.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CBS-05",
+      "area": "Exceptions",
+      "question": "Back-valued transactions and force-posted entries are restricted to designated users and reviewed.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "CBS-06",
+      "area": "Interfaces",
+      "question": "Reconciliation between CBS and interfacing systems (ATM switch, UPI, NEFT/RTGS, card host) is done daily with unreconciled items followed up.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "CBS-07",
+      "area": "Processing",
+      "question": "End-of-day and end-of-year processes complete with a documented sign-off and failures are escalated.",
+      "riskLevel": "MEDIUM"
+    },
+    {
+      "code": "CBS-08",
+      "area": "Data",
+      "question": "Dormant / inoperative account flags and KYC-pending freezes are applied by system rules, not manually.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CBS-09",
+      "area": "Data",
+      "question": "Database-level access to CBS production is restricted to named DBAs and every direct data change is logged and approved.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "CBS-10",
+      "area": "Migration",
+      "question": "Parallel run and cut-over for the last CBS upgrade or migration were documented, with data integrity checks signed off.",
+      "riskLevel": "MEDIUM"
+    }
+  ]
+}

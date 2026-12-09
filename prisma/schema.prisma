@@ -355,6 +355,8 @@ model Tenant {
   dataRequisitions         DataRequisition[]
   dataRequisitionItems     DataRequisitionItem[]
   inAppNotifications       InAppNotification[]
+  // M18 EDP / IS audit (sdd wave)
+  isDrDrills               IsDrDrill[]
 }
 
 // ─── User ────────────────────────────────────────────────────────────────────
@@ -1761,10 +1763,19 @@ model ApplicationInventory {
   dataClassification String? // "PUBLIC", "INTERNAL", "CONFIDENTIAL", "RESTRICTED"
   description   String?  @db.Text
 
+  // M18 EDP / IS audit (sdd wave) — SDD p.63 application inventory columns
+  appType          String  @default("OTHER") // "CBS", "INTERNET_BANKING", "MOBILE_BANKING", "UPI", "ATM_SWITCH", "CARD_HOST", "LOS_LMS", "EMAIL", "OTHER"
+  slaRef           String? // reference to the vendor SLA document
+  visitorialRights Boolean @default(false) // contract carries the RBI visitorial-rights clause
+  internetFacing   Boolean @default(false)
+  isActive         Boolean @default(true)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   vendorRiskAssessments VendorRiskAssessment[]
+  isAuditChecklists     IsAuditChecklist[]
+  drDrills              IsDrDrill[]
 
   @@unique([tenantId, appName])
   @@index([tenantId])
@@ -1790,11 +1801,24 @@ model VendorRiskAssessment {
   findings        String?  @db.Text
   mitigations     String?  @db.Text
 
+  // M18 EDP / IS audit (sdd wave) — outsourcing risk factors; riskRating is
+  // derived from these by src/lib/is-risk-engine.ts when saved
+  rightToAudit      Boolean?
+  dataLocalised     Boolean?
+  exitPlan          Boolean?
+  bcpTested         Boolean?
+  securityCertified Boolean?
+  subcontracting    Boolean?
+  riskScore         Int?
+  nextReviewDate    DateTime?
+  assessedById      String?   @db.Uuid
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([tenantId])
   @@index([vendorName])
+  @@index([applicationId])
 }
 
 // ─── M18: IS Audit Checklist (R99, R101, R103) ─────────────────────────────
@@ -1813,12 +1837,20 @@ model IsAuditChecklist {
   completedAt     DateTime?
   overallRating   String? // "SATISFACTORY", "NEEDS_IMPROVEMENT", "UNSATISFACTORY"
 
+  // M18 EDP / IS audit (sdd wave) — which seeded template the items came
+  // from, and the application under review (gap analysis by application)
+  templateCode    String?
+  templateVersion String?
+  applicationId   String?               @db.Uuid
+  application     ApplicationInventory? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([tenantId])
   @@index([category])
   @@index([engagementId])
+  @@index([applicationId])
 }
 
 // ─── User Branch Assignment (Phase 7 — auditee branch scoping) ──────────────
@@ -2933,4 +2965,40 @@ model RegulatoryAtrEvent {
 
   @@index([tenantId])
   @@index([regulatoryObservationId, createdAt])
+}
+
+// ─── M18 EDP / IS audit (sdd wave) ───────────────────────────────────────────
+
+/// A disaster-recovery drill for one application: planned, then conducted
+/// with the RTO/RPO actually achieved against the target. Conducting a drill
+/// stamps ApplicationInventory.lastDrTestDate.
+model IsDrDrill {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  applicationId String               @db.Uuid
+  application   ApplicationInventory @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  drillType     String // "FULL_SWITCHOVER", "PARTIAL", "TABLETOP"
+  scope         String?   @db.Text
+  status        String    @default("PLANNED") // "PLANNED", "CONDUCTED", "CANCELLED"
+  plannedDate   DateTime
+  conductedDate DateTime?
+
+  rtoTargetMinutes   Int
+  rpoTargetMinutes   Int
+  rtoAchievedMinutes Int?
+  rpoAchievedMinutes Int?
+  outcome            String? // "MET", "PARTIALLY_MET", "NOT_MET" — derived by is-risk-engine
+  issues             String? @db.Text
+
+  createdById String @db.Uuid
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([applicationId])
+  @@index([tenantId, plannedDate])
 }

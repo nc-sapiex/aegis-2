@@ -233,6 +233,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "regulatory:manage",
     "regulatory:atr_approve",
     "regulatory:atr_submit",
+    // M18 EDP / IS audit (sdd wave): HIA oversight of IS audit, read-only
+    "is_audit:read",
   ],
   CCO: [
     "compliance:read",

@@ -1,0 +1,58 @@
+{
+  "code": "IS-VEN",
+  "version": "1.0",
+  "category": "VENDOR",
+  "name": "Vendor management and outsourcing",
+  "description": "Oversight of outsourced IT services and vendor SLA compliance.",
+  "reference": "RBI guidelines on outsourcing of financial and IT services",
+  "items": [
+    {
+      "code": "VEN-01",
+      "area": "Contract",
+      "question": "Outsourcing agreements include right-to-audit and RBI visitorial-rights clauses.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "VEN-02",
+      "area": "Contract",
+      "question": "Agreements define SLAs, penalties, data confidentiality, termination and exit assistance.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "VEN-03",
+      "area": "Due diligence",
+      "question": "Due diligence on the vendor's financial soundness and capability was done before engagement and is refreshed periodically.",
+      "riskLevel": "MEDIUM"
+    },
+    {
+      "code": "VEN-04",
+      "area": "SLA",
+      "question": "SLA performance is measured monthly and breaches are escalated with penalties applied as per contract.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "VEN-05",
+      "area": "Data",
+      "question": "Customer data processed by the vendor is stored in India and not shared with sub-contractors without approval.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "VEN-06",
+      "area": "Security",
+      "question": "The vendor's security posture is assessed (certifications, audit reports) at least annually.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "VEN-07",
+      "area": "Concentration",
+      "question": "Concentration risk from a single vendor running multiple critical services is assessed and reported.",
+      "riskLevel": "MEDIUM"
+    },
+    {
+      "code": "VEN-08",
+      "area": "Exit",
+      "question": "A tested exit / transition plan exists for each critical outsourced service.",
+      "riskLevel": "HIGH"
+    }
+  ]
+}

@@ -145,6 +145,13 @@ export const navItems: NavItem[] = [
     requiredFeature: MODULE_FLAGS.controlLibrary,
   },
   {
+    title: "IS Audit",
+    href: "/is-audit",
+    icon: Monitor,
+    requiredPermission: "is_audit:read",
+    requiredFeature: MODULE_FLAGS.isAudit,
+  },
+  {
     title: "Audit Trail",
     href: "/audit-trail",
     icon: Clock,
@@ -292,6 +299,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "control_library:read",
       // M19 regulatory hub (sdd wave)
       "regulatory:read",
+      // M18 EDP / IS audit (sdd wave)
+      "is_audit:read",
     ],
     CCO: [
       "compliance:read",

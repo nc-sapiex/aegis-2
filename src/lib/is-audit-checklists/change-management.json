@@ -1,0 +1,58 @@
+{
+  "code": "IS-CHG",
+  "version": "1.0",
+  "category": "CHANGE_MGMT",
+  "name": "Change management and release control",
+  "description": "Change requests, testing, approval and migration to production.",
+  "reference": "RBI IT governance and IS audit expectations for UCBs",
+  "items": [
+    {
+      "code": "CHG-01",
+      "area": "Request",
+      "question": "Every change to production systems is raised through a change request with business justification.",
+      "riskLevel": "MEDIUM"
+    },
+    {
+      "code": "CHG-02",
+      "area": "Approval",
+      "question": "Changes are approved by a change advisory board or designated authority before implementation.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CHG-03",
+      "area": "Testing",
+      "question": "Changes are tested in a separate test environment and user acceptance is documented.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CHG-04",
+      "area": "Segregation",
+      "question": "Developers have no access to production; migration is done by a separate team.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "CHG-05",
+      "area": "Emergency",
+      "question": "Emergency changes are approved post-facto within a defined period and reviewed.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CHG-06",
+      "area": "Versions",
+      "question": "Version control is maintained for application code and configuration; the deployed version matches the approved release.",
+      "riskLevel": "MEDIUM"
+    },
+    {
+      "code": "CHG-07",
+      "area": "Rollback",
+      "question": "A rollback plan is documented for each production release.",
+      "riskLevel": "MEDIUM"
+    },
+    {
+      "code": "CHG-08",
+      "area": "Patching",
+      "question": "Security patches for OS, database and applications are applied within the timelines in the patch policy.",
+      "riskLevel": "CRITICAL"
+    }
+  ]
+}

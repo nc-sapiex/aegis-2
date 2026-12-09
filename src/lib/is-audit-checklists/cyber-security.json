@@ -1,0 +1,76 @@
+{
+  "code": "IS-CYB",
+  "version": "1.0",
+  "category": "CYBER_SECURITY",
+  "name": "Cyber security (RBI framework for UCBs)",
+  "description": "Controls under the RBI comprehensive cyber security framework for UCBs, graded by the bank's level.",
+  "reference": "RBI Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks, 2019",
+  "items": [
+    {
+      "code": "CYB-01",
+      "area": "Governance",
+      "question": "A Board-approved cyber security policy, distinct from the IT policy, is in place and reviewed annually.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CYB-02",
+      "area": "Governance",
+      "question": "An IT / cyber security committee or designated officer oversees cyber risk and reports to the Board.",
+      "riskLevel": "MEDIUM"
+    },
+    {
+      "code": "CYB-03",
+      "area": "Inventory",
+      "question": "An inventory of hardware, software and network devices is maintained and reconciled.",
+      "riskLevel": "MEDIUM"
+    },
+    {
+      "code": "CYB-04",
+      "area": "Network",
+      "question": "Perimeter firewalls are configured on a deny-by-default basis and rules are reviewed periodically.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "CYB-05",
+      "area": "Network",
+      "question": "Internet access from CBS terminals is restricted; the CBS network is segregated from general LAN.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "CYB-06",
+      "area": "Endpoint",
+      "question": "Anti-malware is installed and updated on all endpoints and servers; USB ports are controlled.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CYB-07",
+      "area": "Encryption",
+      "question": "Data in transit over public networks and customer data at rest in critical applications are encrypted.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "CYB-08",
+      "area": "Monitoring",
+      "question": "Security logs from critical systems are collected and monitored (SOC or equivalent).",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CYB-09",
+      "area": "Testing",
+      "question": "VAPT of internet-facing applications is done at least annually and findings are closed.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CYB-10",
+      "area": "Incidents",
+      "question": "A cyber crisis management plan exists and cyber incidents are reported to RBI within the prescribed time.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "CYB-11",
+      "area": "Awareness",
+      "question": "Staff receive cyber security awareness training at least annually; phishing simulations are run.",
+      "riskLevel": "MEDIUM"
+    }
+  ]
+}
