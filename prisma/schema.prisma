@@ -349,6 +349,12 @@ model Tenant {
   dataRequisitions         DataRequisition[]
   dataRequisitionItems     DataRequisitionItem[]
   inAppNotifications       InAppNotification[]
+  // M20 governance (sdd wave)
+  committeeDecisions       CommitteeDecision[]
+  committeeActionItems     CommitteeActionItem[]
+  boardReviewItems         BoardReviewItem[]
+  boardReviewCompletions   BoardReviewCompletion[]
+  policyVersions           PolicyVersion[]
 }
 
 // ─── User ────────────────────────────────────────────────────────────────────
@@ -402,6 +408,9 @@ model User {
   auditTeamMemberships AuditTeamMember[]
   committeeMemberships CommitteeMember[]
   verifiedActionPlans  ActionPlan[]      @relation("ActionPlanVerifier")
+  // M20 governance (sdd wave)
+  ownedPolicies          PolicyDocument[]        @relation("PolicyOwner")
+  committeeActionItems   CommitteeActionItem[]   @relation("CommitteeActionOwner")
 
   @@unique([email])
   @@index([tenantId])
@@ -1532,8 +1541,19 @@ model PolicyDocument {
   documentUrl   String? // S3 key
   summary       String? @db.Text
 
+  // M20 governance (sdd wave): SDD p68 policy library. approvalDate,
+  // reviewDueDate (next_review_due), version and documentUrl mirror the
+  // current PolicyVersion; history lives in PolicyVersion.
+  ownerId               String?   @db.Uuid
+  owner                 User?     @relation("PolicyOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  lastReviewDate        DateTime? @db.Date
+  boardMinutesRef       String?
+  reviewFrequencyMonths Int       @default(12)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  versions PolicyVersion[]
 
   @@index([tenantId])
   @@index([category])
@@ -1551,11 +1571,19 @@ model Committee {
   description String? @db.Text
   isActive    Boolean @default(true)
 
+  // M20 governance (sdd wave): registry metadata, SDD p68 board_committees
+  committeeType           String  @default("OTHER") // "BOARD", "ACB", "RMC", "ALCO", "CREDIT", "IT_STRATEGY", "OTHER"
+  quorum                  Int? // members present for a valid meeting
+  meetingFrequency        String? // "MONTHLY", "QUARTERLY", "HALF_YEARLY", "ANNUAL", "AS_REQUIRED"
+  minMeetingsPerYear      Int?
+  compositionRequirements String? @db.Text // RBI-mandated composition rules, free text
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   members   CommitteeMember[]
   meetings  CommitteeMeeting[]
+  boardReviewItems BoardReviewItem[]
 
   @@unique([tenantId, name])
   @@index([tenantId])
@@ -1568,6 +1596,11 @@ model CommitteeMember {
   userId      String    @db.Uuid
   user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   role        String    // "CHAIRMAN", "MEMBER", "SECRETARY", "INVITEE"
+
+  // M20 governance (sdd wave): SDD p68 committee_members
+  appointedDate      DateTime? @db.Date
+  qualificationNotes String?   @db.Text
+  isFinanceExpert    Boolean   @default(false) // RBI: at least one CA / finance expert on the ACB
 
   createdAt DateTime @default(now())
 
@@ -1587,8 +1620,20 @@ model CommitteeMeeting {
   status        String   @default("SCHEDULED") // "SCHEDULED", "COMPLETED", "CANCELLED"
   attendees     String[] // user IDs
 
+  // M20 governance (sdd wave): SDD p68 committee_meetings
+  title            String?
+  minutesText      String?   @db.Text
+  quorumMet        Boolean?
+  reportsPresented Json? // [{ kind, ref, title }] RBIAS reports placed before the meeting
+  agendaPack       Json? // AgendaPack snapshot attached by the ACB agenda builder
+  agendaPackAt     DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  decisions         CommitteeDecision[]
+  actionItems       CommitteeActionItem[]
+  reviewCompletions BoardReviewCompletion[]
 
   @@index([committeeId])
   @@index([tenantId])
@@ -2751,4 +2796,133 @@ model InAppNotification {
 
   @@index([tenantId])
   @@index([recipientId, readAt, createdAt])
+}
+
+// ─── M20 governance (sdd wave) ───────────────────────────────────────────────
+
+/// A decision recorded in a committee meeting's minutes.
+model CommitteeDecision {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  meetingId String           @db.Uuid
+  meeting   CommitteeMeeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+
+  sequence    Int
+  agendaRef   String? // agenda item number the decision answers, e.g. "3"
+  text        String  @db.Text
+  createdById String  @db.Uuid
+
+  createdAt DateTime @default(now())
+
+  actionItems CommitteeActionItem[]
+
+  @@unique([meetingId, sequence])
+  @@index([tenantId])
+}
+
+/// A follow-up action arising from a committee meeting.
+model CommitteeActionItem {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  meetingId  String             @db.Uuid
+  meeting    CommitteeMeeting   @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  decisionId String?            @db.Uuid
+  decision   CommitteeDecision? @relation(fields: [decisionId], references: [id], onDelete: SetNull)
+
+  description    String    @db.Text
+  ownerId        String?   @db.Uuid
+  owner          User?     @relation("CommitteeActionOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  dueDate        DateTime? @db.Date
+  status         String    @default("OPEN") // "OPEN", "DONE", "DROPPED"
+  completedAt    DateTime?
+  completionNote String?   @db.Text
+  createdById    String    @db.Uuid
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([meetingId])
+  @@index([tenantId, status, dueDate])
+}
+
+/// A recurring item RBI expects before the Board or ACB (SDD p67 Board
+/// review calendar). Due dates come from governance-calendar-engine.
+model BoardReviewItem {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  code         String // stable key, e.g. "ASSET_QUALITY_NPA"
+  title        String
+  category     String // "ASSET_QUALITY", "INVESTMENT", "AUDIT_FOLLOW_UP", "RISK", "POLICY", "IT_CYBER", "FRAUD", "OTHER"
+  frequency    String // "MONTHLY", "QUARTERLY", "HALF_YEARLY", "ANNUAL"
+  dueDayOffset Int     @default(45) // days after period end the review is due
+  dataSource   String? // where the review's data comes from
+  isMandated   Boolean @default(true)
+  isActive     Boolean @default(true)
+
+  committeeId String?    @db.Uuid
+  committee   Committee? @relation(fields: [committeeId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  completions BoardReviewCompletion[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+}
+
+/// One period of a BoardReviewItem placed before the committee.
+model BoardReviewCompletion {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  reviewItemId String          @db.Uuid
+  reviewItem   BoardReviewItem @relation(fields: [reviewItemId], references: [id], onDelete: Cascade)
+
+  periodKey     String // e.g. "2026-Q2", "2026-H1", "2026-FY", "2026-07"
+  completedAt   DateTime          @db.Date
+  completedById String            @db.Uuid
+  meetingId     String?           @db.Uuid
+  meeting       CommitteeMeeting? @relation(fields: [meetingId], references: [id], onDelete: SetNull)
+  notes         String?           @db.Text
+
+  createdAt DateTime @default(now())
+
+  @@unique([reviewItemId, periodKey])
+  @@index([tenantId])
+}
+
+/// Version history of a policy document (SDD p68): which text was in force
+/// during an audit period.
+model PolicyVersion {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  policyId String         @db.Uuid
+  policy   PolicyDocument @relation(fields: [policyId], references: [id], onDelete: Cascade)
+
+  version         String
+  fileRef         String? // object-store key, ${tenantId}/policies/${policyId}/...
+  fileName        String?
+  approvalDate    DateTime  @db.Date
+  effectiveFrom   DateTime  @db.Date
+  effectiveTo     DateTime? @db.Date // set when the next version takes effect
+  boardMinutesRef String?
+  changeSummary   String?   @db.Text
+  uploadedById    String    @db.Uuid
+
+  createdAt DateTime @default(now())
+
+  @@unique([policyId, version])
+  @@index([tenantId])
+  @@index([policyId, effectiveFrom])
 }
