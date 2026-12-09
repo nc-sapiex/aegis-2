@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
+import { getRequiredSession } from "@/data-access/session";
+import { hasPermission } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
 import {
   defaultAuditTypes,
@@ -9,7 +11,8 @@ import {
 } from "@/lib/audit-universe-engine";
 import {
   ActionRefusal,
-  authorizeModuleAction,
+  FORBIDDEN,
+  moduleDisabledError,
   type ActionResult,
 } from "../risk-register/authorize";
 import {
@@ -36,9 +39,12 @@ function isUniqueViolation(error: unknown): boolean {
 export async function createUniverseEntity(
   input: CreateEntityInput,
 ): Promise<ActionResult<{ id: string }>> {
-  const auth = await authorizeModuleAction("audit_universe:manage");
-  if (!auth.ok) return { success: false, error: auth.error };
-  const { session } = auth;
+  const session = await getRequiredSession();
+  if (!hasPermission(session.user.roles, "audit_universe:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
+  const disabled = await moduleDisabledError(session.user.tenantId);
+  if (disabled) return { success: false, error: disabled };
   const tenantId = session.user.tenantId;
 
   const parsed = CreateEntitySchema.safeParse(input);
@@ -106,9 +112,12 @@ export async function createUniverseEntity(
 export async function updateUniverseEntity(
   input: UpdateEntityInput,
 ): Promise<ActionResult<{ id: string }>> {
-  const auth = await authorizeModuleAction("audit_universe:manage");
-  if (!auth.ok) return { success: false, error: auth.error };
-  const { session } = auth;
+  const session = await getRequiredSession();
+  if (!hasPermission(session.user.roles, "audit_universe:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
+  const disabled = await moduleDisabledError(session.user.tenantId);
+  if (disabled) return { success: false, error: disabled };
   const tenantId = session.user.tenantId;
 
   const parsed = UpdateEntitySchema.safeParse(input);
@@ -166,9 +175,12 @@ export async function updateUniverseEntity(
 export async function syncBranchesToUniverse(): Promise<
   ActionResult<{ created: number; skipped: number }>
 > {
-  const auth = await authorizeModuleAction("audit_universe:manage");
-  if (!auth.ok) return { success: false, error: auth.error };
-  const { session } = auth;
+  const session = await getRequiredSession();
+  if (!hasPermission(session.user.roles, "audit_universe:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
+  const disabled = await moduleDisabledError(session.user.tenantId);
+  if (disabled) return { success: false, error: disabled };
   const tenantId = session.user.tenantId;
 
   try {

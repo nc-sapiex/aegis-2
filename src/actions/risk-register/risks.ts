@@ -2,11 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
+import { getRequiredSession } from "@/data-access/session";
+import { hasPermission } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
 import { scoreRisk } from "@/lib/risk-register-engine";
 import {
   ActionRefusal,
-  authorizeModuleAction,
+  FORBIDDEN,
+  moduleDisabledError,
   parseDateOnly,
   type ActionResult,
 } from "./authorize";
@@ -25,9 +28,12 @@ import {
 export async function createRisk(
   input: CreateRiskInput,
 ): Promise<ActionResult<{ id: string }>> {
-  const auth = await authorizeModuleAction("risk_register:manage");
-  if (!auth.ok) return { success: false, error: auth.error };
-  const { session } = auth;
+  const session = await getRequiredSession();
+  if (!hasPermission(session.user.roles, "risk_register:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
+  const disabled = await moduleDisabledError(session.user.tenantId);
+  if (disabled) return { success: false, error: disabled };
   const tenantId = session.user.tenantId;
 
   const parsed = CreateRiskSchema.safeParse(input);
@@ -96,9 +102,12 @@ export async function createRisk(
 export async function updateRisk(
   input: UpdateRiskInput,
 ): Promise<ActionResult<{ id: string; residualScore: number }>> {
-  const auth = await authorizeModuleAction("risk_register:manage");
-  if (!auth.ok) return { success: false, error: auth.error };
-  const { session } = auth;
+  const session = await getRequiredSession();
+  if (!hasPermission(session.user.roles, "risk_register:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
+  const disabled = await moduleDisabledError(session.user.tenantId);
+  if (disabled) return { success: false, error: disabled };
   const tenantId = session.user.tenantId;
 
   const parsed = UpdateRiskSchema.safeParse(input);

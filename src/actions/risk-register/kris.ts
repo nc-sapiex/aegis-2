@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import type { Prisma } from "@/generated/prisma/client";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
 import { createInAppNotification } from "@/data-access/in-app-notifications";
+import { getRequiredSession } from "@/data-access/session";
+import { hasPermission } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
 import {
   computeKriStatus,
@@ -14,7 +16,8 @@ import {
 } from "@/lib/risk-register-engine";
 import {
   ActionRefusal,
-  authorizeModuleAction,
+  FORBIDDEN,
+  moduleDisabledError,
   type ActionResult,
 } from "./authorize";
 import {
@@ -54,9 +57,12 @@ async function notifyBreach(
 export async function createKri(
   input: CreateKriInput,
 ): Promise<ActionResult<{ id: string; breachStatus: KriStatus }>> {
-  const auth = await authorizeModuleAction("risk_register:manage");
-  if (!auth.ok) return { success: false, error: auth.error };
-  const { session } = auth;
+  const session = await getRequiredSession();
+  if (!hasPermission(session.user.roles, "risk_register:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
+  const disabled = await moduleDisabledError(session.user.tenantId);
+  if (disabled) return { success: false, error: disabled };
   const tenantId = session.user.tenantId;
 
   const parsed = CreateKriSchema.safeParse(input);
@@ -130,9 +136,12 @@ export async function createKri(
 export async function recordKriValue(
   input: RecordKriValueInput,
 ): Promise<ActionResult<{ breachStatus: KriStatus; newBreach: boolean }>> {
-  const auth = await authorizeModuleAction("risk_register:manage");
-  if (!auth.ok) return { success: false, error: auth.error };
-  const { session } = auth;
+  const session = await getRequiredSession();
+  if (!hasPermission(session.user.roles, "risk_register:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
+  const disabled = await moduleDisabledError(session.user.tenantId);
+  if (disabled) return { success: false, error: disabled };
   const tenantId = session.user.tenantId;
 
   const parsed = RecordKriValueSchema.safeParse(input);
@@ -199,9 +208,12 @@ export async function recordKriValue(
 export async function updateKriThresholds(
   input: UpdateKriThresholdsInput,
 ): Promise<ActionResult<{ breachStatus: KriStatus }>> {
-  const auth = await authorizeModuleAction("risk_register:manage");
-  if (!auth.ok) return { success: false, error: auth.error };
-  const { session } = auth;
+  const session = await getRequiredSession();
+  if (!hasPermission(session.user.roles, "risk_register:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
+  const disabled = await moduleDisabledError(session.user.tenantId);
+  if (disabled) return { success: false, error: disabled };
   const tenantId = session.user.tenantId;
 
   const parsed = UpdateKriThresholdsSchema.safeParse(input);

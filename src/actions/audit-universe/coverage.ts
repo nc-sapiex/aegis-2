@@ -2,10 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
+import { getRequiredSession } from "@/data-access/session";
+import { hasPermission } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
 import {
   ActionRefusal,
-  authorizeModuleAction,
+  FORBIDDEN,
+  moduleDisabledError,
   parseDateOnly,
   type ActionResult,
 } from "../risk-register/authorize";
@@ -23,9 +26,12 @@ import {
 export async function saveCoverage(
   input: SaveCoverageInput,
 ): Promise<ActionResult<{ id: string }>> {
-  const auth = await authorizeModuleAction("audit_universe:manage");
-  if (!auth.ok) return { success: false, error: auth.error };
-  const { session } = auth;
+  const session = await getRequiredSession();
+  if (!hasPermission(session.user.roles, "audit_universe:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
+  const disabled = await moduleDisabledError(session.user.tenantId);
+  if (disabled) return { success: false, error: disabled };
   const tenantId = session.user.tenantId;
 
   const parsed = SaveCoverageSchema.safeParse(input);
@@ -88,9 +94,12 @@ export async function saveCoverage(
 export async function removeCoverage(input: {
   coverageId: string;
 }): Promise<ActionResult<null>> {
-  const auth = await authorizeModuleAction("audit_universe:manage");
-  if (!auth.ok) return { success: false, error: auth.error };
-  const { session } = auth;
+  const session = await getRequiredSession();
+  if (!hasPermission(session.user.roles, "audit_universe:manage")) {
+    return { success: false, error: FORBIDDEN };
+  }
+  const disabled = await moduleDisabledError(session.user.tenantId);
+  if (disabled) return { success: false, error: disabled };
   const tenantId = session.user.tenantId;
 
   const parsed = RemoveCoverageSchema.safeParse(input);
