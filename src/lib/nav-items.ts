@@ -24,6 +24,7 @@ import {
   LayoutGrid,
 } from "@/lib/icons";
 import type { Permission, Role } from "./permissions";
+import { MODULE_FLAGS, type ModuleFlag } from "./module-flags";
 import {
   DASHBOARD_PERMISSIONS,
   isBranchScopedObservationReader,
@@ -37,6 +38,8 @@ export interface NavItem {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   requiredPermission: Permission;
+  /** Non-core module flag; the item shows only when it is enabled. */
+  requiredFeature?: ModuleFlag;
 }
 
 /**
@@ -111,6 +114,13 @@ export const navItems: NavItem[] = [
     requiredPermission: "audit_execution:read",
   },
   {
+    title: "IS Audit",
+    href: "/is-audit",
+    icon: Monitor,
+    requiredPermission: "is_audit:read",
+    requiredFeature: MODULE_FLAGS.isAudit,
+  },
+  {
     title: "Audit Trail",
     href: "/audit-trail",
     icon: Clock,
@@ -150,8 +160,12 @@ export const navItems: NavItem[] = [
  * @param roles - Array of roles held by the user
  * @returns Filtered array of nav items user can access
  */
-export function filterNavByRoles(roles: Role[]): NavItem[] {
+export function filterNavByRoles(
+  roles: Role[],
+  enabledFeatures: readonly string[] = [],
+): NavItem[] {
   const permissions = new Set<Permission>();
+  const features = new Set(enabledFeatures);
 
   // Collect all permissions from all user's roles
   for (const role of roles) {
@@ -162,6 +176,10 @@ export function filterNavByRoles(roles: Role[]): NavItem[] {
 
   // Filter nav items: user needs at least one permission that matches nav item's requirement
   return navItems.filter((item) => {
+    if (item.requiredFeature && !features.has(item.requiredFeature)) {
+      return false;
+    }
+
     // Special case: Dashboard has multiple role-specific permissions
     if (item.title === "Dashboard") {
       return DASHBOARD_PERMISSIONS.some((permission) =>
@@ -238,6 +256,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "calendar:manage",
       "dashboard:cae",
       "module:manage",
+      // M18 EDP / IS audit (sdd wave)
+      "is_audit:read",
     ],
     CCO: [
       "compliance:read",

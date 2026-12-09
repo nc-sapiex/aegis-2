@@ -223,6 +223,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // M18 EDP / IS audit (sdd wave): HIA oversight of IS audit, read-only
+    "is_audit:read",
   ],
   CCO: [
     "compliance:read",
