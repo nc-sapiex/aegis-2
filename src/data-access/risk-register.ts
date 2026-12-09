@@ -197,6 +197,8 @@ export async function listEngagementOptions(tenantId: string) {
 export interface PlanEntity extends SimulationEntity {
   entityType: string;
   branchId: string | null;
+  /** Risk id → statement, for labelling simulation rows. */
+  riskLabels: Record<string, string>;
   residualScores: {
     residualScore: number;
     status: string;
@@ -218,6 +220,7 @@ export async function getPlanEntities(tenantId: string): Promise<PlanEntity[]> {
         select: {
           id: true,
           tenantId: true,
+          riskStatement: true,
           likelihood: true,
           impact: true,
           controlEffectiveness: true,
@@ -251,6 +254,9 @@ export async function getPlanEntities(tenantId: string): Promise<PlanEntity[]> {
         status: r.status,
         kriStatuses: r.kris.map((k) => k.breachStatus),
       })),
+      riskLabels: Object.fromEntries(
+        e.riskRegisters.map((r) => [r.id, r.riskStatement]),
+      ),
       residualScores: e.riskRegisters.map((r) => ({
         residualScore: Number(r.residualScore),
         status: r.status,

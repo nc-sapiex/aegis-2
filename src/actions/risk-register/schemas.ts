@@ -2,8 +2,10 @@ import { z } from "zod";
 import {
   CONTROL_EFFECTIVENESS,
   KRI_DIRECTIONS,
+  LINKAGE_TYPES,
   RISK_CATEGORIES,
   RISK_STATUSES,
+  THEMATIC_AREAS,
 } from "@/lib/risk-register-engine";
 import {
   AUDIT_TYPES,
@@ -76,15 +78,6 @@ export const RecordKriValueSchema = z.object({
 export type RecordKriValueInput = z.infer<typeof RecordKriValueSchema>;
 
 // ─── Risk → engagement linkage ──────────────────────────────────────────
-
-export const THEMATIC_AREAS = [
-  "CREDIT",
-  "OPERATIONS",
-  "COMPLIANCE",
-  "IT",
-  "GOVERNANCE",
-] as const;
-export const LINKAGE_TYPES = ["DIRECT", "THEMATIC", "COVERAGE"] as const;
 
 export const LinkRiskSchema = z.object({
   riskId: z.string().uuid(),

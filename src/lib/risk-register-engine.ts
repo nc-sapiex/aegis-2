@@ -64,6 +64,16 @@ export type KriDirection = (typeof KRI_DIRECTIONS)[number];
 export const KRI_STATUSES = ["NORMAL", "WARNING", "BREACH"] as const;
 export type KriStatus = (typeof KRI_STATUSES)[number];
 
+/** Risk → engagement linkage vocabulary (SDD p.43). */
+export const THEMATIC_AREAS = [
+  "CREDIT",
+  "OPERATIONS",
+  "COMPLIANCE",
+  "IT",
+  "GOVERNANCE",
+] as const;
+export const LINKAGE_TYPES = ["DIRECT", "THEMATIC", "COVERAGE"] as const;
+
 export type Priority = "HIGH" | "MEDIUM" | "LOW";
 
 function round2(n: number): number {
