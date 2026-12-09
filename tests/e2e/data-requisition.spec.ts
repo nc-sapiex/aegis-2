@@ -29,8 +29,9 @@ import { Client } from "pg";
  * stack does not run (core-cycle.spec.ts, Gap 2). The upload-intent path is
  * covered by the unit and integration suites instead.
  *
- * Sign-ins: one extra (the Branch Head) on top of auth.setup.ts, well inside
- * the 10-per-15-minutes limit even with CI's retries.
+ * Sign-ins: one extra (the Branch Head) on top of auth.setup.ts's seven
+ * distinct emails. With CI's two retries that is exactly the 10-per-15-
+ * minutes cap; a further sign-in anywhere in this project would exceed it.
  */
 
 const TEST_PASSWORD = "TestPassword123!";
@@ -213,9 +214,13 @@ test.describe.serial("data requisition", () => {
     ).toHaveValue(FIRST_ITEM);
 
     await page.getByRole("button", { name: "Send to branch" }).click();
-    await expect(page.getByRole("status")).toHaveText("Sent to 1 Branch Head.");
+    await expect(page.getByRole("status")).toHaveText(
+      // A CI retry adds a second Branch Head to the same seeded branch.
+      /Sent to \d+ Branch Heads?\./,
+    );
     await expect(
-      page.getByText(/Requisition: 0 of \d+ received/),
+      // Shown twice: the engagement header line and the tab's summary.
+      page.getByText(/Requisition: 0 of \d+ received/).first(),
     ).toBeVisible();
   });
 
