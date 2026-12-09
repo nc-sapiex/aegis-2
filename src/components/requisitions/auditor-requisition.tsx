@@ -382,7 +382,11 @@ function ReviewRow({
   const reviewable = canReview && item.status === "SUBMITTED";
 
   return (
-    <div className="border-b border-[color:hsl(var(--border))]">
+    <div
+      role="group"
+      aria-label={item.title}
+      className="border-b border-[color:hsl(var(--border))]"
+    >
       <div className="grid grid-cols-[64px_1fr_auto] gap-4 px-1.5 py-2.5">
         <div className="text-[13px] tabular-nums">
           {itemCode(item.sortOrder)}
