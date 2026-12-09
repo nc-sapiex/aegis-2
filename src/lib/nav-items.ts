@@ -24,6 +24,7 @@ import {
   LayoutGrid,
 } from "@/lib/icons";
 import type { Permission, Role } from "./permissions";
+import { MODULE_FLAGS, type ModuleFlag } from "./module-flags";
 import {
   DASHBOARD_PERMISSIONS,
   isBranchScopedObservationReader,
@@ -37,6 +38,8 @@ export interface NavItem {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   requiredPermission: Permission;
+  /** Non-core module flag that must be enabled for the tenant (SDD wave). */
+  requiredFeature?: ModuleFlag;
 }
 
 /**
@@ -111,6 +114,13 @@ export const navItems: NavItem[] = [
     requiredPermission: "audit_execution:read",
   },
   {
+    title: "Controls",
+    href: "/controls",
+    icon: ShieldCheck,
+    requiredPermission: "control_library:read",
+    requiredFeature: MODULE_FLAGS.controlLibrary,
+  },
+  {
     title: "Audit Trail",
     href: "/audit-trail",
     icon: Clock,
@@ -150,7 +160,10 @@ export const navItems: NavItem[] = [
  * @param roles - Array of roles held by the user
  * @returns Filtered array of nav items user can access
  */
-export function filterNavByRoles(roles: Role[]): NavItem[] {
+export function filterNavByRoles(
+  roles: Role[],
+  enabledFeatures: readonly string[] = [],
+): NavItem[] {
   const permissions = new Set<Permission>();
 
   // Collect all permissions from all user's roles
@@ -162,6 +175,14 @@ export function filterNavByRoles(roles: Role[]): NavItem[] {
 
   // Filter nav items: user needs at least one permission that matches nav item's requirement
   return navItems.filter((item) => {
+    // A non-core module's entry shows only while its flag is on.
+    if (
+      item.requiredFeature &&
+      !enabledFeatures.includes(item.requiredFeature)
+    ) {
+      return false;
+    }
+
     // Special case: Dashboard has multiple role-specific permissions
     if (item.title === "Dashboard") {
       return DASHBOARD_PERMISSIONS.some((permission) =>
@@ -218,6 +239,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "report:read",
       "dashboard:manager",
       "module:manage",
+      // control library (sdd wave)
+      "control_library:read",
     ],
     CAE: [
       "observation:read",
@@ -238,6 +261,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "calendar:manage",
       "dashboard:cae",
       "module:manage",
+      // control library (sdd wave)
+      "control_library:read",
     ],
     CCO: [
       "compliance:read",
@@ -251,6 +276,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "report:read",
       "observation:read",
       "compliance:read",
+      // control library (sdd wave)
+      "control_library:read",
     ],
     AUDITEE: ["observation:read"],
     // Kept in sync with ROLE_PERMISSIONS in permissions.ts (DE9).
@@ -267,6 +294,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "examination:read",
       "ram:read",
       "dashboard:auditor",
+      // control library (sdd wave)
+      "control_library:read",
     ],
     FIELD_AUDITOR: [
       "observation:create",
@@ -278,6 +307,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "examination:read",
       "ram:read",
       "dashboard:auditor",
+      // control library (sdd wave)
+      "control_library:read",
     ],
     BRANCH_HEAD: [
       "observation:read",

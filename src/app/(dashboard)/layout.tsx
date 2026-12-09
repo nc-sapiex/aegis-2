@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import type { AuthSession } from "@/lib/auth";
 import { prismaForTenant } from "@/lib/prisma";
 import { hasPermission } from "@/lib/permissions";
+import { getEnabledFeatures } from "@/data-access/feature-flags";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { TopBar } from "@/components/layout/top-bar";
@@ -93,6 +94,12 @@ export default async function DashboardLayout({
   // instead of rendering broken dashboard with empty sidebar (BUG-001/002)
   const needsSetup = !userTenantId || userRoles.length === 0;
 
+  // Non-core module flags, so the sidebar shows a module's entry only while
+  // it is enabled for this tenant.
+  const enabledFeatures = needsSetup
+    ? []
+    : [...(await getEnabledFeatures(userTenantId))];
+
   // Valid session → render children wrapped in layout
   // Pass session data to AppSidebar for role-based navigation filtering
   return (
@@ -112,6 +119,7 @@ export default async function DashboardLayout({
           userName={userName}
           userEmail={userEmail}
           userInitials={userInitials}
+          enabledFeatures={enabledFeatures}
         />
 
         <SidebarInset>
