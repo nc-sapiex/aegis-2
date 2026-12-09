@@ -1077,6 +1077,29 @@ async function main() {
   }
   console.log(`    ✓ Created ${reportTemplatesData.length} report templates`);
 
+  // ─── M15: Concurrent audit scope templates (RBI-aligned, SDD p.60) ──────────
+  // Seeded for every tenant; the module stays off until its feature flag is set.
+  console.log("  Seeding concurrent audit scope templates...");
+  const concurrentTemplatesData = await import(
+    "../src/data/seed/concurrent-audit-templates.json",
+    {
+      with: { type: "json" },
+    }
+  ).then((m) => m.default);
+
+  await prisma.concurrentAuditTemplate.createMany({
+    data: concurrentTemplatesData.map((t) => ({
+      tenantId: tenantA.id,
+      scopeArea: t.scopeArea,
+      name: t.name,
+      description: t.description,
+      checklistItems: t.checklistItems,
+    })),
+  });
+  console.log(
+    `    ✓ Created ${concurrentTemplatesData.length} concurrent audit templates`,
+  );
+
   // ─── Phase 2: Calendar Events ────────────────────────────────────────────────
   console.log("  Seeding calendar events...");
   const calendarEventsData = await import(
