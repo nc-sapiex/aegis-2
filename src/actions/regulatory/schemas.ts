@@ -16,11 +16,13 @@ const isoDate = z
   .refine((d) => !isNaN(d.getTime()), "Invalid date");
 
 const optionalIsoDate = z
-  .union([z.literal(""), z.null(), z.undefined(), isoDate])
+  .union([z.literal(""), z.null(), isoDate])
+  .optional()
   .transform((v) => (v instanceof Date ? v : null));
 
 const optionalUuid = z
-  .union([z.literal(""), z.null(), z.undefined(), z.string().uuid()])
+  .union([z.literal(""), z.null(), z.string().uuid()])
+  .optional()
   .transform((v) => (v ? v : null));
 
 const reportHeader = {
@@ -76,7 +78,13 @@ export const UpdateParaDetailsSchema = z.object({
   riskCategory: z
     .union([z.literal(""), z.enum(REGULATORY_RISK_CATEGORIES)])
     .optional(),
-  responseDueDate: optionalIsoDate.optional(),
+  /** Omitted: unchanged. "" or null: cleared. */
+  responseDueDate: z
+    .union([z.literal(""), z.null(), isoDate])
+    .optional()
+    .transform((v) =>
+      v === undefined ? undefined : v instanceof Date ? v : null,
+    ),
 });
 
 export type UpdateParaDetailsInput = z.input<typeof UpdateParaDetailsSchema>;
@@ -92,7 +100,7 @@ export const TransitionAtrSchema = z.object({
   id: z.string().uuid(),
   action: z.enum(ATR_ACTIONS),
   comment: z.string().trim().max(5000).optional(),
-  submissionDate: optionalIsoDate.optional(),
+  submissionDate: optionalIsoDate,
   submissionReference: z.string().trim().max(100).optional(),
 });
 
