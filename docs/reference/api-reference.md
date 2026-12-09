@@ -4,15 +4,15 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `f2a858b` (feat/sdd-module-wave)
+> Source commit: `97129df` (feat/sdd-module-wave)
 
 AEGIS has two callable surfaces.
 
-**HTTP endpoints** (14) are conventional routes under `/api`, used
+**HTTP endpoints** (15) are conventional routes under `/api`, used
 for file downloads, streamed exports and health checks.
 
-**Server actions** (185 exported
-functions across 103 modules) are the primary surface. They are
+**Server actions** (190 exported
+functions across 108 modules) are the primary surface. They are
 invoked directly from React components rather than over HTTP, so they have no
 URL — the function signature is the contract. Every one runs on the server and
 derives the caller's tenant from the session.
@@ -69,6 +69,13 @@ Generate a presigned S3 download URL and redirect to it.
 of exceptions, one branch-wise summary, one run log (hashes and parameter
 
 - Source: `src/app/api/exports/irac/route.ts`
+- Rendering: `force-dynamic`
+
+### `GET /api/exports/quality/[cycleId]`
+
+QA pack for a cycle (SDD M13 "External QA support"): conformance by
+
+- Source: `src/app/api/exports/quality/[cycleId]/route.ts`
 - Rendering: `force-dynamic`
 
 ### `GET /api/exports/regulatory-atr`
@@ -263,6 +270,16 @@ Generate XLSX gap analysis report from IS audit checklists (R104).
 | `observations/create.ts` | — | `createObservation` | Observation, ObservationTimeline |
 | `observations/resolve-fieldwork.ts` | — | `resolveFieldwork` | Observation, ObservationTimeline |
 | `observations/transition.ts` | — | `transitionObservation` | ComplianceItem, Observation, ObservationTimeline |
+
+### quality
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `quality/complete-cycle.ts` | yes | `completeQaCycle` | QaAssessmentCycle |
+| `quality/create-action.ts` | yes | `createQaImprovementAction` | QaImprovementAction, User |
+| `quality/create-cycle.ts` | yes | `createQaCycle` | QaAssessmentCycle, QaSelfAssessment |
+| `quality/rate-criterion.ts` | yes | `rateQaCriterion` | QaSelfAssessment |
+| `quality/update-action-status.ts` | yes | `updateQaActionStatus` | QaImprovementAction |
 
 ### ram
 

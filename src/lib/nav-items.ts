@@ -176,6 +176,13 @@ export const navItems: NavItem[] = [
     requiredFeature: MODULE_FLAGS.isAudit,
   },
   {
+    title: "Quality",
+    href: "/quality",
+    icon: ClipboardCheck,
+    requiredPermission: "qa_assessment:read",
+    requiredFeature: MODULE_FLAGS.quality,
+  },
+  {
     title: "Audit Trail",
     href: "/audit-trail",
     icon: Clock,
@@ -311,6 +318,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "audit_universe:read",
       // M11 AI & Advanced Analytics (sdd wave)
       "ai_insights:read",
+      "qa_assessment:read",
     ],
     CAE: [
       "observation:read",
@@ -341,6 +349,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "audit_universe:read",
       // M11 AI & Advanced Analytics (sdd wave)
       "ai_insights:read",
+      "qa_assessment:read",
+      "qa_assessment:manage",
     ],
     CCO: [
       "compliance:read",
@@ -358,6 +368,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "compliance:read",
       // control library (sdd wave)
       "control_library:read",
+      "qa_assessment:read",
     ],
     AUDITEE: ["observation:read"],
     // Kept in sync with ROLE_PERMISSIONS in permissions.ts (DE9).

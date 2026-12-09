@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `f2a858b` (feat/sdd-module-wave)
+> Source commit: `97129df` (feat/sdd-module-wave)
 
 Every table AEGIS maintains, with its columns, types and relationships.
-**91 models** and **32 enumerations**.
+**93 models** and **35 enumerations**.
 
 Conventions used throughout the schema:
 
@@ -110,6 +110,8 @@ Conventions used throughout the schema:
 - [IracPosition](#iracposition)
 - [IracException](#iracexception)
 - [AuditUniverseCoverage](#audituniversecoverage)
+- [QaAssessmentCycle](#qaassessmentcycle)
+- [QaImprovementAction](#qaimprovementaction)
 - [Enumerations](#enumerations)
 
 ---
@@ -217,6 +219,8 @@ Conventions used throughout the schema:
 | `iracRuns` | IracRun[] | no | FK→IracRun |  |  |
 | `iracPositions` | IracPosition[] | no | FK→IracPosition |  |  |
 | `iracExceptions` | IracException[] | no | FK→IracException |  |  |
+| `qaAssessmentCycles` | QaAssessmentCycle[] | no | FK→QaAssessmentCycle |  | quality (sdd wave) |
+| `qaImprovementActions` | QaImprovementAction[] | no | FK→QaImprovementAction |  |  |
 
 ## User
 
@@ -1267,14 +1271,23 @@ Indexes and constraints:
 | `evidence` | String `@db.Text` | yes |  |  |  |
 | `gapIdentified` | Boolean | no |  | `false` |  |
 | `issueCreated` | Boolean | no |  | `false` |  |
+| `cycleId` | String `@db.Uuid` | yes |  |  | ─── quality (sdd wave) ─── A row created by a QA cycle is one criterion of the seeded framework (src/data/seed/qa-framework.json); iiaStandard then holds the group code and question a snapshot of the criterion text. Rows from before the cycle model keep cycleId null. |
+| `cycle` | QaAssessmentCycle | yes | FK→QaAssessmentCycle |  | relation |
+| `criterionCode` | String | yes |  |  |  |
+| `remarks` | String `@db.Text` | yes |  |  |  |
+| `ratedById` | String `@db.Uuid` | yes |  |  |  |
+| `ratedAt` | DateTime | yes |  |  |  |
+| `improvementActions` | QaImprovementAction[] | no | FK→QaImprovementAction |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 
 Indexes and constraints:
 
+- `@@unique([cycleId, criterionCode])`
 - `@@index([tenantId])`
 - `@@index([assessmentYear])`
 - `@@index([gapIdentified])`
+- `@@index([cycleId])`
 
 ## ConcurrentAuditTemplate
 
@@ -2737,6 +2750,73 @@ Indexes and constraints:
 - `@@unique([entityId, auditType])`
 - `@@index([tenantId])`
 
+## QaAssessmentCycle
+
+/ One quality assessment of the internal audit function (SDD M13): the / annual internal self-assessment, or support for a periodic external / review. Creating a cycle snapshots every criterion of the framework into / QaSelfAssessment rows; completing it freezes the ratings.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `kind` | QaCycleKind | no |  |  |  |
+| `fiscalYear` | Int | no |  |  | / First calendar year of the fiscal year: 2025 means FY 2025-26. |
+| `title` | String | no |  |  |  |
+| `frameworkVersion` | String | no |  |  |  |
+| `status` | QaCycleStatus | no |  | `IN_PROGRESS` |  |
+| `externalAssessor` | String | yes |  |  | / External reviewer (firm or person) for an EXTERNAL_PERIODIC cycle. |
+| `overallRating` | String | yes |  |  | / Overall conformance at completion: CONFORMS, PARTIALLY_CONFORMS, DOES_NOT_CONFORM. |
+| `summary` | String `@db.Text` | yes |  |  |  |
+| `completedById` | String `@db.Uuid` | yes |  |  |  |
+| `completedAt` | DateTime | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `assessments` | QaSelfAssessment[] | no | FK→QaSelfAssessment |  |  |
+| `improvementActions` | QaImprovementAction[] | no | FK→QaImprovementAction |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, kind, fiscalYear])`
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+
+## QaImprovementAction
+
+/ An improvement action raised against a QA gap: owner, target date, status. / issueId is reserved for conversion into an M12 issue once that module lands.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `cycleId` | String `@db.Uuid` | no |  |  |  |
+| `cycle` | QaAssessmentCycle | no | FK→QaAssessmentCycle |  | relation |
+| `assessmentId` | String `@db.Uuid` | yes |  |  |  |
+| `assessment` | QaSelfAssessment | yes | FK→QaSelfAssessment |  | relation |
+| `title` | String | no |  |  |  |
+| `description` | String `@db.Text` | yes |  |  |  |
+| `ownerId` | String `@db.Uuid` | no |  |  |  |
+| `targetDate` | DateTime `@db.Date` | no |  |  |  |
+| `status` | QaActionStatus | no |  | `OPEN` |  |
+| `completedAt` | DateTime | yes |  |  |  |
+| `closureNote` | String `@db.Text` | yes |  |  |  |
+| `issueId` | String `@db.Uuid` | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+- `@@index([cycleId])`
+- `@@index([ownerId, status])`
+
 ---
 
 ## Enumerations
@@ -2870,4 +2950,16 @@ Indian Financial Year quarters (D16) Q1 = Apr-Jun, Q2 = Jul-Sep, Q3 = Oct-Dec, Q
 ### IracDeviationType
 
 `DELAYED_NPA_RECOGNITION` · `UNDER_CLASSIFICATION` · `OVER_CLASSIFICATION` · `PROVISION_SHORTFALL`
+
+### QaCycleKind
+
+`INTERNAL_ANNUAL` · `EXTERNAL_PERIODIC`
+
+### QaCycleStatus
+
+`IN_PROGRESS` · `COMPLETED`
+
+### QaActionStatus
+
+`OPEN` · `IN_PROGRESS` · `COMPLETED` · `CANCELLED`
 

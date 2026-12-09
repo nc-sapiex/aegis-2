@@ -1,0 +1,194 @@
+{
+  "version": "2026.1",
+  "title": "Quality assessment of the internal audit function",
+  "note": "Criteria are paraphrased summaries aligned to the structure of the IIA Global Internal Audit Standards (domains and principles) and to RBI expectations for risk-based internal audit. They are not the text of either source; assessors should read the source documents.",
+  "groups": [
+    {
+      "code": "IIA-I",
+      "source": "IIA",
+      "title": "Purpose of internal auditing",
+      "criteria": [
+        {
+          "code": "IIA-I.1",
+          "reference": "IIA Domain I",
+          "text": "The internal audit charter and plan state how the function helps the bank create, protect and sustain value, and the Audit Committee of the Board has accepted that purpose."
+        }
+      ]
+    },
+    {
+      "code": "IIA-II",
+      "source": "IIA",
+      "title": "Ethics and professionalism",
+      "criteria": [
+        {
+          "code": "IIA-II.1",
+          "reference": "IIA Principle 1",
+          "text": "Every auditor confirms each year that they have followed the code of ethics, and there is a known route to raise an ethical concern with the head of internal audit."
+        },
+        {
+          "code": "IIA-II.2",
+          "reference": "IIA Principle 2",
+          "text": "Auditors declare conflicts of interest before each engagement, and no auditor reviews an activity they were responsible for in the preceding twelve months."
+        },
+        {
+          "code": "IIA-II.3",
+          "reference": "IIA Principle 3",
+          "text": "The function maps the skills its plan needs against the skills of its staff and closes gaps through training, hiring or co-sourcing; each auditor's training hours are recorded."
+        },
+        {
+          "code": "IIA-II.4",
+          "reference": "IIA Principle 4",
+          "text": "Engagement work weighs materiality, complexity and fraud risk, and working papers show the basis for each conclusion."
+        },
+        {
+          "code": "IIA-II.5",
+          "reference": "IIA Principle 5",
+          "text": "Working papers and reports are access-controlled, retained to policy, and information obtained in an audit is used only for audit purposes."
+        }
+      ]
+    },
+    {
+      "code": "IIA-III",
+      "source": "IIA",
+      "title": "Governing the internal audit function",
+      "criteria": [
+        {
+          "code": "IIA-III.1",
+          "reference": "IIA Principle 6",
+          "text": "A charter approved by the Board sets the function's mandate, authority and unrestricted access to records, people and property, and is reviewed periodically."
+        },
+        {
+          "code": "IIA-III.2",
+          "reference": "IIA Principle 7",
+          "text": "The head of internal audit reports functionally to the Audit Committee of the Board, has direct and unrestricted access to it, and holds no operational responsibility."
+        },
+        {
+          "code": "IIA-III.3",
+          "reference": "IIA Principle 8",
+          "text": "The Audit Committee reviews the plan, budget, resources and results of internal audit, and meets the head of internal audit without management present at least once a year."
+        },
+        {
+          "code": "IIA-III.4",
+          "reference": "IIA Principle 8",
+          "text": "An external quality assessment by a qualified, independent assessor is carried out at least once every five years and its results are reported to the Audit Committee."
+        }
+      ]
+    },
+    {
+      "code": "IIA-IV",
+      "source": "IIA",
+      "title": "Managing the internal audit function",
+      "criteria": [
+        {
+          "code": "IIA-IV.1",
+          "reference": "IIA Principle 9",
+          "text": "The audit plan rests on a documented risk assessment of the bank, is approved by the Audit Committee, and is revised when significant risks change."
+        },
+        {
+          "code": "IIA-IV.2",
+          "reference": "IIA Principle 9",
+          "text": "A documented audit methodology covers planning, fieldwork, review, reporting and follow-up, and is kept current."
+        },
+        {
+          "code": "IIA-IV.3",
+          "reference": "IIA Principle 10",
+          "text": "Staffing, budget and tools are sufficient to deliver the approved plan, and any shortfall and its effect on coverage are reported to the Audit Committee."
+        },
+        {
+          "code": "IIA-IV.4",
+          "reference": "IIA Principle 11",
+          "text": "The Board and senior management receive periodic reports on plan progress, significant risks and control weaknesses, and overdue management actions."
+        },
+        {
+          "code": "IIA-IV.5",
+          "reference": "IIA Principle 12",
+          "text": "A quality assurance and improvement programme combines ongoing monitoring, a periodic self-assessment and tracked performance measures, and its results are reported to the Audit Committee."
+        }
+      ]
+    },
+    {
+      "code": "IIA-V",
+      "source": "IIA",
+      "title": "Performing internal audit services",
+      "criteria": [
+        {
+          "code": "IIA-V.1",
+          "reference": "IIA Principle 13",
+          "text": "Each engagement's objectives, scope, criteria and resources are documented and approved before fieldwork begins."
+        },
+        {
+          "code": "IIA-V.2",
+          "reference": "IIA Principle 14",
+          "text": "Fieldwork gathers sufficient, reliable evidence, testing is documented, and supervisory review of working papers is recorded."
+        },
+        {
+          "code": "IIA-V.3",
+          "reference": "IIA Principle 15",
+          "text": "Findings are rated for significance with their root cause, and the final report is issued promptly after fieldwork closes."
+        },
+        {
+          "code": "IIA-V.4",
+          "reference": "IIA Principle 15",
+          "text": "Management action plans are tracked to closure, and overdue or unresolved actions are escalated to senior management and the Audit Committee."
+        }
+      ]
+    },
+    {
+      "code": "RBI-RBIA",
+      "source": "RBI",
+      "title": "RBI expectations for risk-based internal audit",
+      "criteria": [
+        {
+          "code": "RBI-RBIA.1",
+          "reference": "RBI RBIA guidance: policy",
+          "text": "A Board-approved RBIA policy sets the risk assessment method, the audit frequency for each risk rating and the rating scale, and is reviewed periodically."
+        },
+        {
+          "code": "RBI-RBIA.2",
+          "reference": "RBI RBIA guidance: risk assessment",
+          "text": "Every auditable unit is risk-assessed, and the result sets the frequency and scope of its audit, with higher-risk units audited more often and in more depth."
+        },
+        {
+          "code": "RBI-RBIA.3",
+          "reference": "RBI RBIA guidance: annual plan",
+          "text": "The annual audit plan covers every auditable unit due under its risk-based periodicity and is approved by the Audit Committee of the Board."
+        },
+        {
+          "code": "RBI-RBIA.4",
+          "reference": "RBI RBIA guidance: head of internal audit",
+          "text": "The head of internal audit is a senior officer of adequate standing, with tenure and independence set by Board policy."
+        },
+        {
+          "code": "RBI-RBIA.5",
+          "reference": "RBI RBIA guidance: staffing",
+          "text": "Auditors have the competence the plan needs and are rotated across units within the limits set by Board policy."
+        },
+        {
+          "code": "RBI-RBIA.6",
+          "reference": "RBI RBIA guidance: concurrent audit",
+          "text": "Concurrent audit covers the branches and functions the Board policy designates by size and risk, and its findings feed the risk-based audit."
+        },
+        {
+          "code": "RBI-RBIA.7",
+          "reference": "RBI RBIA guidance: compliance and reporting",
+          "text": "Compliance with audit findings is tracked to closure, and serious irregularities and frauds are reported promptly to the Audit Committee and the Board."
+        },
+        {
+          "code": "RBI-RBIA.8",
+          "reference": "RBI RBIA guidance: IS audit",
+          "text": "Information systems audit of critical applications and infrastructure is carried out by suitably qualified personnel at the frequency set by policy."
+        },
+        {
+          "code": "RBI-RBIA.9",
+          "reference": "RBI RBIA guidance: review of the function",
+          "text": "The Audit Committee reviews the performance and effectiveness of the internal audit function at least once a year."
+        },
+        {
+          "code": "RBI-RBIA.10",
+          "reference": "RBI RBIA guidance: feedback into risk profile",
+          "text": "Audit ratings and findings feed back into the bank's risk profile and into the next cycle's risk assessment."
+        }
+      ]
+    }
+  ]
+}

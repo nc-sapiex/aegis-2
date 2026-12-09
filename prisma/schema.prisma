@@ -364,6 +364,9 @@ model Tenant {
   iracPositions            IracPosition[]
   iracExceptions           IracException[]
   auditUniverseCoverages   AuditUniverseCoverage[] // risk register (sdd wave)
+  // quality (sdd wave)
+  qaAssessmentCycles       QaAssessmentCycle[]
+  qaImprovementActions     QaImprovementAction[]
 }
 
 // ─── User ────────────────────────────────────────────────────────────────────
@@ -1554,12 +1557,28 @@ model QaSelfAssessment {
   gapIdentified  Boolean @default(false)
   issueCreated   Boolean @default(false)
 
+  // ─── quality (sdd wave) ───
+  // A row created by a QA cycle is one criterion of the seeded framework
+  // (src/data/seed/qa-framework.json); iiaStandard then holds the group code
+  // and question a snapshot of the criterion text. Rows from before the cycle
+  // model keep cycleId null.
+  cycleId       String?            @db.Uuid
+  cycle         QaAssessmentCycle? @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  criterionCode String?
+  remarks       String?            @db.Text
+  ratedById     String?            @db.Uuid
+  ratedAt       DateTime?
+
+  improvementActions QaImprovementAction[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@unique([cycleId, criterionCode])
   @@index([tenantId])
   @@index([assessmentYear])
   @@index([gapIdentified])
+  @@index([cycleId])
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -3249,4 +3268,89 @@ model AuditUniverseCoverage {
   @@unique([tenantId, id])
   @@unique([entityId, auditType])
   @@index([tenantId])
+}
+
+// ─── quality (sdd wave) ───
+
+enum QaCycleKind {
+  INTERNAL_ANNUAL
+  EXTERNAL_PERIODIC
+}
+
+enum QaCycleStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum QaActionStatus {
+  OPEN
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+/// One quality assessment of the internal audit function (SDD M13): the
+/// annual internal self-assessment, or support for a periodic external
+/// review. Creating a cycle snapshots every criterion of the framework into
+/// QaSelfAssessment rows; completing it freezes the ratings.
+model QaAssessmentCycle {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  kind             QaCycleKind
+  /// First calendar year of the fiscal year: 2025 means FY 2025-26.
+  fiscalYear       Int
+  title            String
+  frameworkVersion String
+  status           QaCycleStatus @default(IN_PROGRESS)
+  /// External reviewer (firm or person) for an EXTERNAL_PERIODIC cycle.
+  externalAssessor String?
+  /// Overall conformance at completion: CONFORMS, PARTIALLY_CONFORMS, DOES_NOT_CONFORM.
+  overallRating    String?
+  summary          String?       @db.Text
+
+  completedById String?   @db.Uuid
+  completedAt   DateTime?
+  createdById   String    @db.Uuid
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  assessments        QaSelfAssessment[]
+  improvementActions QaImprovementAction[]
+
+  @@unique([tenantId, kind, fiscalYear])
+  @@unique([tenantId, id])
+  @@index([tenantId])
+}
+
+/// An improvement action raised against a QA gap: owner, target date, status.
+/// issueId is reserved for conversion into an M12 issue once that module lands.
+model QaImprovementAction {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  cycleId      String            @db.Uuid
+  cycle        QaAssessmentCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  assessmentId String?           @db.Uuid
+  assessment   QaSelfAssessment? @relation(fields: [assessmentId], references: [id], onDelete: SetNull)
+
+  title       String
+  description String?        @db.Text
+  ownerId     String         @db.Uuid
+  targetDate  DateTime       @db.Date
+  status      QaActionStatus @default(OPEN)
+  completedAt DateTime?
+  closureNote String?        @db.Text
+  issueId     String?        @db.Uuid
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@index([cycleId])
+  @@index([ownerId, status])
 }

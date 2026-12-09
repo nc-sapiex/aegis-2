@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `f2a858b` (feat/sdd-module-wave)
+> Source commit: `97129df` (feat/sdd-module-wave)
 
 Which processes read and write which tables.
 
@@ -35,6 +35,7 @@ reachability graph.
 | `module-admin` | 8 | `AuditModule`, `ExaminationNode` |
 | `notifications` | 1 | — |
 | `observations` | 3 | `ComplianceItem`, `Observation`, `ObservationTimeline` |
+| `quality` | 5 | `QaAssessmentCycle`, `QaImprovementAction`, `QaSelfAssessment`, `User` |
 | `ram` | 4 | `Branch`, `RamAssessment`, `RamAssessmentScore`, `RamParameterConfig` |
 | `rbia` | 8 | `ActionPoint`, `AuditEngagement`, `AuditModule`, `BmResponseBatch`, `BranchRbiaScore`, `EngagementMeeting`, `EngagementModule`, `EngagementSectionNa`, `EngagementStatement`, `Evidence`, `ExaminationNode`, `ExaminationResponse`, `Observation` |
 | `regulatory` | 5 | `Branch`, `ComplianceItem`, `Observation`, `RegulatoryAtrEvent`, `RegulatoryObservation`, `RegulatoryParaAction`, `User` |
@@ -68,8 +69,8 @@ Tables reached from the greatest number of domains — the ones where a schema c
 | Table | Domains | Reached from |
 |---|---|---|
 | `AuditEngagement` | 10 | `account-examination`, `audit-execution`, `audit-plans`, `control-library`, `is-audit`, `loan-portfolio`, `rbia`, `reports`, `requisitions`, `risk-register` |
+| `User` | 9 | `(root)`, `audit-plans`, `compliance`, `issues`, `jobs`, `quality`, `regulatory`, `requisitions`, `risk-register` |
 | `Observation` | 9 | `(root)`, `control-library`, `is-audit`, `issues`, `jobs`, `observations`, `rbia`, `regulatory`, `repeat-findings` |
-| `User` | 8 | `(root)`, `audit-plans`, `compliance`, `issues`, `jobs`, `regulatory`, `requisitions`, `risk-register` |
 | `Branch` | 6 | `admin`, `audit-execution`, `audit-plans`, `audit-universe`, `ram`, `regulatory` |
 | `AuditModule` | 6 | `audit-execution`, `control-library`, `is-audit`, `loan-portfolio`, `module-admin`, `rbia` |
 | `ObservationTimeline` | 5 | `(root)`, `control-library`, `is-audit`, `observations`, `repeat-findings` |
@@ -91,8 +92,8 @@ Domains that reach the most-shared tables. Edges mean direct Prisma access in th
 flowchart LR
     subgraph hubs [Shared tables]
         T_AuditEngagement["AuditEngagement"]
-        T_Observation["Observation"]
         T_User["User"]
+        T_Observation["Observation"]
         T_Branch["Branch"]
         T_AuditModule["AuditModule"]
         T_ObservationTimeline["ObservationTimeline"]
@@ -118,29 +119,31 @@ flowchart LR
     D_risk_register["risk-register"]
     D_risk_register --> T_AuditEngagement
     D__root_["(root)"]
-    D__root_ --> T_Observation
-    D_control_library --> T_Observation
-    D_is_audit --> T_Observation
-    D_issues["issues"]
-    D_issues --> T_Observation
-    D_jobs["jobs"]
-    D_jobs --> T_Observation
-    D_observations["observations"]
-    D_observations --> T_Observation
-    D_rbia --> T_Observation
-    D_regulatory["regulatory"]
-    D_regulatory --> T_Observation
-    D_repeat_findings["repeat-findings"]
-    D_repeat_findings --> T_Observation
     D__root_ --> T_User
     D_audit_plans --> T_User
     D_compliance["compliance"]
     D_compliance --> T_User
+    D_issues["issues"]
     D_issues --> T_User
+    D_jobs["jobs"]
     D_jobs --> T_User
+    D_quality["quality"]
+    D_quality --> T_User
+    D_regulatory["regulatory"]
     D_regulatory --> T_User
     D_requisitions --> T_User
     D_risk_register --> T_User
+    D__root_ --> T_Observation
+    D_control_library --> T_Observation
+    D_is_audit --> T_Observation
+    D_issues --> T_Observation
+    D_jobs --> T_Observation
+    D_observations["observations"]
+    D_observations --> T_Observation
+    D_rbia --> T_Observation
+    D_regulatory --> T_Observation
+    D_repeat_findings["repeat-findings"]
+    D_repeat_findings --> T_Observation
     D_admin["admin"]
     D_admin --> T_Branch
     D_audit_execution --> T_Branch

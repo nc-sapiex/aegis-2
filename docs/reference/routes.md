@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `f2a858b` (feat/sdd-module-wave)
+> Source commit: `97129df` (feat/sdd-module-wave)
 
-Every addressable path in the application: **79 pages** and
-**14 HTTP endpoints**.
+Every addressable path in the application: **81 pages** and
+**15 HTTP endpoints**.
 
 Pages are React Server Components under the Next.js App Router. Route groups in
 parentheses — `(dashboard)`, `(auth)` — organise files without appearing in
@@ -81,6 +81,8 @@ the URL, so they are stripped here.
 | `/login` | `src/app/(auth)/login/page.tsx` |
 | `/onboarding` | `src/app/(onboarding)/onboarding/page.tsx` |
 | `/pre-audit-profiling/[branchId]` | `src/app/(dashboard)/pre-audit-profiling/[branchId]/page.tsx` |
+| `/quality` | `src/app/(dashboard)/quality/page.tsx` |
+| `/quality/cycles/[cycleId]` | `src/app/(dashboard)/quality/cycles/[cycleId]/page.tsx` |
 | `/ram` | `src/app/(dashboard)/ram/page.tsx` |
 | `/ram/[assessmentId]` | `src/app/(dashboard)/ram/[assessmentId]/page.tsx` |
 | `/regulatory` | `src/app/(dashboard)/regulatory/page.tsx` |
@@ -109,6 +111,7 @@ the URL, so they are stripped here.
 | `/api/exports/compliance` | GET | force-dynamic |  |
 | `/api/exports/findings` | GET | force-dynamic |  |
 | `/api/exports/irac` | GET | force-dynamic | of exceptions, one branch-wise summary, one run log (hashes and parameter |
+| `/api/exports/quality/[cycleId]` | GET | force-dynamic | QA pack for a cycle (SDD M13 "External QA support"): conformance by |
 | `/api/exports/regulatory-atr` | GET | force-dynamic | Action Taken Report export for the Regulatory Hub (SDD M19). Tenant from |
 | `/api/health` | GET | force-dynamic |  |
 | `/api/loan-portfolio/template` | GET | force-dynamic | Returns a downloadable Excel template for the specified loan module. |

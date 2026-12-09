@@ -62,6 +62,8 @@ export const RLS_TABLES = [
   "PolicyDocument",
   "PopulationRecord",
   "PopulationSchema",
+  "QaAssessmentCycle",
+  "QaImprovementAction",
   "QaSelfAssessment",
   "RamAssessment",
   "RamParameterConfig",
