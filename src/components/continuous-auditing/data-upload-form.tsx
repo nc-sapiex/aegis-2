@@ -5,13 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { uploadCaData } from "@/actions/continuous-auditing/upload-data";
 import type { DataQualityReport } from "@/lib/ca-data-schemas";
-import {
-  BUTTON,
-  FIELD_INPUT,
-  FIELD_LABEL,
-  MUTED,
-  useStatusLine,
-} from "./ca-ui";
+import { useStatusLine } from "./ca-ui";
+import { BUTTON, FIELD_INPUT, FIELD_LABEL, MUTED } from "./ca-styles";
 
 export function DataUploadForm({
   domains,
@@ -87,7 +82,7 @@ export function DataUploadForm({
           />
         </label>
         <label className={`${FIELD_LABEL} md:col-span-2`}>
-          CSV file (up to 5 MB, 50,000 rows)
+          CSV file (up to 4.5 MB, 50,000 rows)
           <input
             ref={fileRef}
             type="file"

@@ -22,6 +22,32 @@ const FLAG = "continuous_auditing";
 let previousSettings: unknown = null;
 let tenantId: string | null = null;
 
+/**
+ * Tenant is an audited table: an UPDATE without the session context the
+ * audit trigger reads fails on AuditLog.tenantId. Set it the way
+ * setSessionContext does for a system actor, inside one transaction.
+ */
+async function updateTenantSettings(
+  c: Client,
+  id: string,
+  sql: string,
+  params: unknown[],
+): Promise<void> {
+  await c.query("BEGIN");
+  try {
+    await c.query(
+      "SELECT set_config('app.current_action', 'e2e.module_flag_set', TRUE)",
+    );
+    await c.query("SELECT set_config('app.current_justification', '', TRUE)");
+    await c.query("SELECT set_config('app.current_tenant_id', $1, TRUE)", [id]);
+    await c.query(sql, params);
+    await c.query("COMMIT");
+  } catch (error) {
+    await c.query("ROLLBACK");
+    throw error;
+  }
+}
+
 async function withDb<T>(fn: (c: Client) => Promise<T>): Promise<T> {
   const connectionString = process.env.DATABASE_OWNER_URL;
   if (!connectionString) throw new Error("DATABASE_OWNER_URL is not set");
@@ -47,7 +73,9 @@ test.describe.serial("continuous auditing", () => {
       tenantId = res.rows[0]?.id ?? null;
       previousSettings = res.rows[0]?.settings ?? null;
       if (!tenantId) throw new Error(`No tenant for ${CAE_EMAIL}`);
-      await c.query(
+      await updateTenantSettings(
+        c,
+        tenantId,
         `UPDATE "Tenant"
             SET settings = jsonb_set(
               COALESCE(settings, '{}'::jsonb),
@@ -62,11 +90,17 @@ test.describe.serial("continuous auditing", () => {
 
   test.afterAll(async ({}, testInfo) => {
     if (testInfo.project.name !== "cae" || !tenantId) return;
+    const id = tenantId;
     await withDb((c) =>
-      c.query(`UPDATE "Tenant" SET settings = $2::jsonb WHERE id = $1::uuid`, [
-        tenantId,
-        previousSettings === null ? null : JSON.stringify(previousSettings),
-      ]),
+      updateTenantSettings(
+        c,
+        id,
+        `UPDATE "Tenant" SET settings = $2::jsonb WHERE id = $1::uuid`,
+        [
+          id,
+          previousSettings === null ? null : JSON.stringify(previousSettings),
+        ],
+      ),
     );
   });
 
@@ -84,7 +118,9 @@ test.describe.serial("continuous auditing", () => {
     ).toBeVisible();
     const row = page.getByRole("row", { name: /NPA early warning/ });
     await row.getByRole("button", { name: /Install|Update/ }).click();
-    await expect(page.getByRole("status")).toContainText(/installed/i);
+    await expect(
+      page.getByRole("status").filter({ hasText: /installed/i }),
+    ).toBeVisible();
     await expect(page.getByRole("cell", { name: "NP-02" })).toBeVisible();
   });
 
@@ -120,7 +156,9 @@ test.describe.serial("continuous auditing", () => {
   test("run the rules and triage the exception", async ({ page }) => {
     await page.goto("/continuous-auditing/rules");
     await page.getByRole("button", { name: "Run rules now" }).click();
-    await expect(page.getByRole("status")).toContainText(/new exceptions/);
+    await expect(
+      page.getByRole("status").filter({ hasText: /new exceptions/ }),
+    ).toBeVisible();
 
     await page.goto("/continuous-auditing/exceptions?status=OPEN");
     const row = page.getByRole("row", { name: new RegExp(overdue) });
@@ -128,7 +166,9 @@ test.describe.serial("continuous auditing", () => {
     await row.getByRole("checkbox").check();
     await page.getByLabel("Move to").selectOption("UNDER_REVIEW");
     await page.getByRole("button", { name: "Apply" }).click();
-    await expect(page.getByRole("status")).toContainText("Updated 1.");
+    await expect(
+      page.getByRole("status").filter({ hasText: "Updated 1." }),
+    ).toBeVisible();
 
     await page.goto("/continuous-auditing/exceptions?status=UNDER_REVIEW");
     await expect(

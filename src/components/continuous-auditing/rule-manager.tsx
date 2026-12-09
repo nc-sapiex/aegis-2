@@ -10,6 +10,7 @@ import {
 } from "@/actions/continuous-auditing/rules";
 import { runCaRulesNow } from "@/actions/continuous-auditing/run-rules";
 import type { SaveCaRuleInput } from "@/actions/continuous-auditing/schemas";
+import { SeverityTag, SidePanel, useStatusLine } from "./ca-ui";
 import {
   BUTTON,
   CELL,
@@ -18,10 +19,7 @@ import {
   HEADER_CELL,
   MUTED,
   PRIMARY_BUTTON,
-  SeverityTag,
-  SidePanel,
-  useStatusLine,
-} from "./ca-ui";
+} from "./ca-styles";
 
 export type PackSummary = {
   code: string;

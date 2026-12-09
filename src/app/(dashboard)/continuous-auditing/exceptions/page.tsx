@@ -10,7 +10,8 @@ import {
   type DataExceptionFilters,
 } from "@/data-access/continuous-auditing";
 import { DATA_EXCEPTION_STATUSES } from "@/lib/ca-exception-workflow";
-import { CaSubnav, MUTED } from "@/components/continuous-auditing/ca-ui";
+import { CaSubnav } from "@/components/continuous-auditing/ca-ui";
+import { MUTED } from "@/components/continuous-auditing/ca-styles";
 import { ExceptionRegister } from "@/components/continuous-auditing/exception-register";
 
 const SEVERITIES = ["LOW", "MEDIUM", "HIGH", "CRITICAL"] as const;

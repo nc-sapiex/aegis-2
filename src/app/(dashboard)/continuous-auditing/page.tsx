@@ -12,13 +12,12 @@ import {
   DATA_EXCEPTION_STATUS_LABEL,
 } from "@/lib/ca-exception-workflow";
 import { formatDate } from "@/lib/utils";
+import { CaSubnav, SeverityTag } from "@/components/continuous-auditing/ca-ui";
 import {
-  CaSubnav,
   CELL,
   HEADER_CELL,
   MUTED,
-  SeverityTag,
-} from "@/components/continuous-auditing/ca-ui";
+} from "@/components/continuous-auditing/ca-styles";
 
 const SEVERITIES = ["CRITICAL", "HIGH", "MEDIUM", "LOW"] as const;
 
@@ -32,7 +31,7 @@ export default async function ContinuousMonitoringPage() {
   const today = new Date().toISOString().slice(0, 10);
   const d = await getCaDashboard(session.user.tenantId, today);
   const maxWeek = Math.max(1, ...d.trend.map((w) => w.total));
-  const openTotal = d.statusCounts.OPEN + d.statusCounts.UNDER_REVIEW;
+  const openTotal = d.statusCounts.OPEN;
 
   return (
     <div className="space-y-8">
@@ -279,16 +278,20 @@ export default async function ContinuousMonitoringPage() {
               )}
               {d.byBranch.map((b) => (
                 <tr
-                  key={b.branchCode}
+                  key={b.branchCode || "multiple"}
                   className="border-b border-[color:hsl(var(--border))]"
                 >
                   <td className={`${CELL} tabular-nums`}>
-                    <Link
-                      href={`/continuous-auditing/exceptions?branch=${encodeURIComponent(b.branchCode)}&status=OPEN`}
-                      className="text-[color:hsl(var(--primary))] underline"
-                    >
-                      {b.branchCode}
-                    </Link>
+                    {b.branchCode ? (
+                      <Link
+                        href={`/continuous-auditing/exceptions?branch=${encodeURIComponent(b.branchCode)}&status=OPEN`}
+                        className="text-[color:hsl(var(--primary))] underline"
+                      >
+                        {b.branchCode}
+                      </Link>
+                    ) : (
+                      "Several branches"
+                    )}
                   </td>
                   <td className={`${CELL} tabular-nums`}>{b.open}</td>
                   <td className={`${CELL} tabular-nums`}>

@@ -6,12 +6,12 @@ import { MODULE_FLAGS } from "@/lib/module-flags";
 import { getCaUpload } from "@/data-access/continuous-auditing";
 import { CA_DOMAIN_SCHEMAS } from "@/lib/ca-data-schemas";
 import { formatDate } from "@/lib/utils";
+import { CaSubnav } from "@/components/continuous-auditing/ca-ui";
 import {
-  CaSubnav,
   CELL,
   HEADER_CELL,
   MUTED,
-} from "@/components/continuous-auditing/ca-ui";
+} from "@/components/continuous-auditing/ca-styles";
 
 const ISSUE_LABEL = {
   missing: "Missing",

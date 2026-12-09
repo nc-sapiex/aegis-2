@@ -436,7 +436,8 @@ export async function getCaDashboard(
   );
   const byBranch: BranchExceptionCount[] = branchOpen
     .map((g) => ({
-      branchCode: g.branchCode ?? "Multiple branches",
+      // "" = an exception spanning several branches (duplicate/split groups).
+      branchCode: g.branchCode ?? "",
       open: g._count._all,
       openHighOrCritical: highByBranch.get(g.branchCode ?? "") ?? 0,
     }))
@@ -466,17 +467,33 @@ export async function getCaDashboard(
     if (r.isActive)
       activeByDomain.set(r.domain, (activeByDomain.get(r.domain) ?? 0) + 1);
   }
-  const latest: { domain: CaDomain; id: string; validRows: number }[] = [];
+  // A domain's current dataset is every upload sharing its latest data date
+  // (as the runner evaluates it). Row counts sum the files, so a row key
+  // repeated across files counts twice here.
+  const latest: { domain: CaDomain; ids: string[]; validRows: number }[] = [];
   for (const domain of CA_DOMAINS) {
-    const u = await db.caDataUpload.findFirst({
+    const newest = await db.caDataUpload.findFirst({
       where: { tenantId, domain, validRows: { gt: 0 } },
       orderBy: [{ asOfDate: "desc" }, { createdAt: "desc" }],
+      select: { asOfDate: true, tenantId: true },
+    });
+    if (!newest) continue;
+    assertTenant([newest], tenantId);
+    const sameDate = await db.caDataUpload.findMany({
+      where: {
+        tenantId,
+        domain,
+        asOfDate: newest.asOfDate,
+        validRows: { gt: 0 },
+      },
       select: { id: true, validRows: true, tenantId: true },
     });
-    if (u) {
-      assertTenant([u], tenantId);
-      latest.push({ domain, id: u.id, validRows: u.validRows });
-    }
+    assertTenant(sameDate, tenantId);
+    latest.push({
+      domain,
+      ids: sameDate.map((u) => u.id),
+      validRows: sameDate.reduce((n, u) => n + u.validRows, 0),
+    });
   }
   const coverage = computeCoverage(
     CA_DOMAINS.map((domain) => {
@@ -492,7 +509,7 @@ export async function getCaDashboard(
 
   const testedUploadIds = latest
     .filter((l) => (activeByDomain.get(l.domain) ?? 0) > 0)
-    .map((l) => l.id);
+    .flatMap((l) => l.ids);
   const [branches, testedBranches] = await Promise.all([
     db.branch.findMany({
       where: { tenantId },

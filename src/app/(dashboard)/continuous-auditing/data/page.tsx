@@ -6,12 +6,12 @@ import { hasPermission } from "@/lib/permissions";
 import { listCaUploads } from "@/data-access/continuous-auditing";
 import { CA_DOMAINS, CA_DOMAIN_SCHEMAS } from "@/lib/ca-data-schemas";
 import { formatDate } from "@/lib/utils";
+import { CaSubnav } from "@/components/continuous-auditing/ca-ui";
 import {
-  CaSubnav,
   CELL,
   HEADER_CELL,
   MUTED,
-} from "@/components/continuous-auditing/ca-ui";
+} from "@/components/continuous-auditing/ca-styles";
 import { DataUploadForm } from "@/components/continuous-auditing/data-upload-form";
 
 const TYPE_LABEL: Record<string, string> = {

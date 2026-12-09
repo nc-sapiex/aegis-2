@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   evaluateRule,
   evaluateCondition,
+  mergeCurrentRows,
   buildLookup,
   daysBetween,
   referencedFields,
@@ -527,5 +528,21 @@ describe("CaRuleDefinitionSchema", () => {
         minCount: 1,
       }).success,
     ).toBe(false);
+  });
+});
+
+describe("mergeCurrentRows", () => {
+  it("combines same-date uploads, newest first winning a repeated row key", () => {
+    const merged = mergeCurrentRows([
+      { uploadId: "new", rows: [row("A", { v: 2 }), row("C", { v: 3 })] },
+      { uploadId: "old", rows: [row("A", { v: 1 }), row("B", { v: 1 })] },
+    ]);
+    expect(merged.rows.map((r) => [r.rowKey, r.data.v])).toEqual([
+      ["A", 2],
+      ["C", 3],
+      ["B", 1],
+    ]);
+    expect(merged.uploadOf.get("A")).toBe("new");
+    expect(merged.uploadOf.get("B")).toBe("old");
   });
 });

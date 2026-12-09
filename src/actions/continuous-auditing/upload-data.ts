@@ -11,7 +11,8 @@ import { logger } from "@/lib/logger";
 import { UploadCaDataSchema } from "./schemas";
 import { continuousAuditingEnabled, MODULE_OFF_ERROR } from "./guard";
 
-const MAX_FILE_BYTES = 5 * 1024 * 1024;
+// Below the 5 MB server-action body limit, leaving room for multipart overhead.
+const MAX_FILE_BYTES = 4.5 * 1024 * 1024;
 
 /**
  * Upload one domain's CSV extract. Validates it against the domain's column
@@ -57,7 +58,8 @@ export async function uploadCaData(
   if (file.size > MAX_FILE_BYTES) {
     return {
       success: false,
-      error: "The file is over 5 MB; split it by branch or month.",
+      error:
+        "The file is over 4.5 MB; split it (by branch, say) and upload each part with the same data date.",
     };
   }
 

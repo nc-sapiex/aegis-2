@@ -18,6 +18,7 @@ import {
   CaRuleDefinitionSchema,
   buildLookup,
   evaluateRule,
+  mergeCurrentRows,
   referencedLookups,
   type EngineRow,
 } from "@/lib/ca-rule-engine";
@@ -68,7 +69,7 @@ export async function ingestCaBatch(
   const tenantId = actor.tenantId;
   if (batch.rows.length > CA_MAX_ROWS_PER_UPLOAD) {
     throw new Error(
-      `A dataset may hold at most ${CA_MAX_ROWS_PER_UPLOAD.toLocaleString("en-IN")} rows; split the file.`,
+      `A file may hold at most ${CA_MAX_ROWS_PER_UPLOAD.toLocaleString("en-IN")} rows; split it and upload each part with the same data date.`,
     );
   }
 
@@ -130,23 +131,48 @@ export type RuleRunOutcome = {
   newHighOrCritical: number;
 };
 
-type LatestUpload = { id: string; asOfDate: Date; validRows: number };
+/**
+ * A domain's current dataset: every upload sharing its latest data date, so
+ * a bank may load one day's extract as several files (by branch, say). A row
+ * key present in more than one file takes the most recent upload's version.
+ */
+type CurrentDataset = {
+  asOfDate: Date;
+  rows: EngineRow[];
+  /** Upload each row came from, by row key. */
+  uploadOf: Map<string, string>;
+};
 
-async function latestUploads(
+async function currentDatasets(
   tenantId: string,
-): Promise<Map<CaDomain, LatestUpload>> {
+): Promise<Map<CaDomain, CurrentDataset>> {
   const db = prismaForTenant(tenantId);
-  const out = new Map<CaDomain, LatestUpload>();
+  const out = new Map<CaDomain, CurrentDataset>();
   for (const domain of CA_DOMAINS) {
-    const upload = await db.caDataUpload.findFirst({
+    const latest = await db.caDataUpload.findFirst({
       where: { tenantId, domain, validRows: { gt: 0 } },
       orderBy: [{ asOfDate: "desc" }, { createdAt: "desc" }],
-      select: { id: true, tenantId: true, asOfDate: true, validRows: true },
+      select: { tenantId: true, asOfDate: true },
     });
-    if (upload) {
-      assertTenant([upload], tenantId);
-      out.set(domain, upload);
+    if (!latest) continue;
+    assertTenant([latest], tenantId);
+    const uploads = await db.caDataUpload.findMany({
+      where: {
+        tenantId,
+        domain,
+        asOfDate: latest.asOfDate,
+        validRows: { gt: 0 },
+      },
+      orderBy: { createdAt: "desc" },
+      select: { id: true, tenantId: true },
+    });
+    assertTenant(uploads, tenantId);
+    const loaded = [];
+    for (const u of uploads) {
+      loaded.push({ uploadId: u.id, rows: await loadRows(tenantId, u.id) });
     }
+    const merged = mergeCurrentRows(loaded);
+    out.set(domain, { asOfDate: latest.asOfDate, ...merged });
   }
   return out;
 }
@@ -174,7 +200,7 @@ function rolesWith(permission: "ca:manage" | "ca:triage"): Role[] {
 }
 
 /**
- * Evaluate every active rule against the latest upload of its domain and
+ * Evaluate every active rule against its domain's current dataset and
  * record new exceptions. Idempotent over unchanged data: an exception whose
  * (rule, fingerprint) already exists is left as it is, whatever its status.
  */
@@ -191,21 +217,13 @@ export async function executeCaRuleRun(
   });
   assertTenant(rules, tenantId);
 
-  const uploads = await latestUploads(tenantId);
-  const rowCache = new Map<string, EngineRow[]>();
-  const rowsFor = async (uploadId: string) => {
-    const cached = rowCache.get(uploadId);
-    if (cached) return cached;
-    const loaded = await loadRows(tenantId, uploadId);
-    rowCache.set(uploadId, loaded);
-    return loaded;
-  };
+  const datasets = await currentDatasets(tenantId);
 
   type Pending = {
     ruleId: string;
     severity: (typeof rules)[number]["severity"];
     name: string;
-    uploadId: string;
+    uploadId: string | null;
     match: ReturnType<typeof evaluateRule>[number];
   };
   const pending: Pending[] = [];
@@ -215,7 +233,7 @@ export async function executeCaRuleRun(
 
   for (const rule of rules) {
     const parsed = CaRuleDefinitionSchema.safeParse(rule.definition);
-    const upload = uploads.get(rule.domain);
+    const dataset = datasets.get(rule.domain);
     if (!parsed.success) {
       results.push({
         ruleId: rule.id,
@@ -224,7 +242,7 @@ export async function executeCaRuleRun(
       });
       continue;
     }
-    if (!upload) {
+    if (!dataset) {
       results.push({
         ruleId: rule.id,
         code: rule.code,
@@ -236,13 +254,12 @@ export async function executeCaRuleRun(
     const lookups: Record<string, Set<string>> = {};
     for (const name of referencedLookups(parsed.data)) {
       const [domain, field] = name.split(".") as [CaDomain, string];
-      const source = uploads.get(domain);
-      if (source) lookups[name] = buildLookup(await rowsFor(source.id), field);
+      const source = datasets.get(domain);
+      if (source) lookups[name] = buildLookup(source.rows, field);
     }
 
-    const rows = await rowsFor(upload.id);
-    const matches = evaluateRule(parsed.data, rows, {
-      asOf: ymd(upload.asOfDate),
+    const matches = evaluateRule(parsed.data, dataset.rows, {
+      asOf: ymd(dataset.asOfDate),
       lookups,
     });
     rulesEvaluated++;
@@ -252,24 +269,24 @@ export async function executeCaRuleRun(
         ruleId: rule.id,
         severity: rule.severity,
         name: rule.name,
-        uploadId: upload.id,
+        uploadId: dataset.uploadOf.get(match.rowKeys[0]) ?? null,
         match,
       });
     }
     results.push({
       ruleId: rule.id,
       code: rule.code,
-      uploadId: upload.id,
-      rows: rows.length,
+      asOfDate: ymd(dataset.asOfDate),
+      rows: dataset.rows.length,
       matches: matches.length,
     });
   }
 
   let rowsIngested = 0;
   let rowsTested = 0;
-  for (const [domain, upload] of uploads) {
-    rowsIngested += upload.validRows;
-    if (testedDomains.has(domain)) rowsTested += upload.validRows;
+  for (const [domain, dataset] of datasets) {
+    rowsIngested += dataset.rows.length;
+    if (testedDomains.has(domain)) rowsTested += dataset.rows.length;
   }
 
   return withAuditedMutation(actor, "ca_rule.run_completed", async (tx) => {

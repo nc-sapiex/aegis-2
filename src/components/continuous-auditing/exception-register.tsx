@@ -18,6 +18,7 @@ import {
 import { escalateExceptions } from "@/actions/continuous-auditing/escalate";
 import { formatDate } from "@/lib/utils";
 import { formatAmount } from "@/lib/format-amount";
+import { SeverityTag, SidePanel, StateWord, useStatusLine } from "./ca-ui";
 import {
   BUTTON,
   CELL,
@@ -26,11 +27,7 @@ import {
   HEADER_CELL,
   MUTED,
   PRIMARY_BUTTON,
-  SeverityTag,
-  SidePanel,
-  StateWord,
-  useStatusLine,
-} from "./ca-ui";
+} from "./ca-styles";
 
 const SEVERITIES = ["CRITICAL", "HIGH", "MEDIUM", "LOW"] as const;
 const PERTAINS_TO = [

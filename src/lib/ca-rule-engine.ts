@@ -419,6 +419,25 @@ export function evaluateCondition(
   }
 }
 
+/**
+ * Merge the uploads that make up one domain's current dataset. `uploads` is
+ * newest first; a row key seen in a newer upload shadows older copies.
+ */
+export function mergeCurrentRows(
+  uploads: { uploadId: string; rows: EngineRow[] }[],
+): { rows: EngineRow[]; uploadOf: Map<string, string> } {
+  const uploadOf = new Map<string, string>();
+  const rows: EngineRow[] = [];
+  for (const u of uploads) {
+    for (const r of u.rows) {
+      if (uploadOf.has(r.rowKey)) continue;
+      uploadOf.set(r.rowKey, u.uploadId);
+      rows.push(r);
+    }
+  }
+  return { rows, uploadOf };
+}
+
 /** Build a lookup set from one field of a dataset (upper-cased, blanks dropped). */
 export function buildLookup(
   rows: { data: CaRow }[],
