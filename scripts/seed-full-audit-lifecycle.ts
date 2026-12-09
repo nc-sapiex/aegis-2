@@ -556,10 +556,45 @@ async function seedLifecycle() {
 
   const q3Plan = await prisma.auditPlan.findFirst({
     where: { tenantId, year: 2025, quarter: "Q3_OCT_DEC" },
-    select: { id: true },
+    select: { id: true, annualPlanId: true },
   });
   if (!q3Plan)
     throw new Error("Q3 2025 audit plan not found. Run pnpm db:seed first.");
+
+  // The engagements below sit past PLANNED or must be free to move there, so
+  // FY 2025-26 needs an approved annual plan (the gate on PLANNED ->
+  // TEAM_ASSIGNED). prisma/seed.ts creates one; this covers a database seeded
+  // before it did.
+  if (!q3Plan.annualPlanId) {
+    const fy2025 =
+      (await prisma.annualAuditPlan.findFirst({
+        where: {
+          tenantId,
+          fiscalYear: 2025,
+          status: { in: ["APPROVED", "BOARD_APPROVED"] },
+        },
+        select: { id: true },
+      })) ??
+      (await prisma.annualAuditPlan.create({
+        data: {
+          tenantId,
+          fiscalYear: 2025,
+          version: 1,
+          status: "BOARD_APPROVED",
+          createdById: priyaId,
+          approvedById: priyaId,
+          approvedAt: new Date("2025-03-14"),
+          boardResolutionRef: "ACB/2024-25/11",
+          boardApprovedAt: new Date("2025-03-28"),
+          boardRecordedById: priyaId,
+        },
+        select: { id: true },
+      }));
+    await prisma.auditPlan.updateMany({
+      where: { tenantId, year: 2025 },
+      data: { annualPlanId: fy2025.id },
+    });
+  }
 
   const creditArea = await prisma.auditArea.findFirst({
     where: { tenantId, name: "Credit Risk" },
@@ -1359,7 +1394,8 @@ async function seedLifecycle() {
         description: `${obs.condition}\n\nCriteria: ${obs.criteria}\n\nRoot cause: ${obs.cause}\n\nEffect: ${obs.effect}`,
         recommendation: obs.recommendation,
         riskCategory: obs.riskCategory,
-        pertainsTo: obs.riskCategory === "COMPLIANCE" ? "OPERATIONS" : "FINANCE",
+        pertainsTo:
+          obs.riskCategory === "COMPLIANCE" ? "OPERATIONS" : "FINANCE",
         moduleId: housingModule.id,
         branchId: kothrudId,
         auditAreaId: creditArea.id,

@@ -13,7 +13,10 @@ import { EngagementStepper } from "@/components/rbia/engagement-stepper";
 import { StatusTransitionControl } from "@/components/rbia/status-transition-control";
 import { TabNav } from "@/components/rbia/tab-nav";
 import {
+  annualPlanGate,
   ENGAGEMENT_TRANSITIONS,
+  getBlockedEngagementTransition,
+  isAdHocEngagement,
   type EngagementStatus,
 } from "@/lib/engagement-state-machine";
 
@@ -105,12 +108,29 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
   );
   const nextStatus = deriveNextStatus(engagement.status);
   const transitionLabel = deriveTransitionLabel(engagement.status);
-  const prerequisiteMet = isPrerequisiteMet(
-    engagement.status,
-    openingMeetingRecorded,
-    exitMeetingRecorded,
-  );
-  const prerequisiteMessage = getPrerequisiteMessage(engagement.status);
+  // PLANNED reads the state machine's own prerequisite (annual plan gate,
+  // then team count) so the button agrees with the server action. Meeting
+  // states keep the recorded-meeting check above.
+  const plannedBlock =
+    engagement.status === "PLANNED"
+      ? getBlockedEngagementTransition("PLANNED", userRoles, {
+          teamMemberCount: engagement.teamMembers.length,
+          hasOpeningMeeting: false,
+          hasExitMeeting: false,
+          hasFrozenScore: false,
+          ...annualPlanGate(engagement),
+        })
+      : null;
+  const prerequisiteMet =
+    plannedBlock === null &&
+    isPrerequisiteMet(
+      engagement.status,
+      openingMeetingRecorded,
+      exitMeetingRecorded,
+    );
+  const prerequisiteMessage =
+    plannedBlock?.reason ?? getPrerequisiteMessage(engagement.status);
+  const adHoc = isAdHocEngagement(engagement);
 
   // Finish-line gate: only the fieldwork phase (IN_PROGRESS -> EXIT_MEETING,
   // the state machine's nearest edge to the spec's "FIELDWORK -> REVIEW")
@@ -143,6 +163,15 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
         <ChevronLeft className="h-4 w-4" />
         Back to Audits
       </a>
+
+      {adHoc && (
+        <p className="text-[12.5px] text-[color:hsl(var(--muted-foreground))]">
+          <span className="mr-2 inline-block rounded-[2px] border border-[color:hsl(var(--border-strong))] px-1.5 text-[11px] tracking-[0.06em] uppercase">
+            Ad hoc
+          </span>
+          Outside the annual audit plan
+        </p>
+      )}
 
       {/* Engagement stepper -- from Plan 22-01 */}
       <EngagementStepper
@@ -193,6 +222,11 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
               prerequisiteMet={prerequisiteMet}
               prerequisiteMessage={prerequisiteMessage}
             />
+            {canManageStatus && plannedBlock && (
+              <span className="text-[12.5px] text-[color:hsl(var(--muted-foreground))]">
+                {plannedBlock.reason}
+              </span>
+            )}
           </div>
         ))}
 

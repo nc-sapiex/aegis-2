@@ -8,6 +8,7 @@ import { setAuditContext } from "@/data-access/audit-context";
 import { hasPermission } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
 import {
+  annualPlanGate,
   canTransitionEngagement,
   type EngagementContext,
 } from "@/lib/engagement-state-machine";
@@ -73,6 +74,13 @@ export async function transitionEngagementStatus(
         select: {
           id: true,
           status: true,
+          auditType: true,
+          auditPlan: {
+            select: {
+              annualPlanId: true,
+              annualPlan: { select: { fiscalYear: true, status: true } },
+            },
+          },
           teamMembers: {
             select: { id: true },
           },
@@ -103,6 +111,7 @@ export async function transitionEngagementStatus(
         hasFrozenScore:
           engagement.branchRbiaScore !== null &&
           engagement.branchRbiaScore?.frozenAt !== null,
+        ...annualPlanGate(engagement),
       };
 
       // Validate transition using state machine

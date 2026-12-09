@@ -76,7 +76,15 @@ export async function getEngagementWithTeam(
     where: { id: engagementId, tenantId },
     include: {
       branch: { select: { id: true, code: true, name: true, city: true } },
-      auditPlan: { select: { id: true, year: true, quarter: true } },
+      auditPlan: {
+        select: {
+          id: true,
+          year: true,
+          quarter: true,
+          annualPlanId: true,
+          annualPlan: { select: { fiscalYear: true, status: true } },
+        },
+      },
       meetings: { select: { meetingType: true, signedOff: true } },
       branchRbiaScore: { select: { frozenAt: true } },
       teamMembers: {

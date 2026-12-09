@@ -1,11 +1,17 @@
 import { describe, it, expect } from "vitest";
 import {
+  annualPlanGate,
   canTransitionEngagement,
+  isAdHocEngagement,
   ENGAGEMENT_TRANSITIONS,
   type EngagementContext,
   getAvailableEngagementTransitions,
+  getBlockedEngagementTransition,
 } from "@/lib/engagement-state-machine";
-import type { EngagementStatus } from "@/generated/prisma/enums";
+import type {
+  AnnualPlanStatus,
+  EngagementStatus,
+} from "@/generated/prisma/enums";
 
 // ─── Default context (all prerequisites met) ────────────────────────────────
 
@@ -14,6 +20,8 @@ const defaultCtx: EngagementContext = {
   hasOpeningMeeting: true,
   hasExitMeeting: true,
   hasFrozenScore: true,
+  annualPlanApproved: true,
+  annualPlanFiscalYear: 2025,
 };
 
 // ─── Transition validity tests ───────────────────────────────────────────────
@@ -398,5 +406,161 @@ describe("getAvailableEngagementTransitions", () => {
         defaultCtx,
       ),
     ).toEqual([{ to: "CANCELLED", label: "Cancel Engagement" }]);
+  });
+});
+
+// ─── Annual plan gate ────────────────────────────────────────────────────────
+
+describe("PLANNED -> TEAM_ASSIGNED: annual plan gate", () => {
+  it("refuses while the annual plan is not approved, naming the FY", () => {
+    expect(
+      canTransitionEngagement("PLANNED", "TEAM_ASSIGNED", ["CAE"], {
+        ...defaultCtx,
+        annualPlanApproved: false,
+        annualPlanFiscalYear: 2025,
+      }),
+    ).toEqual({
+      allowed: false,
+      reason: "The annual audit plan for FY 2025-26 is not approved yet.",
+    });
+  });
+
+  it("names the plan gate before the team count when both fail", () => {
+    const result = canTransitionEngagement(
+      "PLANNED",
+      "TEAM_ASSIGNED",
+      ["CAE"],
+      {
+        ...defaultCtx,
+        teamMemberCount: 0,
+        annualPlanApproved: false,
+        annualPlanFiscalYear: 2026,
+      },
+    );
+    expect(result).toEqual({
+      allowed: false,
+      reason: "The annual audit plan for FY 2026-27 is not approved yet.",
+    });
+  });
+
+  it("still lets a gated engagement be cancelled", () => {
+    expect(
+      canTransitionEngagement("PLANNED", "CANCELLED", ["CAE"], {
+        ...defaultCtx,
+        annualPlanApproved: false,
+      }),
+    ).toEqual({ allowed: true });
+  });
+
+  it("does not gate later transitions", () => {
+    expect(
+      canTransitionEngagement("TEAM_ASSIGNED", "OPENING_MEETING", ["CAE"], {
+        ...defaultCtx,
+        annualPlanApproved: false,
+      }),
+    ).toEqual({ allowed: true });
+  });
+
+  it("omits Assign Team from the available transitions while gated", () => {
+    expect(
+      getAvailableEngagementTransitions("PLANNED", ["CAE"], {
+        ...defaultCtx,
+        annualPlanApproved: false,
+      }),
+    ).toEqual([{ to: "CANCELLED", label: "Cancel Engagement" }]);
+  });
+});
+
+describe("annualPlanGate", () => {
+  const plan = (status: AnnualPlanStatus) => ({
+    annualPlanId: "99999999-9999-4999-8999-999999999999",
+    annualPlan: { fiscalYear: 2025, status },
+  });
+
+  it("is open for a SURPRISE audit under an unapproved plan", () => {
+    expect(
+      annualPlanGate({ auditType: "SURPRISE", auditPlan: plan("DRAFT") }),
+    ).toEqual({ annualPlanApproved: true, annualPlanFiscalYear: 2025 });
+  });
+
+  it("is open for an ad-hoc engagement (no annual plan)", () => {
+    expect(
+      annualPlanGate({
+        auditType: "RBIA",
+        auditPlan: { annualPlanId: null, annualPlan: null },
+      }),
+    ).toEqual({ annualPlanApproved: true, annualPlanFiscalYear: null });
+  });
+
+  it("is open when the plan is APPROVED or BOARD_APPROVED", () => {
+    for (const status of ["APPROVED", "BOARD_APPROVED"] as const) {
+      expect(
+        annualPlanGate({ auditType: "RBIA", auditPlan: plan(status) })
+          .annualPlanApproved,
+      ).toBe(true);
+    }
+  });
+
+  it("is closed for DRAFT, SUBMITTED and SUPERSEDED", () => {
+    for (const status of ["DRAFT", "SUBMITTED", "SUPERSEDED"] as const) {
+      expect(
+        annualPlanGate({ auditType: "RBIA", auditPlan: plan(status) }),
+      ).toEqual({ annualPlanApproved: false, annualPlanFiscalYear: 2025 });
+    }
+  });
+
+  it("is closed when the plan id is set but the plan did not load", () => {
+    expect(
+      annualPlanGate({
+        auditType: "RBIA",
+        auditPlan: {
+          annualPlanId: "99999999-9999-4999-8999-999999999999",
+          annualPlan: null,
+        },
+      }).annualPlanApproved,
+    ).toBe(false);
+  });
+});
+
+describe("isAdHocEngagement", () => {
+  it("is true only when the quarter plan has no annual plan", () => {
+    expect(isAdHocEngagement({ auditPlan: { annualPlanId: null } })).toBe(true);
+    expect(isAdHocEngagement({ auditPlan: null })).toBe(true);
+    expect(
+      isAdHocEngagement({
+        auditPlan: { annualPlanId: "99999999-9999-4999-8999-999999999999" },
+      }),
+    ).toBe(false);
+  });
+});
+
+describe("getBlockedEngagementTransition", () => {
+  it("returns Assign Team with the gate reason while the plan is unapproved", () => {
+    expect(
+      getBlockedEngagementTransition("PLANNED", ["AUDIT_MANAGER"], {
+        ...defaultCtx,
+        annualPlanApproved: false,
+        annualPlanFiscalYear: 2025,
+      }),
+    ).toEqual({
+      to: "TEAM_ASSIGNED",
+      label: "Assign Team",
+      reason: "The annual audit plan for FY 2025-26 is not approved yet.",
+    });
+  });
+
+  it("returns null when the user holds no role for the transition", () => {
+    expect(
+      getBlockedEngagementTransition("PLANNED", ["AUDITOR"], {
+        ...defaultCtx,
+        annualPlanApproved: false,
+      }),
+    ).toBeNull();
+  });
+
+  it("returns null when nothing is blocked", () => {
+    expect(
+      getBlockedEngagementTransition("PLANNED", ["CAE"], defaultCtx),
+    ).toBeNull();
   });
 });
