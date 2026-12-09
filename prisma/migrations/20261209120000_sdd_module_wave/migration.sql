@@ -106,6 +106,12 @@ ADD COLUMN     "submissionReference" TEXT,
 ADD COLUMN     "submittedById" UUID;
 
 -- AlterTable
+ALTER TABLE "InvestmentRecord" ADD COLUMN     "holdingForm" TEXT,
+ADD COLUMN     "maturityDate" DATE,
+ADD COLUMN     "rating" TEXT,
+ADD COLUMN     "securityName" TEXT;
+
+-- AlterTable
 ALTER TABLE "ApplicationInventory" ADD COLUMN     "appType" TEXT NOT NULL DEFAULT 'OTHER',
 ADD COLUMN     "internetFacing" BOOLEAN NOT NULL DEFAULT false,
 ADD COLUMN     "isActive" BOOLEAN NOT NULL DEFAULT true,
@@ -436,6 +442,170 @@ CREATE TABLE "ConcurrentAuditEscalation" (
     CONSTRAINT "ConcurrentAuditEscalation_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "TreasuryLimitConfig" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "brokerSharePct" DECIMAL(7,4) NOT NULL,
+    "nonSlrCapPct" DECIMAL(7,4) NOT NULL,
+    "nonSlrMinRating" TEXT NOT NULL,
+    "htmCeilingPct" DECIMAL(7,4) NOT NULL,
+    "singleBankPct" DECIMAL(7,4) NOT NULL,
+    "singleBankBasis" TEXT NOT NULL,
+    "aggregateInterbankPct" DECIMAL(7,4) NOT NULL,
+    "aggregateInterbankBasis" TEXT NOT NULL,
+    "ucbToUcbPct" DECIMAL(7,4) NOT NULL,
+    "ucbToUcbBasis" TEXT NOT NULL,
+    "weakBankProvisionPct" DECIMAL(7,4) NOT NULL,
+    "updatedById" UUID,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "TreasuryLimitConfig_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "TreasuryBalanceFigure" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "asOfDate" DATE NOT NULL,
+    "totalDeposits" DECIMAL(18,2) NOT NULL,
+    "netWorth" DECIMAL(18,2) NOT NULL,
+    "source" TEXT,
+    "createdById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "TreasuryBalanceFigure_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "ApprovedBroker" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "name" TEXT NOT NULL,
+    "registrationNo" TEXT,
+    "approvedOn" DATE NOT NULL,
+    "validUntil" DATE,
+    "active" BOOLEAN NOT NULL DEFAULT true,
+    "remark" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "ApprovedBroker_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "TreasuryDeal" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "dealDate" DATE NOT NULL,
+    "dealRef" TEXT,
+    "isin" TEXT,
+    "side" TEXT NOT NULL,
+    "amount" DECIMAL(18,2) NOT NULL,
+    "brokerName" TEXT,
+    "counterpartyType" TEXT NOT NULL,
+    "importBatchId" UUID,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "TreasuryDeal_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "TreasuryReconciliation" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "period" TEXT NOT NULL,
+    "source" TEXT NOT NULL,
+    "statementDate" DATE NOT NULL,
+    "statementFileName" TEXT NOT NULL,
+    "matchedCount" INTEGER NOT NULL,
+    "differenceCount" INTEGER NOT NULL,
+    "registerOnlyCount" INTEGER NOT NULL,
+    "statementOnlyCount" INTEGER NOT NULL,
+    "createdById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "TreasuryReconciliation_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "TreasuryReconciliationLine" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "reconciliationId" UUID NOT NULL,
+    "isin" TEXT NOT NULL,
+    "registerFace" DECIMAL(18,2),
+    "statementFace" DECIMAL(18,2),
+    "difference" DECIMAL(18,2) NOT NULL,
+    "status" TEXT NOT NULL,
+
+    CONSTRAINT "TreasuryReconciliationLine_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "TreasuryCertification" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "period" TEXT NOT NULL,
+    "status" TEXT NOT NULL DEFAULT 'DRAFT',
+    "checklist" JSONB NOT NULL,
+    "auditorRemark" TEXT,
+    "certifiedById" UUID,
+    "certifiedAt" TIMESTAMP(3),
+    "reviewRemark" TEXT,
+    "reviewedById" UUID,
+    "reviewedAt" TIMESTAMP(3),
+    "createdById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "TreasuryCertification_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "TreasuryBreachNote" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "area" TEXT NOT NULL,
+    "subjectKey" TEXT NOT NULL,
+    "period" TEXT NOT NULL,
+    "reason" TEXT NOT NULL,
+    "recordedById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "TreasuryBreachNote_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "InterbankCounterparty" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "name" TEXT NOT NULL,
+    "bankType" TEXT NOT NULL,
+    "underRbiDirections" BOOLEAN NOT NULL DEFAULT false,
+    "active" BOOLEAN NOT NULL DEFAULT true,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "InterbankCounterparty_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "InterbankExposure" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "counterpartyId" UUID NOT NULL,
+    "asOfDate" DATE NOT NULL,
+    "exposureType" TEXT NOT NULL,
+    "amount" DECIMAL(18,2) NOT NULL,
+    "provisionHeld" DECIMAL(18,2) NOT NULL DEFAULT 0,
+    "createdById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "InterbankExposure_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE INDEX "ActionPlanMilestone_tenantId_idx" ON "ActionPlanMilestone"("tenantId");
 
@@ -584,6 +754,57 @@ CREATE INDEX "ConcurrentAuditEscalation_tenantId_escalatedAt_idx" ON "Concurrent
 CREATE INDEX "ConcurrentAuditEscalation_entryId_idx" ON "ConcurrentAuditEscalation"("entryId");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "TreasuryLimitConfig_tenantId_key" ON "TreasuryLimitConfig"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "TreasuryBalanceFigure_tenantId_idx" ON "TreasuryBalanceFigure"("tenantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "TreasuryBalanceFigure_tenantId_asOfDate_key" ON "TreasuryBalanceFigure"("tenantId", "asOfDate");
+
+-- CreateIndex
+CREATE INDEX "ApprovedBroker_tenantId_idx" ON "ApprovedBroker"("tenantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ApprovedBroker_tenantId_name_key" ON "ApprovedBroker"("tenantId", "name");
+
+-- CreateIndex
+CREATE INDEX "TreasuryDeal_tenantId_dealDate_idx" ON "TreasuryDeal"("tenantId", "dealDate");
+
+-- CreateIndex
+CREATE INDEX "TreasuryDeal_tenantId_brokerName_idx" ON "TreasuryDeal"("tenantId", "brokerName");
+
+-- CreateIndex
+CREATE INDEX "TreasuryReconciliation_tenantId_period_idx" ON "TreasuryReconciliation"("tenantId", "period");
+
+-- CreateIndex
+CREATE INDEX "TreasuryReconciliationLine_tenantId_idx" ON "TreasuryReconciliationLine"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "TreasuryReconciliationLine_reconciliationId_idx" ON "TreasuryReconciliationLine"("reconciliationId");
+
+-- CreateIndex
+CREATE INDEX "TreasuryCertification_tenantId_idx" ON "TreasuryCertification"("tenantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "TreasuryCertification_tenantId_period_key" ON "TreasuryCertification"("tenantId", "period");
+
+-- CreateIndex
+CREATE INDEX "TreasuryBreachNote_tenantId_area_idx" ON "TreasuryBreachNote"("tenantId", "area");
+
+-- CreateIndex
+CREATE INDEX "InterbankCounterparty_tenantId_idx" ON "InterbankCounterparty"("tenantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "InterbankCounterparty_tenantId_name_key" ON "InterbankCounterparty"("tenantId", "name");
+
+-- CreateIndex
+CREATE INDEX "InterbankExposure_tenantId_asOfDate_idx" ON "InterbankExposure"("tenantId", "asOfDate");
+
+-- CreateIndex
+CREATE INDEX "InterbankExposure_counterpartyId_idx" ON "InterbankExposure"("counterpartyId");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "WorkProgramItem_engagementId_testProcedureId_key" ON "WorkProgramItem"("engagementId", "testProcedureId");
 
 -- CreateIndex
@@ -606,6 +827,9 @@ CREATE INDEX "RegulatoryObservation_tenantId_referenceNo_idx" ON "RegulatoryObse
 
 -- CreateIndex
 CREATE UNIQUE INDEX "RegulatoryObservation_tenantId_source_referenceNo_paraNo_key" ON "RegulatoryObservation"("tenantId", "source", "referenceNo", "paraNo");
+
+-- CreateIndex
+CREATE INDEX "InvestmentRecord_tenantId_period_idx" ON "InvestmentRecord"("tenantId", "period");
 
 -- CreateIndex
 CREATE INDEX "VendorRiskAssessment_applicationId_idx" ON "VendorRiskAssessment"("applicationId");
@@ -753,4 +977,40 @@ ALTER TABLE "ConcurrentAuditEscalation" ADD CONSTRAINT "ConcurrentAuditEscalatio
 
 -- AddForeignKey
 ALTER TABLE "ConcurrentAuditEscalation" ADD CONSTRAINT "ConcurrentAuditEscalation_entryId_fkey" FOREIGN KEY ("entryId") REFERENCES "ConcurrentAuditEntry"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "TreasuryLimitConfig" ADD CONSTRAINT "TreasuryLimitConfig_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "TreasuryBalanceFigure" ADD CONSTRAINT "TreasuryBalanceFigure_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "ApprovedBroker" ADD CONSTRAINT "ApprovedBroker_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "TreasuryDeal" ADD CONSTRAINT "TreasuryDeal_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "TreasuryReconciliation" ADD CONSTRAINT "TreasuryReconciliation_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "TreasuryReconciliationLine" ADD CONSTRAINT "TreasuryReconciliationLine_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "TreasuryReconciliationLine" ADD CONSTRAINT "TreasuryReconciliationLine_reconciliationId_fkey" FOREIGN KEY ("reconciliationId") REFERENCES "TreasuryReconciliation"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "TreasuryCertification" ADD CONSTRAINT "TreasuryCertification_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "TreasuryBreachNote" ADD CONSTRAINT "TreasuryBreachNote_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "InterbankCounterparty" ADD CONSTRAINT "InterbankCounterparty_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "InterbankExposure" ADD CONSTRAINT "InterbankExposure_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "InterbankExposure" ADD CONSTRAINT "InterbankExposure_counterpartyId_fkey" FOREIGN KEY ("counterpartyId") REFERENCES "InterbankCounterparty"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 

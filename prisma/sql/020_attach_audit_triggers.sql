@@ -43,7 +43,12 @@ DECLARE
     'QaAssessmentCycle', 'QaSelfAssessment', 'QaImprovementAction',
     -- SDD module wave: M15 concurrent audit
     'ConcurrentAuditTemplate', 'ConcurrentAuditAssignment',
-    'ConcurrentAuditPeriod', 'ConcurrentAuditEntry', 'ConcurrentAuditEscalation'
+    'ConcurrentAuditPeriod', 'ConcurrentAuditEntry', 'ConcurrentAuditEscalation',
+    -- SDD module wave: M17 treasury, inter-bank exposure
+    'InvestmentRecord', 'TreasuryLimitConfig', 'TreasuryBalanceFigure',
+    'ApprovedBroker', 'TreasuryDeal', 'TreasuryReconciliation',
+    'TreasuryReconciliationLine', 'TreasuryCertification', 'TreasuryBreachNote',
+    'InterbankCounterparty', 'InterbankExposure'
   ];
 BEGIN
   FOREACH t IN ARRAY audited LOOP

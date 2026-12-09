@@ -113,6 +113,18 @@ const AUDIT_TRIGGER_TABLES = [
   "ConcurrentAuditPeriod",
   "ConcurrentAuditEntry",
   "ConcurrentAuditEscalation",
+  // SDD module wave: M17 treasury, inter-bank exposure
+  "InvestmentRecord",
+  "TreasuryLimitConfig",
+  "TreasuryBalanceFigure",
+  "ApprovedBroker",
+  "TreasuryDeal",
+  "TreasuryReconciliation",
+  "TreasuryReconciliationLine",
+  "TreasuryCertification",
+  "TreasuryBreachNote",
+  "InterbankCounterparty",
+  "InterbankExposure",
 ] as const;
 
 export interface RequiredObjects {

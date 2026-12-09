@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `d9f159d` (feat/sdd-module-wave)
+> Source commit: `4b0fda2` (feat/sdd-module-wave)
 
 AEGIS has two callable surfaces.
 

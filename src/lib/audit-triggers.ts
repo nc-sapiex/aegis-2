@@ -87,6 +87,18 @@ export const AUDITED_TABLES = [
   "ConcurrentAuditPeriod",
   "ConcurrentAuditEntry",
   "ConcurrentAuditEscalation",
+  // SDD module wave: M17 treasury, inter-bank exposure
+  "InvestmentRecord",
+  "TreasuryLimitConfig",
+  "TreasuryBalanceFigure",
+  "ApprovedBroker",
+  "TreasuryDeal",
+  "TreasuryReconciliation",
+  "TreasuryReconciliationLine",
+  "TreasuryCertification",
+  "TreasuryBreachNote",
+  "InterbankCounterparty",
+  "InterbankExposure",
 ] as const;
 
 export type AuditedTable = (typeof AUDITED_TABLES)[number];
