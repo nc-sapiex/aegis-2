@@ -11,6 +11,7 @@ import {
   listOpenActionItems,
   listUpcomingMeetings,
 } from "@/data-access/governance";
+import { getBoardReports } from "@/data-access/reports";
 import { formatDay } from "@/lib/governance-agenda";
 import { GovernancePageHeader } from "@/components/governance/page-header";
 import { AgendaSectionView } from "@/components/governance/agenda-section-view";
@@ -48,13 +49,15 @@ export default async function GovernanceWorkspacePage() {
   }
 
   const today = new Date();
-  const [pack, meetings, actions] = await Promise.all([
+  const [pack, meetings, actions, boardReports] = await Promise.all([
     buildAgendaPack(session, {
       today,
       enabledFeatures: await getEnabledFeatures(session.user.tenantId),
     }),
     listUpcomingMeetings(session, today, 5),
     listOpenActionItems(session),
+    // Existing board reports (RPT-03); null for roles without report access.
+    getBoardReports(session),
   ]);
   const show = new Set([
     "audit_plan_progress",
@@ -144,6 +147,45 @@ export default async function GovernanceWorkspacePage() {
           )}
         </section>
       </div>
+
+      {(boardReports || hasPermission(roles, "compliance:acb_report")) && (
+        <section className="space-y-2" aria-labelledby="board-reports">
+          <h2 id="board-reports" className={g.sectionTitle}>
+            Board reports
+          </h2>
+          {boardReports && boardReports.length > 0 ? (
+            <ul className="text-[13px]">
+              {boardReports.slice(0, 4).map((r) => (
+                <li
+                  key={r.id}
+                  className="flex justify-between border-b border-[color:hsl(var(--border))] py-2"
+                >
+                  {r.s3Key ? (
+                    <a
+                      className={g.link}
+                      href={`/api/download?key=${encodeURIComponent(r.s3Key)}`}
+                    >
+                      {r.title}
+                    </a>
+                  ) : (
+                    <span>{r.title}</span>
+                  )}
+                  <span className="tabular-nums">
+                    {formatDay(r.generatedAt)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className={g.meta}>No board reports generated yet.</p>
+          )}
+          {hasPermission(roles, "compliance:acb_report") && (
+            <Link className={g.link} href="/compliance/acb">
+              ACB report builder for escalated compliance items
+            </Link>
+          )}
+        </section>
+      )}
 
       {pack.sections
         .filter((s) => show.has(s.key))

@@ -48,7 +48,8 @@ describe("policy library", () => {
       fakeSession({ id: cae.id, tenantId: tenant.id, roles: ["CAE"] }),
     );
 
-    const { createPolicy, uploadPolicyVersion } = await import("../policies");
+    const { createPolicy, updatePolicy, uploadPolicyVersion } =
+      await import("../policies");
 
     const created = await createPolicy({
       name: "Credit Policy",
@@ -111,12 +112,25 @@ describe("policy library", () => {
     });
     expect(policy).toMatchObject({ version: "2.0", status: "APPROVED" });
 
-    // Seven days before the review date: one reminder to the owner, and
+    // Bring the review date within 7 days of the real clock (dedupe compares
+    // against the row's database createdAt): one reminder to the owner, and
     // running the job again sends nothing new.
+    const now = new Date();
+    const dueSoon = new Date(now.getTime() + 5 * 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10);
+    const moved = await updatePolicy({
+      policyId,
+      ownerId: owner.id,
+      category: "CREDIT",
+      reviewFrequencyMonths: 12,
+      reviewDueDate: dueSoon,
+    });
+    expect(moved.success).toBe(true);
+
     const { remindTenant } = await import("@/jobs/governance-reminders");
-    const today = new Date("2027-01-14T00:00:00.000Z");
-    expect(await remindTenant(tenant.id, today)).toBe(1);
-    expect(await remindTenant(tenant.id, today)).toBe(0);
+    expect(await remindTenant(tenant.id, now)).toBe(1);
+    expect(await remindTenant(tenant.id, now)).toBe(0);
 
     const notes = await integrationOwner.inAppNotification.findMany({
       where: { tenantId: tenant.id },

@@ -1,5 +1,6 @@
 import "server-only";
 import { prismaForTenant } from "./prisma";
+import { getAcbEligibleItems } from "./compliance-items";
 import type { AuthSession as Session } from "@/lib/auth";
 import { formatAmount } from "@/lib/format-amount";
 import { getQuarterLabel, type Quarter } from "@/lib/fiscal-year";
@@ -192,6 +193,7 @@ async function frauds(
     key: "frauds",
     title: "Fraud and vigilance cases",
     source: "Observations with a fraud risk category",
+    note: "Fraud cases are observations whose risk category mentions fraud. Dedicated fraud case tracking arrives with the issues module (M12).",
     figures: [
       { label: "Open cases", value: open.length },
       { label: "Closed", value: rows.length - open.length },
@@ -214,7 +216,7 @@ async function frauds(
 async function complianceStatus(session: Session): Promise<AgendaSection> {
   const tenantId = session.user.tenantId;
   const db = prismaForTenant(tenantId);
-  const [items, requirements] = await Promise.all([
+  const [items, requirements, acbEscalated] = await Promise.all([
     db.complianceItem.groupBy({
       by: ["status"],
       where: { tenantId },
@@ -225,6 +227,8 @@ async function complianceStatus(session: Session): Promise<AgendaSection> {
       where: { tenantId },
       _count: { _all: true },
     }),
+    // Same set the ACB report builder (/compliance/acb) consolidates.
+    getAcbEligibleItems(session),
   ]);
   const itemTotal = items.reduce((s, g) => s + g._count._all, 0);
   const itemClosed = items
@@ -248,6 +252,10 @@ async function complianceStatus(session: Session): Promise<AgendaSection> {
         value: `${percent(itemClosed, itemTotal)}%`,
       },
       { label: "RBI requirements tracked", value: reqTotal },
+      {
+        label: "Escalated to the ACB (level 4+ or ACE review)",
+        value: acbEscalated.length,
+      },
       {
         label: "RBI requirements compliant",
         value: `${percent(reqCompliant, reqTotal)}%`,

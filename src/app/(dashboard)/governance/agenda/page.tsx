@@ -61,6 +61,16 @@ export default async function AgendaBuilderPage() {
         }
       />
 
+      {hasPermission(roles, "compliance:acb_report") && (
+        <p className={g.meta}>
+          Escalated compliance items are consolidated item by item in the{" "}
+          <Link className={g.link} href="/compliance/acb">
+            ACB report builder
+          </Link>
+          ; this pack carries their count under the compliance status summary.
+        </p>
+      )}
+
       {canAttach && (
         <section className="space-y-2" aria-labelledby="attach">
           <h2 id="attach" className={g.sectionTitle}>
