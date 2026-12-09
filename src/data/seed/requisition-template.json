@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Trial balance as on the audit date",
+    "description": "Branch trial balance as on the last day of the audit period, signed by the Branch Head."
+  },
+  {
+    "title": "General ledger and balance sheet",
+    "description": "GL head-wise balances and the branch balance sheet as on the audit date."
+  },
+  {
+    "title": "Loan ledger and outstanding extract",
+    "description": "Account-wise loan and advances outstanding with sanction limit, drawing power, rate and asset classification."
+  },
+  {
+    "title": "SMA and NPA list",
+    "description": "SMA-0, SMA-1, SMA-2 and NPA accounts with classification date, provision held and recovery action taken."
+  },
+  {
+    "title": "Sanction register",
+    "description": "Loans sanctioned during the audit period with sanctioning authority and delegated power used."
+  },
+  {
+    "title": "List of registers maintained",
+    "description": "All registers kept at the branch, with the officer responsible for each."
+  },
+  {
+    "title": "Cash balance book",
+    "description": "Daily cash balance book for the audit period, including cash retention limit breaches."
+  },
+  {
+    "title": "ATM cash records",
+    "description": "ATM cash loading, reconciliation and shortage/excess records for the audit period."
+  },
+  {
+    "title": "Staff list, leave and rotation records",
+    "description": "Current staff with designation and date of posting, leave availed, and job rotation for sensitive desks."
+  },
+  {
+    "title": "Locker register",
+    "description": "Locker allotment register, rent dues, and inoperative lockers."
+  },
+  {
+    "title": "Dormant and unclaimed accounts list",
+    "description": "Inoperative accounts and unclaimed deposits eligible for transfer to the DEA Fund."
+  },
+  {
+    "title": "KYC exception report",
+    "description": "Accounts with pending KYC, periodic updation overdue, or incomplete customer due diligence."
+  },
+  {
+    "title": "Suspense and sundry outstanding",
+    "description": "Age-wise outstanding entries in suspense, sundry and other intermediary accounts."
+  },
+  {
+    "title": "Previous audit compliance status",
+    "description": "Compliance position on observations from the previous internal, concurrent and RBI inspection reports."
+  },
+  {
+    "title": "Insurance and fixed asset register",
+    "description": "Fixed asset register and insurance policies for cash, premises and securities, with expiry dates."
+  }
+]
