@@ -30,6 +30,8 @@ import defaultTemplate from "@/data/seed/requisition-template.json";
  * Spec: docs/superpowers/specs/2026-12-09-core-cycle-gaps-design.md §2.
  */
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export const DEFAULT_REQUISITION_TEMPLATE: readonly RequisitionTemplateItem[] =
   defaultTemplate;
 
@@ -217,6 +219,7 @@ export async function getRequisitionForBranch(
   session: Session,
   requisitionId: string,
 ): Promise<RequisitionView | null> {
+  if (!UUID.test(requisitionId)) return null; // a hand-typed URL, not an error
   const tenantId = session.user.tenantId;
   const db = prismaForTenant(tenantId);
   const branches = await assignedBranchIds(session);
@@ -314,10 +317,13 @@ export async function getBranchHeadRecipients(
 
 // ─── Template ──────────────────────────────────────────────────────────────
 
-/** The tenant's requisition template, or the standard UCB list. */
-export async function getRequisitionTemplate(
+/**
+ * The tenant's requisition template, or the standard UCB list, and which of
+ * the two it is.
+ */
+export async function getRequisitionTemplateWithSource(
   session: Session,
-): Promise<RequisitionTemplateItem[]> {
+): Promise<{ items: RequisitionTemplateItem[]; isDefault: boolean }> {
   const tenantId = session.user.tenantId;
   const db = prismaForTenant(tenantId);
   const tenant = await db.tenant.findFirst({
@@ -327,10 +333,24 @@ export async function getRequisitionTemplate(
   if (tenant && tenant.id !== tenantId) {
     throw new Error("Data isolation violation detected");
   }
-  return resolveRequisitionTemplate(
-    tenant?.settings,
-    DEFAULT_REQUISITION_TEMPLATE,
+  const settings = tenant?.settings;
+  const isDefault = !(
+    settings &&
+    typeof settings === "object" &&
+    !Array.isArray(settings) &&
+    Array.isArray((settings as Record<string, unknown>).requisitionTemplate)
   );
+  return {
+    items: resolveRequisitionTemplate(settings, DEFAULT_REQUISITION_TEMPLATE),
+    isDefault,
+  };
+}
+
+/** The tenant's requisition template, or the standard UCB list. */
+export async function getRequisitionTemplate(
+  session: Session,
+): Promise<RequisitionTemplateItem[]> {
+  return (await getRequisitionTemplateWithSource(session)).items;
 }
 
 /**

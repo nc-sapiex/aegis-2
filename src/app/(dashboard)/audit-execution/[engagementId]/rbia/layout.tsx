@@ -123,6 +123,7 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
     userRoles,
     "audit_execution:manage_sections",
   );
+  const canReadRequisition = hasPermission(userRoles, "requisition:read");
 
   return (
     <div className="space-y-4">
@@ -190,6 +191,16 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
       {/* Tab navigation -- URL-based segments */}
       <TabNav
         tabs={[
+          // Pre-audit (SDD M2): before fieldwork, so first in the row
+          ...(canReadRequisition
+            ? [
+                {
+                  key: "requisition",
+                  label: "Requisition",
+                  href: `${basePath}/requisition`,
+                },
+              ]
+            : []),
           {
             key: "examination",
             label: "Examination",
