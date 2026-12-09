@@ -213,6 +213,7 @@ enum NotificationType {
   OVERDUE_ESCALATION
   WEEKLY_DIGEST
   BULK_DIGEST
+  REQUISITION_SENT
   INVITATION
   AUDIT_CHAIN_TAMPER_DETECTED
 }
@@ -343,6 +344,11 @@ model Tenant {
   dashboardSnapshots      DashboardSnapshot[]
   auditChainHead          AuditChainHead?
   auditChainVerifications AuditChainVerification[]
+  // Core-cycle gaps (2026-12-09)
+  annualAuditPlans         AnnualAuditPlan[]
+  dataRequisitions         DataRequisition[]
+  dataRequisitionItems     DataRequisitionItem[]
+  inAppNotifications       InAppNotification[]
 }
 
 // ─── User ────────────────────────────────────────────────────────────────────
@@ -390,6 +396,7 @@ model User {
   auditeeResponses     AuditeeResponse[]     @relation("ResponseSubmittedBy")
   notifications        NotificationQueue[]   @relation("NotificationRecipient")
   notificationPreference NotificationPreference? @relation("NotificationPreference")
+  inAppNotifications     InAppNotification[]     @relation("InAppNotificationRecipient")
   generatedReports     BoardReport[]         @relation("ReportGeneratedBy")
   installedPacks       ContentPackInstall[]
   auditTeamMemberships AuditTeamMember[]
@@ -607,6 +614,10 @@ model Evidence {
   accountExamResponseId  String?              @db.Uuid
   accountExamResponse    AccountExamResponse? @relation("AccountExamResponseEvidence", fields: [accountExamResponseId], references: [id], onDelete: Cascade)
 
+  // Core-cycle gaps: pre-audit data requisition item attachments
+  requisitionItemId String?              @db.Uuid
+  requisitionItem   DataRequisitionItem? @relation("RequisitionItemEvidence", fields: [requisitionItemId], references: [id], onDelete: Cascade)
+
   deletedAt DateTime?
   createdAt DateTime  @default(now())
 
@@ -615,11 +626,13 @@ model Evidence {
   @@index([newExaminationResponseId])
   @@index([actionPointId])
   @@index([accountExamResponseId])
+  @@index([requisitionItemId])
 }
 
 enum UploadPurpose {
   OBSERVATION_EVIDENCE
   EXAMINATION_EVIDENCE
+  REQUISITION_ITEM
 }
 
 /// A server-issued permission to upload one object to one key for one parent
@@ -803,6 +816,11 @@ model AuditPlan {
   quarter Quarter
   status  AuditPlanStatus @default(PLANNED)
 
+  /// Fiscal-year plan version this quarter row belongs to. Null for plans
+  /// created outside the annual generator (ad-hoc engagements stay ungated).
+  annualPlanId String?          @db.Uuid
+  annualPlan   AnnualAuditPlan? @relation(fields: [annualPlanId], references: [id], onDelete: SetNull)
+
   startDate DateTime?
   endDate   DateTime?
 
@@ -815,6 +833,7 @@ model AuditPlan {
   @@unique([tenantId, year, quarter])
   @@unique([tenantId, id])
   @@index([tenantId])
+  @@index([annualPlanId])
 }
 
 // ─── Audit Engagement ────────────────────────────────────────────────────────
@@ -900,6 +919,7 @@ model AuditEngagement {
   populationRecords      PopulationRecord[]
   samplingConfigs        SamplingConfig[]
   accountExamResponses   AccountExamResponse[]
+  dataRequisition        DataRequisition?
 
   @@index([tenantId])
   @@unique([tenantId, id])
@@ -2584,4 +2604,151 @@ model FailedLoginAttempt {
 
   @@index([email, attemptedAt])
   @@index([email, lockedUntil])
+}
+
+// ─── Core-cycle gaps (2026-12-09): plan approval, requisition, in-app bell ──
+// Spec: docs/superpowers/specs/2026-12-09-core-cycle-gaps-design.md
+
+enum AnnualPlanStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  BOARD_APPROVED
+  SUPERSEDED
+}
+
+/// One version of a fiscal year's audit plan (SDD M1). Quarter AuditPlan rows
+/// point at the current version. DRAFT -> SUBMITTED -> APPROVED (CAE, not the
+/// submitter) -> BOARD_APPROVED (ACB resolution recorded). Revising creates
+/// version n+1 and marks this one SUPERSEDED.
+model AnnualAuditPlan {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  /// First calendar year of the fiscal year: 2025 means FY 2025-26.
+  fiscalYear Int
+  version    Int              @default(1)
+  status     AnnualPlanStatus @default(DRAFT)
+
+  submittedById String?   @db.Uuid
+  submittedAt   DateTime?
+  approvedById  String?   @db.Uuid
+  approvedAt    DateTime?
+  returnReason  String?   @db.Text
+
+  boardResolutionRef String?
+  boardApprovedAt    DateTime? @db.Date
+  boardRecordedById  String?   @db.Uuid
+
+  /// Engagement schedule frozen at submit: what the CAE approved and what
+  /// "Export for Board" prints for any version.
+  snapshot Json?
+
+  supersedesId String?          @unique @db.Uuid
+  supersedes   AnnualAuditPlan? @relation("AnnualPlanRevision", fields: [supersedesId], references: [id], onDelete: SetNull)
+  supersededBy AnnualAuditPlan? @relation("AnnualPlanRevision")
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  quarterPlans AuditPlan[]
+
+  @@unique([tenantId, fiscalYear, version])
+  @@unique([tenantId, id])
+  @@index([tenantId])
+}
+
+enum RequisitionStatus {
+  DRAFT
+  SENT
+  CLOSED
+}
+
+enum RequisitionItemStatus {
+  REQUESTED
+  SUBMITTED
+  NOT_AVAILABLE
+  ACCEPTED
+  RETURNED
+}
+
+/// Pre-audit data requisition (SDD M2): what the branch must have ready
+/// before fieldwork. One per engagement; requires engagement.branchId.
+model DataRequisition {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  engagementId String          @unique @db.Uuid
+  engagement   AuditEngagement @relation(fields: [engagementId], references: [id], onDelete: Cascade)
+
+  status  RequisitionStatus @default(DRAFT)
+  dueDate DateTime          @db.Date
+
+  sentById    String?   @db.Uuid
+  sentAt      DateTime?
+  closedById  String?   @db.Uuid
+  closedAt    DateTime?
+  createdById String    @db.Uuid
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  items DataRequisitionItem[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId])
+}
+
+model DataRequisitionItem {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  requisitionId String          @db.Uuid
+  requisition   DataRequisition @relation(fields: [requisitionId], references: [id], onDelete: Cascade)
+
+  sortOrder   Int
+  title       String
+  description String?               @db.Text
+  status      RequisitionItemStatus @default(REQUESTED)
+
+  branchRemark  String?   @db.Text
+  respondedById String?   @db.Uuid
+  respondedAt   DateTime?
+  reviewRemark  String?   @db.Text
+  reviewedById  String?   @db.Uuid
+  reviewedAt    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  evidence Evidence[] @relation("RequisitionItemEvidence")
+
+  @@index([tenantId])
+  @@index([requisitionId])
+}
+
+/// In-app notification shown in the top-bar bell. Written in the same
+/// transaction as the email queue row (when there is one); never suppressed
+/// by email preferences.
+model InAppNotification {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  recipientId String @db.Uuid
+  recipient   User   @relation("InAppNotificationRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+
+  type   String
+  title  String
+  body   String?   @db.Text
+  href   String?
+  readAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([tenantId])
+  @@index([recipientId, readAt, createdAt])
 }

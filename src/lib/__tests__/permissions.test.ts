@@ -147,7 +147,8 @@ describe("getPermissions", () => {
     expect(perms).toContain("compliance:read");
     expect(perms).toContain("audit_plan:read");
     expect(perms).toContain("dashboard:auditor");
-    expect(perms).toHaveLength(5);
+    expect(perms).toContain("requisition:read");
+    expect(perms).toHaveLength(6);
   });
 
   it("multiple roles return deduplicated union", () => {

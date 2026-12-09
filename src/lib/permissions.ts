@@ -117,7 +117,13 @@ export type Permission =
   | "rbia:score_freeze"
   | "rbia:revise_score"
   | "action_point:manage"
-  | "action_point:bm_respond";
+  | "action_point:bm_respond"
+  // Core-cycle gaps (2026-12-09): annual plan approval, pre-audit requisition
+  | "audit_plan:submit"
+  | "audit_plan:approve"
+  | "requisition:read"
+  | "requisition:manage"
+  | "requisition:respond";
 
 /**
  * Role-to-permission mapping.
@@ -128,6 +134,7 @@ export type Permission =
  */
 const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   AUDITOR: [
+    "requisition:read",
     "observation:create",
     "observation:read",
     "compliance:read",
@@ -135,6 +142,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "dashboard:auditor",
   ],
   AUDIT_MANAGER: [
+    "audit_plan:submit",
+    "requisition:read",
+    "requisition:manage",
     "observation:read",
     "observation:review",
     "observation:close_low_medium",
@@ -165,6 +175,10 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "action_point:manage",
   ],
   CAE: [
+    "audit_plan:submit",
+    "audit_plan:approve",
+    "requisition:read",
+    "requisition:manage",
     "observation:read",
     "observation:approve",
     "observation:close_high_critical",
@@ -252,6 +266,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   // (read/download). No create/update/delete permission on anything.
   BOARD_OBSERVER: ["dashboard:ceo", "observation:read", "report:read"],
   LEAD_AUDITOR: [
+    "requisition:read",
+    "requisition:manage",
     "observation:create",
     "observation:read",
     "compliance:read",
@@ -274,6 +290,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "action_point:manage",
   ],
   FIELD_AUDITOR: [
+    "requisition:read",
     "observation:create",
     "observation:read",
     "compliance:read",
@@ -290,6 +307,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:examine",
   ],
   BRANCH_HEAD: [
+    "requisition:read",
+    "requisition:respond",
     "observation:read",
     "compliance:read",
     "examination:read",
@@ -298,6 +317,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "action_point:bm_respond",
   ],
   ZONAL_AUDITOR: [
+    "requisition:read",
     "observation:read",
     "compliance:read",
     "compliance:zac_review",
@@ -309,6 +329,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "dashboard:auditor",
   ],
   ACE_OFFICER: [
+    "requisition:read",
     "observation:read",
     "compliance:read",
     "compliance:ace_process",

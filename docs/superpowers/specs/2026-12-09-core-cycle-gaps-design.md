@@ -52,12 +52,12 @@ behind feature flags ("port and harden", decided 2026-12-09).
 
 ## Approaches considered
 
-| Approach | Trade-off | Decision |
-|---|---|---|
-| Port from AEGIS 1.x | 1.x has neither plan approval nor requisition | n/a for this increment |
-| Build fresh from SDD on aegis-2's kernel | Matches SDD and current conventions | **Chosen** |
-| Approval as a status on each quarterly `AuditPlan` row | No home for version, board ref, or one approval per year | Rejected |
-| In-app notifications by reading `NotificationQueue` | Queue rows are email jobs; skipped when email is off; no read state | Rejected: new table |
+| Approach                                               | Trade-off                                                           | Decision               |
+| ------------------------------------------------------ | ------------------------------------------------------------------- | ---------------------- |
+| Port from AEGIS 1.x                                    | 1.x has neither plan approval nor requisition                       | n/a for this increment |
+| Build fresh from SDD on aegis-2's kernel               | Matches SDD and current conventions                                 | **Chosen**             |
+| Approval as a status on each quarterly `AuditPlan` row | No home for version, board ref, or one approval per year            | Rejected               |
+| In-app notifications by reading `NotificationQueue`    | Queue rows are email jobs; skipped when email is off; no read state | Rejected: new table    |
 
 ## Decisions (user, 2026-12-09; the builder-check answers above and below are Claude's calls under the user's /goal delegation)
 
@@ -84,7 +84,7 @@ Unique `(tenantId, fiscalYear, version)`.
 `AuditPlan` gains `annualPlanId String? @db.Uuid` (FK) and
 `AnnualAuditPlan` gains `snapshot Json?`.
 
-*How rows map (builder check, resolved):* today `generateAnnualPlan` writes one
+_How rows map (builder check, resolved):_ today `generateAnnualPlan` writes one
 `AuditPlan` row (`Q1_APR_JUN`) per year and appends engagements on every
 commit with no dedupe. This increment changes commit mode to: create or reuse
 the year's DRAFT `AnnualAuditPlan`, put each engagement in the `AuditPlan`
@@ -99,13 +99,13 @@ stays readable after the version is superseded.
 State machine `src/lib/annual-plan-state-machine.ts` (pure, typed like
 `engagement-state-machine.ts`):
 
-| From → To | Who | Guard |
-|---|---|---|
-| DRAFT → SUBMITTED | AUDIT_MANAGER, CAE | plan has ≥1 engagement |
-| SUBMITTED → DRAFT (return) | CAE | reason required |
-| SUBMITTED → APPROVED | CAE | actor ≠ submittedById (maker-checker) |
-| APPROVED → BOARD_APPROVED | CAE | resolution ref + date required |
-| BOARD_APPROVED / APPROVED → SUPERSEDED | system, on revise | — |
+| From → To                              | Who                | Guard                                 |
+| -------------------------------------- | ------------------ | ------------------------------------- |
+| DRAFT → SUBMITTED                      | AUDIT_MANAGER, CAE | plan has ≥1 engagement                |
+| SUBMITTED → DRAFT (return)             | CAE                | reason required                       |
+| SUBMITTED → APPROVED                   | CAE                | actor ≠ submittedById (maker-checker) |
+| APPROVED → BOARD_APPROVED              | CAE                | resolution ref + date required        |
+| BOARD_APPROVED / APPROVED → SUPERSEDED | system, on revise  | —                                     |
 
 "Approved" for the gate means `APPROVED` or `BOARD_APPROVED`.
 
@@ -150,12 +150,12 @@ engagements are not blocked.
 Models:
 
 - `DataRequisition`: `id, tenantId, engagementId (unique), status
-  RequisitionStatus, dueDate (Date), sentById?, sentAt?, createdById,
-  createdAt, updatedAt`.
+RequisitionStatus, dueDate (Date), sentById?, sentAt?, createdById,
+createdAt, updatedAt`.
   `enum RequisitionStatus { DRAFT SENT CLOSED }`
 - `DataRequisitionItem`: `id, tenantId, requisitionId, sortOrder, title,
-  description?, status RequisitionItemStatus, branchRemark?, respondedById?,
-  respondedAt?, reviewRemark?`.
+description?, status RequisitionItemStatus, branchRemark?, respondedById?,
+respondedAt?, reviewRemark?`.
   `enum RequisitionItemStatus { REQUESTED SUBMITTED NOT_AVAILABLE ACCEPTED RETURNED }`
 - `Evidence` gains `requisitionItemId String?` (same polymorphic pattern as
   `actionPointId`); `UploadPurpose` gains `REQUISITION_ITEM`.
@@ -200,6 +200,7 @@ createdAt)`.
 Write path: one helper `createInAppNotification(tx, {...})` in
 `src/data-access/in-app-notifications.ts` that takes the caller's transaction.
 Called from:
+
 - `createNotification` in `src/data-access/notifications.ts` (the live path:
   `auditee.ts`, `observations/transition.ts` call it), inside its existing
   `withAuditedMutation` transaction. `queueNotification` has no callers and is
