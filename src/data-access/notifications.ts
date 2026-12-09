@@ -6,6 +6,8 @@ import {
   userActor,
 } from "./audited-mutation";
 import type { AuthSession as Session } from "@/lib/auth";
+import { createInAppNotification } from "./in-app-notifications";
+import { notificationCopy } from "@/lib/notification-copy";
 
 /**
  * Data Access Layer for notification queue operations and preferences.
@@ -31,8 +33,12 @@ const BATCH_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
 // ─── createNotification ────────────────────────────────────────────────────
 
 /**
- * Create a notification in the queue.
+ * Create a notification in the queue, and the matching in-app (bell) row in
+ * the same transaction.
  * If batchKey is provided, sets sendAfter to now + 5 min (NOTF-06 batching window).
+ *
+ * The bell row is written whatever the recipient's email preference says;
+ * only email-only types (digests, invitations) skip it.
  */
 export async function createNotification(
   session: Session,
@@ -49,17 +55,32 @@ export async function createNotification(
     ? new Date(Date.now() + BATCH_WINDOW_MS)
     : new Date();
 
-  return withAuditedMutation(userActor(session), "notification.queued", (tx) =>
-    tx.notificationQueue.create({
-      data: {
-        tenantId,
-        recipientId: params.recipientId,
-        type: params.type as any,
-        payload: params.payload as object,
-        batchKey: params.batchKey ?? null,
-        sendAfter,
-      },
-    }),
+  const copy = notificationCopy(params.type, params.payload);
+
+  return withAuditedMutation(
+    userActor(session),
+    "notification.queued",
+    async (tx) => {
+      const queued = await tx.notificationQueue.create({
+        data: {
+          tenantId,
+          recipientId: params.recipientId,
+          type: params.type as any,
+          payload: params.payload as object,
+          batchKey: params.batchKey ?? null,
+          sendAfter,
+        },
+      });
+      if (copy) {
+        await createInAppNotification(tx, {
+          tenantId,
+          recipientId: params.recipientId,
+          type: params.type,
+          ...copy,
+        });
+      }
+      return queued;
+    },
   );
 }
 

@@ -9,6 +9,7 @@ const {
   headUpdateMany,
   userFindMany,
   notificationCreateMany,
+  inAppCreateMany,
 } = vi.hoisted(() => ({
   tenantFindMany: vi.fn(),
   headFindUnique: vi.fn(),
@@ -17,6 +18,7 @@ const {
   headUpdateMany: vi.fn(),
   userFindMany: vi.fn(),
   notificationCreateMany: vi.fn(),
+  inAppCreateMany: vi.fn(),
 }));
 
 vi.mock("@/lib/prisma", () => ({
@@ -36,6 +38,7 @@ vi.mock("@/data-access/audited-mutation", () => ({
         auditChainHead: { updateMany: headUpdateMany },
         user: { findMany: userFindMany },
         notificationQueue: { createMany: notificationCreateMany },
+        inAppNotification: { createMany: inAppCreateMany },
       }),
   ),
   systemActor: (tenantId: string) => ({ kind: "system", tenantId }),
@@ -116,6 +119,7 @@ describe("verifyAuditChain", () => {
     expect(update.data.lastVerifiedSequence).toBe(3n);
     expect(Buffer.from(update.data.lastVerifiedHash)).toEqual(rows[2].rowHash);
     expect(notificationCreateMany).not.toHaveBeenCalled();
+    expect(inAppCreateMany).not.toHaveBeenCalled();
   });
 
   it("reports an edited row, notifies CAE and SYSTEM_ADMIN, and holds the checkpoint", async () => {
@@ -144,6 +148,17 @@ describe("verifyAuditChain", () => {
         recipientId,
         type: "AUDIT_CHAIN_TAMPER_DETECTED",
         payload: { firstBadSequence: "2" },
+      })),
+    });
+    // The bell rows commit in the same transaction as the email queue rows.
+    expect(inAppCreateMany).toHaveBeenCalledWith({
+      data: ["cae", "admin"].map((recipientId) => ({
+        tenantId: T1,
+        recipientId,
+        type: "AUDIT_CHAIN_TAMPER_DETECTED",
+        title: "Audit log integrity check failed",
+        body: "First broken entry: #2",
+        href: "/admin/audit-chain",
       })),
     });
     // Only ever pulls the checkpoint back to the last good row, never forward.

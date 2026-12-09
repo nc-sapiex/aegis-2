@@ -697,6 +697,7 @@ UTC+05:30.
 | `snapshot-metrics`           | `30 19 * * *`    | 01:00 IST        | Writes health score, compliance summary and severity breakdown into `DashboardSnapshot`              |
 | `verify-audit-chain`         | `30 20 * * *`    | 02:00 IST        | Incremental per-tenant SHA-256 walk from `AuditChainHead` — see [hash chain](#the-hash-chained-audit-log) |
 | `verify-audit-chain-full`    | `0 21 * * 6`     | Sun 02:30 IST    | Whole-chain walk from genesis, because the nightly run never re-hashes rows behind its checkpoint    |
+| `purge-read-notifications`   | `0 22 * * 6`     | Sun 03:30 IST    | Deletes read `InAppNotification` (bell) rows created more than 90 days ago; unread rows are kept     |
 | `generate-board-report`      | *(on demand)*    | —                | Same PDF → S3 → `BoardReport` pipeline as `POST /api/reports/board-report`; no cron                  |
 
 Queues retry 3 times with backoff and delete after 30 days. Conventions vary
