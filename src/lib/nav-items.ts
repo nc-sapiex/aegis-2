@@ -22,6 +22,7 @@ import {
   TrendingUp,
   Monitor,
   LayoutGrid,
+  Lightbulb,
 } from "@/lib/icons";
 import { hasPermission, type Permission, type Role } from "./permissions";
 import { MODULE_FLAGS, type ModuleFlag } from "./module-flags";
@@ -198,6 +199,14 @@ export const navItems: NavItem[] = [
     icon: LayoutGrid,
     requiredPermission: "module:manage",
   },
+  // M11 AI & Advanced Analytics (sdd wave)
+  {
+    title: "Insights",
+    href: "/insights",
+    icon: Lightbulb,
+    requiredPermission: "ai_insights:read",
+    requiredFeature: MODULE_FLAGS.aiAnalytics,
+  },
 ];
 
 /**
@@ -300,6 +309,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "regulatory:read",
       "risk_register:read",
       "audit_universe:read",
+      // M11 AI & Advanced Analytics (sdd wave)
+      "ai_insights:read",
     ],
     CAE: [
       "observation:read",
@@ -328,6 +339,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "is_audit:read",
       "risk_register:read",
       "audit_universe:read",
+      // M11 AI & Advanced Analytics (sdd wave)
+      "ai_insights:read",
     ],
     CCO: [
       "compliance:read",
@@ -363,6 +376,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "dashboard:auditor",
       // control library (sdd wave)
       "control_library:read",
+      // M11 AI & Advanced Analytics (sdd wave)
+      "ai_insights:read",
     ],
     FIELD_AUDITOR: [
       "observation:create",
@@ -376,6 +391,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "dashboard:auditor",
       // control library (sdd wave)
       "control_library:read",
+      // M11 AI & Advanced Analytics (sdd wave)
+      "ai_insights:read",
     ],
     BRANCH_HEAD: [
       "observation:read",
@@ -453,6 +470,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "policy:read",
       "housekeeping:read",
       "dashboard:risk_head",
+      // M11 AI & Advanced Analytics (sdd wave)
+      "ai_insights:read",
     ],
     ACB_MEMBER: [
       "board:workspace",

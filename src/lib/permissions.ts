@@ -128,7 +128,9 @@ export type Permission =
   | "regulatory:atr_approve"
   // M16 IRAC & Provisioning Engine (sdd wave)
   | "irac:read"
-  | "irac:run";
+  | "irac:run"
+  // M11 AI & Advanced Analytics (sdd wave)
+  | "ai_insights:read";
 
 /**
  * Role-to-permission mapping.
@@ -184,6 +186,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     // M16 IRAC (sdd wave)
     "irac:read",
     "irac:run",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
   ],
   CAE: [
     "audit_plan:submit",
@@ -244,6 +248,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     // M16 IRAC (sdd wave)
     "irac:read",
     "irac:run",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
   ],
   CCO: [
     "compliance:read",
@@ -315,6 +321,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "action_point:manage",
     // M16 IRAC (sdd wave)
     "irac:read",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
   ],
   FIELD_AUDITOR: [
     "requisition:read",
@@ -332,6 +340,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "issue:read",
     "dashboard:auditor",
     "rbia:examine",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
   ],
   BRANCH_HEAD: [
     "requisition:read",
@@ -416,6 +426,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "dashboard:risk_head",
     // M16 IRAC (sdd wave)
     "irac:read",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
   ],
   ACB_MEMBER: [
     "board:workspace",

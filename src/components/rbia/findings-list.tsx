@@ -47,6 +47,8 @@ interface FindingsListProps {
   branchId: string;
   engagementStatus: string;
   canManageFindings: boolean;
+  /** M11: smart-suggestions sidebar in the finding form. */
+  smartSuggestions?: boolean;
 }
 
 // ─── Types & Constants ──────────────────────────────────────────────────────
@@ -387,6 +389,7 @@ export function FindingsList({
   branchId,
   engagementStatus,
   canManageFindings,
+  smartSuggestions = false,
 }: FindingsListProps) {
   const router = useRouter();
   const [typeFilter, setTypeFilter] = React.useState<TypeFilter>("all");
@@ -529,6 +532,7 @@ export function FindingsList({
             existingData={formState.editData}
             sourceActionPointId={formState.sourceActionPointId}
             modules={modules}
+            smartSuggestions={smartSuggestions}
             onCancel={closeForm}
             onSuccess={handleFormSuccess}
           />
@@ -639,6 +643,7 @@ export function FindingsList({
           existingData={formState.editData}
           sourceActionPointId={formState.sourceActionPointId}
           modules={modules}
+          smartSuggestions={smartSuggestions}
           onCancel={closeForm}
           onSuccess={handleFormSuccess}
         />

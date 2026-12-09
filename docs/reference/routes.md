@@ -4,9 +4,9 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `5426ab0` (feat/sdd-module-wave)
+> Source commit: `f2a858b` (feat/sdd-module-wave)
 
-Every addressable path in the application: **78 pages** and
+Every addressable path in the application: **79 pages** and
 **14 HTTP endpoints**.
 
 Pages are React Server Components under the Next.js App Router. Route groups in
@@ -65,6 +65,7 @@ the URL, so they are stripped here.
 | `/findings/[id]` | `src/app/(dashboard)/findings/[id]/page.tsx` |
 | `/findings/new` | `src/app/(dashboard)/findings/new/page.tsx` |
 | `/forgot-password` | `src/app/(auth)/forgot-password/page.tsx` |
+| `/insights` | `src/app/(dashboard)/insights/page.tsx` |
 | `/irac` | `src/app/(dashboard)/irac/page.tsx` |
 | `/irac/parameters` | `src/app/(dashboard)/irac/parameters/page.tsx` |
 | `/irac/runs/[runId]` | `src/app/(dashboard)/irac/runs/[runId]/page.tsx` |

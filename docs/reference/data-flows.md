@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `5426ab0` (feat/sdd-module-wave)
+> Source commit: `f2a858b` (feat/sdd-module-wave)
 
 Which processes read and write which tables.
 
@@ -21,6 +21,7 @@ reachability graph.
 | `(root)` | 8 | `Account`, `AuditeeResponse`, `Evidence`, `Observation`, `ObservationTimeline`, `Tenant`, `User` |
 | `account-examination` | 1 | `AccountExamResponse`, `AuditEngagement`, `ExaminationQuestion`, `PopulationRecord` |
 | `admin` | 5 | `AuditCalendar`, `Branch`, `ReportTemplate`, `Zone` |
+| `ai-insights` | 1 | — |
 | `audit-execution` | 6 | `AuditEngagement`, `AuditModule`, `AuditTeamMember`, `Branch`, `CashCheck`, `EngagementModule` |
 | `audit-plans` | 8 | `AnnualAuditPlan`, `AuditEngagement`, `AuditPlan`, `Branch`, `User` |
 | `audit-universe` | 2 | `AuditUniverseCoverage`, `AuditUniverseEntity`, `Branch` |

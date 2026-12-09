@@ -4,15 +4,15 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `5426ab0` (feat/sdd-module-wave)
+> Source commit: `f2a858b` (feat/sdd-module-wave)
 
 AEGIS has two callable surfaces.
 
 **HTTP endpoints** (14) are conventional routes under `/api`, used
 for file downloads, streamed exports and health checks.
 
-**Server actions** (184 exported
-functions across 102 modules) are the primary surface. They are
+**Server actions** (185 exported
+functions across 103 modules) are the primary surface. They are
 invoked directly from React components rather than over HTTP, so they have no
 URL — the function signature is the contract. Every one runs on the server and
 derives the caller's tenant from the session.
@@ -141,6 +141,12 @@ Generate XLSX gap analysis report from IS audit checklists (R104).
 | `admin/manage-calendar.ts` | — | `createCalendarEvent`, `updateCalendarEvent`, `deleteCalendarEvent` | AuditCalendar |
 | `admin/manage-templates.ts` | — | `createReportTemplate`, `deactivateTemplate` | ReportTemplate |
 | `admin/manage-zone.ts` | yes | `manageZone`, `deleteZone` | Zone |
+
+### ai-insights
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `ai-insights/suggestions.ts` | — | `getSmartSuggestions` | — |
 
 ### audit-execution
 
