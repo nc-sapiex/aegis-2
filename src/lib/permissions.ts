@@ -123,7 +123,9 @@ export type Permission =
   | "audit_plan:approve"
   | "requisition:read"
   | "requisition:manage"
-  | "requisition:respond";
+  | "requisition:respond"
+  // Risk MIS (sdd wave): quarterly RMC/Board risk inputs
+  | "risk_mis:manage";
 
 /**
  * Role-to-permission mapping.
@@ -173,6 +175,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
+    "housekeeping:manage",
   ],
   CAE: [
     "audit_plan:submit",
@@ -223,6 +228,11 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
+    "housekeeping:manage",
+    "risk_mis:read",
+    "risk_mis:manage",
   ],
   CCO: [
     "compliance:read",
@@ -288,6 +298,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:examine",
     "rbia:revise_score",
     "action_point:manage",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
+    "housekeeping:manage",
   ],
   FIELD_AUDITOR: [
     "requisition:read",
@@ -342,6 +355,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "qa_assessment:manage",
     "audit_universe:read",
     "dashboard:cae",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
   ],
   CONCURRENT_AUDITOR: [
     "observation:create",
@@ -385,6 +400,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "policy:read",
     "housekeeping:read",
     "dashboard:risk_head",
+    // Risk MIS (sdd wave)
+    "risk_mis:manage",
   ],
   ACB_MEMBER: [
     "board:workspace",
@@ -400,6 +417,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "committee:read",
     "regulatory:read",
     "dashboard:ceo",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
   ],
   SYSTEM_ADMIN: [
     "admin:system",
