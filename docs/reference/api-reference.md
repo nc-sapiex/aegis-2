@@ -4,15 +4,15 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `daeedd7` (feat/sdd-module-wave)
+> Source commit: `d9f159d` (feat/sdd-module-wave)
 
 AEGIS has two callable surfaces.
 
 **HTTP endpoints** (15) are conventional routes under `/api`, used
 for file downloads, streamed exports and health checks.
 
-**Server actions** (198 exported
-functions across 111 modules) are the primary surface. They are
+**Server actions** (213 exported
+functions across 118 modules) are the primary surface. They are
 invoked directly from React components rather than over HTTP, so they have no
 URL — the function signature is the contract. Every one runs on the server and
 derives the caller's tenant from the session.
@@ -365,4 +365,16 @@ Generate XLSX gap analysis report from IS audit checklists (R104).
 |---|---|---|---|
 | `sampling/generate-sample.ts` | yes | `generateSampleAction` | PopulationRecord, SamplingConfig |
 | `sampling/save-criteria.ts` | — | `saveSamplingCriteria` | SamplingConfig |
+
+### treasury
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `treasury/brokers.ts` | yes | `saveApprovedBroker`, `importDeals`, `recordBreachReason` | ApprovedBroker, TreasuryBreachNote, TreasuryDeal |
+| `treasury/certification.ts` | yes | `createCertification`, `saveCertificationChecklist`, `transitionCertification` | TreasuryCertification, User |
+| `treasury/interbank.ts` | yes | `saveCounterparty`, `recordExposure`, `deleteExposure` | InterbankCounterparty, InterbankExposure |
+| `treasury/limits.ts` | yes | `saveTreasuryLimits`, `addBalanceFigure` | TreasuryBalanceFigure, TreasuryLimitConfig |
+| `treasury/reconciliation.ts` | yes | `runReconciliation` | InvestmentRecord, TreasuryReconciliation, TreasuryReconciliationLine |
+| `treasury/register.ts` | yes | `importInvestmentRegister`, `deleteInvestmentRecord` | InvestmentRecord |
+| `treasury/shared.ts` | — | `readCsvUpload` | — |
 

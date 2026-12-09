@@ -4,9 +4,9 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `daeedd7` (feat/sdd-module-wave)
+> Source commit: `d9f159d` (feat/sdd-module-wave)
 
-Every addressable path in the application: **86 pages** and
+Every addressable path in the application: **95 pages** and
 **15 HTTP endpoints**.
 
 Pages are React Server Components under the Next.js App Router. Route groups in
@@ -103,6 +103,15 @@ the URL, so they are stripped here.
 | `/settings/modules` | `src/app/(dashboard)/settings/modules/page.tsx` |
 | `/settings/modules/[moduleCode]/statements` | `src/app/(dashboard)/settings/modules/[moduleCode]/statements/page.tsx` |
 | `/settings/notifications` | `src/app/(dashboard)/settings/notifications/page.tsx` |
+| `/treasury` | `src/app/(dashboard)/treasury/page.tsx` |
+| `/treasury/brokers` | `src/app/(dashboard)/treasury/brokers/page.tsx` |
+| `/treasury/certifications` | `src/app/(dashboard)/treasury/certifications/page.tsx` |
+| `/treasury/certifications/[id]` | `src/app/(dashboard)/treasury/certifications/[id]/page.tsx` |
+| `/treasury/interbank` | `src/app/(dashboard)/treasury/interbank/page.tsx` |
+| `/treasury/limits` | `src/app/(dashboard)/treasury/limits/page.tsx` |
+| `/treasury/reconciliation` | `src/app/(dashboard)/treasury/reconciliation/page.tsx` |
+| `/treasury/reconciliation/[id]` | `src/app/(dashboard)/treasury/reconciliation/[id]/page.tsx` |
+| `/treasury/register` | `src/app/(dashboard)/treasury/register/page.tsx` |
 
 ## HTTP endpoints
 

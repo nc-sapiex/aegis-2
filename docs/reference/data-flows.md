@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `daeedd7` (feat/sdd-module-wave)
+> Source commit: `d9f159d` (feat/sdd-module-wave)
 
 Which processes read and write which tables.
 
@@ -45,6 +45,7 @@ reachability graph.
 | `requisitions` | 9 | `AuditEngagement`, `DataRequisition`, `DataRequisitionItem`, `Evidence`, `User` |
 | `risk-register` | 4 | `AuditEngagement`, `AuditUniverseEntity`, `KeyRiskIndicator`, `RiskAuditLinkage`, `RiskRegister`, `User` |
 | `sampling` | 2 | `PopulationRecord`, `SamplingConfig` |
+| `treasury` | 7 | `ApprovedBroker`, `InterbankCounterparty`, `InterbankExposure`, `InvestmentRecord`, `TreasuryBalanceFigure`, `TreasuryBreachNote`, `TreasuryCertification`, `TreasuryDeal`, `TreasuryLimitConfig`, `TreasuryReconciliation`, `TreasuryReconciliationLine`, `User` |
 
 ## Background jobs
 
@@ -69,8 +70,8 @@ Tables reached from the greatest number of domains — the ones where a schema c
 
 | Table | Domains | Reached from |
 |---|---|---|
+| `User` | 11 | `(root)`, `audit-plans`, `compliance`, `concurrent-audit`, `issues`, `jobs`, `quality`, `regulatory`, `requisitions`, `risk-register`, `treasury` |
 | `AuditEngagement` | 10 | `account-examination`, `audit-execution`, `audit-plans`, `control-library`, `is-audit`, `loan-portfolio`, `rbia`, `reports`, `requisitions`, `risk-register` |
-| `User` | 10 | `(root)`, `audit-plans`, `compliance`, `concurrent-audit`, `issues`, `jobs`, `quality`, `regulatory`, `requisitions`, `risk-register` |
 | `Observation` | 10 | `(root)`, `concurrent-audit`, `control-library`, `is-audit`, `issues`, `jobs`, `observations`, `rbia`, `regulatory`, `repeat-findings` |
 | `Branch` | 7 | `admin`, `audit-execution`, `audit-plans`, `audit-universe`, `concurrent-audit`, `ram`, `regulatory` |
 | `AuditModule` | 6 | `audit-execution`, `control-library`, `is-audit`, `loan-portfolio`, `module-admin`, `rbia` |
@@ -92,35 +93,16 @@ Domains that reach the most-shared tables. Edges mean direct Prisma access in th
 ```mermaid
 flowchart LR
     subgraph hubs [Shared tables]
-        T_AuditEngagement["AuditEngagement"]
         T_User["User"]
+        T_AuditEngagement["AuditEngagement"]
         T_Observation["Observation"]
         T_Branch["Branch"]
         T_AuditModule["AuditModule"]
         T_ObservationTimeline["ObservationTimeline"]
     end
-    D_account_examination["account-examination"]
-    D_account_examination --> T_AuditEngagement
-    D_audit_execution["audit-execution"]
-    D_audit_execution --> T_AuditEngagement
-    D_audit_plans["audit-plans"]
-    D_audit_plans --> T_AuditEngagement
-    D_control_library["control-library"]
-    D_control_library --> T_AuditEngagement
-    D_is_audit["is-audit"]
-    D_is_audit --> T_AuditEngagement
-    D_loan_portfolio["loan-portfolio"]
-    D_loan_portfolio --> T_AuditEngagement
-    D_rbia["rbia"]
-    D_rbia --> T_AuditEngagement
-    D_reports["reports"]
-    D_reports --> T_AuditEngagement
-    D_requisitions["requisitions"]
-    D_requisitions --> T_AuditEngagement
-    D_risk_register["risk-register"]
-    D_risk_register --> T_AuditEngagement
     D__root_["(root)"]
     D__root_ --> T_User
+    D_audit_plans["audit-plans"]
     D_audit_plans --> T_User
     D_compliance["compliance"]
     D_compliance --> T_User
@@ -134,8 +116,29 @@ flowchart LR
     D_quality --> T_User
     D_regulatory["regulatory"]
     D_regulatory --> T_User
+    D_requisitions["requisitions"]
     D_requisitions --> T_User
+    D_risk_register["risk-register"]
     D_risk_register --> T_User
+    D_treasury["treasury"]
+    D_treasury --> T_User
+    D_account_examination["account-examination"]
+    D_account_examination --> T_AuditEngagement
+    D_audit_execution["audit-execution"]
+    D_audit_execution --> T_AuditEngagement
+    D_audit_plans --> T_AuditEngagement
+    D_control_library["control-library"]
+    D_control_library --> T_AuditEngagement
+    D_is_audit["is-audit"]
+    D_is_audit --> T_AuditEngagement
+    D_loan_portfolio["loan-portfolio"]
+    D_loan_portfolio --> T_AuditEngagement
+    D_rbia["rbia"]
+    D_rbia --> T_AuditEngagement
+    D_reports["reports"]
+    D_reports --> T_AuditEngagement
+    D_requisitions --> T_AuditEngagement
+    D_risk_register --> T_AuditEngagement
     D__root_ --> T_Observation
     D_concurrent_audit --> T_Observation
     D_control_library --> T_Observation

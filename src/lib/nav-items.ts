@@ -191,6 +191,13 @@ export const navItems: NavItem[] = [
     requiredFeature: MODULE_FLAGS.concurrentAudit,
   },
   {
+    title: "Treasury",
+    href: "/treasury",
+    icon: Landmark,
+    requiredPermission: "treasury:read",
+    requiredFeature: MODULE_FLAGS.treasury,
+  },
+  {
     title: "Audit Trail",
     href: "/audit-trail",
     icon: Clock,
@@ -329,6 +336,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "qa_assessment:read",
       // M15 Concurrent Audit (sdd wave)
       "concurrent_audit:read",
+      "treasury:read", // Treasury (sdd wave)
     ],
     CAE: [
       "observation:read",
@@ -363,6 +371,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "qa_assessment:manage",
       // M15 Concurrent Audit (sdd wave)
       "concurrent_audit:read",
+      "treasury:read", // Treasury (sdd wave)
     ],
     CCO: [
       "compliance:read",
@@ -452,6 +461,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "qa_assessment:manage",
       "audit_universe:read",
       "dashboard:cae",
+      "treasury:read", // Treasury (sdd wave)
     ],
     CONCURRENT_AUDITOR: [
       "observation:create",
@@ -462,6 +472,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "examination:respond",
       "examination:read",
       "dashboard:auditor",
+      "treasury:read", // Treasury (sdd wave)
     ],
     IS_AUDITOR: [
       "observation:create",
@@ -497,6 +508,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "dashboard:risk_head",
       // M11 AI & Advanced Analytics (sdd wave)
       "ai_insights:read",
+      "treasury:read", // Treasury (sdd wave)
     ],
     ACB_MEMBER: [
       "board:workspace",
@@ -514,6 +526,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "dashboard:ceo",
       // M15 Concurrent Audit (sdd wave)
       "concurrent_audit:read",
+      "treasury:read", // Treasury (sdd wave)
     ],
     SYSTEM_ADMIN: [
       "admin:system",

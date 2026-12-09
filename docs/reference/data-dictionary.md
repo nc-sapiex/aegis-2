@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `daeedd7` (feat/sdd-module-wave)
+> Source commit: `d9f159d` (feat/sdd-module-wave)
 
 Every table AEGIS maintains, with its columns, types and relationships.
-**97 models** and **38 enumerations**.
+**107 models** and **38 enumerations**.
 
 Conventions used throughout the schema:
 
@@ -116,6 +116,16 @@ Conventions used throughout the schema:
 - [ConcurrentAuditPeriod](#concurrentauditperiod)
 - [ConcurrentAuditEntry](#concurrentauditentry)
 - [ConcurrentAuditEscalation](#concurrentauditescalation)
+- [TreasuryLimitConfig](#treasurylimitconfig)
+- [TreasuryBalanceFigure](#treasurybalancefigure)
+- [ApprovedBroker](#approvedbroker)
+- [TreasuryDeal](#treasurydeal)
+- [TreasuryReconciliation](#treasuryreconciliation)
+- [TreasuryReconciliationLine](#treasuryreconciliationline)
+- [TreasuryCertification](#treasurycertification)
+- [TreasuryBreachNote](#treasurybreachnote)
+- [InterbankCounterparty](#interbankcounterparty)
+- [InterbankExposure](#interbankexposure)
 - [Enumerations](#enumerations)
 
 ---
@@ -229,6 +239,16 @@ Conventions used throughout the schema:
 | `concurrentAuditPeriods` | ConcurrentAuditPeriod[] | no | FK→ConcurrentAuditPeriod |  |  |
 | `concurrentAuditEntries` | ConcurrentAuditEntry[] | no | FK→ConcurrentAuditEntry |  |  |
 | `concurrentAuditEscalations` | ConcurrentAuditEscalation[] | no | FK→ConcurrentAuditEscalation |  |  |
+| `treasuryLimitConfig` | TreasuryLimitConfig | yes | FK→TreasuryLimitConfig |  | Treasury (sdd wave) |
+| `treasuryBalanceFigures` | TreasuryBalanceFigure[] | no | FK→TreasuryBalanceFigure |  |  |
+| `approvedBrokers` | ApprovedBroker[] | no | FK→ApprovedBroker |  |  |
+| `treasuryDeals` | TreasuryDeal[] | no | FK→TreasuryDeal |  |  |
+| `treasuryReconciliations` | TreasuryReconciliation[] | no | FK→TreasuryReconciliation |  |  |
+| `treasuryReconLines` | TreasuryReconciliationLine[] | no | FK→TreasuryReconciliationLine |  |  |
+| `treasuryCertifications` | TreasuryCertification[] | no | FK→TreasuryCertification |  |  |
+| `treasuryBreachNotes` | TreasuryBreachNote[] | no | FK→TreasuryBreachNote |  |  |
+| `interbankCounterparties` | InterbankCounterparty[] | no | FK→InterbankCounterparty |  |  |
+| `interbankExposures` | InterbankExposure[] | no | FK→InterbankExposure |  |  |
 
 ## User
 
@@ -1487,6 +1507,9 @@ Indexes and constraints:
 | `brokerName` | String | yes |  |  |  |
 | `brokerShare` | Decimal `@db.Decimal` | yes |  |  |  |
 | `reconciled` | Boolean | no |  | `false` |  |
+| `securityName` | String | yes |  |  | Treasury (sdd wave): register detail. holdingForm supersedes sglAccount for new rows ("SGL", "CSGL", "PHYSICAL", "DEMAT"). |
+| `holdingForm` | String | yes |  |  |  |
+| `maturityDate` | DateTime `@db.Date` | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 
@@ -1496,6 +1519,7 @@ Indexes and constraints:
 - `@@index([securityType])`
 - `@@index([classification])`
 - `@@index([brokerName])`
+- `@@index([tenantId, period])`
 
 ## ApplicationInventory
 
@@ -2953,6 +2977,232 @@ Indexes and constraints:
 - `@@index([tenantId])`
 - `@@index([tenantId, escalatedAt])`
 - `@@index([entryId])`
+
+## TreasuryLimitConfig
+
+/ One row per tenant. Every percentage is a parameter the bank must confirm / against current RBI guidelines; the defaults are placeholders.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no | UQ |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `brokerSharePct` | Decimal `@db.Decimal` | no |  |  |  |
+| `nonSlrCapPct` | Decimal `@db.Decimal` | no |  |  |  |
+| `htmCeilingPct` | Decimal `@db.Decimal` | no |  |  |  |
+| `singleBankPct` | Decimal `@db.Decimal` | no |  |  |  |
+| `aggregateInterbankPct` | Decimal `@db.Decimal` | no |  |  |  |
+| `aggregateInterbankBasis` | String | no |  |  |  |
+| `ucbToUcbPct` | Decimal `@db.Decimal` | no |  |  |  |
+| `ucbToUcbBasis` | String | no |  |  |  |
+| `weakBankProvisionPct` | Decimal `@db.Decimal` | no |  |  |  |
+| `updatedById` | String `@db.Uuid` | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+## TreasuryBalanceFigure
+
+/ Balance-sheet bases the limits are measured against (total deposits, net / worth), recorded per as-of date. The engine uses the latest figure on or / before the date being checked.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `asOfDate` | DateTime `@db.Date` | no |  |  |  |
+| `totalDeposits` | Decimal `@db.Decimal` | no |  |  |  |
+| `netWorth` | Decimal `@db.Decimal` | no |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, asOfDate])`
+- `@@index([tenantId])`
+
+## ApprovedBroker
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `name` | String | no |  |  |  |
+| `registrationNo` | String | yes |  |  |  |
+| `approvedOn` | DateTime `@db.Date` | no |  |  |  |
+| `validUntil` | DateTime `@db.Date` | yes |  |  |  |
+| `active` | Boolean | no |  | `true` |  |
+| `remark` | String `@db.Text` | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, name])`
+- `@@index([tenantId])`
+
+## TreasuryDeal
+
+/ A purchase or sale deal. brokerName is null for a direct deal.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `dealDate` | DateTime `@db.Date` | no |  |  |  |
+| `dealRef` | String | yes |  |  |  |
+| `isin` | String | yes |  |  |  |
+| `amount` | Decimal `@db.Decimal` | no |  |  |  |
+| `brokerName` | String | yes |  |  |  |
+| `importBatchId` | String `@db.Uuid` | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId, dealDate])`
+- `@@index([tenantId, brokerName])`
+
+## TreasuryReconciliation
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `statementDate` | DateTime `@db.Date` | no |  |  |  |
+| `statementFileName` | String | no |  |  |  |
+| `matchedCount` | Int | no |  |  |  |
+| `differenceCount` | Int | no |  |  |  |
+| `registerOnlyCount` | Int | no |  |  |  |
+| `statementOnlyCount` | Int | no |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `lines` | TreasuryReconciliationLine[] | no | FK→TreasuryReconciliationLine |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId, period])`
+
+## TreasuryReconciliationLine
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `reconciliationId` | String `@db.Uuid` | no |  |  |  |
+| `reconciliation` | TreasuryReconciliation | no | FK→TreasuryReconciliation |  | relation |
+| `isin` | String | no |  |  |  |
+| `registerFace` | Decimal `@db.Decimal` | yes |  |  |  |
+| `statementFace` | Decimal `@db.Decimal` | yes |  |  |  |
+| `difference` | Decimal `@db.Decimal` | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([reconciliationId])`
+
+## TreasuryCertification
+
+/ Quarterly auditor certification that reported investments are held. / DRAFT -> CERTIFIED (auditor) -> REVIEWED (CAE); CAE may return to DRAFT.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `status` | String | no |  | `"DRAFT"` |  |
+| `auditorRemark` | String `@db.Text` | yes |  |  |  |
+| `certifiedById` | String `@db.Uuid` | yes |  |  |  |
+| `certifiedAt` | DateTime | yes |  |  |  |
+| `reviewRemark` | String `@db.Text` | yes |  |  |  |
+| `reviewedById` | String `@db.Uuid` | yes |  |  |  |
+| `reviewedAt` | DateTime | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, period])`
+- `@@index([tenantId])`
+
+## TreasuryBreachNote
+
+/ Reason recorded against a flagged limit breach, for ACB review.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `reason` | String `@db.Text` | no |  |  |  |
+| `recordedById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId, area])`
+
+## InterbankCounterparty
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `name` | String | no |  |  |  |
+| `underRbiDirections` | Boolean | no |  | `false` |  |
+| `active` | Boolean | no |  | `true` |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `exposures` | InterbankExposure[] | no | FK→InterbankExposure |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, name])`
+- `@@index([tenantId])`
+
+## InterbankExposure
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `counterpartyId` | String `@db.Uuid` | no |  |  |  |
+| `counterparty` | InterbankCounterparty | no | FK→InterbankCounterparty |  | relation |
+| `asOfDate` | DateTime `@db.Date` | no |  |  |  |
+| `amount` | Decimal `@db.Decimal` | no |  |  |  |
+| `provisionHeld` | Decimal `@db.Decimal` | no |  | `0` |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId, asOfDate])`
+- `@@index([counterpartyId])`
 
 ---
 

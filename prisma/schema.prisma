@@ -372,6 +372,17 @@ model Tenant {
   concurrentAuditPeriods     ConcurrentAuditPeriod[]
   concurrentAuditEntries     ConcurrentAuditEntry[]
   concurrentAuditEscalations ConcurrentAuditEscalation[]
+  // Treasury (sdd wave)
+  treasuryLimitConfig      TreasuryLimitConfig?
+  treasuryBalanceFigures   TreasuryBalanceFigure[]
+  approvedBrokers          ApprovedBroker[]
+  treasuryDeals            TreasuryDeal[]
+  treasuryReconciliations  TreasuryReconciliation[]
+  treasuryReconLines       TreasuryReconciliationLine[]
+  treasuryCertifications   TreasuryCertification[]
+  treasuryBreachNotes      TreasuryBreachNote[]
+  interbankCounterparties  InterbankCounterparty[]
+  interbankExposures       InterbankExposure[]
 }
 
 // ─── User ────────────────────────────────────────────────────────────────────
@@ -1796,6 +1807,13 @@ model InvestmentRecord {
   reconciled      Boolean  @default(false)
   period          String   // "2025-Q4"
 
+  // Treasury (sdd wave): register detail. holdingForm supersedes sglAccount
+  // for new rows ("SGL", "CSGL", "PHYSICAL", "DEMAT").
+  securityName String?
+  holdingForm  String?
+  rating       String? // external rating, e.g. "AA+"; non-SLR rating checks
+  maturityDate DateTime? @db.Date
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -1803,6 +1821,7 @@ model InvestmentRecord {
   @@index([securityType])
   @@index([classification])
   @@index([brokerName])
+  @@index([tenantId, period])
 }
 
 // ─── M18: Application Inventory (R98) ───────────────────────────────────────
@@ -3511,4 +3530,215 @@ model ConcurrentAuditEscalation {
   @@index([tenantId])
   @@index([tenantId, escalatedAt])
   @@index([entryId])
+}
+
+// ─── treasury (sdd wave) ───
+// M17 Investment & Treasury Audit Controls and inter-bank exposure monitoring
+// (RBIAS SDD v3.0 pp. 62, 66). Limits are tenant parameters; the pure engine
+// in src/lib/treasury-engine.ts evaluates them.
+
+/// One row per tenant. Every percentage is a parameter the bank must confirm
+/// against current RBI guidelines; the defaults are placeholders.
+model TreasuryLimitConfig {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @unique @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  brokerSharePct          Decimal @db.Decimal(7, 4) // max share of a broker in the year's deal volume
+  nonSlrCapPct            Decimal @db.Decimal(7, 4) // non-SLR book value vs total deposits
+  nonSlrMinRating         String // lowest acceptable rating for non-SLR holdings
+  htmCeilingPct           Decimal @db.Decimal(7, 4) // HTM book value vs total investments
+  singleBankPct           Decimal @db.Decimal(7, 4)
+  singleBankBasis         String // "TOTAL_DEPOSITS" | "NET_WORTH"
+  aggregateInterbankPct   Decimal @db.Decimal(7, 4)
+  aggregateInterbankBasis String
+  ucbToUcbPct             Decimal @db.Decimal(7, 4)
+  ucbToUcbBasis           String
+  weakBankProvisionPct    Decimal @db.Decimal(7, 4) // provision expected on exposure to banks under RBI directions
+
+  updatedById String?  @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+/// Balance-sheet bases the limits are measured against (total deposits, net
+/// worth), recorded per as-of date. The engine uses the latest figure on or
+/// before the date being checked.
+model TreasuryBalanceFigure {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  asOfDate      DateTime @db.Date
+  totalDeposits Decimal  @db.Decimal(18, 2)
+  netWorth      Decimal  @db.Decimal(18, 2)
+  source        String? // e.g. "Audited balance sheet 31 Mar 2026"
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+
+  @@unique([tenantId, asOfDate])
+  @@index([tenantId])
+}
+
+model ApprovedBroker {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  name           String
+  registrationNo String?
+  approvedOn     DateTime  @db.Date
+  validUntil     DateTime? @db.Date
+  active         Boolean   @default(true)
+  remark         String?   @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+/// A purchase or sale deal. brokerName is null for a direct deal.
+model TreasuryDeal {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  dealDate         DateTime @db.Date
+  dealRef          String?
+  isin             String?
+  side             String // "BUY" | "SELL"
+  amount           Decimal  @db.Decimal(18, 2)
+  brokerName       String?
+  counterpartyType String // "BANK" | "OTHER"; broker on a BANK deal is a breach
+
+  importBatchId String?  @db.Uuid
+  createdAt     DateTime @default(now())
+
+  @@index([tenantId, dealDate])
+  @@index([tenantId, brokerName])
+}
+
+model TreasuryReconciliation {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  period             String // register period reconciled, e.g. "2026-Q3"
+  source             String // "SGL" | "CSGL"
+  statementDate      DateTime @db.Date
+  statementFileName  String
+  matchedCount       Int
+  differenceCount    Int
+  registerOnlyCount  Int
+  statementOnlyCount Int
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+
+  lines TreasuryReconciliationLine[]
+
+  @@index([tenantId, period])
+}
+
+model TreasuryReconciliationLine {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  reconciliationId String                 @db.Uuid
+  reconciliation   TreasuryReconciliation @relation(fields: [reconciliationId], references: [id], onDelete: Cascade)
+
+  isin          String
+  registerFace  Decimal? @db.Decimal(18, 2)
+  statementFace Decimal? @db.Decimal(18, 2)
+  difference    Decimal  @db.Decimal(18, 2) // register - statement
+  status        String // "MATCHED" | "DIFFERENCE" | "REGISTER_ONLY" | "STATEMENT_ONLY"
+
+  @@index([tenantId])
+  @@index([reconciliationId])
+}
+
+/// Quarterly auditor certification that reported investments are held.
+/// DRAFT -> CERTIFIED (auditor) -> REVIEWED (CAE); CAE may return to DRAFT.
+model TreasuryCertification {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  period    String // "2026-Q3"
+  status    String @default("DRAFT") // "DRAFT" | "CERTIFIED" | "REVIEWED"
+  checklist Json // [{ key, answer: "YES"|"NO"|"NA"|null, remark }]
+
+  auditorRemark String?   @db.Text
+  certifiedById String?   @db.Uuid
+  certifiedAt   DateTime?
+  reviewRemark  String?   @db.Text
+  reviewedById  String?   @db.Uuid
+  reviewedAt    DateTime?
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, period])
+  @@index([tenantId])
+}
+
+/// Reason recorded against a flagged limit breach, for ACB review.
+model TreasuryBreachNote {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  area       String // "BROKER" | "NON_SLR" | "HTM" | "INTERBANK"
+  subjectKey String // broker name, counterparty id, or "PORTFOLIO"
+  period     String // FY label ("FY 2026-27") or as-of date (ISO)
+  reason     String @db.Text
+
+  recordedById String   @db.Uuid
+  createdAt    DateTime @default(now())
+
+  @@index([tenantId, area])
+}
+
+model InterbankCounterparty {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  name               String
+  bankType           String // "COMMERCIAL" | "UCB" | "STCB_DCCB" | "SFB" | "OTHER"
+  underRbiDirections Boolean @default(false) // weak / all-inclusive-directions bank
+  active             Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  exposures InterbankExposure[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model InterbankExposure {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  counterpartyId String                @db.Uuid
+  counterparty   InterbankCounterparty @relation(fields: [counterpartyId], references: [id], onDelete: Cascade)
+
+  asOfDate      DateTime @db.Date
+  exposureType  String // "TERM_DEPOSIT" | "CALL_NOTICE" | "CD" | "OTHER"
+  amount        Decimal  @db.Decimal(18, 2)
+  provisionHeld Decimal  @default(0) @db.Decimal(18, 2)
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+
+  @@index([tenantId, asOfDate])
+  @@index([counterpartyId])
 }

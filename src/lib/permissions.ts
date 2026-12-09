@@ -132,7 +132,11 @@ export type Permission =
   // M11 AI & Advanced Analytics (sdd wave)
   | "ai_insights:read"
   // M15 Concurrent Audit (sdd wave): scope templates and assignments
-  | "concurrent_audit:manage";
+  | "concurrent_audit:manage"
+  // Treasury (sdd wave): M17 investment & treasury, inter-bank exposure
+  | "treasury:read"
+  | "treasury:manage"
+  | "treasury:certify";
 
 /**
  * Role-to-permission mapping.
@@ -193,6 +197,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     // M15 Concurrent Audit (sdd wave)
     "concurrent_audit:read",
     "concurrent_audit:manage",
+    // Treasury (sdd wave)
+    "treasury:read",
+    "treasury:manage",
   ],
   CAE: [
     "audit_plan:submit",
@@ -258,6 +265,10 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     // M15 Concurrent Audit (sdd wave)
     "concurrent_audit:read",
     "concurrent_audit:manage",
+    // Treasury (sdd wave)
+    "treasury:read",
+    "treasury:manage",
+    "treasury:certify",
   ],
   CCO: [
     "compliance:read",
@@ -389,6 +400,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "dashboard:cae",
     // M16 IRAC (sdd wave)
     "irac:read",
+    // Treasury (sdd wave)
+    "treasury:read",
   ],
   CONCURRENT_AUDITOR: [
     "observation:create",
@@ -399,6 +412,10 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "examination:respond",
     "examination:read",
     "dashboard:auditor",
+    // Treasury (sdd wave)
+    "treasury:read",
+    "treasury:manage",
+    "treasury:certify",
   ],
   IS_AUDITOR: [
     "observation:create",
@@ -436,6 +453,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "irac:read",
     // M11 AI & Advanced Analytics (sdd wave)
     "ai_insights:read",
+    // Treasury (sdd wave)
+    "treasury:read",
   ],
   ACB_MEMBER: [
     "board:workspace",
@@ -455,6 +474,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "irac:read",
     // M15 Concurrent Audit (sdd wave): serious irregularities on the ACB view
     "concurrent_audit:read",
+    // Treasury (sdd wave)
+    "treasury:read",
   ],
   SYSTEM_ADMIN: [
     "admin:system",
