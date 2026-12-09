@@ -231,3 +231,30 @@ export async function listGovernanceUsers(session: Session) {
   }
   return rows.map(({ tenantId: _t, ...rest }) => rest);
 }
+
+/** The bank's name for pack headers. */
+export async function getBankName(session: Session): Promise<string> {
+  const tenantId = session.user.tenantId;
+  const tenant = await prismaForTenant(tenantId).tenant.findFirst({
+    where: { id: tenantId },
+    select: { id: true, name: true },
+  });
+  if (tenant && tenant.id !== tenantId) {
+    throw new Error("Data isolation violation detected");
+  }
+  return tenant?.name ?? "AEGIS";
+}
+
+/** The agenda pack snapshot attached to a meeting, if any. */
+export async function getMeetingAgendaPack(
+  session: Session,
+  meetingId: string,
+) {
+  const tenantId = session.user.tenantId;
+  const row = await prismaForTenant(tenantId).committeeMeeting.findFirst({
+    where: { id: meetingId, tenantId },
+    select: { tenantId: true, agendaPack: true },
+  });
+  if (row) assertTenant([row], tenantId, "getMeetingAgendaPack");
+  return row?.agendaPack ?? null;
+}
