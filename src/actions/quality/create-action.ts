@@ -5,12 +5,13 @@ import { getRequiredSession } from "@/data-access/session";
 import { isFeatureEnabled } from "@/data-access/feature-flags";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
 import { createInAppNotification } from "@/data-access/in-app-notifications";
-import { requireTenantRefs, TenantRefError } from "@/data-access/tenant-refs";
 import { prismaForTenant } from "@/lib/prisma";
 import { hasPermission } from "@/lib/permissions";
 import { MODULE_FLAGS } from "@/lib/module-flags";
 import { isGap, isQaRating } from "@/lib/qa-assessment-engine";
 import { CreateQaActionSchema, type CreateQaActionInput } from "./schemas";
+
+class OwnerNotEligible extends Error {}
 
 type Result =
   { success: true; data: { id: string } } | { success: false; error: string };
@@ -64,7 +65,15 @@ export async function createQaImprovementAction(
       userActor(session),
       "quality.action_created",
       async (tx) => {
-        await requireTenantRefs(tx, tenantId, { userId: ownerId });
+        // The owner must belong to this tenant, be active, and be able to
+        // open /quality (qa_assessment:read) to see and update the action.
+        const ownerRow = await tx.user.findFirst({
+          where: { id: ownerId, tenantId, status: "ACTIVE" },
+          select: { roles: true },
+        });
+        if (!ownerRow || !hasPermission(ownerRow.roles, "qa_assessment:read")) {
+          throw new OwnerNotEligible();
+        }
         const created = await tx.qaImprovementAction.create({
           data: {
             tenantId,
@@ -95,8 +104,11 @@ export async function createQaImprovementAction(
     revalidatePath(`/quality/cycles/${cycleId}`);
     return { success: true, data: { id: action.id } };
   } catch (error) {
-    if (error instanceof TenantRefError) {
-      return { success: false, error: "Owner not found." };
+    if (error instanceof OwnerNotEligible) {
+      return {
+        success: false,
+        error: "Choose an active owner who can open Quality management.",
+      };
     }
     console.error("createQaImprovementAction failed", error);
     return { success: false, error: "The action could not be saved." };

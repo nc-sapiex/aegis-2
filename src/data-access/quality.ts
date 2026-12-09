@@ -1,6 +1,5 @@
 import "server-only";
 import { prismaForTenant } from "./prisma";
-import { getFiscalYearDateRange } from "@/lib/fiscal-year";
 import { criterionOrder, groupTitles } from "@/lib/qa-framework";
 import {
   buildGapList,
@@ -11,8 +10,18 @@ import {
   type QaGap,
   type QaRating,
 } from "@/lib/qa-assessment-engine";
-import type { KpiInputs } from "@/lib/ia-kpi-engine";
-import type { Role } from "@/generated/prisma/enums";
+import {
+  fiscalYearPeriod,
+  plannedEndFor,
+  type KpiInputs,
+} from "@/lib/ia-kpi-engine";
+import { Role } from "@/generated/prisma/enums";
+import { hasPermission } from "@/lib/permissions";
+
+/** Roles granted qa_assessment:read (derived, so it follows permissions.ts). */
+export const QA_READER_ROLES: Role[] = Object.values(Role).filter((role) =>
+  hasPermission([role], "qa_assessment:read"),
+);
 
 /**
  * Quality management DAL (SDD M13). Every read is tenant-scoped twice
@@ -299,12 +308,15 @@ export async function listQaActions(tenantId: string): Promise<QaActionRow[]> {
     .sort((a, b) => rank(a.status) - rank(b.status));
 }
 
-/** Active users of the tenant who can own an improvement action. */
+/**
+ * Active users who can own an improvement action: holders of
+ * qa_assessment:read, the only users who can open /quality and update it.
+ */
 export async function listActionOwnerCandidates(
   tenantId: string,
 ): Promise<{ id: string; name: string }[]> {
   const users = await prismaForTenant(tenantId).user.findMany({
-    where: { tenantId, status: "ACTIVE" },
+    where: { tenantId, status: "ACTIVE", roles: { hasSome: QA_READER_ROLES } },
     orderBy: { name: "asc" },
     select: { id: true, name: true, tenantId: true },
   });
@@ -332,8 +344,10 @@ export async function loadIaKpiInputs(
   asOf: Date,
 ): Promise<KpiInputs> {
   const db = prismaForTenant(tenantId);
-  const { start, end } = getFiscalYearDateRange(fiscalYear);
-  const period = { from: start, to: end };
+  const period = fiscalYearPeriod(fiscalYear);
+  const start = period.from;
+  // End of 31 Mar (UTC), so a timestamp on the last day is inside the year.
+  const end = new Date(period.to.getTime() + 86_400_000 - 1);
 
   const [engagements, complianceItems, observations, auditors] =
     await Promise.all([
@@ -343,6 +357,7 @@ export async function loadIaKpiInputs(
           tenantId: true,
           status: true,
           completionDate: true,
+          auditPlan: { select: { year: true, quarter: true, endDate: true } },
           actualStartDate: true,
           actualEndDate: true,
           reportIssuedAt: true,
@@ -404,7 +419,10 @@ export async function loadIaKpiInputs(
     asOf,
     engagements: engagements.map((e) => ({
       status: e.status,
-      plannedEnd: e.completionDate,
+      plannedEnd: plannedEndFor({
+        completionDate: e.completionDate,
+        plan: e.auditPlan,
+      }),
       actualStart: e.actualStartDate,
       actualEnd: e.actualEndDate,
       reportIssuedAt: e.reportIssuedAt,

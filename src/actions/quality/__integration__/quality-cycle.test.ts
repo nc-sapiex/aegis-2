@@ -133,7 +133,10 @@ describe("quality management cycle", () => {
       ownerId: outsider.id,
       targetDate: "2026-03-31",
     });
-    expect(foreignOwner).toEqual({ success: false, error: "Owner not found." });
+    expect(foreignOwner).toEqual({
+      success: false,
+      error: "Choose an active owner who can open Quality management.",
+    });
 
     // Rate the rest and complete.
     for (const row of restRows) {

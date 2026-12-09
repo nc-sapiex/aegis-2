@@ -242,7 +242,26 @@ describe("createQaImprovementAction", () => {
     });
     tx.user.findFirst.mockResolvedValue(null);
     const r = await createQaImprovementAction(input);
-    expect(r).toEqual({ success: false, error: "Owner not found." });
+    expect(r).toEqual({
+      success: false,
+      error: "Choose an active owner who can open Quality management.",
+    });
+    expect(tx.user.findFirst).toHaveBeenCalledWith({
+      where: { id: USER_B, tenantId: TENANT_A, status: "ACTIVE" },
+      select: { roles: true },
+    });
+    expect(tx.qaImprovementAction.create).not.toHaveBeenCalled();
+  });
+
+  it("rejects an owner who cannot open Quality management", async () => {
+    db.qaSelfAssessment.findFirst.mockResolvedValue({
+      cycleId: CYCLE,
+      criterionCode: "IIA-III.4",
+      response: "DOES_NOT_CONFORM",
+    });
+    tx.user.findFirst.mockResolvedValue({ roles: ["BRANCH_HEAD"] });
+    const r = await createQaImprovementAction(input);
+    expect(r.success).toBe(false);
     expect(tx.qaImprovementAction.create).not.toHaveBeenCalled();
   });
 
@@ -252,7 +271,7 @@ describe("createQaImprovementAction", () => {
       criterionCode: "IIA-III.4",
       response: "DOES_NOT_CONFORM",
     });
-    tx.user.findFirst.mockResolvedValue({ id: USER_B });
+    tx.user.findFirst.mockResolvedValue({ roles: ["AUDIT_MANAGER"] });
     tx.qaImprovementAction.create.mockResolvedValue({ id: ACTION });
     const r = await createQaImprovementAction(input);
     expect(r).toEqual({ success: true, data: { id: ACTION } });

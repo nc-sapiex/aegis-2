@@ -5,9 +5,12 @@ import {
   avgDaysToReport,
   complianceClosureSla,
   computeIaKpis,
+  fiscalQuarterEnd,
+  fiscalYearPeriod,
   highSeverityResolution,
   kpiState,
   planCompletion,
+  plannedEndFor,
   repeatFindingRate,
   type KpiEngagementInput,
 } from "../ia-kpi-engine";
@@ -208,5 +211,34 @@ describe("computeIaKpis", () => {
       "auditor_utilisation",
     ]);
     expect(kpis.every((k) => k.state === "NO_DATA")).toBe(true);
+  });
+});
+
+describe("planned end and periods", () => {
+  it("gives each fiscal quarter's last day in UTC", () => {
+    expect(fiscalQuarterEnd(2025, "Q1_APR_JUN")).toEqual(d("2025-06-30"));
+    expect(fiscalQuarterEnd(2025, "Q2_JUL_SEP")).toEqual(d("2025-09-30"));
+    expect(fiscalQuarterEnd(2025, "Q3_OCT_DEC")).toEqual(d("2025-12-31"));
+    expect(fiscalQuarterEnd(2025, "Q4_JAN_MAR")).toEqual(d("2026-03-31"));
+  });
+
+  it("builds the fiscal year from 1 Apr to 31 Mar in UTC", () => {
+    expect(fiscalYearPeriod(2025)).toEqual(FY);
+  });
+
+  it("prefers completionDate, then the plan end date, then the quarter end", () => {
+    const plan = { year: 2025, quarter: "Q2_JUL_SEP" as const, endDate: null };
+    expect(plannedEndFor({ completionDate: d("2025-08-15"), plan })).toEqual(
+      d("2025-08-15"),
+    );
+    expect(
+      plannedEndFor({
+        completionDate: null,
+        plan: { ...plan, endDate: d("2025-09-20") },
+      }),
+    ).toEqual(d("2025-09-20"));
+    expect(plannedEndFor({ completionDate: null, plan })).toEqual(
+      d("2025-09-30"),
+    );
   });
 });

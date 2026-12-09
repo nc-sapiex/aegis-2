@@ -15,6 +15,10 @@ import { test, expect } from "@playwright/test";
  */
 
 test.describe("Quality management, flag off", () => {
+  test.skip(
+    !!process.env.E2E_QUALITY_ENABLED,
+    "The tenant has the quality flag on (E2E_QUALITY_ENABLED=1)",
+  );
   test.use({ storageState: "playwright/.auth/cae.json" });
 
   test("CAE is redirected off /quality and sees no Quality nav entry", async ({

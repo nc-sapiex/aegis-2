@@ -8,6 +8,10 @@
  *
  * Definitions (each KPI also carries its own `definition` string for the UI):
  *
+ * Planned end: AuditEngagement.completionDate when set, else the end of the
+ * engagement's plan quarter (plannedEndFor). Engagements created today do
+ * not store completionDate, so the quarter end is the usual source.
+ *
  * - Plan completion: of non-cancelled engagements due by `asOf` (planned
  *   completion date on or before the earlier of `asOf` and period end), the
  *   share COMPLETED. An engagement with no planned completion date is due
@@ -64,7 +68,7 @@ export interface KpiResult {
 
 export interface KpiEngagementInput {
   status: string;
-  /** AuditEngagement.completionDate — the planned completion date. */
+  /** Planned completion: completionDate, else the plan quarter's end (plannedEndFor). */
   plannedEnd: Date | null;
   actualStart: Date | null;
   actualEnd: Date | null;
@@ -114,6 +118,49 @@ export const KPI_TARGETS: Record<KpiKey, KpiTarget> = {
 };
 
 const DAY_MS = 86_400_000;
+
+export type FiscalQuarter =
+  "Q1_APR_JUN" | "Q2_JUL_SEP" | "Q3_OCT_DEC" | "Q4_JAN_MAR";
+
+/** Last day (UTC midnight) of a fiscal quarter; fiscalYear 2025 = FY 2025-26. */
+export function fiscalQuarterEnd(
+  fiscalYear: number,
+  quarter: FiscalQuarter,
+): Date {
+  switch (quarter) {
+    case "Q1_APR_JUN":
+      return new Date(Date.UTC(fiscalYear, 5, 30));
+    case "Q2_JUL_SEP":
+      return new Date(Date.UTC(fiscalYear, 8, 30));
+    case "Q3_OCT_DEC":
+      return new Date(Date.UTC(fiscalYear, 11, 31));
+    case "Q4_JAN_MAR":
+      return new Date(Date.UTC(fiscalYear + 1, 2, 31));
+  }
+}
+
+/** Fiscal year as UTC calendar days: 1 Apr to 31 Mar. */
+export function fiscalYearPeriod(fiscalYear: number): { from: Date; to: Date } {
+  return {
+    from: new Date(Date.UTC(fiscalYear, 3, 1)),
+    to: new Date(Date.UTC(fiscalYear + 1, 2, 31)),
+  };
+}
+
+/**
+ * Planned end of an engagement: its own completion date, else the plan's
+ * end date, else the end of its plan quarter.
+ */
+export function plannedEndFor(e: {
+  completionDate: Date | null;
+  plan: { year: number; quarter: FiscalQuarter; endDate: Date | null };
+}): Date {
+  return (
+    e.completionDate ??
+    e.plan.endDate ??
+    fiscalQuarterEnd(e.plan.year, e.plan.quarter)
+  );
+}
 
 function utcDay(d: Date): number {
   return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
@@ -195,7 +242,7 @@ export function auditsOnTime(engagements: KpiEngagementInput[]): KpiResult {
   return result(
     "audits_on_time",
     "Audits on time",
-    "Completed engagements that ended on or before the planned completion date",
+    "Completed engagements that ended by their planned date (or plan quarter end)",
     "percent",
     pct(onTime, measured.length),
     onTime,
