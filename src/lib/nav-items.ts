@@ -24,6 +24,7 @@ import {
   LayoutGrid,
 } from "@/lib/icons";
 import type { Permission, Role } from "./permissions";
+import { MODULE_FLAGS, type ModuleFlag } from "./module-flags";
 import {
   DASHBOARD_PERMISSIONS,
   isBranchScopedObservationReader,
@@ -37,6 +38,8 @@ export interface NavItem {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   requiredPermission: Permission;
+  /** Non-core module flag; the item shows only when the tenant has it on. */
+  requiredFeature?: ModuleFlag;
 }
 
 /**
@@ -85,6 +88,21 @@ export const navItems: NavItem[] = [
     href: "/calendar",
     icon: Calendar,
     requiredPermission: "calendar:manage",
+  },
+  // Risk register (sdd wave): M8 risk register + M14 audit universe
+  {
+    title: "Risk Register",
+    href: "/risk-register",
+    icon: AlertTriangle,
+    requiredPermission: "risk_register:read",
+    requiredFeature: MODULE_FLAGS.riskRegister,
+  },
+  {
+    title: "Audit Universe",
+    href: "/audit-universe",
+    icon: Building2,
+    requiredPermission: "audit_universe:read",
+    requiredFeature: MODULE_FLAGS.riskRegister,
   },
   {
     title: "Reports",
@@ -148,9 +166,14 @@ export const navItems: NavItem[] = [
  * - User with [BOARD_OBSERVER] → sees Dashboard, Findings, and Reports (read-only)
  *
  * @param roles - Array of roles held by the user
+ * @param enabledFeatures - Module flags on for the tenant; items carrying a
+ *   requiredFeature are hidden unless it is listed here
  * @returns Filtered array of nav items user can access
  */
-export function filterNavByRoles(roles: Role[]): NavItem[] {
+export function filterNavByRoles(
+  roles: Role[],
+  enabledFeatures: readonly string[] = [],
+): NavItem[] {
   const permissions = new Set<Permission>();
 
   // Collect all permissions from all user's roles
@@ -162,6 +185,9 @@ export function filterNavByRoles(roles: Role[]): NavItem[] {
 
   // Filter nav items: user needs at least one permission that matches nav item's requirement
   return navItems.filter((item) => {
+    if (item.requiredFeature && !enabledFeatures.includes(item.requiredFeature))
+      return false;
+
     // Special case: Dashboard has multiple role-specific permissions
     if (item.title === "Dashboard") {
       return DASHBOARD_PERMISSIONS.some((permission) =>
@@ -218,6 +244,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "report:read",
       "dashboard:manager",
       "module:manage",
+      "risk_register:read",
+      "audit_universe:read",
     ],
     CAE: [
       "observation:read",
@@ -238,6 +266,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "calendar:manage",
       "dashboard:cae",
       "module:manage",
+      "risk_register:read",
+      "audit_universe:read",
     ],
     CCO: [
       "compliance:read",
