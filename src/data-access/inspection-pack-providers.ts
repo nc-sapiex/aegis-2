@@ -5,7 +5,10 @@ import {
   registerInspectionComponentProvider,
   type InspectionPackContext,
 } from "./inspection-pack-registry";
-import { getHousekeepingSummary } from "./housekeeping";
+import {
+  getHousekeepingSummary,
+  getLatestHousekeepingPeriod,
+} from "./housekeeping";
 import { MODULE_FLAGS } from "@/lib/module-flags";
 import { formatAmount } from "@/lib/format-amount";
 import { formatDate } from "@/lib/utils";
@@ -411,15 +414,8 @@ export async function loadHousekeepingSections(
   ctx: InspectionPackContext,
 ): Promise<PackSection[]> {
   const asOfPeriod = `${ctx.asOf.getFullYear()}-${String(ctx.asOf.getMonth() + 1).padStart(2, "0")}`;
-  const db = prismaForTenant(tenantId);
-  const latest = await db.housekeepingMetric.findFirst({
-    where: { tenantId, period: { lte: asOfPeriod, gte: "1900-01" } },
-    select: { tenantId: true, period: true },
-    orderBy: { period: "desc" },
-  });
-  if (latest && latest.tenantId !== tenantId) {
-    throw new Error("Data isolation violation detected");
-  }
+  // Month periods only; legacy quarter-style periods are skipped.
+  const latest = await getLatestHousekeepingPeriod(tenantId, asOfPeriod);
   if (!latest) {
     return [
       {
@@ -428,7 +424,7 @@ export async function loadHousekeepingSections(
       },
     ];
   }
-  const summary = await getHousekeepingSummary(tenantId, latest.period);
+  const summary = await getHousekeepingSummary(tenantId, latest);
   const sections: PackSection[] = [
     {
       kind: "facts",
