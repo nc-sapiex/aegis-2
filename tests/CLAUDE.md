@@ -22,8 +22,8 @@ Ten specs live under `tests/e2e/`: the five-role set (smoke, observation
 lifecycle, permission guards, RBIA sample register, a11y, module-admin a11y,
 report generation, notification bell) plus the `core` pair above.
 `notification-bell.spec.ts` stubs `GET /api/notifications` with `page.route`
-for its populated and empty states, because no seed writes bell rows. `report-generation.spec.ts`
-clicks the real Generate PDF / Excel buttons; `module-admin-a11y.spec.ts`
+for its populated and empty states, because no seed writes bell rows.
+`report-generation.spec.ts` clicks the real Generate PDF / Excel buttons; `module-admin-a11y.spec.ts`
 opens `/settings/modules` from the sidebar.
 
 ## The seed chain, not just `pnpm db:seed`
