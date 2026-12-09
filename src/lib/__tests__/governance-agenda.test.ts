@@ -116,3 +116,12 @@ describe("helpers", () => {
     expect(percent(1, 0)).toBe(0);
   });
 });
+
+describe("formatDay", () => {
+  it("formats dates as 12 Sep 2026 in India time", async () => {
+    const { formatDay } = await import("../governance-agenda");
+    expect(formatDay(new Date("2026-09-12T00:00:00.000Z"))).toBe("12 Sep 2026");
+    expect(formatDay(new Date("2026-09-11T20:00:00.000Z"))).toBe("12 Sep 2026");
+    expect(formatDay(null)).toBe("");
+  });
+});

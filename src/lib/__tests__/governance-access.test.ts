@@ -9,9 +9,7 @@ const governanceVisible = (roles: Role[], flags: string[]) =>
 describe("M20 governance access", () => {
   it("hides the Governance nav entry while the module flag is off", () => {
     expect(governanceVisible([Role.CAE], [])).toBe(false);
-    expect(governanceVisible([Role.CAE], [MODULE_FLAGS.governance])).toBe(
-      true,
-    );
+    expect(governanceVisible([Role.CAE], [MODULE_FLAGS.governance])).toBe(true);
   });
 
   it("shows it to governance readers and managers only", () => {

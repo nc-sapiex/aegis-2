@@ -463,8 +463,7 @@ export function meetingCadence(
       ? PERIODS_PER_YEAR[frequency]
       : 0);
   const t = toDay(today);
-  const monthsElapsed =
-    (t.getUTCFullYear() - fy) * 12 + t.getUTCMonth() - 3; // full months before this one
+  const monthsElapsed = (t.getUTCFullYear() - fy) * 12 + t.getUTCMonth() - 3; // full months before this one
   const requiredToDate = Math.floor((required * monthsElapsed) / 12);
   const held = heldMeetingDates.filter((d) => {
     const day = toDay(d);
