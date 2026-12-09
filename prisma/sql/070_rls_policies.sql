@@ -407,10 +407,24 @@ CREATE POLICY tenant_isolation ON "RamParameterConfig"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
+ALTER TABLE "RegulatoryAtrEvent" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "RegulatoryAtrEvent" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "RegulatoryAtrEvent";
+CREATE POLICY tenant_isolation ON "RegulatoryAtrEvent"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
 ALTER TABLE "RegulatoryObservation" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "RegulatoryObservation" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON "RegulatoryObservation";
 CREATE POLICY tenant_isolation ON "RegulatoryObservation"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "RegulatoryParaAction" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "RegulatoryParaAction" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "RegulatoryParaAction";
+CREATE POLICY tenant_isolation ON "RegulatoryParaAction"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 

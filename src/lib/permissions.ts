@@ -123,7 +123,9 @@ export type Permission =
   | "audit_plan:approve"
   | "requisition:read"
   | "requisition:manage"
-  | "requisition:respond";
+  | "requisition:respond"
+  // M19 Regulatory Observation & Follow-up Hub (sdd wave): CAE approval of an ATR
+  | "regulatory:atr_approve";
 
 /**
  * Role-to-permission mapping.
@@ -173,6 +175,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // M19 regulatory hub (sdd wave)
+    "regulatory:read",
+    "regulatory:manage",
   ],
   CAE: [
     "audit_plan:submit",
@@ -223,6 +228,11 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // M19 regulatory hub (sdd wave)
+    "regulatory:read",
+    "regulatory:manage",
+    "regulatory:atr_approve",
+    "regulatory:atr_submit",
   ],
   CCO: [
     "compliance:read",
@@ -230,6 +240,10 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "observation:read",
     "report:read",
     "dashboard:cco",
+    // M19 regulatory hub (sdd wave)
+    "regulatory:read",
+    "regulatory:manage",
+    "regulatory:atr_submit",
   ],
   CEO: [
     "dashboard:ceo",

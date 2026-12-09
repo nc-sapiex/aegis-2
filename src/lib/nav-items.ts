@@ -94,6 +94,13 @@ export const navItems: NavItem[] = [
     requiredPermission: "calendar:manage",
   },
   {
+    title: "Regulatory Hub",
+    href: "/regulatory",
+    icon: Landmark,
+    requiredPermission: "regulatory:read",
+    requiredFeature: MODULE_FLAGS.regulatoryHub,
+  },
+  {
     title: "Reports",
     href: "/reports",
     icon: FileText,
@@ -259,6 +266,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "module:manage",
       // control library (sdd wave)
       "control_library:read",
+      // M19 regulatory hub (sdd wave)
+      "regulatory:read",
     ],
     CAE: [
       "observation:read",
@@ -281,6 +290,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "module:manage",
       // control library (sdd wave)
       "control_library:read",
+      // M19 regulatory hub (sdd wave)
+      "regulatory:read",
     ],
     CCO: [
       "compliance:read",
@@ -288,6 +299,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "observation:read",
       "report:read",
       "dashboard:cco",
+      // M19 regulatory hub (sdd wave)
+      "regulatory:read",
     ],
     CEO: [
       "dashboard:ceo",
