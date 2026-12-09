@@ -24,6 +24,7 @@ import {
   LayoutGrid,
 } from "@/lib/icons";
 import type { Permission, Role } from "./permissions";
+import { MODULE_FLAGS, type ModuleFlag } from "./module-flags";
 import {
   DASHBOARD_PERMISSIONS,
   isBranchScopedObservationReader,
@@ -37,6 +38,8 @@ export interface NavItem {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   requiredPermission: Permission;
+  /** Non-core module: shown only when this flag is enabled for the tenant. */
+  requiredFlag?: ModuleFlag;
 }
 
 /**
@@ -111,6 +114,13 @@ export const navItems: NavItem[] = [
     requiredPermission: "audit_execution:read",
   },
   {
+    title: "Treasury",
+    href: "/treasury",
+    icon: Landmark,
+    requiredPermission: "treasury:read",
+    requiredFlag: MODULE_FLAGS.treasury,
+  },
+  {
     title: "Audit Trail",
     href: "/audit-trail",
     icon: Clock,
@@ -148,9 +158,13 @@ export const navItems: NavItem[] = [
  * - User with [BOARD_OBSERVER] → sees Dashboard, Findings, and Reports (read-only)
  *
  * @param roles - Array of roles held by the user
+ * @param enabledFeatures - Feature keys enabled for the tenant (module flags)
  * @returns Filtered array of nav items user can access
  */
-export function filterNavByRoles(roles: Role[]): NavItem[] {
+export function filterNavByRoles(
+  roles: Role[],
+  enabledFeatures: readonly string[] = [],
+): NavItem[] {
   const permissions = new Set<Permission>();
 
   // Collect all permissions from all user's roles
@@ -162,6 +176,10 @@ export function filterNavByRoles(roles: Role[]): NavItem[] {
 
   // Filter nav items: user needs at least one permission that matches nav item's requirement
   return navItems.filter((item) => {
+    if (item.requiredFlag && !enabledFeatures.includes(item.requiredFlag)) {
+      return false;
+    }
+
     // Special case: Dashboard has multiple role-specific permissions
     if (item.title === "Dashboard") {
       return DASHBOARD_PERMISSIONS.some((permission) =>
@@ -218,6 +236,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "report:read",
       "dashboard:manager",
       "module:manage",
+      "treasury:read", // Treasury (sdd wave)
     ],
     CAE: [
       "observation:read",
@@ -238,6 +257,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "calendar:manage",
       "dashboard:cae",
       "module:manage",
+      "treasury:read", // Treasury (sdd wave)
     ],
     CCO: [
       "compliance:read",
@@ -310,6 +330,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "qa_assessment:manage",
       "audit_universe:read",
       "dashboard:cae",
+      "treasury:read", // Treasury (sdd wave)
     ],
     CONCURRENT_AUDITOR: [
       "observation:create",
@@ -320,6 +341,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "examination:respond",
       "examination:read",
       "dashboard:auditor",
+      "treasury:read", // Treasury (sdd wave)
     ],
     IS_AUDITOR: [
       "observation:create",
@@ -353,6 +375,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "policy:read",
       "housekeeping:read",
       "dashboard:risk_head",
+      "treasury:read", // Treasury (sdd wave)
     ],
     ACB_MEMBER: [
       "board:workspace",
@@ -368,6 +391,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "committee:read",
       "regulatory:read",
       "dashboard:ceo",
+      "treasury:read", // Treasury (sdd wave)
     ],
     SYSTEM_ADMIN: [
       "admin:system",
