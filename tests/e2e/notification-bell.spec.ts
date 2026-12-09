@@ -108,7 +108,7 @@ test.describe("notification bell", () => {
     await bell(page).click();
     const dialog = page.getByRole("dialog", { name: "Notifications" });
     await expect(
-      dialog.getByText("Observation assigned: Probe 1"),
+      dialog.getByText("Observation assigned: Probe 12"),
     ).toBeVisible();
     await expect(dialog.getByText(/min ago/).first()).toBeVisible();
 
@@ -137,11 +137,19 @@ test.describe("notification bell", () => {
     await expect(page.getByTestId("notification-badge")).toHaveText("1");
 
     await bell(page).click();
+    // The mark-read server action posts to the current page.
+    const markRead = page.waitForRequest(
+      (req) =>
+        req.method() === "POST" &&
+        new URL(req.url()).pathname === PAGE &&
+        req.headers()["next-action"] !== undefined,
+    );
     await page
       .getByRole("dialog", { name: "Notifications" })
       .getByRole("button", { name: /Probe 1/ })
       .click();
 
+    await markRead;
     await expect(page).toHaveURL(/from=bell/);
   });
 });
