@@ -6,7 +6,8 @@ import type { AuthSession as Session } from "@/lib/auth";
 /** How long a presigned upload may sit unconfirmed. */
 export const UPLOAD_INTENT_TTL_MS = 15 * 60 * 1000;
 
-export type UploadPurposeName = "OBSERVATION_EVIDENCE" | "EXAMINATION_EVIDENCE";
+export type UploadPurposeName =
+  "OBSERVATION_EVIDENCE" | "EXAMINATION_EVIDENCE" | "REQUISITION_ITEM";
 
 export class UploadIntentError extends Error {
   constructor(message: string) {
