@@ -44,10 +44,23 @@ head-office pack.
 
 ## 3. Coexistence with core
 
-New pack modules are installed switched off (§7.6: "modules rows appear off
-by default"). A bank that adopts the library turns on the library module
-and switches off the core area it replaces, using the crosswalk in §5.
-Both on at once would count the same ground twice in the composite.
+The approved module-admin wireframe (spec 2026-09-12 §7.6) says an
+installed pack's "modules rows appear off by default". The installer does
+not do that yet. `upsertPack` creates `AuditModule` rows without setting
+`isActive`, so they take the schema default `true`. `createEngagement`
+then auto-selects every active module whose applicability matches the
+branch. Checked on the disposable database after installing core and the
+library: `CASH`, `OPS-CASH` and `HO-INV` all came back `isActive = true`.
+
+Until the installer is fixed (§9 item 6), installing a library pack has two
+effects:
+
+- Its always-on modules sit beside core's IA areas on every new branch
+  engagement and count the same ground twice in the composite. The bank
+  has to switch off one side by hand, using the crosswalk in §5.
+- `ucb-head-office` modules (applicability `{}`) land on every branch
+  engagement. Do not install that pack on a branch-audit tenant until
+  item 6 is done.
 
 Retiring core 1.0.0's IA areas in favour of this library needs a
 core 2.0.0 that deactivates the old codes, and the installer does not yet
@@ -70,8 +83,9 @@ deactivate codes a new version drops. That is follow-up work (§9).
 | `ucb-head-office`       | head-office audits        | HO-INV, HO-ALM, HO-CAP, HO-GOV, HO-FRM               |
 
 `ucb-head-office`: spec 2026-09-12 §6.2 (Q13) keeps head-office RBIA
-engagements out of 2.0. The pack is authored now so the content exists;
-its modules stay off on branch engagements.
+engagements out of 2.0. The pack is authored now so the content exists.
+It must not be installed on a branch-audit tenant until add-on modules
+install switched off (§3, §9 item 6).
 
 `loanProducts` tokens (no UI writes the field yet, so this table is the
 vocabulary; `HOUSING`, `GOLD`, `VEHICLE` already appear in tests):
@@ -263,3 +277,8 @@ Every remaining uncertainty is a `# SME-REVIEW` comment, collected into
    (`docs/content-packs/sme-review-register.md`), reviewing every statement flagged
    `# SME-REVIEW` and every regulatory reference before a pack is signed.
 5. A UI to set `Branch.loanProducts`, using the tokens in §4.
+6. Installer creates the modules of every pack except `core` with
+   `isActive = false`, as the approved wireframe (spec 2026-09-12 §7.6)
+   requires, so that installing a pack never changes what new engagements
+   auto-select until an admin switches a module on. This blocks shipping
+   any library pack to a bank that runs core (§3).

@@ -157,4 +157,20 @@ describe("content pack library, installed over core", () => {
     });
     expect(forex?.applicability).toEqual({ hasForex: true });
   });
+
+  // Records today's installer behaviour, which contradicts the approved
+  // wireframe (spec 2026-09-12 §7.6, "modules rows appear off by default").
+  // Library design §3 and §9 item 6: when the installer creates non-core
+  // pack modules switched off, flip this to `false`.
+  it("installs add-on pack modules active (known gap, library design §9 item 6)", async () => {
+    const libraryModules = await integrationOwner.auditModule.findMany({
+      where: {
+        tenantId,
+        packInstall: { packCode: { in: libraryPackIds } },
+      },
+      select: { isActive: true },
+    });
+    expect(libraryModules.length).toBeGreaterThan(0);
+    expect(libraryModules.every((m) => m.isActive)).toBe(true);
+  });
 });
