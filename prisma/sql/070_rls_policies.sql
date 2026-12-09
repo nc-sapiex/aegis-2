@@ -309,6 +309,41 @@ CREATE POLICY tenant_isolation ON "InvestmentRecord"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
+ALTER TABLE "IracException" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "IracException" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "IracException";
+CREATE POLICY tenant_isolation ON "IracException"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "IracImport" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "IracImport" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "IracImport";
+CREATE POLICY tenant_isolation ON "IracImport"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "IracLoanRecord" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "IracLoanRecord" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "IracLoanRecord";
+CREATE POLICY tenant_isolation ON "IracLoanRecord"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "IracPosition" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "IracPosition" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "IracPosition";
+CREATE POLICY tenant_isolation ON "IracPosition"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "IracRun" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "IracRun" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "IracRun";
+CREATE POLICY tenant_isolation ON "IracRun"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
 ALTER TABLE "IsAuditChecklist" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "IsAuditChecklist" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON "IsAuditChecklist";

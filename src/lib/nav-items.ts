@@ -130,6 +130,14 @@ export const navItems: NavItem[] = [
     icon: Activity,
     requiredPermission: "audit_execution:read",
   },
+  // M16 IRAC & Provisioning Engine (sdd wave)
+  {
+    title: "IRAC",
+    href: "/irac",
+    icon: Landmark,
+    requiredPermission: "irac:read",
+    requiredFeature: MODULE_FLAGS.irac,
+  },
   {
     title: "Issues",
     href: "/issues",

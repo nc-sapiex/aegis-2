@@ -125,7 +125,10 @@ export type Permission =
   | "requisition:manage"
   | "requisition:respond"
   // M19 Regulatory Observation & Follow-up Hub (sdd wave): CAE approval of an ATR
-  | "regulatory:atr_approve";
+  | "regulatory:atr_approve"
+  // M16 IRAC & Provisioning Engine (sdd wave)
+  | "irac:read"
+  | "irac:run";
 
 /**
  * Role-to-permission mapping.
@@ -178,6 +181,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     // M19 regulatory hub (sdd wave)
     "regulatory:read",
     "regulatory:manage",
+    // M16 IRAC (sdd wave)
+    "irac:read",
+    "irac:run",
   ],
   CAE: [
     "audit_plan:submit",
@@ -235,6 +241,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "regulatory:atr_submit",
     // M18 EDP / IS audit (sdd wave): HIA oversight of IS audit, read-only
     "is_audit:read",
+    // M16 IRAC (sdd wave)
+    "irac:read",
+    "irac:run",
   ],
   CCO: [
     "compliance:read",
@@ -304,6 +313,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:examine",
     "rbia:revise_score",
     "action_point:manage",
+    // M16 IRAC (sdd wave)
+    "irac:read",
   ],
   FIELD_AUDITOR: [
     "requisition:read",
@@ -358,6 +369,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "qa_assessment:manage",
     "audit_universe:read",
     "dashboard:cae",
+    // M16 IRAC (sdd wave)
+    "irac:read",
   ],
   CONCURRENT_AUDITOR: [
     "observation:create",
@@ -401,6 +414,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "policy:read",
     "housekeeping:read",
     "dashboard:risk_head",
+    // M16 IRAC (sdd wave)
+    "irac:read",
   ],
   ACB_MEMBER: [
     "board:workspace",
@@ -416,6 +431,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "committee:read",
     "regulatory:read",
     "dashboard:ceo",
+    // M16 IRAC (sdd wave)
+    "irac:read",
   ],
   SYSTEM_ADMIN: [
     "admin:system",
