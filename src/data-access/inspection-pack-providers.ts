@@ -424,7 +424,7 @@ export async function loadHousekeepingSections(
     return [
       {
         kind: "note",
-        text: "No housekeeping metrics have been recorded yet. Record them on Risk MIS → Housekeeping.",
+        text: "No housekeeping metrics have been recorded yet. Record them under Risk MIS, Housekeeping.",
       },
     ];
   }
