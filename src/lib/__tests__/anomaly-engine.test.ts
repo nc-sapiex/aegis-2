@@ -9,6 +9,9 @@ import {
   isolationForestScores,
   median,
   medianAbsoluteDeviation,
+  quarterKey,
+  quarterStart,
+  trailingQuarterKeys,
   robustZScore,
   type BranchFeatureRow,
   type MetricSeries,
@@ -213,5 +216,26 @@ describe("detectAnomalies", () => {
       createSeededRng(5),
     );
     expect(a).toEqual(b);
+  });
+});
+
+describe("period helpers", () => {
+  it("keys a date by calendar quarter", () => {
+    expect(quarterKey(new Date("2026-12-09T00:00:00Z"))).toBe("2026-Q4");
+    expect(quarterKey(new Date("2026-01-01T00:00:00Z"))).toBe("2026-Q1");
+  });
+
+  it("lists trailing quarters oldest first across a year boundary", () => {
+    expect(trailingQuarterKeys(new Date("2026-02-10T00:00:00Z"), 3)).toEqual([
+      "2025-Q3",
+      "2025-Q4",
+      "2026-Q1",
+    ]);
+  });
+
+  it("finds the start of an earlier quarter", () => {
+    expect(
+      quarterStart(new Date("2026-02-10T00:00:00Z"), 2).toISOString(),
+    ).toBe("2025-07-01T00:00:00.000Z");
   });
 });

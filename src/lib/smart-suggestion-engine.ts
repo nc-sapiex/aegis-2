@@ -132,6 +132,8 @@ export function buildSmartSuggestions(input: {
   description: string;
   corpus: readonly PastObservation[];
   tick?: { scoreLabel: ScoreLabel; isCritical: boolean } | null;
+  /** A severity already derived from the tick, when the tick itself is not at hand. */
+  priorSeverity?: Severity | null;
   k?: number;
   minSimilarity?: number;
 }): SmartSuggestions {
@@ -152,7 +154,7 @@ export function buildSmartSuggestions(input: {
 
   const prior = input.tick
     ? suggestSeverity(input.tick.scoreLabel, input.tick.isCritical)
-    : null;
+    : (input.priorSeverity ?? null);
   const severity = suggestSeverityFromEvidence(prior, similar);
 
   const circularMap = new Map<string, CircularSuggestion>();

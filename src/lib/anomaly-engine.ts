@@ -546,3 +546,32 @@ export function detectAnomalies(
     (a, b) => b.strength - a.strength || (a.id < b.id ? -1 : 1),
   );
 }
+
+// ─── Period helpers ─────────────────────────────────────────────────────────
+
+/** Calendar quarter key, "2026-Q3", from a date (UTC). Sortable as a string. */
+export function quarterKey(date: Date): string {
+  return `${date.getUTCFullYear()}-Q${Math.floor(date.getUTCMonth() / 3) + 1}`;
+}
+
+/** The `count` quarter keys ending with the quarter containing `asOf`, oldest first. */
+export function trailingQuarterKeys(asOf: Date, count: number): string[] {
+  const keys: string[] = [];
+  let year = asOf.getUTCFullYear();
+  let q = Math.floor(asOf.getUTCMonth() / 3) + 1;
+  for (let i = 0; i < count; i++) {
+    keys.unshift(`${year}-Q${q}`);
+    q -= 1;
+    if (q === 0) {
+      q = 4;
+      year -= 1;
+    }
+  }
+  return keys;
+}
+
+/** First instant (UTC) of the quarter `quartersBack` before the one containing `asOf`. */
+export function quarterStart(asOf: Date, quartersBack = 0): Date {
+  const q = Math.floor(asOf.getUTCMonth() / 3) - quartersBack;
+  return new Date(Date.UTC(asOf.getUTCFullYear(), q * 3, 1));
+}
