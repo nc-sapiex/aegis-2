@@ -8,6 +8,7 @@ import { captureMetricsSnapshot } from "./snapshot-metrics";
 import { processComplianceEscalation } from "./compliance-escalation";
 import { verifyAuditChain } from "./verify-audit-chain";
 import { processGenerateBoardReport } from "./generate-board-report";
+import { purgeReadNotifications } from "./purge-read-notifications";
 import { logger } from "@/lib/logger";
 
 // Job names (duplicated from job-queue.ts to avoid server-only import)
@@ -20,6 +21,7 @@ const JOBS = {
   COMPLIANCE_ESCALATION: "compliance-escalation",
   VERIFY_AUDIT_CHAIN: "verify-audit-chain",
   VERIFY_AUDIT_CHAIN_FULL: "verify-audit-chain-full",
+  PURGE_READ_NOTIFICATIONS: "purge-read-notifications",
 } as const;
 
 /**
@@ -32,6 +34,7 @@ const JOBS = {
  * - process-notifications: every minute (continuous dequeue)
  * - deadline-check: daily 00:30 UTC = 06:00 IST
  * - send-weekly-digest: Monday 04:30 UTC = 10:00 IST
+ * - purge-read-notifications: Saturday 22:00 UTC = Sunday 03:30 IST
  *
  * Overdue escalation runs within the deadline-check job
  * (same daily schedule, different processing step).
@@ -104,6 +107,11 @@ export async function registerJobs(boss: PgBoss): Promise<void> {
   // re-hashes rows behind its checkpoint
   await boss.work(JOBS.VERIFY_AUDIT_CHAIN_FULL, async () => {
     await verifyAuditChain({ full: true });
+  });
+
+  // Weekly bell retention (Sunday 03:30 IST): read rows older than 90 days
+  await boss.work(JOBS.PURGE_READ_NOTIFICATIONS, async () => {
+    await purgeReadNotifications();
   });
 
   logger.info(
