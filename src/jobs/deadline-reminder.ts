@@ -4,6 +4,8 @@ import {
   withAuditedMutation,
   systemActor,
 } from "@/data-access/audited-mutation";
+import { createInAppNotification } from "@/data-access/in-app-notifications";
+import { notificationCopy } from "@/lib/notification-copy";
 
 /**
  * Deadline reminder cron job (NOTF-03).
@@ -109,27 +111,42 @@ async function processDeadlinesForTenant(tenantId: string): Promise<number> {
       // Queue the notification. Hoisted: control-flow narrowing of
       // obs.assignedToId does not carry into the callback closure.
       const recipientId = obs.assignedToId;
+      const payload = {
+        observationId: obs.id,
+        observationTitle: obs.title,
+        severity: obs.severity,
+        dueDate: obs.dueDate?.toISOString(),
+        daysRemaining: window.days,
+        assigneeName: obs.assignedTo?.name,
+        branchName: obs.branch?.name,
+      };
+      const copy = notificationCopy(window.type, payload, {
+        audience: "auditee",
+      });
       await withAuditedMutation(
         systemActor(tenantId),
         "notification.deadline_reminder_queued",
-        (tx) =>
-          tx.notificationQueue.create({
+        async (tx) => {
+          await tx.notificationQueue.create({
             data: {
               tenantId,
               recipientId,
               type: window.type as any,
               status: "PENDING",
-              payload: {
-                observationId: obs.id,
-                observationTitle: obs.title,
-                severity: obs.severity,
-                dueDate: obs.dueDate?.toISOString(),
-                daysRemaining: window.days,
-                assigneeName: obs.assignedTo?.name,
-                branchName: obs.branch?.name,
-              } as object,
+              payload: payload as object,
             },
-          }),
+          });
+          // Bell row in the same transaction; email preferences never
+          // suppress it.
+          if (copy) {
+            await createInAppNotification(tx, {
+              tenantId,
+              recipientId,
+              type: window.type,
+              ...copy,
+            });
+          }
+        },
       );
 
       remindersQueued++;

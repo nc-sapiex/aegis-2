@@ -22,6 +22,11 @@ import {
   getEscalationRecipients,
 } from "@/data-access/compliance-items";
 import { logger } from "@/lib/logger";
+import { notificationCopy } from "@/lib/notification-copy";
+import {
+  createInAppNotifications,
+  type InAppNotificationInput,
+} from "@/data-access/in-app-notifications";
 import {
   withAuditedMutation,
   systemActor,
@@ -317,16 +322,38 @@ export async function runEscalationJobInternal(tenantId: string) {
       }
     }
 
-    // Step 2: Batch-create notifications (after state is safely written)
+    // Step 2: Batch-create notifications (after state is safely written).
+    // The bell rows commit with the queue rows; email preferences never
+    // suppress them.
     if (notificationsToCreate.length > 0) {
+      const inApp = notificationsToCreate.flatMap(
+        (n): InAppNotificationInput[] => {
+          const copy = notificationCopy(
+            n.type,
+            n.payload as Record<string, unknown>,
+          );
+          return copy
+            ? [
+                {
+                  tenantId: n.tenantId,
+                  recipientId: n.recipientId,
+                  type: n.type,
+                  ...copy,
+                },
+              ]
+            : [];
+        },
+      );
       await withAuditedMutation(
         systemActor(tenantId),
         "notification.escalation_queued",
-        (tx) =>
-          tx.notificationQueue.createMany({
+        async (tx) => {
+          await tx.notificationQueue.createMany({
             data: notificationsToCreate,
             skipDuplicates: true,
-          }),
+          });
+          await createInAppNotifications(tx, inApp);
+        },
       );
     }
 
