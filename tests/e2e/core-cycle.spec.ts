@@ -272,8 +272,10 @@ test.describe.serial("@smoke core cycle", () => {
       await expect(
         page.getByRole("columnheader", { name: /ram score/i }),
       ).toBeVisible();
+      // `.first()`: annual-plan-approval.spec.ts runs earlier in this
+      // project, so an Existing Plans row may also list only BR012.
       await expect(
-        page.getByRole("cell", { name: "BR012", exact: true }),
+        page.getByRole("cell", { name: "BR012", exact: true }).first(),
       ).toBeVisible();
 
       await commitButton.click();

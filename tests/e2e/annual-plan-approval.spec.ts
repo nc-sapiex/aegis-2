@@ -15,7 +15,12 @@ import { test, expect, type Page } from "@playwright/test";
  *
  * Identities (tests/auth.setup.ts): deepa.rao is AUDIT_MANAGER only and
  * drafts/submits; priya.sharma is CAE + AUDIT_MANAGER and approves. Priya
- * did not submit, so maker-checker lets her approve.
+ * did not submit, so maker-checker lets her approve. (Priya is tenant A's
+ * only CAE, so no other pairing passes maker-checker.)
+ *
+ * DEPENDENCY: /audit-plans is guarded by `audit_plan:read`, which
+ * AUDIT_MANAGER does not hold in src/lib/permissions.ts today. The "as audit
+ * manager" block fails until AUDIT_MANAGER is granted `audit_plan:read`.
  *
  * Seed chain as for core-cycle: `pnpm db:seed` (+ the lifecycle scripts).
  * The seed carries a BOARD_APPROVED FY 2025-26 plan and nothing for later

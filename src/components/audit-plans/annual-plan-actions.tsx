@@ -87,7 +87,9 @@ export function AnnualPlanActions({
     }
   }
 
-  if (actions.length === 0 && !blockedReason) return null;
+  // Keep the outcome line mounted after the refresh empties the actions
+  // (a drafter has nothing left to do on a plan they just submitted).
+  if (actions.length === 0 && !blockedReason && !done && !error) return null;
 
   return (
     <div className="flex max-w-md flex-col items-end gap-2 text-right">

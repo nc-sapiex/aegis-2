@@ -36,7 +36,7 @@ describe("GET /api/exports/annual-plan", () => {
     vi.clearAllMocks();
   });
 
-  it("refuses a role without audit_plan:read or audit_plan:submit", async () => {
+  it("refuses a role without audit_plan:read", async () => {
     vi.mocked(getRequiredSession).mockResolvedValue(
       fakeSession({ roles: ["BRANCH_HEAD"] }) as never,
     );
@@ -63,7 +63,7 @@ describe("GET /api/exports/annual-plan", () => {
 
   it("writes the snapshot rows to an xlsx named for the FY and version", async () => {
     vi.mocked(getRequiredSession).mockResolvedValue(
-      fakeSession({ roles: ["AUDIT_MANAGER"] }) as never,
+      fakeSession({ roles: ["CAE"] }) as never,
     );
     vi.mocked(getAnnualPlanExport).mockResolvedValue({
       fiscalYear: 2026,

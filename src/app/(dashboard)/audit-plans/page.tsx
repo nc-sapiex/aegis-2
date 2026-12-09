@@ -1,5 +1,5 @@
 import { prismaForTenant } from "@/data-access/prisma";
-import { requireAnyPermission } from "@/lib/guards";
+import { requirePermission } from "@/lib/guards";
 import { getAnnualPlanYears } from "@/data-access/annual-plans";
 import {
   getAvailableAnnualPlanActions,
@@ -59,12 +59,7 @@ function getStatusVariant(
  * - List of existing audit plans with engagement counts
  */
 export default async function AuditPlansPage() {
-  // audit_plan:submit admits the Audit Manager, who drafts and submits the
-  // annual plan but holds no audit_plan:read grant.
-  const session = await requireAnyPermission([
-    "audit_plan:read",
-    "audit_plan:submit",
-  ]);
+  const session = await requirePermission("audit_plan:read");
   const tenantId = session.user.tenantId;
   const db = prismaForTenant(tenantId);
 

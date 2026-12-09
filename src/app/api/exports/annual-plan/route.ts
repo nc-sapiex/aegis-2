@@ -39,18 +39,14 @@ const IdSchema = z.string().uuid();
  * schedule for a draft. tenantId comes from the session; the id only picks a
  * version inside that tenant.
  *
- * Guard: audit_plan:read, or audit_plan:submit for the Audit Manager who
- * drafts the plan.
+ * Guard: audit_plan:read.
  */
 export async function GET(request: NextRequest) {
   try {
     const session = await getRequiredSession();
     const { tenantId, roles } = session.user;
 
-    if (
-      !hasPermission(roles, "audit_plan:read") &&
-      !hasPermission(roles, "audit_plan:submit")
-    ) {
+    if (!hasPermission(roles, "audit_plan:read")) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 

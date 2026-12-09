@@ -53,7 +53,9 @@ export async function recordBoardApproval(input: RecordBoardApprovalInput) {
       error: "Enter the date of the ACB resolution.",
     };
   }
-  if (boardApprovedAt.getTime() > Date.now()) {
+  // One day of slack: the date is a UTC midnight, so "today" picked in IST
+  // before 05:30 would otherwise read as tomorrow.
+  if (boardApprovedAt.getTime() > Date.now() + 24 * 60 * 60 * 1000) {
     return {
       success: false as const,
       error: "The ACB resolution date cannot be in the future.",
