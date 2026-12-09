@@ -191,8 +191,13 @@ export interface AnomalyOptions {
   zThreshold?: number;
   /** Prior points a series needs for the temporal test. Default 4. */
   minHistory?: number;
-  /** Branches a period needs for the peer test / forest. Default 5. */
+  /** Branches a period needs for the peer test. Default 5. */
   minPeers?: number;
+  /**
+   * Branches the isolation forest needs. Default 10: below that a forest
+   * isolates whichever branch merely has data others lack.
+   */
+  forestMinRows?: number;
   /** Isolation score at or above which a row is anomalous. Default 0.62. */
   forestThreshold?: number;
   forestTrees?: number;
@@ -203,10 +208,23 @@ const DEFAULTS: Required<AnomalyOptions> = {
   zThreshold: 3.5,
   minHistory: 4,
   minPeers: 5,
+  forestMinRows: 10,
   forestThreshold: 0.62,
   forestTrees: 100,
   forestSampleSize: 256,
 };
+
+/**
+ * Map an isolation score to 0–1 on the same footing as zStrength: the
+ * threshold sits at 0.5 and a score of 1 at 1.
+ */
+function forestStrength(score: number, threshold: number): number {
+  if (threshold >= 1) return 0.5;
+  return Math.min(
+    1,
+    Math.max(0, 0.5 + (0.5 * (score - threshold)) / (1 - threshold)),
+  );
+}
 
 /** Map |z| to 0–1 so the threshold sits at 0.5 and 2× threshold at 0.75. */
 function zStrength(z: number, threshold: number): number {
@@ -447,7 +465,7 @@ export function detectMultivariateAnomalies(
   featureLabels: Record<string, string> = {},
 ): Anomaly[] {
   const o = { ...DEFAULTS, ...options };
-  if (rows.length < o.minPeers) return [];
+  if (rows.length < o.forestMinRows) return [];
   const keys = Array.from(
     new Set(rows.flatMap((r) => Object.keys(r.features))),
   ).sort();
@@ -487,7 +505,7 @@ export function detectMultivariateAnomalies(
       value: null,
       baseline: null,
       score,
-      strength: Math.min(1, Math.max(0, score)),
+      strength: forestStrength(score, o.forestThreshold),
       methods: ["isolation_forest"],
       direction: null,
       explanation:

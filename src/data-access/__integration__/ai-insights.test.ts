@@ -281,7 +281,15 @@ describe("ai-insights DAL", () => {
       ),
     ).toBe(true);
 
+    // Six branches: below forestMinRows, so only robust-z detectors run.
     const anomalies = detectAnomalies(inputs, createSeededRng(1));
     expect(anomalies[0].branchId).toBe(spikeBranchId);
+    const hit = anomalies.find(
+      (a) =>
+        a.branchId === spikeBranchId &&
+        a.metric === "observations_high_critical",
+    )!;
+    expect(hit.methods).toContain("temporal");
+    expect(hit.period).toBe("2026-Q4");
   });
 });

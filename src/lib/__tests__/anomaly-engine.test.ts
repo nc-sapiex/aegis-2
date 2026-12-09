@@ -202,10 +202,10 @@ describe("detectAnomalies", () => {
   });
 
   it("returns the same ranking for the same seed", () => {
-    const rows: BranchFeatureRow[] = Array.from({ length: 8 }, (_, i) => ({
+    const rows: BranchFeatureRow[] = Array.from({ length: 12 }, (_, i) => ({
       branchId: `B${i}`,
       branchName: `B${i}`,
-      features: { a: i === 7 ? 50 : i % 3 },
+      features: { a: i === 11 ? 50 : i % 3 },
     }));
     const a = detectAnomalies(
       { series: [], features: rows },
@@ -237,5 +237,30 @@ describe("period helpers", () => {
     expect(
       quarterStart(new Date("2026-02-10T00:00:00Z"), 2).toISOString(),
     ).toBe("2025-07-01T00:00:00.000Z");
+  });
+});
+
+describe("cross-method ranking", () => {
+  it("skips the forest below forestMinRows", () => {
+    const rows: BranchFeatureRow[] = Array.from({ length: 6 }, (_, i) => ({
+      branchId: `B${i}`,
+      branchName: `B${i}`,
+      features: { a: i === 5 ? 50 : 0 },
+    }));
+    expect(detectMultivariateAnomalies(rows, createSeededRng(1))).toEqual([]);
+  });
+
+  it("puts a forest hit at the threshold on the same 0.5 footing as z", () => {
+    const rows: BranchFeatureRow[] = Array.from({ length: 12 }, (_, i) => ({
+      branchId: `B${i}`,
+      branchName: `B${i}`,
+      features: { a: i === 11 ? 50 : i % 3 },
+    }));
+    const hits = detectMultivariateAnomalies(rows, createSeededRng(2));
+    expect(hits.length).toBeGreaterThan(0);
+    for (const h of hits) {
+      expect(h.strength).toBeGreaterThanOrEqual(0.5);
+      expect(h.strength).toBeLessThanOrEqual(1);
+    }
   });
 });
