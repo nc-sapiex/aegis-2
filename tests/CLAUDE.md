@@ -13,7 +13,9 @@ failing spec. Specs replay under 5 role projects defined in
 a `setup` project that runs first. Target one with `--project <role>`.
 
 `core-cycle.spec.ts` and `tenant-isolation.spec.ts` run in their own `core`
-project instead, once each, in that order. They mutate the database — a RAM
+project instead, once each, in that order. `annual-plan-approval.spec.ts`
+runs there too, first; it drives next fiscal year's plan so it never meets
+the current-year plan core-cycle commits. They mutate the database — a RAM
 assessment, an annual plan, an engagement — so replaying them under five role
 projects against one database is not deterministic, and the isolation check
 is only meaningful after the cycle has run. Never reseed between the two.
