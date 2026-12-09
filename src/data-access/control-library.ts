@@ -251,27 +251,6 @@ export async function getWorkProgram(tenantId: string, engagementId: string) {
 
 export type WorkProgramRow = Awaited<ReturnType<typeof getWorkProgram>>[number];
 
-/** People a work-program item can be assigned to: the engagement's audit team. */
-export async function getWorkProgramAssignees(
-  tenantId: string,
-  engagementId: string,
-) {
-  const db = prismaForTenant(tenantId);
-  const members = await db.auditTeamMember.findMany({
-    where: { tenantId, engagementId },
-    orderBy: { createdAt: "asc" },
-    select: {
-      tenantId: true,
-      user: { select: { id: true, name: true, email: true } },
-    },
-  });
-  assertTenant(members, tenantId, "getWorkProgramAssignees");
-  return members.map((m) => ({
-    id: m.user.id,
-    name: m.user.name ?? m.user.email,
-  }));
-}
-
 /** Active audit modules an observation raised from a test can be filed under. */
 export async function getObservationModuleOptions(tenantId: string) {
   const db = prismaForTenant(tenantId);
