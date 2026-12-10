@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `c10430b` (feat/content-pack-library)
+> Source commit: `1f64ac0` (feat/content-pack-library)
 
 Every table AEGIS maintains, with its columns, types and relationships.
-**77 models** and **25 enumerations**.
+**119 models** and **41 enumerations**.
 
 Conventions used throughout the schema:
 
@@ -96,6 +96,48 @@ Conventions used throughout the schema:
 - [SamplingConfig](#samplingconfig)
 - [AccountExamResponse](#accountexamresponse)
 - [FailedLoginAttempt](#failedloginattempt)
+- [AnnualAuditPlan](#annualauditplan)
+- [DataRequisition](#datarequisition)
+- [DataRequisitionItem](#datarequisitionitem)
+- [InAppNotification](#inappnotification)
+- [ActionPlanMilestone](#actionplanmilestone)
+- [RegulatoryParaAction](#regulatoryparaaction)
+- [RegulatoryAtrEvent](#regulatoryatrevent)
+- [IsDrDrill](#isdrdrill)
+- [IracImport](#iracimport)
+- [IracLoanRecord](#iracloanrecord)
+- [IracRun](#iracrun)
+- [IracPosition](#iracposition)
+- [IracException](#iracexception)
+- [AuditUniverseCoverage](#audituniversecoverage)
+- [QaAssessmentCycle](#qaassessmentcycle)
+- [QaImprovementAction](#qaimprovementaction)
+- [ConcurrentAuditAssignment](#concurrentauditassignment)
+- [ConcurrentAuditPeriod](#concurrentauditperiod)
+- [ConcurrentAuditEntry](#concurrentauditentry)
+- [ConcurrentAuditEscalation](#concurrentauditescalation)
+- [TreasuryLimitConfig](#treasurylimitconfig)
+- [TreasuryBalanceFigure](#treasurybalancefigure)
+- [ApprovedBroker](#approvedbroker)
+- [TreasuryDeal](#treasurydeal)
+- [TreasuryReconciliation](#treasuryreconciliation)
+- [TreasuryReconciliationLine](#treasuryreconciliationline)
+- [TreasuryCertification](#treasurycertification)
+- [TreasuryBreachNote](#treasurybreachnote)
+- [InterbankCounterparty](#interbankcounterparty)
+- [InterbankExposure](#interbankexposure)
+- [RegulatoryMetric](#regulatorymetric)
+- [HousekeepingThreshold](#housekeepingthreshold)
+- [CommitteeDecision](#committeedecision)
+- [CommitteeActionItem](#committeeactionitem)
+- [BoardReviewItem](#boardreviewitem)
+- [BoardReviewCompletion](#boardreviewcompletion)
+- [PolicyVersion](#policyversion)
+- [CaDataUpload](#cadataupload)
+- [CaDataRow](#cadatarow)
+- [CaRule](#carule)
+- [CaRuleRun](#carulerun)
+- [DataException](#dataexception)
 - [Enumerations](#enumerations)
 
 ---
@@ -164,6 +206,8 @@ Conventions used throughout the schema:
 | `qaSelfAssessments` | QaSelfAssessment[] | no | FK→QaSelfAssessment |  |  |
 | `concurrentAuditTemplates` | ConcurrentAuditTemplate[] | no | FK→ConcurrentAuditTemplate |  | Phase 4 |
 | `regulatoryObservations` | RegulatoryObservation[] | no | FK→RegulatoryObservation |  |  |
+| `regulatoryParaActions` | RegulatoryParaAction[] | no | FK→RegulatoryParaAction |  |  |
+| `regulatoryAtrEvents` | RegulatoryAtrEvent[] | no | FK→RegulatoryAtrEvent |  |  |
 | `policyDocuments` | PolicyDocument[] | no | FK→PolicyDocument |  |  |
 | `committees` | Committee[] | no | FK→Committee |  |  |
 | `committeeMeetings` | CommitteeMeeting[] | no | FK→CommitteeMeeting |  |  |
@@ -191,6 +235,44 @@ Conventions used throughout the schema:
 | `dashboardSnapshots` | DashboardSnapshot[] | no | FK→DashboardSnapshot |  |  |
 | `auditChainHead` | AuditChainHead | yes | FK→AuditChainHead |  |  |
 | `auditChainVerifications` | AuditChainVerification[] | no | FK→AuditChainVerification |  |  |
+| `annualAuditPlans` | AnnualAuditPlan[] | no | FK→AnnualAuditPlan |  | Core-cycle gaps (2026-12-09) |
+| `dataRequisitions` | DataRequisition[] | no | FK→DataRequisition |  |  |
+| `dataRequisitionItems` | DataRequisitionItem[] | no | FK→DataRequisitionItem |  |  |
+| `inAppNotifications` | InAppNotification[] | no | FK→InAppNotification |  |  |
+| `isDrDrills` | IsDrDrill[] | no | FK→IsDrDrill |  | M18 EDP / IS audit (sdd wave) |
+| `iracImports` | IracImport[] | no | FK→IracImport |  | M16 IRAC (sdd wave) |
+| `iracLoanRecords` | IracLoanRecord[] | no | FK→IracLoanRecord |  |  |
+| `iracRuns` | IracRun[] | no | FK→IracRun |  |  |
+| `iracPositions` | IracPosition[] | no | FK→IracPosition |  |  |
+| `iracExceptions` | IracException[] | no | FK→IracException |  |  |
+| `qaAssessmentCycles` | QaAssessmentCycle[] | no | FK→QaAssessmentCycle |  | quality (sdd wave) |
+| `qaImprovementActions` | QaImprovementAction[] | no | FK→QaImprovementAction |  |  |
+| `concurrentAuditAssignments` | ConcurrentAuditAssignment[] | no | FK→ConcurrentAuditAssignment |  | M15 Concurrent Audit (sdd wave) |
+| `concurrentAuditPeriods` | ConcurrentAuditPeriod[] | no | FK→ConcurrentAuditPeriod |  |  |
+| `concurrentAuditEntries` | ConcurrentAuditEntry[] | no | FK→ConcurrentAuditEntry |  |  |
+| `concurrentAuditEscalations` | ConcurrentAuditEscalation[] | no | FK→ConcurrentAuditEscalation |  |  |
+| `treasuryLimitConfig` | TreasuryLimitConfig | yes | FK→TreasuryLimitConfig |  | Treasury (sdd wave) |
+| `treasuryBalanceFigures` | TreasuryBalanceFigure[] | no | FK→TreasuryBalanceFigure |  |  |
+| `approvedBrokers` | ApprovedBroker[] | no | FK→ApprovedBroker |  |  |
+| `treasuryDeals` | TreasuryDeal[] | no | FK→TreasuryDeal |  |  |
+| `treasuryReconciliations` | TreasuryReconciliation[] | no | FK→TreasuryReconciliation |  |  |
+| `treasuryReconLines` | TreasuryReconciliationLine[] | no | FK→TreasuryReconciliationLine |  |  |
+| `treasuryCertifications` | TreasuryCertification[] | no | FK→TreasuryCertification |  |  |
+| `treasuryBreachNotes` | TreasuryBreachNote[] | no | FK→TreasuryBreachNote |  |  |
+| `interbankCounterparties` | InterbankCounterparty[] | no | FK→InterbankCounterparty |  |  |
+| `interbankExposures` | InterbankExposure[] | no | FK→InterbankExposure |  |  |
+| `regulatoryMetrics` | RegulatoryMetric[] | no | FK→RegulatoryMetric |  | Risk MIS (sdd wave) |
+| `housekeepingThresholds` | HousekeepingThreshold[] | no | FK→HousekeepingThreshold |  |  |
+| `committeeDecisions` | CommitteeDecision[] | no | FK→CommitteeDecision |  | M20 governance (sdd wave) |
+| `committeeActionItems` | CommitteeActionItem[] | no | FK→CommitteeActionItem |  |  |
+| `boardReviewItems` | BoardReviewItem[] | no | FK→BoardReviewItem |  |  |
+| `boardReviewCompletions` | BoardReviewCompletion[] | no | FK→BoardReviewCompletion |  |  |
+| `policyVersions` | PolicyVersion[] | no | FK→PolicyVersion |  |  |
+| `caDataUploads` | CaDataUpload[] | no | FK→CaDataUpload |  | Continuous auditing (sdd wave) |
+| `caDataRows` | CaDataRow[] | no | FK→CaDataRow |  |  |
+| `caRules` | CaRule[] | no | FK→CaRule |  |  |
+| `caRuleRuns` | CaRuleRun[] | no | FK→CaRuleRun |  |  |
+| `dataExceptions` | DataException[] | no | FK→DataException |  |  |
 
 ## User
 
@@ -226,11 +308,20 @@ Conventions used throughout the schema:
 | `auditeeResponses` | AuditeeResponse[] | no | FK→AuditeeResponse |  | relation |
 | `notifications` | NotificationQueue[] | no | FK→NotificationQueue |  | relation |
 | `notificationPreference` | NotificationPreference | yes | FK→NotificationPreference |  | relation |
+| `inAppNotifications` | InAppNotification[] | no | FK→InAppNotification |  | relation |
 | `generatedReports` | BoardReport[] | no | FK→BoardReport |  | relation |
 | `installedPacks` | ContentPackInstall[] | no | FK→ContentPackInstall |  |  |
 | `auditTeamMemberships` | AuditTeamMember[] | no | FK→AuditTeamMember |  |  |
 | `committeeMemberships` | CommitteeMember[] | no | FK→CommitteeMember |  |  |
 | `verifiedActionPlans` | ActionPlan[] | no | FK→ActionPlan |  | relation |
+| `ownedIssues` | Issue[] | no | FK→Issue |  | issues (sdd wave) relation |
+| `raisedIssues` | Issue[] | no | FK→Issue |  | relation |
+| `ownedActionPlans` | ActionPlan[] | no | FK→ActionPlan |  | relation |
+| `regulatoryParaActionsOwned` | RegulatoryParaAction[] | no | FK→RegulatoryParaAction |  | relation |
+| `ownedRisks` | RiskRegister[] | no | FK→RiskRegister |  | relation |
+| `concurrentAuditAssignments` | ConcurrentAuditAssignment[] | no | FK→ConcurrentAuditAssignment |  | relation |
+| `ownedPolicies` | PolicyDocument[] | no | FK→PolicyDocument |  | M20 governance (sdd wave) relation |
+| `committeeActionItems` | CommitteeActionItem[] | no | FK→CommitteeActionItem |  | relation |
 
 Indexes and constraints:
 
@@ -354,6 +445,8 @@ Indexes and constraints:
 | `rbiCirculars` | ObservationRbiCircular[] | no | FK→ObservationRbiCircular |  |  |
 | `complianceItem` | ComplianceItem | yes | FK→ComplianceItem |  |  |
 | `issues` | Issue[] | no | FK→Issue |  |  |
+| `regulatoryParaActions` | RegulatoryParaAction[] | no | FK→RegulatoryParaAction |  |  |
+| `concurrentEntries` | ConcurrentAuditEntry[] | no | FK→ConcurrentAuditEntry |  | relation |
 
 Indexes and constraints:
 
@@ -431,6 +524,8 @@ Indexes and constraints:
 | `actionPoint` | ActionPoint | yes | FK→ActionPoint |  | relation |
 | `accountExamResponseId` | String `@db.Uuid` | yes |  |  | v7.0: AccountExamResponse evidence |
 | `accountExamResponse` | AccountExamResponse | yes | FK→AccountExamResponse |  | relation |
+| `requisitionItemId` | String `@db.Uuid` | yes |  |  | Core-cycle gaps: pre-audit data requisition item attachments |
+| `requisitionItem` | DataRequisitionItem | yes | FK→DataRequisitionItem |  | relation |
 | `deletedAt` | DateTime | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 
@@ -441,6 +536,7 @@ Indexes and constraints:
 - `@@index([newExaminationResponseId])`
 - `@@index([actionPointId])`
 - `@@index([accountExamResponseId])`
+- `@@index([requisitionItemId])`
 
 ## UploadIntent
 
@@ -552,6 +648,8 @@ Indexes and constraints:
 | `calendarEvents` | AuditCalendar[] | no | FK→AuditCalendar |  |  |
 | `auditUniverseEntities` | AuditUniverseEntity[] | no | FK→AuditUniverseEntity |  |  |
 | `housekeepingMetrics` | HousekeepingMetric[] | no | FK→HousekeepingMetric |  |  |
+| `regulatoryParaActions` | RegulatoryParaAction[] | no | FK→RegulatoryParaAction |  |  |
+| `concurrentAuditAssignments` | ConcurrentAuditAssignment[] | no | FK→ConcurrentAuditAssignment |  |  |
 
 Indexes and constraints:
 
@@ -612,6 +710,8 @@ Indexes and constraints:
 | `year` | Int | no |  |  |  |
 | `quarter` | Quarter | no |  |  |  |
 | `status` | AuditPlanStatus | no |  | `PLANNED` |  |
+| `annualPlanId` | String `@db.Uuid` | yes |  |  | / Fiscal-year plan version this quarter row belongs to. Null for plans / created outside the annual generator (ad-hoc engagements stay ungated). |
+| `annualPlan` | AnnualAuditPlan | yes | FK→AnnualAuditPlan |  | relation |
 | `startDate` | DateTime | yes |  |  |  |
 | `endDate` | DateTime | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
@@ -623,6 +723,7 @@ Indexes and constraints:
 - `@@unique([tenantId, year, quarter])`
 - `@@unique([tenantId, id])`
 - `@@index([tenantId])`
+- `@@index([annualPlanId])`
 
 ## AuditEngagement
 
@@ -687,6 +788,7 @@ Indexes and constraints:
 | `populationRecords` | PopulationRecord[] | no | FK→PopulationRecord |  | v7.0 Sample-Based Examination relations |
 | `samplingConfigs` | SamplingConfig[] | no | FK→SamplingConfig |  |  |
 | `accountExamResponses` | AccountExamResponse[] | no | FK→AccountExamResponse |  |  |
+| `dataRequisition` | DataRequisition | yes | FK→DataRequisition |  |  |
 
 Indexes and constraints:
 
@@ -849,6 +951,7 @@ Indexes and constraints:
 | `acbMeetingRef` | String | yes |  |  |  |
 | `closedAt` | DateTime | yes |  |  |  |
 | `closedById` | String `@db.Uuid` | yes |  |  |  |
+| `regulatoryParaActions` | RegulatoryParaAction[] | no | FK→RegulatoryParaAction |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 
@@ -930,10 +1033,12 @@ Indexes and constraints:
 | `riskScore` | Decimal `@db.Decimal` | yes |  |  |  |
 | `lastAuditDate` | DateTime | yes |  |  |  |
 | `lastAuditRating` | String | yes |  |  |  |
+| `status` | String | no |  | `"ACTIVE"` | risk register (sdd wave): M14 entity lifecycle |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 | `riskRegisters` | RiskRegister[] | no | FK→RiskRegister |  |  |
 | `riskAuditLinkages` | RiskAuditLinkage[] | no | FK→RiskAuditLinkage |  |  |
+| `coverages` | AuditUniverseCoverage[] | no | FK→AuditUniverseCoverage |  |  |
 
 Indexes and constraints:
 
@@ -959,6 +1064,13 @@ Indexes and constraints:
 | `riskOwner` | String | yes |  |  |  |
 | `mitigationPlan` | String `@db.Text` | yes |  |  |  |
 | `status` | String | no |  | `"OPEN"` |  |
+| `likelihood` | Int | no |  | `3` | risk register (sdd wave): SDD p.42-43 scoring inputs and review dates. inherentScore = sqrt(likelihood x impact) on 1-5; controlScore holds the residual multiplier for controlEffectiveness; residualScore = product, floored at 1. All three are written from src/lib/risk-register-engine.ts. |
+| `impact` | Int | no |  | `3` |  |
+| `controlEffectiveness` | String | no |  | `"ADEQUATE"` |  |
+| `riskOwnerId` | String `@db.Uuid` | yes |  |  |  |
+| `riskOwnerUser` | User | yes | FK→User |  | relation |
+| `lastAuditedAt` | DateTime | yes |  |  |  |
+| `nextReviewDue` | DateTime | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 | `kris` | KeyRiskIndicator[] | no | FK→KeyRiskIndicator |  |  |
@@ -990,6 +1102,8 @@ Indexes and constraints:
 | `breachStatus` | String | no |  | `"NORMAL"` |  |
 | `frequency` | String | no |  | `"MONTHLY"` |  |
 | `lastUpdated` | DateTime | yes |  |  |  |
+| `direction` | String | no |  | `"HIGHER_IS_WORSE"` | risk register (sdd wave): which side of the [thresholdLow, thresholdHigh] warning band is a breach. HIGHER_IS_WORSE (e.g. gross NPA %) breaches at >= thresholdHigh; LOWER_IS_WORSE (e.g. CRAR) breaches at <= thresholdLow. |
+| `unit` | String | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 
@@ -1041,6 +1155,10 @@ Indexes and constraints:
 | `lastTestedDate` | DateTime | yes |  |  |  |
 | `riskRegisterId` | String `@db.Uuid` | yes |  |  |  |
 | `riskRegister` | RiskRegister | yes | FK→RiskRegister |  | relation |
+| `controlObjective` | String `@db.Text` | yes |  |  | ─── control library (sdd wave) ─── |
+| `isActive` | Boolean | no |  | `true` |  |
+| `auditAreaId` | String `@db.Uuid` | yes |  |  |  |
+| `branchTypes` | String[] | no |  | `[]` |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 | `testProcedures` | TestProcedure[] | no | FK→TestProcedure |  |  |
@@ -1069,6 +1187,9 @@ Indexes and constraints:
 | `sampleSize` | Int | yes |  |  |  |
 | `expectedEvidence` | String `@db.Text` | yes |  |  |  |
 | `passCriteria` | String `@db.Text` | yes |  |  |  |
+| `testType` | String | no |  | `"OPERATING"` |  |
+| `sampleGuidance` | String `@db.Text` | yes |  |  |  |
+| `isActive` | Boolean | no |  | `true` |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 | `workProgramItems` | WorkProgramItem[] | no | FK→WorkProgramItem |  |  |
@@ -1095,11 +1216,16 @@ Indexes and constraints:
 | `status` | String | no |  | `"PENDING"` |  |
 | `findings` | String `@db.Text` | yes |  |  |  |
 | `completedAt` | DateTime | yes |  |  |  |
+| `actualSampleSize` | Int | yes |  |  | ─── control library (sdd wave) ─── result is concluded as "EFFECTIVE" \| "INEFFECTIVE" \| "NOT_TESTED" (legacy "PARTIALLY_EFFECTIVE" rows count as ineffective in analytics). |
+| `reviewedById` | String `@db.Uuid` | yes |  |  |  |
+| `reviewedAt` | DateTime | yes |  |  |  |
+| `raisedObservationId` | String `@db.Uuid` | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 
 Indexes and constraints:
 
+- `@@unique([engagementId, testProcedureId])`
 - `@@index([tenantId])`
 - `@@index([engagementId])`
 - `@@index([status])`
@@ -1123,10 +1249,21 @@ Indexes and constraints:
 | `complianceItemId` | String `@db.Uuid` | yes |  |  |  |
 | `status` | String | no |  | `"OPEN"` |  |
 | `ownerId` | String `@db.Uuid` | yes |  |  |  |
+| `owner` | User | yes | FK→User |  | relation |
 | `acceptedById` | String `@db.Uuid` | yes |  |  |  |
 | `acceptedAt` | DateTime | yes |  |  |  |
 | `acceptanceReason` | String `@db.Text` | yes |  |  |  |
 | `closedAt` | DateTime | yes |  |  |  |
+| `issueCode` | String | yes |  |  | ─── issues (sdd wave) ─── / ISS-<year>-<seq>, unique per tenant (SDD M12 issue_code). |
+| `sourceReference` | String | yes |  |  | / Reference to the originating document when there is no Observation row: / RBI inspection para, statutory audit point, concurrent audit report. |
+| `dueDate` | DateTime `@db.Date` | yes |  |  |  |
+| `residualRiskAccepted` | Boolean | no |  | `false` |  |
+| `raisedById` | String `@db.Uuid` | yes |  |  |  |
+| `raisedBy` | User | yes | FK→User |  | relation |
+| `closureRequestedById` | String `@db.Uuid` | yes |  |  | / Maker step of closure maker-checker: who asked for the issue to be closed. |
+| `closureRequestedAt` | DateTime | yes |  |  |  |
+| `closureRemarks` | String `@db.Text` | yes |  |  |  |
+| `closedById` | String `@db.Uuid` | yes |  |  | / Checker step: who approved closure. Must differ from closureRequestedById. |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 | `actionPlans` | ActionPlan[] | no | FK→ActionPlan |  |  |
@@ -1134,10 +1271,13 @@ Indexes and constraints:
 
 Indexes and constraints:
 
+- `@@unique([tenantId, issueCode])`
 - `@@index([tenantId])`
 - `@@index([source])`
 - `@@index([severity])`
 - `@@index([status])`
+- `@@index([tenantId, status])`
+- `@@index([observationId])`
 
 ## ActionPlan
 
@@ -1152,14 +1292,18 @@ Indexes and constraints:
 | `issue` | Issue | no | FK→Issue |  | relation |
 | `title` | String | no |  |  |  |
 | `description` | String `@db.Text` | no |  |  |  |
-| `milestone` | String | yes |  |  |  |
-| `dueDate` | DateTime | no |  |  |  |
 | `assignedToId` | String `@db.Uuid` | yes |  |  |  |
-| `status` | String | no |  | `"PENDING"` |  |
+| `assignedTo` | User | yes | FK→User |  | relation |
+| `status` | String | no |  | `"NOT_STARTED"` |  |
 | `verifiedById` | String `@db.Uuid` | yes |  |  |  |
 | `verifiedBy` | User | yes | FK→User |  | relation |
 | `verifiedAt` | DateTime | yes |  |  |  |
 | `completionPct` | Int | no |  | `0` |  |
+| `priority` | String | no |  | `"SHORT_TERM"` | ─── issues (sdd wave) ─── |
+| `revisedDueDate` | DateTime | yes |  |  |  |
+| `dueDateRevisions` | Json | no |  | `"[]"` | / [{ from, to, reason, byId, at }] — every due-date revision, oldest first. |
+| `createdById` | String `@db.Uuid` | yes |  |  |  |
+| `milestones` | ActionPlanMilestone[] | no | FK→ActionPlanMilestone |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 
@@ -1184,14 +1328,23 @@ Indexes and constraints:
 | `evidence` | String `@db.Text` | yes |  |  |  |
 | `gapIdentified` | Boolean | no |  | `false` |  |
 | `issueCreated` | Boolean | no |  | `false` |  |
+| `cycleId` | String `@db.Uuid` | yes |  |  | ─── quality (sdd wave) ─── A row created by a QA cycle is one criterion of the seeded framework (src/data/seed/qa-framework.json); iiaStandard then holds the group code and question a snapshot of the criterion text. Rows from before the cycle model keep cycleId null. |
+| `cycle` | QaAssessmentCycle | yes | FK→QaAssessmentCycle |  | relation |
+| `criterionCode` | String | yes |  |  |  |
+| `remarks` | String `@db.Text` | yes |  |  |  |
+| `ratedById` | String `@db.Uuid` | yes |  |  |  |
+| `ratedAt` | DateTime | yes |  |  |  |
+| `improvementActions` | QaImprovementAction[] | no | FK→QaImprovementAction |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 
 Indexes and constraints:
 
+- `@@unique([cycleId, criterionCode])`
 - `@@index([tenantId])`
 - `@@index([assessmentYear])`
 - `@@index([gapIdentified])`
+- `@@index([cycleId])`
 
 ## ConcurrentAuditTemplate
 
@@ -1207,6 +1360,7 @@ Indexes and constraints:
 | `isActive` | Boolean | no |  | `true` |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
+| `entries` | ConcurrentAuditEntry[] | no | FK→ConcurrentAuditEntry |  |  |
 
 Indexes and constraints:
 
@@ -1222,7 +1376,6 @@ Indexes and constraints:
 | `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
 | `tenantId` | String `@db.Uuid` | no |  |  |  |
 | `tenant` | Tenant | no | FK→Tenant |  | relation |
-| `referenceNo` | String | no |  |  |  |
 | `paraNo` | String | yes |  |  |  |
 | `description` | String `@db.Text` | no |  |  |  |
 | `atrStatus` | String | no |  | `"DRAFT"` |  |
@@ -1231,15 +1384,29 @@ Indexes and constraints:
 | `acceptedAt` | DateTime | yes |  |  |  |
 | `issueId` | String `@db.Uuid` | yes |  |  | Link to internal issue tracking |
 | `issue` | Issue | yes | FK→Issue |  | relation |
+| `dateReceived` | DateTime `@db.Date` | no |  | `now()` |  |
+| `responseDueDate` | DateTime `@db.Date` | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | yes |  |  |  |
+| `atrPreparedById` | String `@db.Uuid` | yes |  |  |  |
+| `atrReviewRequestedAt` | DateTime | yes |  |  |  |
+| `atrApprovedById` | String `@db.Uuid` | yes |  |  |  |
+| `atrApprovedAt` | DateTime | yes |  |  |  |
+| `submittedById` | String `@db.Uuid` | yes |  |  |  |
+| `rbiComments` | String `@db.Text` | yes |  |  |  |
+| `reopenCount` | Int | no |  | `0` |  |
+| `escalationLevel` | Int | no |  | `0` |  |
+| `paraActions` | RegulatoryParaAction[] | no | FK→RegulatoryParaAction |  |  |
+| `atrEvents` | RegulatoryAtrEvent[] | no | FK→RegulatoryAtrEvent |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 
 Indexes and constraints:
 
-- `@@unique([tenantId, referenceNo])`
+- `@@unique([tenantId, source, referenceNo, paraNo])`
 - `@@index([tenantId])`
 - `@@index([atrStatus])`
 - `@@index([source])`
+- `@@index([tenantId, referenceNo])`
 
 ## PolicyDocument
 
@@ -1256,8 +1423,14 @@ Indexes and constraints:
 | `version` | String | no |  | `"1.0"` |  |
 | `status` | String | no |  | `"DRAFT"` |  |
 | `summary` | String `@db.Text` | yes |  |  |  |
+| `ownerId` | String `@db.Uuid` | yes |  |  | M20 governance (sdd wave): SDD p68 policy library. approvalDate, reviewDueDate (next_review_due), version and documentUrl mirror the current PolicyVersion; history lives in PolicyVersion. |
+| `owner` | User | yes | FK→User |  | relation |
+| `lastReviewDate` | DateTime `@db.Date` | yes |  |  |  |
+| `boardMinutesRef` | String | yes |  |  |  |
+| `reviewFrequencyMonths` | Int | no |  | `12` |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
+| `versions` | PolicyVersion[] | no | FK→PolicyVersion |  |  |
 
 Indexes and constraints:
 
@@ -1276,10 +1449,14 @@ Indexes and constraints:
 | `tenant` | Tenant | no | FK→Tenant |  | relation |
 | `description` | String `@db.Text` | yes |  |  |  |
 | `isActive` | Boolean | no |  | `true` |  |
+| `committeeType` | String | no |  | `"OTHER"` | M20 governance (sdd wave): registry metadata, SDD p68 board_committees |
+| `minMeetingsPerYear` | Int | yes |  |  |  |
+| `compositionRequirements` | String `@db.Text` | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 | `members` | CommitteeMember[] | no | FK→CommitteeMember |  |  |
 | `meetings` | CommitteeMeeting[] | no | FK→CommitteeMeeting |  |  |
+| `boardReviewItems` | BoardReviewItem[] | no | FK→BoardReviewItem |  |  |
 
 Indexes and constraints:
 
@@ -1297,6 +1474,9 @@ Indexes and constraints:
 | `committee` | Committee | no | FK→Committee |  | relation |
 | `userId` | String `@db.Uuid` | no |  |  |  |
 | `user` | User | no | FK→User |  | relation |
+| `appointedDate` | DateTime `@db.Date` | yes |  |  | M20 governance (sdd wave): SDD p68 committee_members |
+| `qualificationNotes` | String `@db.Text` | yes |  |  |  |
+| `isFinanceExpert` | Boolean | no |  | `false` |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 
 Indexes and constraints:
@@ -1316,8 +1496,15 @@ Indexes and constraints:
 | `tenant` | Tenant | no | FK→Tenant |  | relation |
 | `meetingDate` | DateTime | no |  |  |  |
 | `status` | String | no |  | `"SCHEDULED"` |  |
+| `title` | String | yes |  |  | M20 governance (sdd wave): SDD p68 committee_meetings |
+| `minutesText` | String `@db.Text` | yes |  |  |  |
+| `quorumMet` | Boolean | yes |  |  |  |
+| `agendaPackAt` | DateTime | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
+| `decisions` | CommitteeDecision[] | no | FK→CommitteeDecision |  |  |
+| `actionItems` | CommitteeActionItem[] | no | FK→CommitteeActionItem |  |  |
+| `reviewCompletions` | BoardReviewCompletion[] | no | FK→BoardReviewCompletion |  |  |
 
 Indexes and constraints:
 
@@ -1366,6 +1553,9 @@ Indexes and constraints:
 | `brokerName` | String | yes |  |  |  |
 | `brokerShare` | Decimal `@db.Decimal` | yes |  |  |  |
 | `reconciled` | Boolean | no |  | `false` |  |
+| `securityName` | String | yes |  |  | Treasury (sdd wave): register detail. holdingForm supersedes sglAccount for new rows ("SGL", "CSGL", "PHYSICAL", "DEMAT"). |
+| `holdingForm` | String | yes |  |  |  |
+| `maturityDate` | DateTime `@db.Date` | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 
@@ -1375,6 +1565,7 @@ Indexes and constraints:
 - `@@index([securityType])`
 - `@@index([classification])`
 - `@@index([brokerName])`
+- `@@index([tenantId, period])`
 
 ## ApplicationInventory
 
@@ -1392,9 +1583,15 @@ Indexes and constraints:
 | `lastDrTestDate` | DateTime | yes |  |  |  |
 | `lastIsAuditDate` | DateTime | yes |  |  |  |
 | `description` | String `@db.Text` | yes |  |  |  |
+| `appType` | String | no |  | `"OTHER"` | M18 EDP / IS audit (sdd wave) — SDD p.63 application inventory columns |
+| `visitorialRights` | Boolean | no |  | `false` |  |
+| `internetFacing` | Boolean | no |  | `false` |  |
+| `isActive` | Boolean | no |  | `true` |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 | `vendorRiskAssessments` | VendorRiskAssessment[] | no | FK→VendorRiskAssessment |  |  |
+| `isAuditChecklists` | IsAuditChecklist[] | no | FK→IsAuditChecklist |  |  |
+| `drDrills` | IsDrDrill[] | no | FK→IsDrDrill |  |  |
 
 Indexes and constraints:
 
@@ -1420,6 +1617,15 @@ Indexes and constraints:
 | `lastAssessmentDate` | DateTime | yes |  |  |  |
 | `findings` | String `@db.Text` | yes |  |  |  |
 | `mitigations` | String `@db.Text` | yes |  |  |  |
+| `rightToAudit` | Boolean | yes |  |  | M18 EDP / IS audit (sdd wave) — outsourcing risk factors; riskRating is derived from these by src/lib/is-risk-engine.ts when saved |
+| `dataLocalised` | Boolean | yes |  |  |  |
+| `exitPlan` | Boolean | yes |  |  |  |
+| `bcpTested` | Boolean | yes |  |  |  |
+| `securityCertified` | Boolean | yes |  |  |  |
+| `subcontracting` | Boolean | yes |  |  |  |
+| `riskScore` | Int | yes |  |  |  |
+| `nextReviewDate` | DateTime | yes |  |  |  |
+| `assessedById` | String `@db.Uuid` | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 
@@ -1427,6 +1633,7 @@ Indexes and constraints:
 
 - `@@index([tenantId])`
 - `@@index([vendorName])`
+- `@@index([applicationId])`
 
 ## IsAuditChecklist
 
@@ -1442,6 +1649,10 @@ Indexes and constraints:
 | `engagement` | AuditEngagement | yes | FK→AuditEngagement |  | relation |
 | `completedById` | String `@db.Uuid` | yes |  |  |  |
 | `completedAt` | DateTime | yes |  |  |  |
+| `templateCode` | String | yes |  |  | M18 EDP / IS audit (sdd wave) — which seeded template the items came from, and the application under review (gap analysis by application) |
+| `templateVersion` | String | yes |  |  |  |
+| `applicationId` | String `@db.Uuid` | yes |  |  |  |
+| `application` | ApplicationInventory | yes | FK→ApplicationInventory |  | relation |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 
@@ -1450,6 +1661,7 @@ Indexes and constraints:
 - `@@index([tenantId])`
 - `@@index([category])`
 - `@@index([engagementId])`
+- `@@index([applicationId])`
 
 ## UserBranchAssignment
 
@@ -2201,6 +2413,1180 @@ Indexes and constraints:
 - `@@index([email, attemptedAt])`
 - `@@index([email, lockedUntil])`
 
+## AnnualAuditPlan
+
+/ One version of a fiscal year's audit plan (SDD M1). Quarter AuditPlan rows / point at the current version. DRAFT -> SUBMITTED -> APPROVED (CAE, not the / submitter) -> BOARD_APPROVED (ACB resolution recorded). Revising creates / version n+1 and marks this one SUPERSEDED.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `fiscalYear` | Int | no |  |  | / First calendar year of the fiscal year: 2025 means FY 2025-26. |
+| `version` | Int | no |  | `1` |  |
+| `status` | AnnualPlanStatus | no |  | `DRAFT` |  |
+| `submittedById` | String `@db.Uuid` | yes |  |  |  |
+| `submittedAt` | DateTime | yes |  |  |  |
+| `approvedById` | String `@db.Uuid` | yes |  |  |  |
+| `approvedAt` | DateTime | yes |  |  |  |
+| `returnReason` | String `@db.Text` | yes |  |  |  |
+| `boardResolutionRef` | String | yes |  |  |  |
+| `boardApprovedAt` | DateTime `@db.Date` | yes |  |  |  |
+| `boardRecordedById` | String `@db.Uuid` | yes |  |  |  |
+| `snapshot` | Json | yes |  |  | / Engagement schedule frozen at submit: what the CAE approved and what / "Export for Board" prints for any version. |
+| `supersedesId` | String `@db.Uuid` | yes | UQ |  |  |
+| `supersedes` | AnnualAuditPlan | yes | FK→AnnualAuditPlan |  | relation |
+| `supersededBy` | AnnualAuditPlan | yes | FK→AnnualAuditPlan |  | relation |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `quarterPlans` | AuditPlan[] | no | FK→AuditPlan |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, fiscalYear, version])`
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+
+## DataRequisition
+
+/ Pre-audit data requisition (SDD M2): what the branch must have ready / before fieldwork. One per engagement; requires engagement.branchId.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `engagementId` | String `@db.Uuid` | no | UQ |  |  |
+| `engagement` | AuditEngagement | no | FK→AuditEngagement |  | relation |
+| `status` | RequisitionStatus | no |  | `DRAFT` |  |
+| `dueDate` | DateTime `@db.Date` | no |  |  |  |
+| `sentById` | String `@db.Uuid` | yes |  |  |  |
+| `sentAt` | DateTime | yes |  |  |  |
+| `closedById` | String `@db.Uuid` | yes |  |  |  |
+| `closedAt` | DateTime | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `items` | DataRequisitionItem[] | no | FK→DataRequisitionItem |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+
+## DataRequisitionItem
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `requisitionId` | String `@db.Uuid` | no |  |  |  |
+| `requisition` | DataRequisition | no | FK→DataRequisition |  | relation |
+| `sortOrder` | Int | no |  |  |  |
+| `title` | String | no |  |  |  |
+| `description` | String `@db.Text` | yes |  |  |  |
+| `status` | RequisitionItemStatus | no |  | `REQUESTED` |  |
+| `branchRemark` | String `@db.Text` | yes |  |  |  |
+| `respondedById` | String `@db.Uuid` | yes |  |  |  |
+| `respondedAt` | DateTime | yes |  |  |  |
+| `reviewRemark` | String `@db.Text` | yes |  |  |  |
+| `reviewedById` | String `@db.Uuid` | yes |  |  |  |
+| `reviewedAt` | DateTime | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `evidence` | Evidence[] | no | FK→Evidence |  | relation |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([requisitionId])`
+
+## InAppNotification
+
+/ In-app notification shown in the top-bar bell. Written in the same / transaction as the email queue row (when there is one); never suppressed / by email preferences.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `recipientId` | String `@db.Uuid` | no |  |  |  |
+| `recipient` | User | no | FK→User |  | relation |
+| `type` | String | no |  |  |  |
+| `title` | String | no |  |  |  |
+| `body` | String `@db.Text` | yes |  |  |  |
+| `href` | String | yes |  |  |  |
+| `readAt` | DateTime | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([recipientId, readAt, createdAt])`
+
+## ActionPlanMilestone
+
+/ A dated, weighted step of an ActionPlan. Weights of a plan's non-cancelled / milestones sum to 100; the plan's completion is the completed share / (src/lib/action-plan-engine.ts). Overdue is derived from targetDate.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `actionPlanId` | String `@db.Uuid` | no |  |  |  |
+| `actionPlan` | ActionPlan | no | FK→ActionPlan |  | relation |
+| `sortOrder` | Int | no |  |  |  |
+| `title` | String | no |  |  |  |
+| `targetDate` | DateTime `@db.Date` | no |  |  |  |
+| `status` | String | no |  | `"PENDING"` |  |
+| `completedAt` | DateTime | yes |  |  |  |
+| `completedById` | String `@db.Uuid` | yes |  |  |  |
+| `overdueNotifiedAt` | DateTime | yes |  |  | / Set when the overdue notification was sent, so the daily job notifies once. |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([actionPlanId])`
+- `@@index([tenantId, status, targetDate])`
+
+## RegulatoryParaAction
+
+/ Para-to-action mapping: what the bank will do about one regulatory para, / who owns it (department and/or branch, optionally a named officer), and / which internal record it rides on, if any.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `regulatoryObservationId` | String `@db.Uuid` | no |  |  |  |
+| `regulatoryObservation` | RegulatoryObservation | no | FK→RegulatoryObservation |  | relation |
+| `description` | String `@db.Text` | no |  |  |  |
+| `ownerBranchId` | String `@db.Uuid` | yes |  |  |  |
+| `ownerBranch` | Branch | yes | FK→Branch |  | relation |
+| `ownerUserId` | String `@db.Uuid` | yes |  |  |  |
+| `ownerUser` | User | yes | FK→User |  | relation |
+| `targetDate` | DateTime `@db.Date` | yes |  |  |  |
+| `status` | String | no |  | `"OPEN"` |  |
+| `completedAt` | DateTime | yes |  |  |  |
+| `completionNote` | String `@db.Text` | yes |  |  |  |
+| `linkedObservationId` | String `@db.Uuid` | yes |  |  |  |
+| `linkedObservation` | Observation | yes | FK→Observation |  | relation |
+| `linkedComplianceItemId` | String `@db.Uuid` | yes |  |  |  |
+| `linkedComplianceItem` | ComplianceItem | yes | FK→ComplianceItem |  | relation |
+| `createdById` | String `@db.Uuid` | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([regulatoryObservationId])`
+- `@@index([ownerUserId])`
+
+## RegulatoryAtrEvent
+
+/ One row per ATR workflow step (src/lib/atr-state-machine.ts), with the / actor and the remark or RBI comment that came with it. Append-only.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `regulatoryObservationId` | String `@db.Uuid` | no |  |  |  |
+| `regulatoryObservation` | RegulatoryObservation | no | FK→RegulatoryObservation |  | relation |
+| `fromStatus` | String | no |  |  |  |
+| `toStatus` | String | no |  |  |  |
+| `comment` | String `@db.Text` | yes |  |  |  |
+| `actorId` | String `@db.Uuid` | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([regulatoryObservationId, createdAt])`
+
+## IsDrDrill
+
+/ A disaster-recovery drill for one application: planned, then conducted / with the RTO/RPO actually achieved against the target. Conducting a drill / stamps ApplicationInventory.lastDrTestDate.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `applicationId` | String `@db.Uuid` | no |  |  |  |
+| `application` | ApplicationInventory | no | FK→ApplicationInventory |  | relation |
+| `scope` | String `@db.Text` | yes |  |  |  |
+| `status` | String | no |  | `"PLANNED"` |  |
+| `plannedDate` | DateTime | no |  |  |  |
+| `conductedDate` | DateTime | yes |  |  |  |
+| `rtoTargetMinutes` | Int | no |  |  |  |
+| `rpoTargetMinutes` | Int | no |  |  |  |
+| `rtoAchievedMinutes` | Int | yes |  |  |  |
+| `rpoAchievedMinutes` | Int | yes |  |  |  |
+| `issues` | String `@db.Text` | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([applicationId])`
+- `@@index([tenantId, plannedDate])`
+
+## IracImport
+
+/ One CBS loan-data upload for an as-on date. Rows rejected by schema / validation are counted and their first errors kept in validationErrors.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `asOnDate` | DateTime `@db.Date` | no |  |  |  |
+| `fileName` | String | no |  |  |  |
+| `totalRows` | Int | no |  |  |  |
+| `acceptedRows` | Int | no |  |  |  |
+| `rejectedRows` | Int | no |  |  |  |
+| `uploadedById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `records` | IracLoanRecord[] | no | FK→IracLoanRecord |  |  |
+| `runs` | IracRun[] | no | FK→IracRun |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@index([tenantId, asOnDate])`
+
+## IracLoanRecord
+
+/ One loan account row of an import (SDD loan_raw_imports). Never edited.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `importId` | String `@db.Uuid` | no |  |  |  |
+| `import` | IracImport | no | FK→IracImport |  | relation |
+| `branchId` | String `@db.Uuid` | no |  |  |  |
+| `branch` | Branch | no | FK→Branch |  | relation |
+| `rowNumber` | Int | no |  |  |  |
+| `accountNo` | String | no |  |  |  |
+| `borrowerName` | String | yes |  |  |  |
+| `product` | String | no |  |  |  |
+| `facilityType` | IracFacilityType | no |  | `TERM_LOAN` |  |
+| `sector` | IracSector | no |  | `OTHER` |  |
+| `sanctionLimit` | Decimal `@db.Decimal` | no |  |  |  |
+| `outstanding` | Decimal `@db.Decimal` | no |  |  |  |
+| `overdueSince` | DateTime `@db.Date` | yes |  |  |  |
+| `securityValue` | Decimal `@db.Decimal` | no |  |  |  |
+| `bankClassification` | IracAssetClass | no |  |  |  |
+| `bankProvision` | Decimal `@db.Decimal` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `positions` | IracPosition[] | no | FK→IracPosition |  |  |
+
+Indexes and constraints:
+
+- `@@unique([importId, accountNo])`
+- `@@index([tenantId])`
+- `@@index([importId, branchId])`
+
+## IracRun
+
+/ Immutable log of one IRAC recomputation. Created complete; never updated.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `importId` | String `@db.Uuid` | no |  |  |  |
+| `import` | IracImport | no | FK→IracImport |  | relation |
+| `asOnDate` | DateTime `@db.Date` | no |  |  |  |
+| `parameterVersion` | Int | no |  |  |  |
+| `accountCount` | Int | no |  |  |  |
+| `exceptionCount` | Int | no |  |  |  |
+| `runById` | String `@db.Uuid` | no |  |  |  |
+| `completedAt` | DateTime | no |  | `now()` |  |
+| `positions` | IracPosition[] | no | FK→IracPosition |  |  |
+| `exceptions` | IracException[] | no | FK→IracException |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@index([tenantId, completedAt])`
+- `@@index([importId])`
+
+## IracPosition
+
+/ Per-account engine output of a run (SDD irac_computed_positions).
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK |  |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `runId` | String `@db.Uuid` | no |  |  |  |
+| `run` | IracRun | no | FK→IracRun |  | relation |
+| `recordId` | String `@db.Uuid` | no |  |  |  |
+| `record` | IracLoanRecord | no | FK→IracLoanRecord |  | relation |
+| `branchId` | String `@db.Uuid` | no |  |  |  |
+| `accountNo` | String | no |  |  |  |
+| `dpd` | Int | no |  |  |  |
+| `npaDate` | DateTime `@db.Date` | yes |  |  |  |
+| `computedClassification` | IracAssetClass | no |  |  |  |
+| `computedProvision` | Decimal `@db.Decimal` | no |  |  |  |
+| `securedPortion` | Decimal `@db.Decimal` | no |  |  |  |
+| `unsecuredPortion` | Decimal `@db.Decimal` | no |  |  |  |
+| `bankClassification` | IracAssetClass | no |  |  |  |
+| `bankProvision` | Decimal `@db.Decimal` | no |  |  |  |
+| `provisionShortfall` | Decimal `@db.Decimal` | no |  |  |  |
+| `deviations` | IracDeviationType[] | no |  |  |  |
+| `exceptions` | IracException[] | no | FK→IracException |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([runId, branchId])`
+
+## IracException
+
+/ Audit exception raised by a run for a classification or provision deviation.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `runId` | String `@db.Uuid` | no |  |  |  |
+| `run` | IracRun | no | FK→IracRun |  | relation |
+| `positionId` | String `@db.Uuid` | no |  |  |  |
+| `position` | IracPosition | no | FK→IracPosition |  | relation |
+| `branchId` | String `@db.Uuid` | no |  |  |  |
+| `accountNo` | String | no |  |  |  |
+| `type` | IracDeviationType | no |  |  |  |
+| `severity` | Severity | no |  |  |  |
+| `amount` | Decimal `@db.Decimal` | no |  |  |  |
+| `detail` | String `@db.Text` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([runId, branchId])`
+- `@@index([runId, type])`
+
+## AuditUniverseCoverage
+
+/ M14: one row per (auditable entity, audit type) the entity is subject to. / The RBI-required periodicity is derived in src/lib/audit-universe-engine.ts / (RBIA from the entity's composite risk score; other types fixed); / frequencyOverride is the bank's planned periodicity when it differs.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `entityId` | String `@db.Uuid` | no |  |  |  |
+| `entity` | AuditUniverseEntity | no | FK→AuditUniverseEntity |  | relation |
+| `surpriseRequired` | Boolean | no |  | `false` |  |
+| `lastAuditDate` | DateTime | yes |  |  |  |
+| `lastAuditRating` | String | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@unique([entityId, auditType])`
+- `@@index([tenantId])`
+
+## QaAssessmentCycle
+
+/ One quality assessment of the internal audit function (SDD M13): the / annual internal self-assessment, or support for a periodic external / review. Creating a cycle snapshots every criterion of the framework into / QaSelfAssessment rows; completing it freezes the ratings.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `kind` | QaCycleKind | no |  |  |  |
+| `fiscalYear` | Int | no |  |  | / First calendar year of the fiscal year: 2025 means FY 2025-26. |
+| `title` | String | no |  |  |  |
+| `frameworkVersion` | String | no |  |  |  |
+| `status` | QaCycleStatus | no |  | `IN_PROGRESS` |  |
+| `externalAssessor` | String | yes |  |  | / External reviewer (firm or person) for an EXTERNAL_PERIODIC cycle. |
+| `overallRating` | String | yes |  |  | / Overall conformance at completion: CONFORMS, PARTIALLY_CONFORMS, DOES_NOT_CONFORM. |
+| `summary` | String `@db.Text` | yes |  |  |  |
+| `completedById` | String `@db.Uuid` | yes |  |  |  |
+| `completedAt` | DateTime | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `assessments` | QaSelfAssessment[] | no | FK→QaSelfAssessment |  |  |
+| `improvementActions` | QaImprovementAction[] | no | FK→QaImprovementAction |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, kind, fiscalYear])`
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+
+## QaImprovementAction
+
+/ An improvement action raised against a QA gap: owner, target date, status. / issueId is reserved for conversion into an M12 issue once that module lands.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `cycleId` | String `@db.Uuid` | no |  |  |  |
+| `cycle` | QaAssessmentCycle | no | FK→QaAssessmentCycle |  | relation |
+| `assessmentId` | String `@db.Uuid` | yes |  |  |  |
+| `assessment` | QaSelfAssessment | yes | FK→QaSelfAssessment |  | relation |
+| `title` | String | no |  |  |  |
+| `description` | String `@db.Text` | yes |  |  |  |
+| `ownerId` | String `@db.Uuid` | no |  |  |  |
+| `targetDate` | DateTime `@db.Date` | no |  |  |  |
+| `status` | QaActionStatus | no |  | `OPEN` |  |
+| `completedAt` | DateTime | yes |  |  |  |
+| `closureNote` | String `@db.Text` | yes |  |  |  |
+| `issueId` | String `@db.Uuid` | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+- `@@index([cycleId])`
+- `@@index([ownerId, status])`
+
+## ConcurrentAuditAssignment
+
+/ Who audits what: one concurrent auditor (internal staff or a CA firm's / user) on one branch or one HO function, at a weekly or monthly cadence, / against a set of scope templates.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `auditorId` | String `@db.Uuid` | no |  |  |  |
+| `auditor` | User | no | FK→User |  | relation |
+| `firmName` | String | yes |  |  | / CA firm name and ICAI firm registration number; null for internal staff. |
+| `firmRegistrationNo` | String | yes |  |  |  |
+| `branchId` | String `@db.Uuid` | yes |  |  | / Exactly one of branchId / hoFunction is set. |
+| `branch` | Branch | yes | FK→Branch |  | relation |
+| `hoFunction` | String | yes |  |  |  |
+| `periodicity` | ConcurrentAuditPeriodicity | no |  | `MONTHLY` |  |
+| `templateIds` | String[] `@db.Uuid` | no |  |  |  |
+| `startDate` | DateTime `@db.Date` | no |  |  |  |
+| `endDate` | DateTime `@db.Date` | yes |  |  |  |
+| `isActive` | Boolean | no |  | `true` |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `periods` | ConcurrentAuditPeriod[] | no | FK→ConcurrentAuditPeriod |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+- `@@index([tenantId, auditorId])`
+- `@@index([tenantId, branchId])`
+
+## ConcurrentAuditPeriod
+
+/ One week or month of an assignment. Created on the first entry.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `assignmentId` | String `@db.Uuid` | no |  |  |  |
+| `assignment` | ConcurrentAuditAssignment | no | FK→ConcurrentAuditAssignment |  | relation |
+| `periodStart` | DateTime `@db.Date` | no |  |  |  |
+| `periodEnd` | DateTime `@db.Date` | no |  |  |  |
+| `status` | ConcurrentPeriodStatus | no |  | `OPEN` |  |
+| `submittedById` | String `@db.Uuid` | yes |  |  |  |
+| `submittedAt` | DateTime | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `entries` | ConcurrentAuditEntry[] | no | FK→ConcurrentAuditEntry |  |  |
+
+Indexes and constraints:
+
+- `@@unique([assignmentId, periodStart])`
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+
+## ConcurrentAuditEntry
+
+/ One checkpoint's result in one period. Checkpoint text is snapshotted so / a later template edit does not rewrite what the auditor examined.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `periodId` | String `@db.Uuid` | no |  |  |  |
+| `period` | ConcurrentAuditPeriod | no | FK→ConcurrentAuditPeriod |  | relation |
+| `templateId` | String `@db.Uuid` | no |  |  |  |
+| `template` | ConcurrentAuditTemplate | no | FK→ConcurrentAuditTemplate |  | relation |
+| `scopeArea` | String | no |  |  |  |
+| `checkpointCode` | String | no |  |  |  |
+| `checkpointText` | String `@db.Text` | no |  |  |  |
+| `status` | ConcurrentEntryStatus | no |  |  |  |
+| `amountInvolved` | Decimal `@db.Decimal` | yes |  |  |  |
+| `remarks` | String `@db.Text` | yes |  |  |  |
+| `enteredById` | String `@db.Uuid` | no |  |  |  |
+| `enteredAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `linkedObservationId` | String `@db.Uuid` | yes |  |  | / De-duplication: the open RBIA observation this exception repeats. |
+| `linkedObservation` | Observation | yes | FK→Observation |  | relation |
+| `linkedById` | String `@db.Uuid` | yes |  |  |  |
+| `linkedAt` | DateTime | yes |  |  |  |
+| `escalations` | ConcurrentAuditEscalation[] | no | FK→ConcurrentAuditEscalation |  |  |
+
+Indexes and constraints:
+
+- `@@unique([periodId, templateId, checkpointCode])`
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+- `@@index([tenantId, status])`
+- `@@index([linkedObservationId])`
+
+## ConcurrentAuditEscalation
+
+/ Append-only record of a serious-irregularity escalation. escalatedAt is / set server-side at insert, never supplied by the client (RBI timestamp / integrity); rows are never updated or deleted by the application.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `entryId` | String `@db.Uuid` | no |  |  |  |
+| `entry` | ConcurrentAuditEntry | no | FK→ConcurrentAuditEntry |  | relation |
+| `escalatedById` | String `@db.Uuid` | no |  |  |  |
+| `escalatedAt` | DateTime | no |  | `now()` |  |
+| `recipientIds` | String[] `@db.Uuid` | no |  |  | / CAE and audit manager user ids notified in the same transaction. |
+| `summary` | String `@db.Text` | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([tenantId, escalatedAt])`
+- `@@index([entryId])`
+
+## TreasuryLimitConfig
+
+/ One row per tenant. Every percentage is a parameter the bank must confirm / against current RBI guidelines; the defaults are placeholders.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no | UQ |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `brokerSharePct` | Decimal `@db.Decimal` | no |  |  |  |
+| `nonSlrCapPct` | Decimal `@db.Decimal` | no |  |  |  |
+| `htmCeilingPct` | Decimal `@db.Decimal` | no |  |  |  |
+| `singleBankPct` | Decimal `@db.Decimal` | no |  |  |  |
+| `aggregateInterbankPct` | Decimal `@db.Decimal` | no |  |  |  |
+| `aggregateInterbankBasis` | String | no |  |  |  |
+| `ucbToUcbPct` | Decimal `@db.Decimal` | no |  |  |  |
+| `ucbToUcbBasis` | String | no |  |  |  |
+| `weakBankProvisionPct` | Decimal `@db.Decimal` | no |  |  |  |
+| `updatedById` | String `@db.Uuid` | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+## TreasuryBalanceFigure
+
+/ Balance-sheet bases the limits are measured against (total deposits, net / worth), recorded per as-of date. The engine uses the latest figure on or / before the date being checked.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `asOfDate` | DateTime `@db.Date` | no |  |  |  |
+| `totalDeposits` | Decimal `@db.Decimal` | no |  |  |  |
+| `netWorth` | Decimal `@db.Decimal` | no |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, asOfDate])`
+- `@@index([tenantId])`
+
+## ApprovedBroker
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `name` | String | no |  |  |  |
+| `registrationNo` | String | yes |  |  |  |
+| `approvedOn` | DateTime `@db.Date` | no |  |  |  |
+| `validUntil` | DateTime `@db.Date` | yes |  |  |  |
+| `active` | Boolean | no |  | `true` |  |
+| `remark` | String `@db.Text` | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, name])`
+- `@@index([tenantId])`
+
+## TreasuryDeal
+
+/ A purchase or sale deal. brokerName is null for a direct deal.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `dealDate` | DateTime `@db.Date` | no |  |  |  |
+| `dealRef` | String | yes |  |  |  |
+| `isin` | String | yes |  |  |  |
+| `amount` | Decimal `@db.Decimal` | no |  |  |  |
+| `brokerName` | String | yes |  |  |  |
+| `importBatchId` | String `@db.Uuid` | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId, dealDate])`
+- `@@index([tenantId, brokerName])`
+
+## TreasuryReconciliation
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `statementDate` | DateTime `@db.Date` | no |  |  |  |
+| `statementFileName` | String | no |  |  |  |
+| `matchedCount` | Int | no |  |  |  |
+| `differenceCount` | Int | no |  |  |  |
+| `registerOnlyCount` | Int | no |  |  |  |
+| `statementOnlyCount` | Int | no |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `lines` | TreasuryReconciliationLine[] | no | FK→TreasuryReconciliationLine |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId, period])`
+
+## TreasuryReconciliationLine
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `reconciliationId` | String `@db.Uuid` | no |  |  |  |
+| `reconciliation` | TreasuryReconciliation | no | FK→TreasuryReconciliation |  | relation |
+| `isin` | String | no |  |  |  |
+| `registerFace` | Decimal `@db.Decimal` | yes |  |  |  |
+| `statementFace` | Decimal `@db.Decimal` | yes |  |  |  |
+| `difference` | Decimal `@db.Decimal` | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([reconciliationId])`
+
+## TreasuryCertification
+
+/ Quarterly auditor certification that reported investments are held. / DRAFT -> CERTIFIED (auditor) -> REVIEWED (CAE); CAE may return to DRAFT.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `status` | String | no |  | `"DRAFT"` |  |
+| `auditorRemark` | String `@db.Text` | yes |  |  |  |
+| `certifiedById` | String `@db.Uuid` | yes |  |  |  |
+| `certifiedAt` | DateTime | yes |  |  |  |
+| `reviewRemark` | String `@db.Text` | yes |  |  |  |
+| `reviewedById` | String `@db.Uuid` | yes |  |  |  |
+| `reviewedAt` | DateTime | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, period])`
+- `@@index([tenantId])`
+
+## TreasuryBreachNote
+
+/ Reason recorded against a flagged limit breach, for ACB review.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `reason` | String `@db.Text` | no |  |  |  |
+| `recordedById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId, area])`
+
+## InterbankCounterparty
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `name` | String | no |  |  |  |
+| `underRbiDirections` | Boolean | no |  | `false` |  |
+| `active` | Boolean | no |  | `true` |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `exposures` | InterbankExposure[] | no | FK→InterbankExposure |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, name])`
+- `@@index([tenantId])`
+
+## InterbankExposure
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `counterpartyId` | String `@db.Uuid` | no |  |  |  |
+| `counterparty` | InterbankCounterparty | no | FK→InterbankCounterparty |  | relation |
+| `asOfDate` | DateTime `@db.Date` | no |  |  |  |
+| `amount` | Decimal `@db.Decimal` | no |  |  |  |
+| `provisionHeld` | Decimal `@db.Decimal` | no |  | `0` |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId, asOfDate])`
+- `@@index([counterpartyId])`
+
+## RegulatoryMetric
+
+/ Quarterly RMC/Board risk input (SDD p70 regulatory_metrics): CRAR, NPA / ratios, concentration ratios and the like, entered where no source system / feed exists. One value per tenant, fiscal-year quarter and metric key; the / catalogue of keys lives in src/lib/risk-mis-engine.ts.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `fiscalYear` | Int | no |  |  | / First calendar year of the fiscal year: 2026 means FY 2026-27. |
+| `quarter` | Quarter | no |  |  |  |
+| `metricKey` | String | no |  |  |  |
+| `value` | Decimal `@db.Decimal` | no |  |  |  |
+| `remarks` | String `@db.Text` | yes |  |  |  |
+| `source` | String | no |  | `"MANUAL"` | / "MANUAL" (entered on the inputs page), "CSV", or "FEED" (future MIS feed). |
+| `enteredById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, fiscalYear, quarter, metricKey])`
+- `@@index([tenantId])`
+
+## HousekeepingThreshold
+
+/ Bank-specific RAG threshold for one housekeeping measure, overriding the / default in src/lib/housekeeping-engine.ts. A value at or above `amber` is / amber, at or above `red` is red.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `metricType` | String | no |  |  |  |
+| `measure` | String | no |  |  | / "COUNT", "AMOUNT" or "AGE_DAYS" |
+| `amber` | Decimal `@db.Decimal` | no |  |  |  |
+| `red` | Decimal `@db.Decimal` | no |  |  |  |
+| `updatedById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, metricType, measure])`
+- `@@index([tenantId])`
+
+## CommitteeDecision
+
+/ A decision recorded in a committee meeting's minutes.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `meetingId` | String `@db.Uuid` | no |  |  |  |
+| `meeting` | CommitteeMeeting | no | FK→CommitteeMeeting |  | relation |
+| `sequence` | Int | no |  |  |  |
+| `text` | String `@db.Text` | no |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `actionItems` | CommitteeActionItem[] | no | FK→CommitteeActionItem |  |  |
+
+Indexes and constraints:
+
+- `@@unique([meetingId, sequence])`
+- `@@index([tenantId])`
+
+## CommitteeActionItem
+
+/ A follow-up action arising from a committee meeting.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `meetingId` | String `@db.Uuid` | no |  |  |  |
+| `meeting` | CommitteeMeeting | no | FK→CommitteeMeeting |  | relation |
+| `decisionId` | String `@db.Uuid` | yes |  |  |  |
+| `decision` | CommitteeDecision | yes | FK→CommitteeDecision |  | relation |
+| `description` | String `@db.Text` | no |  |  |  |
+| `ownerId` | String `@db.Uuid` | yes |  |  |  |
+| `owner` | User | yes | FK→User |  | relation |
+| `dueDate` | DateTime `@db.Date` | yes |  |  |  |
+| `status` | String | no |  | `"OPEN"` |  |
+| `completedAt` | DateTime | yes |  |  |  |
+| `completionNote` | String `@db.Text` | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([meetingId])`
+- `@@index([tenantId, status, dueDate])`
+
+## BoardReviewItem
+
+/ A recurring item RBI expects before the Board or ACB (SDD p67 Board / review calendar). Due dates come from governance-calendar-engine.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `title` | String | no |  |  |  |
+| `dueDayOffset` | Int | no |  | `45` |  |
+| `isMandated` | Boolean | no |  | `true` |  |
+| `isActive` | Boolean | no |  | `true` |  |
+| `committeeId` | String `@db.Uuid` | yes |  |  |  |
+| `committee` | Committee | yes | FK→Committee |  | relation |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `completions` | BoardReviewCompletion[] | no | FK→BoardReviewCompletion |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, code])`
+- `@@index([tenantId])`
+
+## BoardReviewCompletion
+
+/ One period of a BoardReviewItem placed before the committee.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `reviewItemId` | String `@db.Uuid` | no |  |  |  |
+| `reviewItem` | BoardReviewItem | no | FK→BoardReviewItem |  | relation |
+| `completedAt` | DateTime `@db.Date` | no |  |  |  |
+| `completedById` | String `@db.Uuid` | no |  |  |  |
+| `meetingId` | String `@db.Uuid` | yes |  |  |  |
+| `meeting` | CommitteeMeeting | yes | FK→CommitteeMeeting |  | relation |
+| `notes` | String `@db.Text` | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@unique([reviewItemId, periodKey])`
+- `@@index([tenantId])`
+
+## PolicyVersion
+
+/ Version history of a policy document (SDD p68): which text was in force / during an audit period.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `policyId` | String `@db.Uuid` | no |  |  |  |
+| `policy` | PolicyDocument | no | FK→PolicyDocument |  | relation |
+| `version` | String | no |  |  |  |
+| `fileName` | String | yes |  |  |  |
+| `approvalDate` | DateTime `@db.Date` | no |  |  |  |
+| `effectiveFrom` | DateTime `@db.Date` | no |  |  |  |
+| `effectiveTo` | DateTime `@db.Date` | yes |  |  |  |
+| `boardMinutesRef` | String | yes |  |  |  |
+| `changeSummary` | String `@db.Text` | yes |  |  |  |
+| `uploadedById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@unique([policyId, version])`
+- `@@index([tenantId])`
+- `@@index([policyId, effectiveFrom])`
+
+## CaDataUpload
+
+/ One ingested dataset for a domain, with its data-quality report. Only the / rows that passed validation are kept (CaDataRow); the report counts the rest.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `domain` | CaDomain | no |  |  |  |
+| `sourceKind` | String | no |  | `"FILE_UPLOAD"` | / "FILE_UPLOAD" today; a connector records its own kind, e.g. "CBS_CONNECTOR". |
+| `fileName` | String | no |  |  |  |
+| `asOfDate` | DateTime `@db.Date` | no |  |  | / The business date the data describes; rule date gaps measure to it. |
+| `totalRows` | Int | no |  |  |  |
+| `validRows` | Int | no |  |  |  |
+| `qualityReport` | Json | no |  |  | / DataQualityReport from src/lib/ca-data-schemas.ts. |
+| `uploadedById` | String `@db.Uuid` | yes |  |  | / Null when a connector, not a person, delivered the data. |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `rows` | CaDataRow[] | no | FK→CaDataRow |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+- `@@index([tenantId, domain, createdAt])`
+
+## CaDataRow
+
+/ A validated, normalised row of a CaDataUpload (numbers as numbers, dates as / YYYY-MM-DD). Bulk data: not a candidate for the audit trigger.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `uploadId` | String `@db.Uuid` | no |  |  |  |
+| `upload` | CaDataUpload | no | FK→CaDataUpload |  | relation |
+| `rowNumber` | Int | no |  |  |  |
+| `rowKey` | String | no |  |  |  |
+| `branchCode` | String | yes |  |  |  |
+| `data` | Json | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([uploadId])`
+
+## CaRule
+
+/ A declarative continuous-auditing rule (CaRuleDefinition in / src/lib/ca-rule-engine.ts). Pack rules carry packCode; bank rules do not.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `code` | String | no |  |  |  |
+| `name` | String | no |  |  |  |
+| `description` | String `@db.Text` | yes |  |  |  |
+| `category` | CaRuleCategory | no |  |  |  |
+| `domain` | CaDomain | no |  |  |  |
+| `severity` | Severity | no |  |  |  |
+| `definition` | Json | no |  |  |  |
+| `isActive` | Boolean | no |  | `true` |  |
+| `packCode` | String | yes |  |  |  |
+| `packVersion` | Int | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `exceptions` | DataException[] | no | FK→DataException |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, code])`
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+
+## CaRuleRun
+
+/ One evaluation of every active rule against the latest upload per domain.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `trigger` | String | no |  |  | / "MANUAL" or "SCHEDULED". |
+| `startedById` | String `@db.Uuid` | yes |  |  |  |
+| `startedAt` | DateTime | no |  | `now()` |  |
+| `rulesEvaluated` | Int | no |  |  |  |
+| `rowsIngested` | Int | no |  |  |  |
+| `rowsTested` | Int | no |  |  |  |
+| `matches` | Int | no |  |  |  |
+| `exceptionsCreated` | Int | no |  |  |  |
+| `results` | Json | no |  |  | / Per-rule outcome: [{ ruleId, code, uploadId, rows, matches, created, skipped }]. |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@index([tenantId, startedAt])`
+
+## DataException
+
+/ The SDD's data_exceptions table: one rule hit on one row (or one group of / rows for duplicate/split rules). fingerprint makes re-runs idempotent, so a / scheduled run over unchanged data never duplicates or reopens an exception.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `ruleId` | String `@db.Uuid` | no |  |  |  |
+| `rule` | CaRule | no | FK→CaRule |  | relation |
+| `runId` | String `@db.Uuid` | no |  |  |  |
+| `uploadId` | String `@db.Uuid` | yes |  |  |  |
+| `fingerprint` | String | no |  |  |  |
+| `rowRef` | String | no |  |  |  |
+| `branchCode` | String | yes |  |  |  |
+| `branchId` | String `@db.Uuid` | yes |  |  |  |
+| `severity` | Severity | no |  |  |  |
+| `status` | DataExceptionStatus | no |  | `OPEN` |  |
+| `summary` | String | no |  |  |  |
+| `detail` | Json | no |  |  |  |
+| `assigneeId` | String `@db.Uuid` | yes |  |  |  |
+| `notes` | String `@db.Text` | yes |  |  |  |
+| `observationId` | String `@db.Uuid` | yes |  |  |  |
+| `engagementId` | String `@db.Uuid` | yes |  |  |  |
+| `statusChangedById` | String `@db.Uuid` | yes |  |  |  |
+| `statusChangedAt` | DateTime | yes |  |  |  |
+| `detectedAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, ruleId, fingerprint])`
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+- `@@index([tenantId, status])`
+- `@@index([tenantId, detectedAt])`
+- `@@index([tenantId, branchCode])`
+
 ---
 
 ## Enumerations
@@ -2297,7 +3683,7 @@ Indian Financial Year quarters (D16) Q1 = Apr-Jun, Q2 = Jul-Sep, Q3 = Oct-Dec, Q
 
 ### NotificationType
 
-`OBSERVATION_ASSIGNED` · `RESPONSE_SUBMITTED` · `DEADLINE_REMINDER_7D` · `DEADLINE_REMINDER_3D` · `DEADLINE_REMINDER_1D` · `OVERDUE_ESCALATION` · `WEEKLY_DIGEST` · `BULK_DIGEST` · `INVITATION` · `AUDIT_CHAIN_TAMPER_DETECTED`
+`OBSERVATION_ASSIGNED` · `RESPONSE_SUBMITTED` · `DEADLINE_REMINDER_7D` · `DEADLINE_REMINDER_3D` · `DEADLINE_REMINDER_1D` · `OVERDUE_ESCALATION` · `WEEKLY_DIGEST` · `BULK_DIGEST` · `REQUISITION_SENT` · `BM_BATCH_OVERDUE` · `INVITATION` · `AUDIT_CHAIN_TAMPER_DETECTED`
 
 ### NotificationStatus
 
@@ -2305,5 +3691,71 @@ Indian Financial Year quarters (D16) Q1 = Apr-Jun, Q2 = Jul-Sep, Q3 = Oct-Dec, Q
 
 ### UploadPurpose
 
-`OBSERVATION_EVIDENCE` · `EXAMINATION_EVIDENCE`
+`OBSERVATION_EVIDENCE` · `EXAMINATION_EVIDENCE` · `REQUISITION_ITEM`
+
+### AnnualPlanStatus
+
+`DRAFT` · `SUBMITTED` · `APPROVED` · `BOARD_APPROVED` · `SUPERSEDED`
+
+### RequisitionStatus
+
+`DRAFT` · `SENT` · `CLOSED`
+
+### RequisitionItemStatus
+
+`REQUESTED` · `SUBMITTED` · `NOT_AVAILABLE` · `ACCEPTED` · `RETURNED`
+
+### IracAssetClass
+
+`STANDARD` · `SUB_STANDARD` · `DOUBTFUL_1` · `DOUBTFUL_2` · `DOUBTFUL_3` · `LOSS`
+
+### IracFacilityType
+
+`TERM_LOAN` · `CC_OD` · `BILLS` · `AGRI_SHORT` · `AGRI_LONG`
+
+### IracSector
+
+`AGRICULTURE` · `SME` · `CRE` · `CRE_RH` · `HOUSING` · `OTHER`
+
+### IracDeviationType
+
+`DELAYED_NPA_RECOGNITION` · `UNDER_CLASSIFICATION` · `OVER_CLASSIFICATION` · `PROVISION_SHORTFALL`
+
+### QaCycleKind
+
+`INTERNAL_ANNUAL` · `EXTERNAL_PERIODIC`
+
+### QaCycleStatus
+
+`IN_PROGRESS` · `COMPLETED`
+
+### QaActionStatus
+
+`OPEN` · `IN_PROGRESS` · `COMPLETED` · `CANCELLED`
+
+### ConcurrentAuditPeriodicity
+
+`WEEKLY` · `MONTHLY`
+
+### ConcurrentPeriodStatus
+
+`OPEN` · `SUBMITTED`
+
+### ConcurrentEntryStatus
+
+/ SDD p.60 quick status: satisfactory / observation raised / serious irregularity.
+
+`SATISFACTORY` · `EXCEPTION` · `SERIOUS_IRREGULARITY`
+
+### CaDomain
+
+`DEPOSITS` · `LOANS` · `GL` · `TRANSACTIONS` · `KYC` · `STAFF`
+
+### CaRuleCategory
+
+`CREDIT` · `CASH` · `KYC_AML` · `NPA` · `OPERATIONAL` · `STAFF`
+
+### DataExceptionStatus
+
+`OPEN` · `UNDER_REVIEW` · `EXPLAINED` · `ESCALATED` · `CLOSED`
 

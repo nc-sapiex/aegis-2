@@ -1,0 +1,295 @@
+[
+  {
+    "scopeArea": "CASH",
+    "name": "Cash & vault",
+    "description": "Coverage: 100% of high-value transactions. Retention limits, denomination management, vault access, ATM and currency chest reconciliation.",
+    "checklistItems": [
+      {
+        "code": "CSH-01",
+        "text": "Cash balance held within the branch retention limit on every day of the period; excess approved by HO"
+      },
+      {
+        "code": "CSH-02",
+        "text": "Vault opened and closed under joint custody; vault register and key register signed by both custodians"
+      },
+      {
+        "code": "CSH-03",
+        "text": "Surprise cash verification done and tallied with the cash balance book"
+      },
+      {
+        "code": "CSH-04",
+        "text": "High-value cash receipts and payments (₹10 lakh and above) verified against vouchers and CTR thresholds"
+      },
+      {
+        "code": "CSH-05",
+        "text": "Soiled and mutilated notes, and suspected counterfeits, handled and reported as per RBI directions"
+      },
+      {
+        "code": "CSH-06",
+        "text": "ATM cash loading, replenishment and EOD balancing reconciled with the switch report; differences cleared"
+      },
+      {
+        "code": "CSH-07",
+        "text": "Cash in transit and remittances to currency chest insured and within the insurance limit"
+      },
+      {
+        "code": "CSH-08",
+        "text": "Denomination-wise balance of cash maintained and tallied with the cash balance book"
+      }
+    ]
+  },
+  {
+    "scopeArea": "INVESTMENTS",
+    "name": "Investments & treasury",
+    "description": "Coverage: 100% of trades. SGL/CSGL reconciliation, broker limits, non-SLR caps and HTM/AFS/HFT classification.",
+    "checklistItems": [
+      {
+        "code": "INV-01",
+        "text": "Every deal in the period supported by a deal slip, Board-approved limits and a counterparty confirmation"
+      },
+      {
+        "code": "INV-02",
+        "text": "SGL/CSGL balances reconciled with the RBI/PDO statement and the investment register; differences explained"
+      },
+      {
+        "code": "INV-03",
+        "text": "Business through any single approved broker within 5% of total transactions for the year"
+      },
+      {
+        "code": "INV-04",
+        "text": "Non-SLR investments within the prudential limits of the investment policy and RBI caps"
+      },
+      {
+        "code": "INV-05",
+        "text": "Investments classified under HTM, AFS and HFT as per policy; shifting only with Board approval and once a year"
+      },
+      {
+        "code": "INV-06",
+        "text": "Securities valued and depreciation provided as per RBI valuation norms"
+      },
+      {
+        "code": "INV-07",
+        "text": "Front, mid and back office functions segregated; deals settled through the back office only"
+      },
+      {
+        "code": "INV-08",
+        "text": "CRR and SLR maintained on every reporting day; returns filed on time"
+      }
+    ]
+  },
+  {
+    "scopeArea": "ADVANCES",
+    "name": "Advances (large and problem accounts)",
+    "description": "Coverage: 100% of specified accounts, all new sanctions and disbursements above the delegated threshold.",
+    "checklistItems": [
+      {
+        "code": "ADV-01",
+        "text": "Sanction within the sanctioning authority's delegated powers; sanction note complete with appraisal"
+      },
+      {
+        "code": "ADV-02",
+        "text": "Pre-disbursement conditions complied with and documents executed before release of funds"
+      },
+      {
+        "code": "ADV-03",
+        "text": "Disbursement made to the purpose stated in the sanction (direct to supplier or builder where stipulated)"
+      },
+      {
+        "code": "ADV-04",
+        "text": "End use of funds verified; diversion not observed"
+      },
+      {
+        "code": "ADV-05",
+        "text": "Drawing power computed from the latest stock statement; outstanding within DP and limit"
+      },
+      {
+        "code": "ADV-06",
+        "text": "Security created, charge registered (CERSAI/ROC) and insurance valid with bank clause"
+      },
+      {
+        "code": "ADV-07",
+        "text": "Overdue and SMA accounts identified; NPA classification correct under IRAC norms on the system date"
+      },
+      {
+        "code": "ADV-08",
+        "text": "Provisioning made as per IRAC norms for accounts classified as NPA"
+      },
+      {
+        "code": "ADV-09",
+        "text": "Loans to directors, their relatives and interested concerns comply with RBI restrictions"
+      },
+      {
+        "code": "ADV-10",
+        "text": "Exposure to single and group borrowers within prudential limits"
+      }
+    ]
+  },
+  {
+    "scopeArea": "DEPOSITS",
+    "name": "Deposits & KYC/AML",
+    "description": "Coverage: 10–25% sample of deposit accounts; risk-based sample for KYC/AML. Interest, TDS, nomination, dormant and unclaimed deposits, CDD and STR/CTR.",
+    "checklistItems": [
+      {
+        "code": "DEP-01",
+        "text": "New accounts opened with complete KYC (OVD, photograph, PAN/Form 60) and risk categorisation"
+      },
+      {
+        "code": "DEP-02",
+        "text": "Periodic KYC updation done for high, medium and low risk customers within the RBI periodicity"
+      },
+      {
+        "code": "DEP-03",
+        "text": "Interest on deposits applied at the card rate; premature withdrawal penalty applied correctly"
+      },
+      {
+        "code": "DEP-04",
+        "text": "TDS deducted and deposited; Form 15G/15H obtained where TDS not deducted"
+      },
+      {
+        "code": "DEP-05",
+        "text": "Nomination registered or declination recorded for deposit accounts"
+      },
+      {
+        "code": "DEP-06",
+        "text": "Inoperative and dormant accounts classified and activated only after due diligence"
+      },
+      {
+        "code": "DEP-07",
+        "text": "Unclaimed deposits over 10 years transferred to the DEA Fund"
+      },
+      {
+        "code": "DEP-08",
+        "text": "Cash transactions of ₹10 lakh and above and suspicious transactions reported to FIU-IND (CTR/STR) on time"
+      },
+      {
+        "code": "DEP-09",
+        "text": "PEP and sanctions-list screening done at onboarding and on list updates"
+      }
+    ]
+  },
+  {
+    "scopeArea": "OFF_BS",
+    "name": "Off-balance sheet items",
+    "description": "Coverage: 100% of new items. LC and bank guarantee issuance, limits, documentation and expiry monitoring.",
+    "checklistItems": [
+      {
+        "code": "OBS-01",
+        "text": "Bank guarantees and letters of credit issued within sanctioned limits and the sanctioning authority's powers"
+      },
+      {
+        "code": "OBS-02",
+        "text": "Margin and counter-guarantee obtained as per sanction before issuance"
+      },
+      {
+        "code": "OBS-03",
+        "text": "BG/LC register maintained; expired guarantees cancelled and liability reversed"
+      },
+      {
+        "code": "OBS-04",
+        "text": "Invoked guarantees and devolved LCs paid and recorded as funded exposure promptly"
+      },
+      {
+        "code": "OBS-05",
+        "text": "Commission on BG/LC recovered at the applicable rate"
+      },
+      {
+        "code": "OBS-06",
+        "text": "Off-balance sheet exposure reported in returns and included in borrower exposure limits"
+      }
+    ]
+  },
+  {
+    "scopeArea": "REVENUE_LEAKAGE",
+    "name": "Revenue leakage",
+    "description": "Coverage: all accounts with system overrides and a sample of charge applications. Interest, charges and commission recovered as per schedule.",
+    "checklistItems": [
+      {
+        "code": "REV-01",
+        "text": "Interest on advances applied at the sanctioned rate; rate resets on benchmark change carried out"
+      },
+      {
+        "code": "REV-02",
+        "text": "Penal interest and overdue charges levied as per policy"
+      },
+      {
+        "code": "REV-03",
+        "text": "Processing fees, documentation and inspection charges recovered at sanction"
+      },
+      {
+        "code": "REV-04",
+        "text": "Service charges (cheque returns, SMS, locker rent, minimum balance) applied as per the schedule of charges"
+      },
+      {
+        "code": "REV-05",
+        "text": "Waivers and concessions approved by the competent authority and recorded"
+      },
+      {
+        "code": "REV-06",
+        "text": "Manual interest and charge overrides in CBS reviewed and justified"
+      },
+      {
+        "code": "REV-07",
+        "text": "Income from commission, exchange and brokerage accounted in the correct head and period"
+      }
+    ]
+  },
+  {
+    "scopeArea": "HOUSEKEEPING",
+    "name": "Housekeeping",
+    "description": "Coverage: key items each period. Inter-branch and inter-bank reconciliation, suspense and sundry ageing, clearing differences.",
+    "checklistItems": [
+      {
+        "code": "HKP-01",
+        "text": "Inter-branch and inter-bank accounts reconciled; entries outstanding over 30 days explained"
+      },
+      {
+        "code": "HKP-02",
+        "text": "Suspense and sundry accounts reviewed; entries over 90 days aged and reported"
+      },
+      {
+        "code": "HKP-03",
+        "text": "Clearing differences cleared within the prescribed time"
+      },
+      {
+        "code": "HKP-04",
+        "text": "Nostro, NEFT/RTGS and settlement accounts reconciled daily"
+      },
+      {
+        "code": "HKP-05",
+        "text": "Balancing of books and subsidiary ledgers tallied with the general ledger"
+      },
+      {
+        "code": "HKP-06",
+        "text": "Previous concurrent audit observations complied with or reasons recorded"
+      }
+    ]
+  },
+  {
+    "scopeArea": "EDP",
+    "name": "EDP controls",
+    "description": "Coverage: per CBS change cycle. Password practices, access logs, parameter changes and night batch verification.",
+    "checklistItems": [
+      {
+        "code": "EDP-01",
+        "text": "User IDs issued, modified and disabled on authorised requests; IDs of transferred and retired staff disabled"
+      },
+      {
+        "code": "EDP-02",
+        "text": "Passwords not shared; maker and checker rights not held by the same user"
+      },
+      {
+        "code": "EDP-03",
+        "text": "CBS exception reports and access logs reviewed and signed daily"
+      },
+      {
+        "code": "EDP-04",
+        "text": "Parameter changes (interest rates, charges, limits) made on HO authorisation and verified"
+      },
+      {
+        "code": "EDP-05",
+        "text": "Day-end and night batch completed; failures followed up and resolved"
+      },
+      { "code": "EDP-06", "text": "Backups taken as per policy and restorable" }
+    ]
+  }
+]

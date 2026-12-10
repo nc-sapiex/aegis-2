@@ -1,0 +1,58 @@
+{
+  "code": "IS-BCP",
+  "version": "1.0",
+  "category": "BCP_DR",
+  "name": "Business continuity, backup and disaster recovery",
+  "description": "Backups, DR site, drills and BCP governance.",
+  "reference": "RBI IT governance and IS audit expectations for UCBs",
+  "items": [
+    {
+      "code": "BCP-01",
+      "area": "Governance",
+      "question": "A Board-approved BCP and DR policy exists and was reviewed in the last 12 months.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "BCP-02",
+      "area": "Governance",
+      "question": "RTO and RPO are defined for every critical application and approved by management.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "BCP-03",
+      "area": "Backup",
+      "question": "Backups are taken as per schedule, encrypted, and a copy is stored off-site.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "BCP-04",
+      "area": "Backup",
+      "question": "Backup restoration is tested periodically and the results recorded.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "BCP-05",
+      "area": "DR site",
+      "question": "The DR site is in a different seismic zone and replicates production for CBS and critical channels.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "BCP-06",
+      "area": "Drills",
+      "question": "DR drills for critical applications were conducted in the last 6 months and the achieved RTO/RPO recorded.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "BCP-07",
+      "area": "Drills",
+      "question": "Issues observed in DR drills are tracked to closure before the next drill.",
+      "riskLevel": "MEDIUM"
+    },
+    {
+      "code": "BCP-08",
+      "area": "Operations",
+      "question": "Branches have documented manual fall-back procedures for CBS outages.",
+      "riskLevel": "MEDIUM"
+    }
+  ]
+}

@@ -11,10 +11,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Bell, ChevronRight, LogOut, Settings } from "@/lib/icons";
+import { ChevronRight, LogOut, Settings } from "@/lib/icons";
 import { authClient, handleSignOut } from "@/lib/auth-client";
 import Link from "next/link";
 import { navItems } from "@/lib/nav-items";
+import { NotificationBell } from "./notification-bell";
 
 /** Display labels for known sub-routes in deep paths */
 const SUB_ROUTE_LABELS: Record<string, string> = {
@@ -132,15 +133,7 @@ export function TopBar() {
       )}
 
       <div className="ml-auto flex items-center gap-1">
-        {/* Notifications — placeholder, no backend yet */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="relative h-10 w-10 md:h-8 md:w-8"
-          aria-label="{count} notifications"
-        >
-          <Bell className="h-4 w-4" />
-        </Button>
+        <NotificationBell />
 
         {/* User dropdown */}
         <DropdownMenu>

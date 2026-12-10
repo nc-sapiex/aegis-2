@@ -7,16 +7,23 @@
  *
  * Role-based transition guards enforce who can trigger each transition.
  * Prerequisite guards enforce RBIA audit practice (meetings before fieldwork,
- * frozen scores before completion, team assignment before audit begins).
+ * frozen scores before completion, team assignment before audit begins) and
+ * the annual plan gate (no TEAM_ASSIGNED under an unapproved annual plan).
  *
  * The typed Record<EngagementStatus, ...> pattern ensures compile-time
  * exhaustiveness — adding a new EngagementStatus value will cause a TypeScript
  * error until the transition map is updated.
  *
- * Zero dependencies beyond Prisma-generated types.
+ * Zero dependencies beyond Prisma-generated types and other pure modules.
  */
 
-import type { EngagementStatus, Role } from "@/generated/prisma/enums";
+import type {
+  AnnualPlanStatus,
+  EngagementStatus,
+  Role,
+} from "@/generated/prisma/enums";
+import { isAnnualPlanApproved } from "./annual-plan-state-machine";
+import { fiscalYearLabel } from "./fiscal-year";
 
 // Re-export types for consumers
 export type { EngagementStatus, Role };
@@ -39,7 +46,52 @@ export type EngagementContext = {
   hasExitMeeting: boolean;
   /** Whether the BranchRbiaScore has been frozen (frozenAt is set) */
   hasFrozenScore: boolean;
+  /**
+   * Whether fieldwork may start as far as the annual plan is concerned: true
+   * for surprise audits, for ad-hoc engagements (quarter plan with no annual
+   * plan), and when the annual plan is APPROVED or BOARD_APPROVED. Build it
+   * with `annualPlanGate()`.
+   */
+  annualPlanApproved: boolean;
+  /** Start year of the annual plan's fiscal year, for the refusal text. */
+  annualPlanFiscalYear: number | null;
 };
+
+/**
+ * The annual-plan half of EngagementContext, from the loaded engagement.
+ *
+ * One function so the server action, the meetings action and every page that
+ * shows the transition button agree on when the gate is open.
+ */
+export function annualPlanGate(engagement: {
+  auditType: string | null;
+  auditPlan: {
+    annualPlanId: string | null;
+    annualPlan: { fiscalYear: number; status: AnnualPlanStatus } | null;
+  } | null;
+}): Pick<EngagementContext, "annualPlanApproved" | "annualPlanFiscalYear"> {
+  const annualPlan = engagement.auditPlan?.annualPlan ?? null;
+  const fiscalYear = annualPlan?.fiscalYear ?? null;
+
+  if (engagement.auditType === "SURPRISE") {
+    return { annualPlanApproved: true, annualPlanFiscalYear: fiscalYear };
+  }
+  if (!engagement.auditPlan?.annualPlanId) {
+    return { annualPlanApproved: true, annualPlanFiscalYear: null };
+  }
+  return {
+    annualPlanApproved:
+      annualPlan !== null && isAnnualPlanApproved(annualPlan.status),
+    annualPlanFiscalYear: fiscalYear,
+  };
+}
+
+/** True when the engagement sits outside any annual plan ("Ad hoc"). */
+export function isAdHocEngagement(engagement: {
+  auditPlan: { annualPlanId: string | null } | null;
+}): boolean {
+  return !engagement.auditPlan?.annualPlanId;
+}
 
 /**
  * Definition for a single state transition.
@@ -73,13 +125,24 @@ export const ENGAGEMENT_TRANSITIONS: Record<
       to: "TEAM_ASSIGNED",
       label: "Assign Team",
       allowedRoles: ["CAE", "AUDIT_MANAGER"],
-      prerequisite: (ctx) =>
-        ctx.teamMemberCount > 0
+      // Plan approval first: it is the binding constraint when both fail.
+      prerequisite: (ctx) => {
+        if (!ctx.annualPlanApproved) {
+          return {
+            allowed: false,
+            reason:
+              ctx.annualPlanFiscalYear === null
+                ? "The annual audit plan is not approved yet."
+                : `The annual audit plan for FY ${fiscalYearLabel(ctx.annualPlanFiscalYear)} is not approved yet.`,
+          };
+        }
+        return ctx.teamMemberCount > 0
           ? { allowed: true }
           : {
               allowed: false,
               reason: "At least one auditor must be assigned before proceeding",
-            },
+            };
+      },
     },
     {
       to: "CANCELLED",
@@ -248,4 +311,31 @@ export function getAvailableEngagementTransitions(
           .allowed,
     )
     .map(({ to, label }) => ({ to, label }));
+}
+
+/**
+ * The primary (non-cancel) transition the user holds a role for but whose
+ * prerequisite fails, with the reason — so a page can render the button
+ * disabled and say why instead of hiding it. Null when there is none.
+ */
+export function getBlockedEngagementTransition(
+  currentStatus: EngagementStatus,
+  userRoles: Role[],
+  ctx: EngagementContext,
+): (AvailableEngagementTransition & { reason: string }) | null {
+  for (const transition of ENGAGEMENT_TRANSITIONS[currentStatus]) {
+    if (transition.to === "CANCELLED" || !transition.prerequisite) continue;
+    if (!transition.allowedRoles.some((role) => userRoles.includes(role))) {
+      continue;
+    }
+    const result = transition.prerequisite(ctx);
+    if (!result.allowed) {
+      return {
+        to: transition.to,
+        label: transition.label,
+        reason: result.reason,
+      };
+    }
+  }
+  return null;
 }

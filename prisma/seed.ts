@@ -18,9 +18,11 @@ import {
   PcaStatus,
   Quarter,
   AuditPlanStatus,
+  AnnualPlanStatus,
   EngagementStatus,
   UserStatus,
 } from "../src/generated/prisma/client";
+import { buildAnnualPlanSnapshot } from "../src/lib/annual-plan-snapshot";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { withTriggersDetached } from "../src/lib/audit-triggers";
 import { assertSafeSeedTarget } from "../src/lib/seed-guard";
@@ -111,6 +113,11 @@ async function main() {
   // (prisma/sql/090_audit_log_immutability.sql) turns DELETE into a no-op.
   // AuditChainHead goes with it so no tenant's head points at a vanished row.
   await prisma.$executeRawUnsafe(`TRUNCATE "AuditLog", "AuditChainHead"`);
+  // Same for the append-only tables of prisma/sql/095_append_only_tables.sql:
+  // their DELETE rules would make the tenant cascade below fail.
+  await prisma.$executeRawUnsafe(
+    `TRUNCATE "IracException", "IracPosition", "IracRun", "ConcurrentAuditEscalation"`,
+  );
   await prisma.emailLog.deleteMany();
   await prisma.dashboardSnapshot.deleteMany();
   await prisma.onboardingProgress.deleteMany();
@@ -126,6 +133,7 @@ async function main() {
   await prisma.userBranchAssignment.deleteMany();
   await prisma.auditEngagement.deleteMany();
   await prisma.auditPlan.deleteMany();
+  await prisma.annualAuditPlan.deleteMany();
   await prisma.auditArea.deleteMany();
   await prisma.committeeMeeting.deleteMany();
   await prisma.branch.deleteMany();
@@ -746,6 +754,44 @@ async function main() {
     },
   ];
 
+  // Annual plans (core-cycle gaps §1). FY 2025-26 is a BOARD_APPROVED v1 in
+  // both tenants, so the seeded engagements under it are not held at the
+  // annual plan gate (PLANNED -> TEAM_ASSIGNED). FY 2026-27 deliberately has
+  // none: its Q1 row stays ad hoc, and the e2e core cycle generates that
+  // year's plan as a fresh draft (a seeded approved plan would refuse the
+  // commit with "Revise the plan first").
+  const annualPlanA = await prisma.annualAuditPlan.create({
+    data: {
+      tenantId: tenantA.id,
+      fiscalYear: 2025,
+      version: 1,
+      status: AnnualPlanStatus.BOARD_APPROVED,
+      createdById: userAuditManager.id,
+      submittedById: userAuditManager.id,
+      submittedAt: new Date("2025-03-10"),
+      approvedById: userCAE.id,
+      approvedAt: new Date("2025-03-14"),
+      boardResolutionRef: "ACB/2024-25/11",
+      boardApprovedAt: new Date("2025-03-28"),
+      boardRecordedById: userCAE.id,
+    },
+  });
+  // Tenant B has one user (CEO + CAE), so the seed records only the approval.
+  const annualPlanB = await prisma.annualAuditPlan.create({
+    data: {
+      tenantId: tenantB.id,
+      fiscalYear: 2025,
+      version: 1,
+      status: AnnualPlanStatus.BOARD_APPROVED,
+      createdById: userBankB.id,
+      approvedById: userBankB.id,
+      approvedAt: new Date("2025-03-20"),
+      boardResolutionRef: "ACB/2024-25/04",
+      boardApprovedAt: new Date("2025-03-31"),
+      boardRecordedById: userBankB.id,
+    },
+  });
+
   const auditPlans = await Promise.all(
     auditPlanConfigs.map((ap) =>
       prisma.auditPlan.create({
@@ -756,6 +802,7 @@ async function main() {
           status: ap.status,
           startDate: new Date(ap.startDate),
           endDate: new Date(ap.endDate),
+          annualPlanId: ap.year === 2025 ? annualPlanA.id : null,
         },
       }),
     ),
@@ -768,6 +815,7 @@ async function main() {
       year: 2025,
       quarter: Quarter.Q3_OCT_DEC,
       status: AuditPlanStatus.PLANNED,
+      annualPlanId: annualPlanB.id,
     },
   });
 
@@ -853,6 +901,47 @@ async function main() {
 
   console.log(
     `    ✓ Created ${engagementCount} audit engagements for Tenant A`,
+  );
+
+  // Freeze each approved annual plan's schedule, as submit would have.
+  for (const annualPlan of [annualPlanA, annualPlanB]) {
+    const engagements = await prisma.auditEngagement.findMany({
+      where: {
+        tenantId: annualPlan.tenantId,
+        auditPlan: { annualPlanId: annualPlan.id },
+      },
+      select: {
+        id: true,
+        status: true,
+        auditType: true,
+        scheduledStartDate: true,
+        completionDate: true,
+        auditPlan: { select: { quarter: true } },
+        branch: {
+          select: {
+            code: true,
+            name: true,
+            ramScore: true,
+            auditFrequency: true,
+          },
+        },
+      },
+    });
+    await prisma.annualAuditPlan.update({
+      where: { id: annualPlan.id },
+      data: {
+        snapshot: buildAnnualPlanSnapshot({
+          fiscalYear: annualPlan.fiscalYear,
+          version: annualPlan.version,
+          takenAt:
+            annualPlan.submittedAt ?? annualPlan.approvedAt ?? new Date(),
+          engagements,
+        }),
+      },
+    });
+  }
+  console.log(
+    "    ✓ Annual plan FY 2025-26 v1 (ACB approved) for both tenants",
   );
 
   // ─── 9. Create Compliance Requirements ──────────────────────────────
@@ -1076,6 +1165,29 @@ async function main() {
     });
   }
   console.log(`    ✓ Created ${reportTemplatesData.length} report templates`);
+
+  // ─── M15: Concurrent audit scope templates (RBI-aligned, SDD p.60) ──────────
+  // Seeded for every tenant; the module stays off until its feature flag is set.
+  console.log("  Seeding concurrent audit scope templates...");
+  const concurrentTemplatesData = await import(
+    "../src/data/seed/concurrent-audit-templates.json",
+    {
+      with: { type: "json" },
+    }
+  ).then((m) => m.default);
+
+  await prisma.concurrentAuditTemplate.createMany({
+    data: concurrentTemplatesData.map((t) => ({
+      tenantId: tenantA.id,
+      scopeArea: t.scopeArea,
+      name: t.name,
+      description: t.description,
+      checklistItems: t.checklistItems,
+    })),
+  });
+  console.log(
+    `    ✓ Created ${concurrentTemplatesData.length} concurrent audit templates`,
+  );
 
   // ─── Phase 2: Calendar Events ────────────────────────────────────────────────
   console.log("  Seeding calendar events...");

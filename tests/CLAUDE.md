@@ -13,15 +13,28 @@ failing spec. Specs replay under 5 role projects defined in
 a `setup` project that runs first. Target one with `--project <role>`.
 
 `core-cycle.spec.ts` and `tenant-isolation.spec.ts` run in their own `core`
-project instead, once each, in that order. They mutate the database — a RAM
+project instead, once each, in that order. `annual-plan-approval.spec.ts`
+runs there too, first; it drives next fiscal year's plan so it never meets
+the current-year plan core-cycle commits. They mutate the database — a RAM
 assessment, an annual plan, an engagement — so replaying them under five role
 projects against one database is not deterministic, and the isolation check
 is only meaningful after the cycle has run. Never reseed between the two.
 
-Nine specs live under `tests/e2e/`: the five-role set (smoke, observation
+Twenty-five specs live under `tests/e2e/`: twenty-two in the five-role set
+plus the three `core` specs above. The five-role set holds smoke, observation
 lifecycle, permission guards, RBIA sample register, a11y, module-admin a11y,
-report generation) plus the `core` pair above. `report-generation.spec.ts`
-clicks the real Generate PDF / Excel buttons; `module-admin-a11y.spec.ts`
+report generation, notification bell and data requisition, and one spec per
+SDD module: issues, control library, regulatory hub, IS audit, IRAC, risk
+register, AI insights, quality, concurrent audit, treasury, risk MIS,
+governance and continuous auditing. Some module specs only check the
+flag-off state; others turn their flag on through `DATABASE_OWNER_URL`, and
+the ones that mutate data (data requisition, IRAC, concurrent audit, risk
+MIS, continuous auditing) skip every project but `cae`. Owner-connection
+writes to audited tables set the tenant GUC first
+(`tests/e2e/audit-context.ts`), or the audit trigger rejects them.
+`notification-bell.spec.ts` stubs `GET /api/notifications` with `page.route`
+for its populated and empty states, because no seed writes bell rows.
+`report-generation.spec.ts` clicks the real Generate PDF / Excel buttons; `module-admin-a11y.spec.ts`
 opens `/settings/modules` from the sidebar.
 
 ## The seed chain, not just `pnpm db:seed`

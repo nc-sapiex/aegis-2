@@ -1,7 +1,13 @@
 import { getRequiredSession } from "@/data-access/session";
 import { getEngagementWithTeam } from "@/data-access/audit-execution";
 import { getEngagementMeetings } from "@/data-access/rbia-meetings";
-import { getEngagementReadiness } from "@/data-access/engagement-readiness";
+import {
+  getEngagementReadiness,
+  getRequisitionProgress,
+} from "@/data-access/engagement-readiness";
+import { progressLabel } from "@/lib/requisition-rules";
+import { isFeatureEnabled } from "@/data-access/feature-flags";
+import { MODULE_FLAGS } from "@/lib/module-flags";
 import { hasPermission } from "@/lib/permissions";
 import { redirect, notFound } from "next/navigation";
 import { ChevronLeft } from "@/lib/icons";
@@ -9,7 +15,10 @@ import { EngagementStepper } from "@/components/rbia/engagement-stepper";
 import { StatusTransitionControl } from "@/components/rbia/status-transition-control";
 import { TabNav } from "@/components/rbia/tab-nav";
 import {
+  annualPlanGate,
   ENGAGEMENT_TRANSITIONS,
+  getBlockedEngagementTransition,
+  isAdHocEngagement,
   type EngagementStatus,
 } from "@/lib/engagement-state-machine";
 
@@ -101,12 +110,29 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
   );
   const nextStatus = deriveNextStatus(engagement.status);
   const transitionLabel = deriveTransitionLabel(engagement.status);
-  const prerequisiteMet = isPrerequisiteMet(
-    engagement.status,
-    openingMeetingRecorded,
-    exitMeetingRecorded,
-  );
-  const prerequisiteMessage = getPrerequisiteMessage(engagement.status);
+  // PLANNED reads the state machine's own prerequisite (annual plan gate,
+  // then team count) so the button agrees with the server action. Meeting
+  // states keep the recorded-meeting check above.
+  const plannedBlock =
+    engagement.status === "PLANNED"
+      ? getBlockedEngagementTransition("PLANNED", userRoles, {
+          teamMemberCount: engagement.teamMembers.length,
+          hasOpeningMeeting: false,
+          hasExitMeeting: false,
+          hasFrozenScore: false,
+          ...annualPlanGate(engagement),
+        })
+      : null;
+  const prerequisiteMet =
+    plannedBlock === null &&
+    isPrerequisiteMet(
+      engagement.status,
+      openingMeetingRecorded,
+      exitMeetingRecorded,
+    );
+  const prerequisiteMessage =
+    plannedBlock?.reason ?? getPrerequisiteMessage(engagement.status);
+  const adHoc = isAdHocEngagement(engagement);
 
   // Finish-line gate: only the fieldwork phase (IN_PROGRESS -> EXIT_MEETING,
   // the state machine's nearest edge to the spec's "FIELDWORK -> REVIEW")
@@ -123,6 +149,21 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
     userRoles,
     "audit_execution:manage_sections",
   );
+  const canReadRequisition = hasPermission(userRoles, "requisition:read");
+  // Informational (spec §2): shown beside the tabs, never a transition gate.
+  const requisitionProgress = canReadRequisition
+    ? await getRequisitionProgress(session.user.tenantId, engagementId)
+    : null;
+
+  // Work program tab (SDD M9) — only when the control_library module is on.
+  // isFeatureEnabled, not requireFeature: the flag gates this tab, not the
+  // whole RBIA layout.
+  const showWorkProgram =
+    hasPermission(userRoles, "work_program:read") &&
+    (await isFeatureEnabled(
+      session.user.tenantId,
+      MODULE_FLAGS.controlLibrary,
+    ));
 
   return (
     <div className="space-y-4">
@@ -134,6 +175,15 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
         <ChevronLeft className="h-4 w-4" />
         Back to Audits
       </a>
+
+      {adHoc && (
+        <p className="text-[12.5px] text-[color:hsl(var(--muted-foreground))]">
+          <span className="mr-2 inline-block rounded-[2px] border border-[color:hsl(var(--border-strong))] px-1.5 text-[11px] tracking-[0.06em] uppercase">
+            Ad hoc
+          </span>
+          Outside the annual audit plan
+        </p>
+      )}
 
       {/* Engagement stepper -- from Plan 22-01 */}
       <EngagementStepper
@@ -184,12 +234,36 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
               prerequisiteMet={prerequisiteMet}
               prerequisiteMessage={prerequisiteMessage}
             />
+            {canManageStatus && plannedBlock && (
+              <span className="text-[12.5px] text-[color:hsl(var(--muted-foreground))]">
+                {plannedBlock.reason}
+              </span>
+            )}
           </div>
         ))}
+
+      {requisitionProgress && requisitionProgress.status !== "DRAFT" && (
+        <a
+          href={`${basePath}/requisition`}
+          className="block text-[12.5px] text-[color:hsl(var(--muted-foreground))] tabular-nums underline"
+        >
+          {progressLabel(requisitionProgress)}
+        </a>
+      )}
 
       {/* Tab navigation -- URL-based segments */}
       <TabNav
         tabs={[
+          // Pre-audit (SDD M2): before fieldwork, so first in the row
+          ...(canReadRequisition
+            ? [
+                {
+                  key: "requisition",
+                  label: "Requisition",
+                  href: `${basePath}/requisition`,
+                },
+              ]
+            : []),
           {
             key: "examination",
             label: "Examination",
@@ -210,6 +284,15 @@ export default async function RbiaLayout({ children, params }: LayoutProps) {
             label: "Account Exam",
             href: `${basePath}/examination/CRD-HLN`,
           },
+          ...(showWorkProgram
+            ? [
+                {
+                  key: "work-program",
+                  label: "Work Program",
+                  href: `${basePath}/work-program`,
+                },
+              ]
+            : []),
           {
             key: "findings",
             label: "Findings",

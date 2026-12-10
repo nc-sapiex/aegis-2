@@ -8,6 +8,12 @@
 //   ${tenantId}/reports/${year}/${quarter}/${reportId}.pdf    api/reports/board-report
 //   ${tenantId}/is-audit/${checklistId}/${controlId}/...      actions/investment
 //   ${tenantId}/minutes/${meetingId}/${uuid}.${ext}           actions/governance
+//   ${tenantId}/policies/${policyId}/${uuid}.${ext}           actions/governance/policies.ts
+//
+// Deliberately absent: ${tenantId}/requisition-evidence/... (src/lib/s3.ts).
+// Those files need branch or team scope, which this tenant-only check cannot
+// give, so /api/download refuses them and getRequisitionEvidenceDownloadUrl
+// (actions/requisitions/evidence.ts) serves them.
 //
 // One legacy layout predates the tenant-first convention and is tenant-SECOND:
 //
@@ -37,6 +43,7 @@ const KEY_NAMESPACES = [
   "reports",
   "is-audit",
   "minutes",
+  "policies",
 ] as const;
 
 /** Legacy tenant-second layout: audit-reports/<tenantId>/<file>. */

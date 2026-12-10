@@ -118,6 +118,14 @@ describe("ROLE_PERMISSIONS structure", () => {
     expect(hasPermission([Role.RISK_HEAD], "dashboard:risk_head")).toBe(true);
   });
 
+  it("AUDIT_MANAGER can read the audit plans it submits", () => {
+    expect(hasPermission([Role.AUDIT_MANAGER], "audit_plan:read")).toBe(true);
+    expect(hasPermission([Role.AUDIT_MANAGER], "audit_plan:submit")).toBe(true);
+    expect(hasPermission([Role.AUDIT_MANAGER], "audit_plan:approve")).toBe(
+      false,
+    );
+  });
+
   it("module:manage is held by CAE, AUDIT_MANAGER and SYSTEM_ADMIN only", () => {
     expect(hasPermission([Role.CAE], "module:manage")).toBe(true);
     expect(hasPermission([Role.AUDIT_MANAGER], "module:manage")).toBe(true);
@@ -135,6 +143,28 @@ describe("ROLE_PERMISSIONS structure", () => {
       false,
     );
   });
+
+  it("irac:read is held by CAE, AUDIT_MANAGER, ACE_OFFICER, RISK_HEAD, ACB_MEMBER and LEAD_AUDITOR", () => {
+    const holders: Role[] = [
+      Role.CAE,
+      Role.AUDIT_MANAGER,
+      Role.ACE_OFFICER,
+      Role.RISK_HEAD,
+      Role.ACB_MEMBER,
+      Role.LEAD_AUDITOR,
+    ];
+    for (const role of Object.values(Role)) {
+      expect(hasPermission([role], "irac:read")).toBe(holders.includes(role));
+    }
+  });
+
+  it("irac:run is held by CAE and AUDIT_MANAGER only", () => {
+    for (const role of Object.values(Role)) {
+      expect(hasPermission([role], "irac:run")).toBe(
+        role === Role.CAE || role === Role.AUDIT_MANAGER,
+      );
+    }
+  });
 });
 
 // ─── getPermissions (multi-role union) ──────────────────────────────────────
@@ -147,7 +177,8 @@ describe("getPermissions", () => {
     expect(perms).toContain("compliance:read");
     expect(perms).toContain("audit_plan:read");
     expect(perms).toContain("dashboard:auditor");
-    expect(perms).toHaveLength(5);
+    expect(perms).toContain("requisition:read");
+    expect(perms).toHaveLength(6);
   });
 
   it("multiple roles return deduplicated union", () => {

@@ -27,7 +27,36 @@ DECLARE
     'ActionPoint', 'RamAssessment', 'RamAssessmentScore', 'BranchRbiaScore',
     -- Remaining scoring tables; their write paths now set session context.
     'ExaminationResponse', 'EngagementSectionNa', 'AccountExamResponse', 'PopulationRecord',
-    'ContentPackInstall'
+    'ContentPackInstall',
+    -- Core-cycle gaps (2026-12-09): plan approval and pre-audit requisition.
+    'AnnualAuditPlan', 'DataRequisition', 'DataRequisitionItem',
+    -- SDD module wave: M12, M9, M19, M18, M16 (writes use withAuditedMutation)
+    'Issue', 'ActionPlan', 'ActionPlanMilestone', 'ControlLibrary',
+    'TestProcedure', 'WorkProgramItem', 'RegulatoryObservation',
+    'RegulatoryParaAction', 'RegulatoryAtrEvent', 'ApplicationInventory',
+    'VendorRiskAssessment', 'IsAuditChecklist', 'IsDrDrill', 'IracImport',
+    'IracLoanRecord', 'IracRun', 'IracPosition', 'IracException',
+    -- SDD module wave: M8 risk register, M14 audit universe
+    'RiskRegister', 'KeyRiskIndicator', 'RiskAuditLinkage',
+    'AuditUniverseEntity', 'AuditUniverseCoverage',
+    -- SDD module wave: M13 quality
+    'QaAssessmentCycle', 'QaSelfAssessment', 'QaImprovementAction',
+    -- SDD module wave: M15 concurrent audit
+    'ConcurrentAuditTemplate', 'ConcurrentAuditAssignment',
+    'ConcurrentAuditPeriod', 'ConcurrentAuditEntry', 'ConcurrentAuditEscalation',
+    -- SDD module wave: M17 treasury, inter-bank exposure
+    'InvestmentRecord', 'TreasuryLimitConfig', 'TreasuryBalanceFigure',
+    'ApprovedBroker', 'TreasuryDeal', 'TreasuryReconciliation',
+    'TreasuryReconciliationLine', 'TreasuryCertification', 'TreasuryBreachNote',
+    'InterbankCounterparty', 'InterbankExposure',
+    -- SDD module wave: housekeeping KPIs, risk MIS
+    'HousekeepingMetric', 'HousekeepingThreshold', 'RegulatoryMetric',
+    -- SDD module wave: M20 governance
+    'Committee', 'CommitteeMember', 'CommitteeMeeting', 'PolicyDocument',
+    'CommitteeDecision', 'CommitteeActionItem', 'BoardReviewItem',
+    'BoardReviewCompletion', 'PolicyVersion',
+    -- SDD module wave: M10 continuous auditing (not CaDataRow, bulk rows)
+    'CaDataUpload', 'CaRule', 'CaRuleRun', 'DataException'
   ];
 BEGIN
   FOREACH t IN ARRAY audited LOOP

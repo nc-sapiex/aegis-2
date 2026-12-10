@@ -1,0 +1,64 @@
+{
+  "code": "IS-UAM",
+  "version": "1.0",
+  "category": "ACCESS_CONTROL",
+  "name": "User access management and segregation of duties",
+  "description": "User creation, privilege assignment, review and revocation across CBS and critical applications.",
+  "reference": "RBI Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks, 2019",
+  "items": [
+    {
+      "code": "UAM-01",
+      "area": "Provisioning",
+      "question": "User IDs are created only on an approved request form with the role mapped to the job function.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "UAM-02",
+      "area": "Provisioning",
+      "question": "Each user has a unique ID; shared or generic IDs are not used for transactions.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "UAM-03",
+      "area": "SoD",
+      "question": "Maker and checker roles cannot be held by the same user for the same transaction type.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "UAM-04",
+      "area": "Privileged",
+      "question": "Privileged and super-user IDs are restricted, vaulted and their activity logged and reviewed.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "UAM-05",
+      "area": "Review",
+      "question": "User access rights are reviewed at least half-yearly by the business owner, with the review evidenced.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "UAM-06",
+      "area": "Revocation",
+      "question": "IDs of transferred, retired or resigned staff are disabled on the relieving date.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "UAM-07",
+      "area": "Passwords",
+      "question": "Password policy enforces complexity, expiry, history and lockout after failed attempts.",
+      "riskLevel": "MEDIUM"
+    },
+    {
+      "code": "UAM-08",
+      "area": "Monitoring",
+      "question": "CBS access logs are sampled for off-hours logins, logins from unusual terminals and dormant IDs.",
+      "riskLevel": "MEDIUM"
+    },
+    {
+      "code": "UAM-09",
+      "area": "Vendor access",
+      "question": "Vendor and support-staff access is time-bound, approved per request and monitored.",
+      "riskLevel": "HIGH"
+    }
+  ]
+}

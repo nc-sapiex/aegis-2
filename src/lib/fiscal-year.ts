@@ -114,3 +114,23 @@ export const ALL_QUARTERS: Quarter[] = [
   "Q3_OCT_DEC",
   "Q4_JAN_MAR",
 ];
+
+/**
+ * Label for a fiscal year from its start year.
+ * 2025 → "2025-26"
+ */
+export function fiscalYearLabel(startYear: number): string {
+  return `${startYear}-${String(startYear + 1).slice(2)}`;
+}
+
+/**
+ * Indian FY quarter a date falls in. Reads the calendar month only.
+ * 15 Jan 2027 → Q4_JAN_MAR
+ */
+export function quarterForDate(date: Date): Quarter {
+  const month = date.getMonth();
+  if (month >= 3 && month <= 5) return "Q1_APR_JUN";
+  if (month >= 6 && month <= 8) return "Q2_JUL_SEP";
+  if (month >= 9 && month <= 11) return "Q3_OCT_DEC";
+  return "Q4_JAN_MAR";
+}

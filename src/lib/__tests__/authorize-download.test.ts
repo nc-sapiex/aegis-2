@@ -58,6 +58,7 @@ describe("namespaces", () => {
     ["reports", `${TENANT_A}/reports/2026/Q1/${OBSERVATION}.pdf`],
     ["is-audit", `${TENANT_A}/is-audit/${OBSERVATION}/ctrl-1/f.pdf`],
     ["minutes", `${TENANT_A}/minutes/${OBSERVATION}/f.pdf`],
+    ["policies", `${TENANT_A}/policies/${OBSERVATION}/f.pdf`],
   ])("allows the %s namespace", (namespace, key) => {
     const result = authorizeDownloadKey(key, TENANT_A);
     expect(result).toMatchObject({ ok: true, namespace });
@@ -95,6 +96,16 @@ describe("namespaces", () => {
   it("denies an unknown namespace under the caller's own tenant", () => {
     const result = authorizeDownloadKey(
       `${TENANT_A}/backups/dump.sql`,
+      TENANT_A,
+    );
+    expect(result).toEqual({ ok: false, reason: "UNKNOWN_NAMESPACE" });
+  });
+
+  // Requisition files need branch or team scope, which a tenant-only key
+  // check cannot give; getRequisitionEvidenceDownloadUrl serves them instead.
+  it("denies the requisition-evidence namespace, even for the caller's own tenant", () => {
+    const result = authorizeDownloadKey(
+      `${TENANT_A}/requisition-evidence/${OBSERVATION}/f.pdf`,
       TENANT_A,
     );
     expect(result).toEqual({ ok: false, reason: "UNKNOWN_NAMESPACE" });

@@ -117,7 +117,32 @@ export type Permission =
   | "rbia:score_freeze"
   | "rbia:revise_score"
   | "action_point:manage"
-  | "action_point:bm_respond";
+  | "action_point:bm_respond"
+  // Core-cycle gaps (2026-12-09): annual plan approval, pre-audit requisition
+  | "audit_plan:submit"
+  | "audit_plan:approve"
+  | "requisition:read"
+  | "requisition:manage"
+  | "requisition:respond"
+  // M19 Regulatory Observation & Follow-up Hub (sdd wave): CAE approval of an ATR
+  | "regulatory:atr_approve"
+  // M16 IRAC & Provisioning Engine (sdd wave)
+  | "irac:read"
+  | "irac:run"
+  // M11 AI & Advanced Analytics (sdd wave)
+  | "ai_insights:read"
+  // M15 Concurrent Audit (sdd wave): scope templates and assignments
+  | "concurrent_audit:manage"
+  // Treasury (sdd wave): M17 investment & treasury, inter-bank exposure
+  | "treasury:read"
+  | "treasury:manage"
+  | "treasury:certify"
+  // Risk MIS (sdd wave): quarterly RMC/Board risk inputs
+  | "risk_mis:manage"
+  // Continuous auditing (M10, sdd wave)
+  | "ca:read"
+  | "ca:manage"
+  | "ca:triage";
 
 /**
  * Role-to-permission mapping.
@@ -128,6 +153,7 @@ export type Permission =
  */
 const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   AUDITOR: [
+    "requisition:read",
     "observation:create",
     "observation:read",
     "compliance:read",
@@ -135,6 +161,11 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "dashboard:auditor",
   ],
   AUDIT_MANAGER: [
+    // Audit Managers draft and submit the annual plan, so they must see it.
+    "audit_plan:read",
+    "audit_plan:submit",
+    "requisition:read",
+    "requisition:manage",
     "observation:read",
     "observation:review",
     "observation:close_low_medium",
@@ -163,8 +194,33 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // M19 regulatory hub (sdd wave)
+    "regulatory:read",
+    "regulatory:manage",
+    // M16 IRAC (sdd wave)
+    "irac:read",
+    "irac:run",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
+    // M15 Concurrent Audit (sdd wave)
+    "concurrent_audit:read",
+    "concurrent_audit:manage",
+    // Treasury (sdd wave)
+    "treasury:read",
+    "treasury:manage",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
+    "housekeeping:manage",
+    // Continuous auditing (M10)
+    "ca:read",
+    "ca:manage",
+    "ca:triage",
   ],
   CAE: [
+    "audit_plan:submit",
+    "audit_plan:approve",
+    "requisition:read",
+    "requisition:manage",
     "observation:read",
     "observation:approve",
     "observation:close_high_critical",
@@ -209,6 +265,43 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:score_freeze",
     "rbia:revise_score",
     "action_point:manage",
+    // M19 regulatory hub (sdd wave)
+    "regulatory:read",
+    "regulatory:manage",
+    "regulatory:atr_approve",
+    "regulatory:atr_submit",
+    // M18 EDP / IS audit (sdd wave): HIA oversight of IS audit, read-only
+    "is_audit:read",
+    // M16 IRAC (sdd wave)
+    "irac:read",
+    "irac:run",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
+    // M15 Concurrent Audit (sdd wave)
+    "concurrent_audit:read",
+    "concurrent_audit:manage",
+    // Treasury (sdd wave)
+    "treasury:read",
+    "treasury:manage",
+    "treasury:certify",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
+    "housekeeping:manage",
+    "risk_mis:read",
+    "risk_mis:manage",
+    // M20 governance (sdd wave): the HIA keeps the committee registry,
+    // policy library and Board review calendar and builds the ACB pack.
+    "committee:read",
+    "committee:manage",
+    "policy:read",
+    "policy:manage",
+    "board:workspace",
+    "board:agenda",
+    "board:reporting",
+    // Continuous auditing (M10)
+    "ca:read",
+    "ca:manage",
+    "ca:triage",
   ],
   CCO: [
     "compliance:read",
@@ -216,6 +309,10 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "observation:read",
     "report:read",
     "dashboard:cco",
+    // M19 regulatory hub (sdd wave)
+    "regulatory:read",
+    "regulatory:manage",
+    "regulatory:atr_submit",
   ],
   CEO: [
     "dashboard:ceo",
@@ -252,6 +349,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   // (read/download). No create/update/delete permission on anything.
   BOARD_OBSERVER: ["dashboard:ceo", "observation:read", "report:read"],
   LEAD_AUDITOR: [
+    "requisition:read",
+    "requisition:manage",
     "observation:create",
     "observation:read",
     "compliance:read",
@@ -272,8 +371,19 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "rbia:examine",
     "rbia:revise_score",
     "action_point:manage",
+    // M16 IRAC (sdd wave)
+    "irac:read",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
+    "housekeeping:manage",
+    // Continuous auditing (M10)
+    "ca:read",
+    "ca:triage",
   ],
   FIELD_AUDITOR: [
+    "requisition:read",
     "observation:create",
     "observation:read",
     "compliance:read",
@@ -288,8 +398,12 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "issue:read",
     "dashboard:auditor",
     "rbia:examine",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
   ],
   BRANCH_HEAD: [
+    "requisition:read",
+    "requisition:respond",
     "observation:read",
     "compliance:read",
     "examination:read",
@@ -298,6 +412,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "action_point:bm_respond",
   ],
   ZONAL_AUDITOR: [
+    "requisition:read",
     "observation:read",
     "compliance:read",
     "compliance:zac_review",
@@ -309,6 +424,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "dashboard:auditor",
   ],
   ACE_OFFICER: [
+    "requisition:read",
     "observation:read",
     "compliance:read",
     "compliance:ace_process",
@@ -321,6 +437,14 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "qa_assessment:manage",
     "audit_universe:read",
     "dashboard:cae",
+    // M16 IRAC (sdd wave)
+    "irac:read",
+    // Treasury (sdd wave)
+    "treasury:read",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
+    // Continuous auditing (M10)
+    "ca:read",
   ],
   CONCURRENT_AUDITOR: [
     "observation:create",
@@ -331,6 +455,10 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "examination:respond",
     "examination:read",
     "dashboard:auditor",
+    // Treasury (sdd wave)
+    "treasury:read",
+    "treasury:manage",
+    "treasury:certify",
   ],
   IS_AUDITOR: [
     "observation:create",
@@ -364,6 +492,16 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "policy:read",
     "housekeeping:read",
     "dashboard:risk_head",
+    // M16 IRAC (sdd wave)
+    "irac:read",
+    // M11 AI & Advanced Analytics (sdd wave)
+    "ai_insights:read",
+    // Treasury (sdd wave)
+    "treasury:read",
+    // Risk MIS (sdd wave)
+    "risk_mis:manage",
+    // Continuous auditing (M10)
+    "ca:read",
   ],
   ACB_MEMBER: [
     "board:workspace",
@@ -379,6 +517,14 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "committee:read",
     "regulatory:read",
     "dashboard:ceo",
+    // M16 IRAC (sdd wave)
+    "irac:read",
+    // M15 Concurrent Audit (sdd wave): serious irregularities on the ACB view
+    "concurrent_audit:read",
+    // Treasury (sdd wave)
+    "treasury:read",
+    // Risk MIS (sdd wave)
+    "housekeeping:read",
   ],
   SYSTEM_ADMIN: [
     "admin:system",
@@ -393,6 +539,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "committee:manage",
     "dashboard:cae",
     "module:manage",
+    // M20 governance (sdd wave): manage implies being able to open the pages.
+    "committee:read",
+    "policy:read",
   ],
 };
 

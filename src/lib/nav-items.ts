@@ -22,8 +22,12 @@ import {
   TrendingUp,
   Monitor,
   LayoutGrid,
+  Lightbulb,
+  Repeat2,
+  Zap,
 } from "@/lib/icons";
-import type { Permission, Role } from "./permissions";
+import { hasPermission, type Permission, type Role } from "./permissions";
+import { MODULE_FLAGS, type ModuleFlag } from "./module-flags";
 import {
   DASHBOARD_PERMISSIONS,
   isBranchScopedObservationReader,
@@ -37,6 +41,17 @@ export interface NavItem {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   requiredPermission: Permission;
+  /**
+   * Non-core module flag (src/lib/module-flags.ts). The item shows only when
+   * the flag is enabled for the tenant, and its permission is checked against
+   * the full ROLE_PERMISSIONS map rather than the core-only map below.
+   */
+  requiredFeature?: ModuleFlag;
+  /**
+   * Shown when the user holds any of these (checked against the full
+   * ROLE_PERMISSIONS map in permissions.ts), instead of requiredPermission.
+   */
+  anyOfPermissions?: Permission[];
 }
 
 /**
@@ -86,6 +101,28 @@ export const navItems: NavItem[] = [
     icon: Calendar,
     requiredPermission: "calendar:manage",
   },
+  // Risk register (sdd wave): M8 risk register + M14 audit universe
+  {
+    title: "Risk Register",
+    href: "/risk-register",
+    icon: AlertTriangle,
+    requiredPermission: "risk_register:read",
+    requiredFeature: MODULE_FLAGS.riskRegister,
+  },
+  {
+    title: "Audit Universe",
+    href: "/audit-universe",
+    icon: Building2,
+    requiredPermission: "audit_universe:read",
+    requiredFeature: MODULE_FLAGS.riskRegister,
+  },
+  {
+    title: "Regulatory Hub",
+    href: "/regulatory",
+    icon: Landmark,
+    requiredPermission: "regulatory:read",
+    requiredFeature: MODULE_FLAGS.regulatoryHub,
+  },
   {
     title: "Reports",
     href: "/reports",
@@ -99,6 +136,12 @@ export const navItems: NavItem[] = [
     requiredPermission: "observation:read", // Auditees can read their assigned observations
   },
   {
+    title: "Requisitions",
+    href: "/auditee/requisitions",
+    icon: ClipboardCheck,
+    requiredPermission: "requisition:respond", // Branch Heads answer pre-audit requisitions
+  },
+  {
     title: "RAM Assessments",
     href: "/ram",
     icon: Gauge,
@@ -109,6 +152,71 @@ export const navItems: NavItem[] = [
     href: "/audit-execution",
     icon: Activity,
     requiredPermission: "audit_execution:read",
+  },
+  // M16 IRAC & Provisioning Engine (sdd wave)
+  {
+    title: "IRAC",
+    href: "/irac",
+    icon: Landmark,
+    requiredPermission: "irac:read",
+    requiredFeature: MODULE_FLAGS.irac,
+  },
+  {
+    title: "Issues",
+    href: "/issues",
+    icon: ClipboardCheck,
+    requiredPermission: "issue:read",
+    requiredFeature: MODULE_FLAGS.issues,
+  },
+  {
+    title: "Controls",
+    href: "/controls",
+    icon: ShieldCheck,
+    requiredPermission: "control_library:read",
+    requiredFeature: MODULE_FLAGS.controlLibrary,
+  },
+  {
+    title: "IS Audit",
+    href: "/is-audit",
+    icon: Monitor,
+    requiredPermission: "is_audit:read",
+    requiredFeature: MODULE_FLAGS.isAudit,
+  },
+  {
+    title: "Quality",
+    href: "/quality",
+    icon: ClipboardCheck,
+    requiredPermission: "qa_assessment:read",
+    requiredFeature: MODULE_FLAGS.quality,
+  },
+  {
+    title: "Concurrent Audit",
+    href: "/concurrent-audit",
+    icon: Repeat2,
+    requiredPermission: "concurrent_audit:read",
+    requiredFeature: MODULE_FLAGS.concurrentAudit,
+  },
+  {
+    title: "Treasury",
+    href: "/treasury",
+    icon: Landmark,
+    requiredPermission: "treasury:read",
+    requiredFeature: MODULE_FLAGS.treasury,
+  },
+  {
+    title: "Governance",
+    href: "/governance",
+    icon: Landmark,
+    requiredPermission: "board:workspace",
+    requiredFeature: MODULE_FLAGS.governance,
+    // Any governance read or manage key opens the module.
+    anyOfPermissions: [
+      "board:workspace",
+      "committee:read",
+      "committee:manage",
+      "policy:read",
+      "policy:manage",
+    ],
   },
   {
     title: "Audit Trail",
@@ -134,6 +242,30 @@ export const navItems: NavItem[] = [
     icon: LayoutGrid,
     requiredPermission: "module:manage",
   },
+  // M11 AI & Advanced Analytics (sdd wave)
+  {
+    title: "Insights",
+    href: "/insights",
+    icon: Lightbulb,
+    requiredPermission: "ai_insights:read",
+    requiredFeature: MODULE_FLAGS.aiAnalytics,
+  },
+  // Risk MIS (sdd wave)
+  {
+    title: "Risk MIS",
+    href: "/risk-mis",
+    icon: TrendingUp,
+    requiredPermission: "risk_mis:read",
+    requiredFeature: MODULE_FLAGS.riskMis,
+    anyOfPermissions: ["risk_mis:read", "housekeeping:read", "report:generate"],
+  },
+  {
+    title: "Continuous Auditing",
+    href: "/continuous-auditing",
+    icon: Zap,
+    requiredPermission: "ca:read",
+    requiredFeature: MODULE_FLAGS.continuousAuditing,
+  },
 ];
 
 /**
@@ -148,9 +280,14 @@ export const navItems: NavItem[] = [
  * - User with [BOARD_OBSERVER] → sees Dashboard, Findings, and Reports (read-only)
  *
  * @param roles - Array of roles held by the user
+ * @param enabledFeatures - Module flags enabled for the tenant (from the
+ *   server layout); items with a requiredFeature not in it are hidden
  * @returns Filtered array of nav items user can access
  */
-export function filterNavByRoles(roles: Role[]): NavItem[] {
+export function filterNavByRoles(
+  roles: Role[],
+  enabledFeatures: readonly string[] = [],
+): NavItem[] {
   const permissions = new Set<Permission>();
 
   // Collect all permissions from all user's roles
@@ -162,6 +299,14 @@ export function filterNavByRoles(roles: Role[]): NavItem[] {
 
   // Filter nav items: user needs at least one permission that matches nav item's requirement
   return navItems.filter((item) => {
+    if (item.requiredFeature) {
+      if (!enabledFeatures.includes(item.requiredFeature)) return false;
+      if (item.anyOfPermissions) {
+        return item.anyOfPermissions.some((p) => hasPermission(roles, p));
+      }
+      return hasPermission(roles, item.requiredPermission);
+    }
+
     // Special case: Dashboard has multiple role-specific permissions
     if (item.title === "Dashboard") {
       return DASHBOARD_PERMISSIONS.some((permission) =>
@@ -211,6 +356,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "observation:read",
       "observation:review",
       "observation:close_low_medium",
+      "audit_plan:read",
       "audit_plan:create",
       "audit_plan:manage",
       "compliance:read",
@@ -218,6 +364,19 @@ function getPermissionsForRole(role: Role): Permission[] {
       "report:read",
       "dashboard:manager",
       "module:manage",
+      // control library (sdd wave)
+      "control_library:read",
+      // M19 regulatory hub (sdd wave)
+      "regulatory:read",
+      "risk_register:read",
+      "audit_universe:read",
+      // M11 AI & Advanced Analytics (sdd wave)
+      "ai_insights:read",
+      "qa_assessment:read",
+      // M15 Concurrent Audit (sdd wave)
+      "concurrent_audit:read",
+      "treasury:read", // Treasury (sdd wave)
+      "ca:read", // Continuous auditing (M10)
     ],
     CAE: [
       "observation:read",
@@ -238,6 +397,22 @@ function getPermissionsForRole(role: Role): Permission[] {
       "calendar:manage",
       "dashboard:cae",
       "module:manage",
+      // control library (sdd wave)
+      "control_library:read",
+      // M19 regulatory hub (sdd wave)
+      "regulatory:read",
+      // M18 EDP / IS audit (sdd wave)
+      "is_audit:read",
+      "risk_register:read",
+      "audit_universe:read",
+      // M11 AI & Advanced Analytics (sdd wave)
+      "ai_insights:read",
+      "qa_assessment:read",
+      "qa_assessment:manage",
+      // M15 Concurrent Audit (sdd wave)
+      "concurrent_audit:read",
+      "treasury:read", // Treasury (sdd wave)
+      "ca:read", // Continuous auditing (M10)
     ],
     CCO: [
       "compliance:read",
@@ -245,12 +420,19 @@ function getPermissionsForRole(role: Role): Permission[] {
       "observation:read",
       "report:read",
       "dashboard:cco",
+      // M19 regulatory hub (sdd wave)
+      "regulatory:read",
     ],
     CEO: [
       "dashboard:ceo",
       "report:read",
       "observation:read",
       "compliance:read",
+      // control library (sdd wave)
+      "control_library:read",
+      "qa_assessment:read",
+      // M15 Concurrent Audit (sdd wave)
+      "concurrent_audit:read",
     ],
     AUDITEE: ["observation:read"],
     // Kept in sync with ROLE_PERMISSIONS in permissions.ts (DE9).
@@ -267,6 +449,11 @@ function getPermissionsForRole(role: Role): Permission[] {
       "examination:read",
       "ram:read",
       "dashboard:auditor",
+      // control library (sdd wave)
+      "control_library:read",
+      // M11 AI & Advanced Analytics (sdd wave)
+      "ai_insights:read",
+      "ca:read", // Continuous auditing (M10)
     ],
     FIELD_AUDITOR: [
       "observation:create",
@@ -278,6 +465,10 @@ function getPermissionsForRole(role: Role): Permission[] {
       "examination:read",
       "ram:read",
       "dashboard:auditor",
+      // control library (sdd wave)
+      "control_library:read",
+      // M11 AI & Advanced Analytics (sdd wave)
+      "ai_insights:read",
     ],
     BRANCH_HEAD: [
       "observation:read",
@@ -285,6 +476,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "examination:read",
       "bh_certificate:sign",
       "compliance:branch_response",
+      "requisition:read",
+      "requisition:respond",
     ],
     ZONAL_AUDITOR: [
       "observation:read",
@@ -310,6 +503,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "qa_assessment:manage",
       "audit_universe:read",
       "dashboard:cae",
+      "treasury:read", // Treasury (sdd wave)
+      "ca:read", // Continuous auditing (M10)
     ],
     CONCURRENT_AUDITOR: [
       "observation:create",
@@ -320,6 +515,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "examination:respond",
       "examination:read",
       "dashboard:auditor",
+      "treasury:read", // Treasury (sdd wave)
     ],
     IS_AUDITOR: [
       "observation:create",
@@ -353,6 +549,10 @@ function getPermissionsForRole(role: Role): Permission[] {
       "policy:read",
       "housekeeping:read",
       "dashboard:risk_head",
+      // M11 AI & Advanced Analytics (sdd wave)
+      "ai_insights:read",
+      "treasury:read", // Treasury (sdd wave)
+      "ca:read", // Continuous auditing (M10)
     ],
     ACB_MEMBER: [
       "board:workspace",
@@ -368,6 +568,9 @@ function getPermissionsForRole(role: Role): Permission[] {
       "committee:read",
       "regulatory:read",
       "dashboard:ceo",
+      // M15 Concurrent Audit (sdd wave)
+      "concurrent_audit:read",
+      "treasury:read", // Treasury (sdd wave)
     ],
     SYSTEM_ADMIN: [
       "admin:system",

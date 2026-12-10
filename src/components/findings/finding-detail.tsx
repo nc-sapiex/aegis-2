@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { StatusTimeline } from "./status-timeline";
 import { ObservationActions } from "./observation-actions";
 import { TaggingPanel } from "./tagging-panel";
@@ -50,6 +51,8 @@ interface FindingDetailProps {
     }>;
   };
   session: AuthSession;
+  /** Issue-management panel (Promote to issue / linked issue), when the module is on. */
+  issuePanel?: ReactNode;
 }
 
 const POST_RESPONSE_STATUSES = new Set(["RESPONSE", "COMPLIANCE", "CLOSED"]);
@@ -60,7 +63,11 @@ const COMPLIANCE_LINKED_STATUSES = new Set([
   "CLOSED",
 ]);
 
-export function FindingDetail({ observation, session }: FindingDetailProps) {
+export function FindingDetail({
+  observation,
+  session,
+  issuePanel,
+}: FindingDetailProps) {
   const userRoles = session.user.roles;
   const showResponseFields = POST_RESPONSE_STATUSES.has(observation.status);
 
@@ -149,6 +156,8 @@ export function FindingDetail({ observation, session }: FindingDetailProps) {
 
       {/* Actions */}
       <ObservationActions observation={observation} userRoles={userRoles} />
+
+      {issuePanel}
 
       {/* Next Steps guidance (ISS-012) */}
       <Card>
