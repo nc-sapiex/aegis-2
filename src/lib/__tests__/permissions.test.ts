@@ -118,6 +118,14 @@ describe("ROLE_PERMISSIONS structure", () => {
     expect(hasPermission([Role.RISK_HEAD], "dashboard:risk_head")).toBe(true);
   });
 
+  it("AUDIT_MANAGER can read the audit plans it submits", () => {
+    expect(hasPermission([Role.AUDIT_MANAGER], "audit_plan:read")).toBe(true);
+    expect(hasPermission([Role.AUDIT_MANAGER], "audit_plan:submit")).toBe(true);
+    expect(hasPermission([Role.AUDIT_MANAGER], "audit_plan:approve")).toBe(
+      false,
+    );
+  });
+
   it("module:manage is held by CAE, AUDIT_MANAGER and SYSTEM_ADMIN only", () => {
     expect(hasPermission([Role.CAE], "module:manage")).toBe(true);
     expect(hasPermission([Role.AUDIT_MANAGER], "module:manage")).toBe(true);

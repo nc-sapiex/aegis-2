@@ -217,6 +217,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "observation:read",
       "observation:review",
       "observation:close_low_medium",
+      "audit_plan:read",
       "audit_plan:create",
       "audit_plan:manage",
       "compliance:read",

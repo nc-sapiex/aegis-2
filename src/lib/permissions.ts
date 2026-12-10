@@ -142,6 +142,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "dashboard:auditor",
   ],
   AUDIT_MANAGER: [
+    // Audit Managers draft and submit the annual plan, so they must see it.
+    "audit_plan:read",
     "audit_plan:submit",
     "requisition:read",
     "requisition:manage",
