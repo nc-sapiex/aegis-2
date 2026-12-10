@@ -106,6 +106,32 @@ ADD COLUMN     "submissionReference" TEXT,
 ADD COLUMN     "submittedById" UUID;
 
 -- AlterTable
+ALTER TABLE "PolicyDocument" ADD COLUMN     "boardMinutesRef" TEXT,
+ADD COLUMN     "lastReviewDate" DATE,
+ADD COLUMN     "ownerId" UUID,
+ADD COLUMN     "reviewFrequencyMonths" INTEGER NOT NULL DEFAULT 12;
+
+-- AlterTable
+ALTER TABLE "Committee" ADD COLUMN     "committeeType" TEXT NOT NULL DEFAULT 'OTHER',
+ADD COLUMN     "compositionRequirements" TEXT,
+ADD COLUMN     "meetingFrequency" TEXT,
+ADD COLUMN     "minMeetingsPerYear" INTEGER,
+ADD COLUMN     "quorum" INTEGER;
+
+-- AlterTable
+ALTER TABLE "CommitteeMember" ADD COLUMN     "appointedDate" DATE,
+ADD COLUMN     "isFinanceExpert" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "qualificationNotes" TEXT;
+
+-- AlterTable
+ALTER TABLE "CommitteeMeeting" ADD COLUMN     "agendaPack" JSONB,
+ADD COLUMN     "agendaPackAt" TIMESTAMP(3),
+ADD COLUMN     "minutesText" TEXT,
+ADD COLUMN     "quorumMet" BOOLEAN,
+ADD COLUMN     "reportsPresented" JSONB,
+ADD COLUMN     "title" TEXT;
+
+-- AlterTable
 ALTER TABLE "InvestmentRecord" ADD COLUMN     "holdingForm" TEXT,
 ADD COLUMN     "maturityDate" DATE,
 ADD COLUMN     "rating" TEXT,
@@ -638,6 +664,92 @@ CREATE TABLE "HousekeepingThreshold" (
     CONSTRAINT "HousekeepingThreshold_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "CommitteeDecision" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "meetingId" UUID NOT NULL,
+    "sequence" INTEGER NOT NULL,
+    "agendaRef" TEXT,
+    "text" TEXT NOT NULL,
+    "createdById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "CommitteeDecision_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "CommitteeActionItem" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "meetingId" UUID NOT NULL,
+    "decisionId" UUID,
+    "description" TEXT NOT NULL,
+    "ownerId" UUID,
+    "dueDate" DATE,
+    "status" TEXT NOT NULL DEFAULT 'OPEN',
+    "completedAt" TIMESTAMP(3),
+    "completionNote" TEXT,
+    "createdById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "CommitteeActionItem_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "BoardReviewItem" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "code" TEXT NOT NULL,
+    "title" TEXT NOT NULL,
+    "category" TEXT NOT NULL,
+    "frequency" TEXT NOT NULL,
+    "dueDayOffset" INTEGER NOT NULL DEFAULT 45,
+    "dataSource" TEXT,
+    "isMandated" BOOLEAN NOT NULL DEFAULT true,
+    "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "committeeId" UUID,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "BoardReviewItem_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "BoardReviewCompletion" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "reviewItemId" UUID NOT NULL,
+    "periodKey" TEXT NOT NULL,
+    "completedAt" DATE NOT NULL,
+    "completedById" UUID NOT NULL,
+    "meetingId" UUID,
+    "notes" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "BoardReviewCompletion_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "PolicyVersion" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "policyId" UUID NOT NULL,
+    "version" TEXT NOT NULL,
+    "fileRef" TEXT,
+    "fileName" TEXT,
+    "approvalDate" DATE NOT NULL,
+    "effectiveFrom" DATE NOT NULL,
+    "effectiveTo" DATE,
+    "boardMinutesRef" TEXT,
+    "changeSummary" TEXT,
+    "uploadedById" UUID NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "PolicyVersion_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE INDEX "ActionPlanMilestone_tenantId_idx" ON "ActionPlanMilestone"("tenantId");
 
@@ -849,6 +961,42 @@ CREATE INDEX "HousekeepingThreshold_tenantId_idx" ON "HousekeepingThreshold"("te
 CREATE UNIQUE INDEX "HousekeepingThreshold_tenantId_metricType_measure_key" ON "HousekeepingThreshold"("tenantId", "metricType", "measure");
 
 -- CreateIndex
+CREATE INDEX "CommitteeDecision_tenantId_idx" ON "CommitteeDecision"("tenantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "CommitteeDecision_meetingId_sequence_key" ON "CommitteeDecision"("meetingId", "sequence");
+
+-- CreateIndex
+CREATE INDEX "CommitteeActionItem_tenantId_idx" ON "CommitteeActionItem"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "CommitteeActionItem_meetingId_idx" ON "CommitteeActionItem"("meetingId");
+
+-- CreateIndex
+CREATE INDEX "CommitteeActionItem_tenantId_status_dueDate_idx" ON "CommitteeActionItem"("tenantId", "status", "dueDate");
+
+-- CreateIndex
+CREATE INDEX "BoardReviewItem_tenantId_idx" ON "BoardReviewItem"("tenantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "BoardReviewItem_tenantId_code_key" ON "BoardReviewItem"("tenantId", "code");
+
+-- CreateIndex
+CREATE INDEX "BoardReviewCompletion_tenantId_idx" ON "BoardReviewCompletion"("tenantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "BoardReviewCompletion_reviewItemId_periodKey_key" ON "BoardReviewCompletion"("reviewItemId", "periodKey");
+
+-- CreateIndex
+CREATE INDEX "PolicyVersion_tenantId_idx" ON "PolicyVersion"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "PolicyVersion_policyId_effectiveFrom_idx" ON "PolicyVersion"("policyId", "effectiveFrom");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "PolicyVersion_policyId_version_key" ON "PolicyVersion"("policyId", "version");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "WorkProgramItem_engagementId_testProcedureId_key" ON "WorkProgramItem"("engagementId", "testProcedureId");
 
 -- CreateIndex
@@ -895,6 +1043,9 @@ ALTER TABLE "ActionPlan" ADD CONSTRAINT "ActionPlan_assignedToId_fkey" FOREIGN K
 
 -- AddForeignKey
 ALTER TABLE "QaSelfAssessment" ADD CONSTRAINT "QaSelfAssessment_cycleId_fkey" FOREIGN KEY ("cycleId") REFERENCES "QaAssessmentCycle"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PolicyDocument" ADD CONSTRAINT "PolicyDocument_ownerId_fkey" FOREIGN KEY ("ownerId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "IsAuditChecklist" ADD CONSTRAINT "IsAuditChecklist_applicationId_fkey" FOREIGN KEY ("applicationId") REFERENCES "ApplicationInventory"("id") ON DELETE SET NULL ON UPDATE CASCADE;
@@ -1063,4 +1214,43 @@ ALTER TABLE "RegulatoryMetric" ADD CONSTRAINT "RegulatoryMetric_tenantId_fkey" F
 
 -- AddForeignKey
 ALTER TABLE "HousekeepingThreshold" ADD CONSTRAINT "HousekeepingThreshold_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CommitteeDecision" ADD CONSTRAINT "CommitteeDecision_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CommitteeDecision" ADD CONSTRAINT "CommitteeDecision_meetingId_fkey" FOREIGN KEY ("meetingId") REFERENCES "CommitteeMeeting"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CommitteeActionItem" ADD CONSTRAINT "CommitteeActionItem_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CommitteeActionItem" ADD CONSTRAINT "CommitteeActionItem_meetingId_fkey" FOREIGN KEY ("meetingId") REFERENCES "CommitteeMeeting"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CommitteeActionItem" ADD CONSTRAINT "CommitteeActionItem_decisionId_fkey" FOREIGN KEY ("decisionId") REFERENCES "CommitteeDecision"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CommitteeActionItem" ADD CONSTRAINT "CommitteeActionItem_ownerId_fkey" FOREIGN KEY ("ownerId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "BoardReviewItem" ADD CONSTRAINT "BoardReviewItem_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "BoardReviewItem" ADD CONSTRAINT "BoardReviewItem_committeeId_fkey" FOREIGN KEY ("committeeId") REFERENCES "Committee"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "BoardReviewCompletion" ADD CONSTRAINT "BoardReviewCompletion_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "BoardReviewCompletion" ADD CONSTRAINT "BoardReviewCompletion_reviewItemId_fkey" FOREIGN KEY ("reviewItemId") REFERENCES "BoardReviewItem"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "BoardReviewCompletion" ADD CONSTRAINT "BoardReviewCompletion_meetingId_fkey" FOREIGN KEY ("meetingId") REFERENCES "CommitteeMeeting"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PolicyVersion" ADD CONSTRAINT "PolicyVersion_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PolicyVersion" ADD CONSTRAINT "PolicyVersion_policyId_fkey" FOREIGN KEY ("policyId") REFERENCES "PolicyDocument"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 

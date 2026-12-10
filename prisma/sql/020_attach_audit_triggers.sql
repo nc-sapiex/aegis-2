@@ -50,7 +50,11 @@ DECLARE
     'TreasuryReconciliationLine', 'TreasuryCertification', 'TreasuryBreachNote',
     'InterbankCounterparty', 'InterbankExposure',
     -- SDD module wave: housekeeping KPIs, risk MIS
-    'HousekeepingMetric', 'HousekeepingThreshold', 'RegulatoryMetric'
+    'HousekeepingMetric', 'HousekeepingThreshold', 'RegulatoryMetric',
+    -- SDD module wave: M20 governance
+    'Committee', 'CommitteeMember', 'CommitteeMeeting', 'PolicyDocument',
+    'CommitteeDecision', 'CommitteeActionItem', 'BoardReviewItem',
+    'BoardReviewCompletion', 'PolicyVersion'
   ];
 BEGIN
   FOREACH t IN ARRAY audited LOOP

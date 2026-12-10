@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `b39468c` (feat/sdd-module-wave)
+> Source commit: `f419d45` (feat/sdd-module-wave)
 
 Every addressable path in the application: **108 pages** and
 **17 HTTP endpoints**.

@@ -129,6 +129,16 @@ const AUDIT_TRIGGER_TABLES = [
   "HousekeepingMetric",
   "HousekeepingThreshold",
   "RegulatoryMetric",
+  // SDD module wave: M20 governance
+  "Committee",
+  "CommitteeMember",
+  "CommitteeMeeting",
+  "PolicyDocument",
+  "CommitteeDecision",
+  "CommitteeActionItem",
+  "BoardReviewItem",
+  "BoardReviewCompletion",
+  "PolicyVersion",
 ] as const;
 
 export interface RequiredObjects {
