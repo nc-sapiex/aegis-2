@@ -113,6 +113,11 @@ export const AUDITED_TABLES = [
   "BoardReviewItem",
   "BoardReviewCompletion",
   "PolicyVersion",
+  // SDD module wave: M10 continuous auditing (not CaDataRow, bulk rows)
+  "CaDataUpload",
+  "CaRule",
+  "CaRuleRun",
+  "DataException",
 ] as const;
 
 export type AuditedTable = (typeof AUDITED_TABLES)[number];

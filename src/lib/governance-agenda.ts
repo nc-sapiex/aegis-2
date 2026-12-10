@@ -7,7 +7,8 @@
  *
  * Extension points: sections whose data another module supplies
  * (IRAC deviations from M16, regulatory observations from M19, serious
- * irregularity escalations from M15) are listed in EXTERNAL_SECTION_KEYS. Until
+ * irregularity escalations from M15, open high-severity data exceptions from
+ * M10) are listed in EXTERNAL_SECTION_KEYS. Until
  * that module registers a provider (see AGENDA_SECTION_PROVIDERS in the DAL),
  * the pack carries a "not connected" section in its place so the gap is
  * visible to the committee rather than silently missing.
@@ -21,6 +22,7 @@ export const AGENDA_SECTION_ORDER = [
   "regulatory_observations",
   "overdue_items",
   "irac_deviations",
+  "data_exceptions",
   "audit_plan_progress",
   "rbia_ratings",
   "board_calendar",
@@ -33,6 +35,7 @@ export const EXTERNAL_SECTION_KEYS = {
   irac_deviations: "IRAC & provisioning (M16)",
   regulatory_observations: "Regulatory hub (M19)",
   concurrent_escalations: "Concurrent audit (M15)",
+  data_exceptions: "Continuous auditing (M10)",
 } as const satisfies Partial<Record<AgendaSectionKey, string>>;
 export type ExternalSectionKey = keyof typeof EXTERNAL_SECTION_KEYS;
 

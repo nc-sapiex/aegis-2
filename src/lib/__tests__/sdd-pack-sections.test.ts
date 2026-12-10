@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   concurrentAgendaSection,
   concurrentPackSections,
+  dataExceptionAgendaSection,
   iracAgendaSection,
   iracBranchSummary,
   iracPackSections,
@@ -263,5 +264,54 @@ describe("serious issues (inspection component 2)", () => {
       "ISS-2026-001",
     ]);
     expect(table.rows[1]).toMatchObject({ owner: "Branch Manager", days: 191 });
+  });
+});
+
+describe("continuous-auditing data exceptions (ACB agenda)", () => {
+  const exc = (
+    over: Partial<Parameters<typeof dataExceptionAgendaSection>[0][number]>,
+  ) => ({
+    ruleCode: "NPA-01",
+    ruleName: "Delayed NPA marking",
+    severity: "HIGH",
+    status: "OPEN",
+    branchLabel: "B001",
+    summary: "Loan L001 overdue 120 days, still Standard",
+    detectedAt: day("2026-11-09"),
+    ...over,
+  });
+
+  it("lists open Critical/High exceptions, Critical first", () => {
+    const s = dataExceptionAgendaSection(
+      [
+        exc({}),
+        exc({
+          ruleCode: "NPA-02",
+          severity: "CRITICAL",
+          status: "ESCALATED",
+          detectedAt: day("2026-12-01"),
+        }),
+        exc({ ruleCode: "NPA-03", status: "CLOSED" }),
+        exc({ ruleCode: "NPA-04", status: "EXPLAINED" }),
+        exc({ ruleCode: "NPA-05", severity: "MEDIUM" }),
+      ],
+      AS_OF,
+    );
+    expect(s.key).toBe("data_exceptions");
+    expect(s.status).toBe("ready");
+    expect(s.figures).toContainEqual({ label: "Open", value: 2 });
+    expect(s.figures).toContainEqual({ label: "Escalated", value: 1 });
+    expect(s.rows.map((r) => String(r[1]).split(" · ")[0])).toEqual([
+      "NPA-02",
+      "NPA-01",
+    ]);
+    expect(s.rows[1][6]).toBe(30);
+    expect(s.rows[0]).toHaveLength(s.columns.length);
+  });
+
+  it("is empty when nothing high-severity is open", () => {
+    expect(
+      dataExceptionAgendaSection([exc({ status: "CLOSED" })], AS_OF).status,
+    ).toBe("empty");
   });
 });

@@ -528,3 +528,74 @@ export function seriousIssuePackSections(
     },
   ];
 }
+
+// ─── M10 continuous auditing: open high-severity data exceptions ────────────
+
+const OPEN_EXCEPTION_STATUSES = new Set(["OPEN", "UNDER_REVIEW", "ESCALATED"]);
+
+export interface DataExceptionInput {
+  ruleCode: string;
+  ruleName: string;
+  severity: string;
+  status: string;
+  branchLabel: string;
+  summary: string;
+  detectedAt: Date;
+}
+
+/** Open Critical/High exceptions from the rule engine, Critical then oldest. */
+export function dataExceptionAgendaSection(
+  exceptions: DataExceptionInput[],
+  asOf: Date,
+): AgendaSection {
+  const open = exceptions
+    .filter(
+      (e) =>
+        (e.severity === "CRITICAL" || e.severity === "HIGH") &&
+        OPEN_EXCEPTION_STATUSES.has(e.status),
+    )
+    .sort(
+      (a, b) =>
+        (a.severity === "CRITICAL" ? 0 : 1) -
+          (b.severity === "CRITICAL" ? 0 : 1) ||
+        a.detectedAt.getTime() - b.detectedAt.getTime(),
+    );
+  return section({
+    key: "data_exceptions",
+    title: "Open high-severity data exceptions",
+    source:
+      "Continuous auditing rule runs: Critical and High exceptions not closed or explained",
+    figures: [
+      { label: "Open", value: open.length },
+      {
+        label: "Critical",
+        value: open.filter((e) => e.severity === "CRITICAL").length,
+      },
+      {
+        label: "Escalated",
+        value: open.filter((e) => e.status === "ESCALATED").length,
+      },
+      ...ageingFigures(open.map((e) => daysBetween(e.detectedAt, asOf))),
+    ],
+    columns: [
+      "Detected",
+      "Rule",
+      "Branch",
+      "Severity",
+      "Status",
+      "Exception",
+      "Days",
+    ],
+    rows: open
+      .slice(0, MAX_ROWS)
+      .map((e) => [
+        formatDay(e.detectedAt),
+        `${e.ruleCode} · ${e.ruleName}`,
+        e.branchLabel,
+        humanize(e.severity),
+        humanize(e.status),
+        e.summary,
+        daysBetween(e.detectedAt, asOf),
+      ]),
+  });
+}

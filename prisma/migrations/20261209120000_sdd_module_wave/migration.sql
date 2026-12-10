@@ -28,6 +28,15 @@ CREATE TYPE "ConcurrentPeriodStatus" AS ENUM ('OPEN', 'SUBMITTED');
 -- CreateEnum
 CREATE TYPE "ConcurrentEntryStatus" AS ENUM ('SATISFACTORY', 'EXCEPTION', 'SERIOUS_IRREGULARITY');
 
+-- CreateEnum
+CREATE TYPE "CaDomain" AS ENUM ('DEPOSITS', 'LOANS', 'GL', 'TRANSACTIONS', 'KYC', 'STAFF');
+
+-- CreateEnum
+CREATE TYPE "CaRuleCategory" AS ENUM ('CREDIT', 'CASH', 'KYC_AML', 'NPA', 'OPERATIONAL', 'STAFF');
+
+-- CreateEnum
+CREATE TYPE "DataExceptionStatus" AS ENUM ('OPEN', 'UNDER_REVIEW', 'EXPLAINED', 'ESCALATED', 'CLOSED');
+
 -- DropIndex
 DROP INDEX "RegulatoryObservation_tenantId_referenceNo_key";
 
@@ -750,6 +759,101 @@ CREATE TABLE "PolicyVersion" (
     CONSTRAINT "PolicyVersion_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "CaDataUpload" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "domain" "CaDomain" NOT NULL,
+    "sourceKind" TEXT NOT NULL DEFAULT 'FILE_UPLOAD',
+    "fileName" TEXT NOT NULL,
+    "asOfDate" DATE NOT NULL,
+    "totalRows" INTEGER NOT NULL,
+    "validRows" INTEGER NOT NULL,
+    "qualityReport" JSONB NOT NULL,
+    "uploadedById" UUID,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "CaDataUpload_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "CaDataRow" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "uploadId" UUID NOT NULL,
+    "rowNumber" INTEGER NOT NULL,
+    "rowKey" TEXT NOT NULL,
+    "branchCode" TEXT,
+    "data" JSONB NOT NULL,
+
+    CONSTRAINT "CaDataRow_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "CaRule" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "code" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "description" TEXT,
+    "category" "CaRuleCategory" NOT NULL,
+    "domain" "CaDomain" NOT NULL,
+    "severity" "Severity" NOT NULL,
+    "definition" JSONB NOT NULL,
+    "isActive" BOOLEAN NOT NULL DEFAULT true,
+    "packCode" TEXT,
+    "packVersion" INTEGER,
+    "createdById" UUID,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "CaRule_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "CaRuleRun" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "trigger" TEXT NOT NULL,
+    "startedById" UUID,
+    "startedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "rulesEvaluated" INTEGER NOT NULL,
+    "rowsIngested" INTEGER NOT NULL,
+    "rowsTested" INTEGER NOT NULL,
+    "matches" INTEGER NOT NULL,
+    "exceptionsCreated" INTEGER NOT NULL,
+    "results" JSONB NOT NULL,
+
+    CONSTRAINT "CaRuleRun_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "DataException" (
+    "id" UUID NOT NULL DEFAULT gen_random_uuid(),
+    "tenantId" UUID NOT NULL,
+    "ruleId" UUID NOT NULL,
+    "runId" UUID NOT NULL,
+    "uploadId" UUID,
+    "fingerprint" TEXT NOT NULL,
+    "rowRef" TEXT NOT NULL,
+    "branchCode" TEXT,
+    "branchId" UUID,
+    "severity" "Severity" NOT NULL,
+    "status" "DataExceptionStatus" NOT NULL DEFAULT 'OPEN',
+    "summary" TEXT NOT NULL,
+    "detail" JSONB NOT NULL,
+    "assigneeId" UUID,
+    "notes" TEXT,
+    "observationId" UUID,
+    "engagementId" UUID,
+    "statusChangedById" UUID,
+    "statusChangedAt" TIMESTAMP(3),
+    "detectedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "DataException_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE INDEX "ActionPlanMilestone_tenantId_idx" ON "ActionPlanMilestone"("tenantId");
 
@@ -995,6 +1099,54 @@ CREATE INDEX "PolicyVersion_policyId_effectiveFrom_idx" ON "PolicyVersion"("poli
 
 -- CreateIndex
 CREATE UNIQUE INDEX "PolicyVersion_policyId_version_key" ON "PolicyVersion"("policyId", "version");
+
+-- CreateIndex
+CREATE INDEX "CaDataUpload_tenantId_idx" ON "CaDataUpload"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "CaDataUpload_tenantId_domain_createdAt_idx" ON "CaDataUpload"("tenantId", "domain", "createdAt");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "CaDataUpload_tenantId_id_key" ON "CaDataUpload"("tenantId", "id");
+
+-- CreateIndex
+CREATE INDEX "CaDataRow_tenantId_idx" ON "CaDataRow"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "CaDataRow_uploadId_idx" ON "CaDataRow"("uploadId");
+
+-- CreateIndex
+CREATE INDEX "CaRule_tenantId_idx" ON "CaRule"("tenantId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "CaRule_tenantId_code_key" ON "CaRule"("tenantId", "code");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "CaRule_tenantId_id_key" ON "CaRule"("tenantId", "id");
+
+-- CreateIndex
+CREATE INDEX "CaRuleRun_tenantId_startedAt_idx" ON "CaRuleRun"("tenantId", "startedAt");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "CaRuleRun_tenantId_id_key" ON "CaRuleRun"("tenantId", "id");
+
+-- CreateIndex
+CREATE INDEX "DataException_tenantId_idx" ON "DataException"("tenantId");
+
+-- CreateIndex
+CREATE INDEX "DataException_tenantId_status_idx" ON "DataException"("tenantId", "status");
+
+-- CreateIndex
+CREATE INDEX "DataException_tenantId_detectedAt_idx" ON "DataException"("tenantId", "detectedAt");
+
+-- CreateIndex
+CREATE INDEX "DataException_tenantId_branchCode_idx" ON "DataException"("tenantId", "branchCode");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "DataException_tenantId_ruleId_fingerprint_key" ON "DataException"("tenantId", "ruleId", "fingerprint");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "DataException_tenantId_id_key" ON "DataException"("tenantId", "id");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "WorkProgramItem_engagementId_testProcedureId_key" ON "WorkProgramItem"("engagementId", "testProcedureId");
@@ -1253,4 +1405,25 @@ ALTER TABLE "PolicyVersion" ADD CONSTRAINT "PolicyVersion_tenantId_fkey" FOREIGN
 
 -- AddForeignKey
 ALTER TABLE "PolicyVersion" ADD CONSTRAINT "PolicyVersion_policyId_fkey" FOREIGN KEY ("policyId") REFERENCES "PolicyDocument"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CaDataUpload" ADD CONSTRAINT "CaDataUpload_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CaDataRow" ADD CONSTRAINT "CaDataRow_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CaDataRow" ADD CONSTRAINT "CaDataRow_uploadId_fkey" FOREIGN KEY ("uploadId") REFERENCES "CaDataUpload"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CaRule" ADD CONSTRAINT "CaRule_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CaRuleRun" ADD CONSTRAINT "CaRuleRun_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "DataException" ADD CONSTRAINT "DataException_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "DataException" ADD CONSTRAINT "DataException_ruleId_fkey" FOREIGN KEY ("ruleId") REFERENCES "CaRule"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 

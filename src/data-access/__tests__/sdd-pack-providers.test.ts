@@ -54,6 +54,7 @@ describe("SDD pack providers", () => {
       "irac_deviations",
       "regulatory_observations",
       "concurrent_escalations",
+      "data_exceptions",
     ] as const) {
       expect(AGENDA_SECTION_PROVIDERS[key]).toBe(
         SDD_AGENDA_SECTION_PROVIDERS[key],

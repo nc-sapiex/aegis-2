@@ -54,7 +54,9 @@ DECLARE
     -- SDD module wave: M20 governance
     'Committee', 'CommitteeMember', 'CommitteeMeeting', 'PolicyDocument',
     'CommitteeDecision', 'CommitteeActionItem', 'BoardReviewItem',
-    'BoardReviewCompletion', 'PolicyVersion'
+    'BoardReviewCompletion', 'PolicyVersion',
+    -- SDD module wave: M10 continuous auditing (not CaDataRow, bulk rows)
+    'CaDataUpload', 'CaRule', 'CaRuleRun', 'DataException'
   ];
 BEGIN
   FOREACH t IN ARRAY audited LOOP

@@ -64,6 +64,7 @@ export interface AgendaContext {
  *   irac_deviations          ← M16 IRAC & provisioning engine
  *   regulatory_observations  ← M19 regulatory hub (RBI / statutory paras, ATR)
  *   concurrent_escalations   ← M15 concurrent audit serious-irregularity escalations
+ *   data_exceptions          ← M10 continuous auditing, open high-severity exceptions
  *
  * A provider must read through prismaForTenant(session.user.tenantId) and
  * return a section built with `section()` from @/lib/governance-agenda. It is
@@ -78,7 +79,8 @@ export type AgendaSectionProvider = (
 export const AGENDA_SECTION_PROVIDERS: Partial<
   Record<ExternalSectionKey, AgendaSectionProvider>
 > = {
-  // M16 IRAC, M19 regulatory hub, M15 concurrent audit (./sdd-pack-providers)
+  // M16 IRAC, M19 regulatory hub, M15 concurrent audit, M10 continuous
+  // auditing (./sdd-pack-providers)
   ...SDD_AGENDA_SECTION_PROVIDERS,
 };
 
@@ -87,6 +89,7 @@ const EXTERNAL_TITLES: Record<ExternalSectionKey, string> = {
   regulatory_observations:
     "Compliance on RBI inspection and statutory audit observations",
   concurrent_escalations: "Concurrent audit escalations",
+  data_exceptions: "Open high-severity data exceptions",
 };
 
 async function externalSection(
@@ -582,6 +585,7 @@ const EXTERNAL_FLAGS: Record<ExternalSectionKey, string> = {
   irac_deviations: "irac",
   regulatory_observations: "regulatory_hub",
   concurrent_escalations: "concurrent_audit",
+  data_exceptions: "continuous_auditing",
 };
 
 export async function buildAgendaPack(

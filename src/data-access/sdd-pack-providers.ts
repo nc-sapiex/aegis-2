@@ -12,6 +12,7 @@ import { MODULE_FLAGS } from "@/lib/module-flags";
 import {
   concurrentAgendaSection,
   concurrentPackSections,
+  dataExceptionAgendaSection,
   iracAgendaSection,
   iracPackSections,
   regulatoryAgendaSection,
@@ -19,6 +20,7 @@ import {
   seriousIssuePackSections,
   type ConcurrentEntryInput,
   type ConcurrentEscalationInput,
+  type DataExceptionInput,
   type IracDeviationInput,
   type RegulatoryParaInput,
   type SeriousIssueInput,
@@ -233,6 +235,40 @@ export async function loadSeriousIssues(
   }));
 }
 
+/** Open Critical/High data exceptions from continuous-auditing rule runs. */
+export async function loadOpenDataExceptions(
+  tenantId: string,
+): Promise<DataExceptionInput[]> {
+  const rows = await prismaForTenant(tenantId).dataException.findMany({
+    where: {
+      tenantId,
+      severity: { in: ["CRITICAL", "HIGH"] },
+      status: { in: ["OPEN", "UNDER_REVIEW", "ESCALATED"] },
+    },
+    orderBy: { detectedAt: "asc" },
+    take: 500,
+    select: {
+      tenantId: true,
+      severity: true,
+      status: true,
+      branchCode: true,
+      summary: true,
+      detectedAt: true,
+      rule: { select: { code: true, name: true } },
+    },
+  });
+  assertTenant(rows, tenantId);
+  return rows.map((r) => ({
+    ruleCode: r.rule.code,
+    ruleName: r.rule.name,
+    severity: r.severity,
+    status: r.status,
+    branchLabel: r.branchCode ?? "—",
+    summary: r.summary,
+    detectedAt: r.detectedAt,
+  }));
+}
+
 // ─── ACB agenda providers ───────────────────────────────────────────────────
 
 const CONCURRENT_AGENDA_DAYS = 90;
@@ -258,6 +294,11 @@ export const SDD_AGENDA_SECTION_PROVIDERS: Record<
       CONCURRENT_AGENDA_DAYS,
     );
   },
+  data_exceptions: async (session, ctx: AgendaContext) =>
+    dataExceptionAgendaSection(
+      await loadOpenDataExceptions(session.user.tenantId),
+      ctx.today,
+    ),
 };
 
 // ─── RBI inspection pack providers ──────────────────────────────────────────
