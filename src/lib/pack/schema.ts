@@ -35,6 +35,10 @@ export const PackModuleFileSchema = z.array(
     // author gets a clear validation error at build time, not a Postgres
     // type error at install time.
     weight: z.number().int().min(1).max(100),
+    // Core module codes this module replaces. A core module can be switched
+    // off only while every installed module that replaces it is on
+    // (src/lib/module-replacement.ts).
+    replaces: z.array(z.string().min(1)).optional(),
   }),
 );
 

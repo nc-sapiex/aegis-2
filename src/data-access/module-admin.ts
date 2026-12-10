@@ -14,6 +14,9 @@ export type ModuleAdminRow = {
   group: "core" | "pack";
   packLabel: string | null; // "Pack · example-forex 1.0.0", or null for core
   isCore: boolean;
+  // Codes of modules that declare they replace this one (AuditModule.replaces).
+  // A core module with any can be switched off once all of them are on.
+  replacedBy: string[];
   share: number;
   weight: number;
   isActive: boolean;
@@ -67,6 +70,13 @@ export async function getModuleAdminView(
     return `${matching} of ${branches.length} branches`;
   }
 
+  const replacedBy = new Map<string, string[]>();
+  for (const m of modules) {
+    for (const code of m.replaces) {
+      replacedBy.set(code, [...(replacedBy.get(code) ?? []), m.code]);
+    }
+  }
+
   return modules.map((m) => {
     const isCore = m.packInstall?.packCode === "core";
     const allContent = [...m.nodes, ...m.questions];
@@ -83,6 +93,7 @@ export async function getModuleAdminView(
         ? `Pack · ${m.packInstall.packCode} ${m.packInstall.version}`
         : null,
       isCore,
+      replacedBy: isCore ? (replacedBy.get(m.code) ?? []) : [],
       share: shareByCode.get(m.code) ?? 0,
       weight: Number(m.weight),
       isActive: m.isActive,

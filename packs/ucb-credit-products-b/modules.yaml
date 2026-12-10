@@ -5,12 +5,14 @@
   kinds: [CHECKLIST, POPULATION_SAMPLE]
   applicability: { loanProducts: { contains: VEHICLE } }
   weight: 6
+  replaces: ["RETAIL_ASSETS"]
 - code: CRD-PER
   name: "Personal and Consumer Loans"
   domain: CREDIT
   kinds: [CHECKLIST, POPULATION_SAMPLE]
   applicability: { loanProducts: { contains: PERSONAL } }
   weight: 6
+  replaces: ["RETAIL_ASSETS"]
 - code: CRD-MSE
   name: "MSME Loans"
   domain: CREDIT
@@ -29,3 +31,4 @@
   kinds: [CHECKLIST, POPULATION_SAMPLE]
   applicability: { loanProducts: { contains: NFB } }
   weight: 6
+  replaces: ["NON_FUND_BASED"]

@@ -5,7 +5,7 @@ import { hasPermission } from "@/lib/permissions";
 import { prismaForTenant } from "@/lib/prisma";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
 import { revalidatePath } from "next/cache";
-import { CORE_PACK_CODE } from "@/lib/pack/entitlement";
+import { checkModuleToggle } from "@/lib/module-replacement";
 
 export async function toggleModule(
   moduleId: string,
@@ -20,14 +20,33 @@ export async function toggleModule(
   }
   const tenantId = session.user.tenantId;
   const db = prismaForTenant(tenantId);
-  const mod = await db.auditModule.findFirst({
-    where: { id: moduleId, tenantId },
-    include: { packInstall: true },
+  const modules = await db.auditModule.findMany({
+    where: { tenantId },
+    select: {
+      id: true,
+      code: true,
+      isActive: true,
+      replaces: true,
+      packInstall: { select: { packCode: true } },
+    },
   });
+  const toReplaceable = (m: (typeof modules)[number]) => ({
+    code: m.code,
+    packCode: m.packInstall?.packCode ?? null,
+    isActive: m.isActive,
+    replaces: m.replaces,
+  });
+  const mod = modules.find((m) => m.id === moduleId);
   if (!mod) return { success: false, error: "Module not found." };
-  if (!isActive && mod.packInstall?.packCode === CORE_PACK_CODE) {
-    return { success: false, error: "A core module cannot be switched off." };
-  }
+  // A core module may be switched off only while every module that replaces
+  // it is on; a replacement may not be switched off while the core module it
+  // replaces is off (src/lib/module-replacement.ts).
+  const verdict = checkModuleToggle(
+    toReplaceable(mod),
+    isActive,
+    modules.map(toReplaceable),
+  );
+  if (!verdict.ok) return { success: false, error: verdict.error };
 
   return withAuditedMutation(
     userActor(session),

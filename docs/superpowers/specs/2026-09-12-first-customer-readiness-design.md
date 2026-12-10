@@ -645,15 +645,17 @@ One page per tenant at Settings › Audit modules, guarded by
   verification date. Unlicensed packs in the catalog appear muted with
   "Not in this bank's license. Contact Nexly to add it."
 - Module table grouped by rule rows "Core, bundled with AEGIS" / "Pack ·
-  <id> <version>" / "Not licensed". Columns: On (checkbox; core modules are
-  checked and disabled), Module (name, one-line description), Kind
+  <id> <version>" / "Not licensed". Columns: On (checkbox; a core module is
+  disabled unless another module replaces it, amended 2026-12-10), Module (name, one-line description), Kind
   (Checklist / Checklist + sample), Applies to (plain language from the
   applicability predicate, e.g. "Branches that offer housing loans (9 of
   14)", never field names), Share of score (computed, bold), Weight (number
   input, disabled when off), Statements ("141 +4 bank"), Statements link.
-- Weights (Q4) are integers 1–100. A core module cannot be set to 0 or
-  switched off; a pack module is excluded by switching it off, never by a
-  zero weight.
+- Weights (Q4) are integers 1–100. A core module cannot be set to 0, and
+  cannot be switched off unless installed modules replace it and all of
+  those are on (amended 2026-12-10; content pack library design §3,
+  `AuditModule.replaces`). A pack module is excluded by switching it off,
+  never by a zero weight.
 - Install pack (Q5): "Install pack" opens a file picker for an `.aegispack`;
   the server verifies the signature and the license entitlement before
   anything is written and reports "Signature invalid" or "Not licensed" in

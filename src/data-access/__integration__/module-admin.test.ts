@@ -442,6 +442,55 @@ describe("toggleModule", () => {
     expect(result.success).toBe(true);
     await toggleModule(ops.id, true); // restore for later tests
   });
+
+  it("switches a core module off only while every module that replaces it is on", async () => {
+    vi.resetModules();
+    mockSessionModule(await caeSession());
+    const { toggleModule } =
+      await import("@/actions/module-admin/toggle-module");
+
+    // FOREX (example-forex pack) declares that it replaces CORE-MOD.
+    await withFixtures(async () => {
+      await integrationOwner.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "FOREX" } },
+        data: { replaces: ["CORE-MOD"], isActive: false },
+      });
+    });
+    const coreMod = await integrationOwner.auditModule.findFirstOrThrow({
+      where: { tenantId, code: "CORE-MOD" },
+    });
+    const forex = await integrationOwner.auditModule.findFirstOrThrow({
+      where: { tenantId, code: "FOREX" },
+    });
+
+    const rows = await getModuleAdminView(tenantId);
+    expect(rows.find((r) => r.code === "CORE-MOD")?.replacedBy).toEqual([
+      "FOREX",
+    ]);
+
+    expect(await toggleModule(coreMod.id, false)).toEqual({
+      success: false,
+      error: "Switch on FOREX first: it replaces CORE-MOD.",
+    });
+
+    expect(await toggleModule(forex.id, true)).toEqual({ success: true });
+    expect(await toggleModule(coreMod.id, false)).toEqual({ success: true });
+
+    // With CORE-MOD off, its replacement cannot be switched off.
+    const refused = await toggleModule(forex.id, false);
+    expect(refused.success).toBe(false);
+
+    expect(await toggleModule(coreMod.id, true)).toEqual({ success: true });
+    expect(await toggleModule(forex.id, false)).toEqual({ success: true });
+
+    // restore for later tests
+    await withFixtures(async () => {
+      await integrationOwner.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "FOREX" } },
+        data: { replaces: [], isActive: true },
+      });
+    });
+  });
 });
 
 describe("editStatement", () => {

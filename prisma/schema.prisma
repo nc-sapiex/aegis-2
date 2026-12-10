@@ -2044,6 +2044,11 @@ model AuditModule {
   packInstall ContentPackInstall? @relation(fields: [packId], references: [id])
   packVersion String? // denormalized copy of packInstall.version at the time this module was installed/upgraded
 
+  // Codes of core modules this pack module replaces (pack-owned, from the
+  // pack's modules.json). A core module may be switched off only while every
+  // installed module that replaces it is active (src/lib/module-replacement.ts).
+  replaces String[] @default([])
+
   isActive Boolean @default(true)
 
   createdAt DateTime @default(now())

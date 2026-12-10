@@ -6,12 +6,14 @@
   kinds: [CHECKLIST]
   applicability: {}
   weight: 8
+  replaces: ["INVESTMENT_TREASURY"]
 - code: HO-ALM
   name: Liquidity and Asset-Liability Management
   domain: TREASURY
   kinds: [CHECKLIST]
   applicability: {}
   weight: 6
+  replaces: ["INVESTMENT_TREASURY"]
 - code: HO-CAP
   name: Capital Adequacy and Financial Reporting
   domain: OTHER

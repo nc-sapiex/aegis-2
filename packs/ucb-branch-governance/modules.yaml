@@ -5,24 +5,28 @@
   kinds: [CHECKLIST]
   applicability: {}
   weight: 4
+  replaces: ["CUSTOMER_SERVICE"]
 - code: OPS-ADM
   name: General Administration and Premises
   domain: ADMIN
   kinds: [CHECKLIST]
   applicability: {}
   weight: 4
+  replaces: ["GENERAL_ADMINISTRATION"]
 - code: OPS-STF
   name: Staff Accountability and HR Controls
   domain: HR
   kinds: [CHECKLIST]
   applicability: {}
   weight: 4
+  replaces: ["STAFF_ACCOUNTABILITY"]
 - code: OPS-TPP
   name: Third-Party Products
   domain: OTHER
   kinds: [CHECKLIST]
   applicability: {}
   weight: 3
+  replaces: ["THIRD_PARTY_PRODUCTS", "INSURANCE"]
 - code: OPS-ITC
   name: Branch IT and CBS Controls
   domain: IT

@@ -275,6 +275,33 @@ describe("pack library as a whole", () => {
     expect(clashes).toEqual([]);
   });
 
+  it("replaces names only core module codes, and every core area except placeholders and housing is replaced", () => {
+    const coreCodes = new Set(loadPack("core").modules.map((m) => m.code));
+    const replaced = new Set<string>();
+    const unknown: string[] = [];
+    for (const id of libraryPackIds) {
+      for (const mod of loadPack(id).modules) {
+        for (const code of mod.replaces ?? []) {
+          if (coreCodes.has(code)) replaced.add(code);
+          else unknown.push(`${id}/${mod.code} -> ${code}`);
+        }
+      }
+    }
+    expect(unknown).toEqual([]);
+    // Spec §5: placeholders with no content are dropped, housing stays in core.
+    const notReplaced = new Set([
+      "AREA_37",
+      "AREA_38",
+      "OTHER",
+      "MISCELLANEOUS",
+      "CRD-HLN",
+    ]);
+    const uncovered = [...coreCodes].filter(
+      (c) => !replaced.has(c) && !notReplaced.has(c),
+    );
+    expect(uncovered).toEqual([]);
+  });
+
   it("catalog.json lists every pack directory and nothing else", () => {
     const catalog = JSON.parse(
       readFileSync(join(PACKS_DIR, "catalog.json"), "utf8"),

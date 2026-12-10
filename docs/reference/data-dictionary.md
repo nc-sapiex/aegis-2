@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `508c397` (sapiex/gracious-cannon-l0ko3z)
+> Source commit: `c10430b` (feat/content-pack-library)
 
 Every table AEGIS maintains, with its columns, types and relationships.
 **77 models** and **25 enumerations**.
@@ -1742,6 +1742,7 @@ Indexes and constraints:
 | `weight` | Int | no |  | `1` |  |
 | `packId` | String `@db.Uuid` | yes |  |  |  |
 | `packInstall` | ContentPackInstall | yes | FK→ContentPackInstall |  | relation |
+| `replaces` | String[] | no |  | `[]` | Codes of core modules this pack module replaces (pack-owned, from the pack's modules.json). A core module may be switched off only while every installed module that replaces it is active (src/lib/module-replacement.ts). |
 | `isActive` | Boolean | no |  | `true` |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |

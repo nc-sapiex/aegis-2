@@ -143,7 +143,9 @@ export function ModuleTable({
                 <input
                   type="checkbox"
                   checked={isActive}
-                  disabled={m.isCore}
+                  // A core module can be switched off only when another
+                  // module replaces it; toggleModule enforces the rest.
+                  disabled={m.isCore && m.replacedBy.length === 0}
                   onChange={(e) => void handleToggle(m, e.target.checked)}
                   aria-label={`${m.name} on`}
                   className="accent-[color:hsl(var(--primary))]"
@@ -154,6 +156,11 @@ export function ModuleTable({
                 {m.packLabel && (
                   <span className="ml-1 rounded-[2px] border border-[color:hsl(var(--border-strong))] px-1.5 py-0.5 text-[11px] tracking-[0.06em] text-[color:hsl(var(--muted-foreground))] uppercase">
                     {m.packLabel}
+                  </span>
+                )}
+                {m.replacedBy.length > 0 && (
+                  <span className="block text-[12px] text-[color:hsl(var(--muted-foreground))]">
+                    Replaced by {m.replacedBy.join(", ")}
                   </span>
                 )}
               </td>

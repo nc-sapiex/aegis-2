@@ -108,6 +108,7 @@ async function upsertPack(
           domain: mod.domain as ModuleDomain,
           kinds: mod.kinds as ExaminationKind[],
           applicability: mod.applicability as Prisma.InputJsonValue,
+          replaces: mod.replaces ?? [],
           packId: install.id,
           packVersion: files.manifest.version,
           weight: mod.weight, // first install only; bank edits to weight after this are never overwritten below
@@ -118,6 +119,7 @@ async function upsertPack(
           domain: mod.domain as ModuleDomain,
           kinds: mod.kinds as ExaminationKind[],
           applicability: mod.applicability as Prisma.InputJsonValue,
+          replaces: mod.replaces ?? [], // pack-owned, follows the installed version
           packVersion: files.manifest.version,
           // weight intentionally omitted from `update` — bank-editable, preserved across upgrades
         },
@@ -300,9 +302,25 @@ export async function uninstallPack(
   });
   const modules = await tx.auditModule.findMany({
     where: { tenantId, packId: install.id },
-    select: { id: true },
+    select: { id: true, replaces: true },
   });
   const moduleIds = modules.map((m) => m.id);
+
+  // A core module switched off because this pack's modules replaced it must
+  // come back on, or uninstalling would leave that ground unaudited
+  // (src/lib/module-replacement.ts keeps the same invariant on toggle).
+  const replacedCoreCodes = [...new Set(modules.flatMap((m) => m.replaces))];
+  if (replacedCoreCodes.length > 0 && packCode !== CORE_PACK_CODE) {
+    await tx.auditModule.updateMany({
+      where: {
+        tenantId,
+        code: { in: replacedCoreCodes },
+        isActive: false,
+        packInstall: { packCode: CORE_PACK_CODE },
+      },
+      data: { isActive: true },
+    });
+  }
   await tx.examinationNode.updateMany({
     where: { tenantId, moduleId: { in: moduleIds } },
     data: { isActive: false },

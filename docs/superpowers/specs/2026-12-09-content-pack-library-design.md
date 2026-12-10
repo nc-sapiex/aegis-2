@@ -57,15 +57,28 @@ Before that fix, `upsertPack` left `isActive` at the schema default
 came back active, so a library pack would have doubled up against core and
 put `ucb-head-office` on every branch engagement.
 
-One gap remains. `toggleModule` refuses to switch off a core module ("A
-core module cannot be switched off."), so a bank cannot follow the §5
-crosswalk by turning off a core IA area and turning on its library
-replacement. A bank that switches on a library module that overlaps core
-still counts that ground twice in the composite. Until core 2.0.0 retires
-the IA areas (§9 items 2–3), switch on only library modules with no core
-counterpart in §5: CRD-TL, CRD-CC, CRD-MSE, CRD-LAD, the three
-`ucb-currency-chest` modules, and HO-CAP, HO-GOV and HO-FRM on head-office
-tenants. Every other library module overlaps a core area.
+Swapping a core area for its library replacement works through
+`replaces`. Each library module lists the core module codes it replaces in
+`modules.yaml`, taken from the §5 crosswalk. The installer stores the list
+on `AuditModule.replaces`, and `checkModuleToggle`
+(`src/lib/module-replacement.ts`) maintains one invariant: **a core module
+is off only while every installed module that replaces it is on.** That
+gives three rules:
+
+- A core module can be switched off once at least one installed module
+  replaces it and all of those are on. Otherwise the admin is told which
+  modules to switch on first.
+- A module that replaces a switched-off core module cannot be switched off
+  until the core module is back on.
+- Uninstalling a library pack switches back on any core module its modules
+  replaced.
+
+So to adopt, say, OPS-CASH, an admin switches on OPS-CASH and then switches
+off CASH. Core areas with no replacement cannot be switched off: the
+placeholders `AREA_37`, `AREA_38`, `OTHER` and `MISCELLANEOUS`, and
+`CRD-HLN`. Where one core area maps to several library modules (DEPOSITS →
+DEP-CASA, DEP-TD, DEP-UNC), all of them must be on before the core area
+can go off.
 
 ## 4. Pack portfolio
 
@@ -171,6 +184,10 @@ TREASURY OTHER` (the `ModuleDomain` enum; Zod only checks it is a string,
   whole module at 0.50. Two to four per module at most, for failures that
   on their own make the area unsatisfactory (cash shortage concealed, KYC
   absent on high-risk accounts, NPA not classified).
+- `replaces` (optional): the core module codes this module takes over,
+  from the §5 crosswalk. It decides when a core module can be switched off
+  (§3). The validator checks that every entry is a core module code, and
+  that every core area except the placeholders and `CRD-HLN` is replaced.
 - Question `weight`: 0.5–3.0. Question text must be unique within its
   module (install upserts on `(tenantId, moduleId, text)`).
 
@@ -290,6 +307,5 @@ Every remaining uncertainty is a `# SME-REVIEW` comment, collected into
 5. A UI to set `Branch.loanProducts`, using the tokens in §4.
 6. Done on this branch: the installer creates the modules of every pack
    except `core` with `isActive = false` (§3).
-7. Let a bank switch off a core module that a switched-on library module
-   replaces, or ship core 2.0.0 (item 3), so overlapping modules stop
-   counting twice.
+7. Done on this branch: a core module can be switched off while every
+   installed module that replaces it is on (§3, `AuditModule.replaces`).

@@ -4,9 +4,10 @@ import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { installPack } from "@/data-access/pack-install";
+import { installPack, uninstallPack } from "@/data-access/pack-install";
 import { readPackArchive } from "@/lib/pack/inspect";
 import type { Actor } from "@/lib/session-context";
+import { setSessionContext } from "@/lib/session-context";
 import {
   integrationOwner,
   createTenant,
@@ -178,5 +179,47 @@ describe("content pack library, installed over core", () => {
     expect(library.length).toBeGreaterThan(0);
     expect(core.filter((m) => !m.isActive).map((m) => m.code)).toEqual([]);
     expect(library.filter((m) => m.isActive).map((m) => m.code)).toEqual([]);
+  });
+
+  it("records each library module's core replacements", async () => {
+    const opsCash = await integrationOwner.auditModule.findFirst({
+      where: { tenantId, code: "OPS-CASH" },
+    });
+    expect(opsCash?.replaces).toEqual(["CASH"]);
+  });
+
+  // Runs last: it uninstalls ucb-branch-operations.
+  it("uninstalling a library pack switches back on the core modules it replaced", async () => {
+    await integrationOwner.$transaction(async (tx) => {
+      await setSessionContext(tx, {
+        actor: { kind: "user", userId, tenantId },
+        actionType: "module.toggled",
+      });
+      await tx.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "OPS-CASH" } },
+        data: { isActive: true },
+      });
+      await tx.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "CASH" } },
+        data: { isActive: false },
+      });
+    });
+
+    await integrationOwner.$transaction(async (tx) => {
+      await setSessionContext(tx, {
+        actor: { kind: "user", userId, tenantId },
+        actionType: "pack.uninstalled",
+      });
+      await uninstallPack(tx, tenantId, "ucb-branch-operations");
+    });
+
+    const cash = await integrationOwner.auditModule.findFirst({
+      where: { tenantId, code: "CASH" },
+    });
+    const opsCash = await integrationOwner.auditModule.findFirst({
+      where: { tenantId, code: "OPS-CASH" },
+    });
+    expect(opsCash?.isActive).toBe(false);
+    expect(cash?.isActive).toBe(true);
   });
 });

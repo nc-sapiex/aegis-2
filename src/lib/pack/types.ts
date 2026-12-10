@@ -17,6 +17,7 @@ export interface PackModule {
   kinds: string[];
   applicability: Record<string, unknown>;
   weight: number;
+  replaces?: string[]; // core module codes; absent means none
 }
 
 export interface PackNode {
