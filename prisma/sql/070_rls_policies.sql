@@ -148,6 +148,20 @@ CREATE POLICY tenant_isolation ON "BoardReport"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
+ALTER TABLE "BoardReviewCompletion" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "BoardReviewCompletion" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "BoardReviewCompletion";
+CREATE POLICY tenant_isolation ON "BoardReviewCompletion"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "BoardReviewItem" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "BoardReviewItem" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "BoardReviewItem";
+CREATE POLICY tenant_isolation ON "BoardReviewItem"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
 ALTER TABLE "Branch" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "Branch" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON "Branch";
@@ -173,6 +187,20 @@ ALTER TABLE "Committee" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "Committee" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON "Committee";
 CREATE POLICY tenant_isolation ON "Committee"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "CommitteeActionItem" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CommitteeActionItem" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "CommitteeActionItem";
+CREATE POLICY tenant_isolation ON "CommitteeActionItem"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "CommitteeDecision" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CommitteeDecision" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "CommitteeDecision";
+CREATE POLICY tenant_isolation ON "CommitteeDecision"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
@@ -474,6 +502,13 @@ ALTER TABLE "PolicyDocument" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "PolicyDocument" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON "PolicyDocument";
 CREATE POLICY tenant_isolation ON "PolicyDocument"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "PolicyVersion" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "PolicyVersion" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "PolicyVersion";
+CREATE POLICY tenant_isolation ON "PolicyVersion"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 

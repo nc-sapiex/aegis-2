@@ -4,15 +4,15 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `036657e` (feat/sdd-module-wave)
+> Source commit: `b39468c` (feat/sdd-module-wave)
 
 AEGIS has two callable surfaces.
 
-**HTTP endpoints** (16) are conventional routes under `/api`, used
+**HTTP endpoints** (17) are conventional routes under `/api`, used
 for file downloads, streamed exports and health checks.
 
-**Server actions** (218 exported
-functions across 120 modules) are the primary surface. They are
+**Server actions** (236 exported
+functions across 125 modules) are the primary surface. They are
 invoked directly from React components rather than over HTTP, so they have no
 URL — the function signature is the contract. Every one runs on the server and
 derives the caller's tenant from the session.
@@ -83,6 +83,13 @@ QA pack for a cycle (SDD M13 "External QA support"): conformance by
 Action Taken Report export for the Regulatory Hub (SDD M19). Tenant from
 
 - Source: `src/app/api/exports/regulatory-atr/route.ts`
+- Rendering: `force-dynamic`
+
+### `GET /api/governance/agenda-pack`
+
+Downloads the ACB agenda pack. With a meetingId whose meeting has a pack
+
+- Source: `src/app/api/governance/agenda-pack/route.ts`
 - Rendering: `force-dynamic`
 
 ### `GET /api/health`
@@ -224,6 +231,16 @@ One-click RBI Inspection Support Pack (SDD p69). "zip" (default) bundles
 | Module | Audited | Exported functions | Tables touched |
 |---|---|---|---|
 | `examination-questions/manage-questions.ts` | — | `addQuestion`, `updateQuestion`, `deactivateQuestion`, `reactivateQuestion` | ExaminationQuestion |
+
+### governance
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `governance/calendar.ts` | yes | `seedDefaultReviewItems`, `saveReviewItem`, `recordReviewCompletion` | BoardReviewCompletion, BoardReviewItem, Committee, CommitteeMeeting |
+| `governance/committees.ts` | yes | `saveCommittee`, `saveCommitteeMember`, `removeCommitteeMember` | Committee, CommitteeMember, User |
+| `governance/guard.ts` | — | `moduleOff` | — |
+| `governance/meetings.ts` | yes | `scheduleMeeting`, `recordMinutes`, `uploadMeetingMinutes`, `addDecision`, `addActionItem`, `updateActionItem`, `attachAgendaPack` | Committee, CommitteeActionItem, CommitteeDecision, CommitteeMeeting, User |
+| `governance/policies.ts` | yes | `createPolicy`, `updatePolicy`, `uploadPolicyVersion`, `recordPolicyReview` | PolicyDocument, PolicyVersion, User |
 
 ### irac
 

@@ -10,6 +10,7 @@ import { processComplianceEscalation } from "./compliance-escalation";
 import { verifyAuditChain } from "./verify-audit-chain";
 import { processGenerateBoardReport } from "./generate-board-report";
 import { purgeReadNotifications } from "./purge-read-notifications";
+import { processGovernanceReminders } from "./governance-reminders";
 import { logger } from "@/lib/logger";
 
 // Job names (duplicated from job-queue.ts to avoid server-only import)
@@ -23,6 +24,7 @@ const JOBS = {
   VERIFY_AUDIT_CHAIN: "verify-audit-chain",
   VERIFY_AUDIT_CHAIN_FULL: "verify-audit-chain-full",
   PURGE_READ_NOTIFICATIONS: "purge-read-notifications",
+  GOVERNANCE_REMINDERS: "governance-reminders",
 } as const;
 
 /**
@@ -114,6 +116,12 @@ export async function registerJobs(boss: PgBoss): Promise<void> {
   // Weekly bell retention (Sunday 03:30 IST): read rows older than 90 days
   await boss.work(JOBS.PURGE_READ_NOTIFICATIONS, async () => {
     await purgeReadNotifications();
+  });
+
+  // M20 governance reminders (06:15 IST): policy reviews, mandated Board
+  // reviews, overdue committee actions. Skips tenants with the flag off.
+  await boss.work(JOBS.GOVERNANCE_REMINDERS, async () => {
+    await processGovernanceReminders();
   });
 
   logger.info(

@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `036657e` (feat/sdd-module-wave)
+> Source commit: `b39468c` (feat/sdd-module-wave)
 
 Which processes read and write which tables.
 
@@ -29,6 +29,7 @@ reachability graph.
 | `concurrent-audit` | 3 | `Branch`, `ConcurrentAuditAssignment`, `ConcurrentAuditEntry`, `ConcurrentAuditEscalation`, `ConcurrentAuditPeriod`, `ConcurrentAuditTemplate`, `Observation`, `User` |
 | `control-library` | 3 | `AuditArea`, `AuditEngagement`, `AuditModule`, `AuditTeamMember`, `ControlLibrary`, `Observation`, `ObservationTimeline`, `RiskRegister`, `TestProcedure`, `WorkProgramItem` |
 | `examination-questions` | 1 | `ExaminationQuestion` |
+| `governance` | 5 | `BoardReviewCompletion`, `BoardReviewItem`, `Committee`, `CommitteeActionItem`, `CommitteeDecision`, `CommitteeMeeting`, `CommitteeMember`, `PolicyDocument`, `PolicyVersion`, `User` |
 | `irac` | 3 | `IracException`, `IracImport`, `IracLoanRecord`, `IracPosition`, `IracRun`, `Tenant` |
 | `is-audit` | 5 | `ApplicationInventory`, `AuditEngagement`, `AuditModule`, `IsAuditChecklist`, `IsDrDrill`, `Observation`, `ObservationTimeline`, `VendorRiskAssessment` |
 | `issues` | 3 | `ActionPlan`, `ActionPlanMilestone`, `Issue`, `Observation`, `User` |
@@ -55,6 +56,7 @@ reachability graph.
 | `compliance-escalation` | — | — |
 | `deadline-reminder` | yes | `NotificationQueue`, `Observation` |
 | `generate-board-report` | — | — |
+| `governance-reminders` | yes | `BoardReviewCompletion`, `BoardReviewItem`, `CommitteeActionItem`, `InAppNotification`, `PolicyDocument`, `User` |
 | `issue-milestone-overdue` | yes | `ActionPlanMilestone` |
 | `notification-processor` | — | — |
 | `overdue-escalation` | yes | `NotificationQueue`, `Observation`, `User` |
@@ -71,7 +73,7 @@ Tables reached from the greatest number of domains — the ones where a schema c
 
 | Table | Domains | Reached from |
 |---|---|---|
-| `User` | 12 | `(root)`, `audit-plans`, `compliance`, `concurrent-audit`, `issues`, `jobs`, `quality`, `regulatory`, `requisitions`, `risk-mis`, `risk-register`, `treasury` |
+| `User` | 13 | `(root)`, `audit-plans`, `compliance`, `concurrent-audit`, `governance`, `issues`, `jobs`, `quality`, `regulatory`, `requisitions`, `risk-mis`, `risk-register`, `treasury` |
 | `AuditEngagement` | 10 | `account-examination`, `audit-execution`, `audit-plans`, `control-library`, `is-audit`, `loan-portfolio`, `rbia`, `reports`, `requisitions`, `risk-register` |
 | `Observation` | 10 | `(root)`, `concurrent-audit`, `control-library`, `is-audit`, `issues`, `jobs`, `observations`, `rbia`, `regulatory`, `repeat-findings` |
 | `Branch` | 7 | `admin`, `audit-execution`, `audit-plans`, `audit-universe`, `concurrent-audit`, `ram`, `regulatory` |
@@ -109,6 +111,8 @@ flowchart LR
     D_compliance --> T_User
     D_concurrent_audit["concurrent-audit"]
     D_concurrent_audit --> T_User
+    D_governance["governance"]
+    D_governance --> T_User
     D_issues["issues"]
     D_issues --> T_User
     D_jobs["jobs"]

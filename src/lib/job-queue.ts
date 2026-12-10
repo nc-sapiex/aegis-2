@@ -19,6 +19,7 @@ export const JOB_NAMES = {
   VERIFY_AUDIT_CHAIN: "verify-audit-chain",
   VERIFY_AUDIT_CHAIN_FULL: "verify-audit-chain-full",
   PURGE_READ_NOTIFICATIONS: "purge-read-notifications",
+  GOVERNANCE_REMINDERS: "governance-reminders", // M20 (sdd wave)
 } as const;
 
 /** Default queue options for notification queues */
@@ -76,6 +77,7 @@ export async function startWorkers(): Promise<void> {
   await queue.createQueue(JOB_NAMES.VERIFY_AUDIT_CHAIN, QUEUE_OPTIONS);
   await queue.createQueue(JOB_NAMES.VERIFY_AUDIT_CHAIN_FULL, QUEUE_OPTIONS);
   await queue.createQueue(JOB_NAMES.PURGE_READ_NOTIFICATIONS, QUEUE_OPTIONS);
+  await queue.createQueue(JOB_NAMES.GOVERNANCE_REMINDERS, QUEUE_OPTIONS);
 
   // Schedule recurring jobs (IST = UTC+5:30, all cron in UTC)
   await queue.schedule(JOB_NAMES.PROCESS_NOTIFICATIONS, "* * * * *"); // every minute
@@ -86,6 +88,7 @@ export async function startWorkers(): Promise<void> {
   await queue.schedule(JOB_NAMES.VERIFY_AUDIT_CHAIN, "30 20 * * *"); // daily 20:30 UTC = 02:00 IST
   await queue.schedule(JOB_NAMES.VERIFY_AUDIT_CHAIN_FULL, "0 21 * * 6"); // Saturday 21:00 UTC = Sunday 02:30 IST
   await queue.schedule(JOB_NAMES.PURGE_READ_NOTIFICATIONS, "0 22 * * 6"); // Saturday 22:00 UTC = Sunday 03:30 IST
+  await queue.schedule(JOB_NAMES.GOVERNANCE_REMINDERS, "45 0 * * *"); // daily 00:45 UTC = 06:15 IST
 
   // Register real job handlers from src/jobs/
   const { registerJobs } = await import("@/jobs/index");

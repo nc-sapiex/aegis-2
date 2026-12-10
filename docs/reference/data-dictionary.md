@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `036657e` (feat/sdd-module-wave)
+> Source commit: `b39468c` (feat/sdd-module-wave)
 
 Every table AEGIS maintains, with its columns, types and relationships.
-**109 models** and **38 enumerations**.
+**114 models** and **38 enumerations**.
 
 Conventions used throughout the schema:
 
@@ -128,6 +128,11 @@ Conventions used throughout the schema:
 - [InterbankExposure](#interbankexposure)
 - [RegulatoryMetric](#regulatorymetric)
 - [HousekeepingThreshold](#housekeepingthreshold)
+- [CommitteeDecision](#committeedecision)
+- [CommitteeActionItem](#committeeactionitem)
+- [BoardReviewItem](#boardreviewitem)
+- [BoardReviewCompletion](#boardreviewcompletion)
+- [PolicyVersion](#policyversion)
 - [Enumerations](#enumerations)
 
 ---
@@ -253,6 +258,11 @@ Conventions used throughout the schema:
 | `interbankExposures` | InterbankExposure[] | no | FK→InterbankExposure |  |  |
 | `regulatoryMetrics` | RegulatoryMetric[] | no | FK→RegulatoryMetric |  | Risk MIS (sdd wave) |
 | `housekeepingThresholds` | HousekeepingThreshold[] | no | FK→HousekeepingThreshold |  |  |
+| `committeeDecisions` | CommitteeDecision[] | no | FK→CommitteeDecision |  | M20 governance (sdd wave) |
+| `committeeActionItems` | CommitteeActionItem[] | no | FK→CommitteeActionItem |  |  |
+| `boardReviewItems` | BoardReviewItem[] | no | FK→BoardReviewItem |  |  |
+| `boardReviewCompletions` | BoardReviewCompletion[] | no | FK→BoardReviewCompletion |  |  |
+| `policyVersions` | PolicyVersion[] | no | FK→PolicyVersion |  |  |
 
 ## User
 
@@ -300,6 +310,8 @@ Conventions used throughout the schema:
 | `regulatoryParaActionsOwned` | RegulatoryParaAction[] | no | FK→RegulatoryParaAction |  | relation |
 | `ownedRisks` | RiskRegister[] | no | FK→RiskRegister |  | relation |
 | `concurrentAuditAssignments` | ConcurrentAuditAssignment[] | no | FK→ConcurrentAuditAssignment |  | relation |
+| `ownedPolicies` | PolicyDocument[] | no | FK→PolicyDocument |  | M20 governance (sdd wave) relation |
+| `committeeActionItems` | CommitteeActionItem[] | no | FK→CommitteeActionItem |  | relation |
 
 Indexes and constraints:
 
@@ -1401,8 +1413,14 @@ Indexes and constraints:
 | `version` | String | no |  | `"1.0"` |  |
 | `status` | String | no |  | `"DRAFT"` |  |
 | `summary` | String `@db.Text` | yes |  |  |  |
+| `ownerId` | String `@db.Uuid` | yes |  |  | M20 governance (sdd wave): SDD p68 policy library. approvalDate, reviewDueDate (next_review_due), version and documentUrl mirror the current PolicyVersion; history lives in PolicyVersion. |
+| `owner` | User | yes | FK→User |  | relation |
+| `lastReviewDate` | DateTime `@db.Date` | yes |  |  |  |
+| `boardMinutesRef` | String | yes |  |  |  |
+| `reviewFrequencyMonths` | Int | no |  | `12` |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
+| `versions` | PolicyVersion[] | no | FK→PolicyVersion |  |  |
 
 Indexes and constraints:
 
@@ -1421,10 +1439,14 @@ Indexes and constraints:
 | `tenant` | Tenant | no | FK→Tenant |  | relation |
 | `description` | String `@db.Text` | yes |  |  |  |
 | `isActive` | Boolean | no |  | `true` |  |
+| `committeeType` | String | no |  | `"OTHER"` | M20 governance (sdd wave): registry metadata, SDD p68 board_committees |
+| `minMeetingsPerYear` | Int | yes |  |  |  |
+| `compositionRequirements` | String `@db.Text` | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
 | `members` | CommitteeMember[] | no | FK→CommitteeMember |  |  |
 | `meetings` | CommitteeMeeting[] | no | FK→CommitteeMeeting |  |  |
+| `boardReviewItems` | BoardReviewItem[] | no | FK→BoardReviewItem |  |  |
 
 Indexes and constraints:
 
@@ -1442,6 +1464,9 @@ Indexes and constraints:
 | `committee` | Committee | no | FK→Committee |  | relation |
 | `userId` | String `@db.Uuid` | no |  |  |  |
 | `user` | User | no | FK→User |  | relation |
+| `appointedDate` | DateTime `@db.Date` | yes |  |  | M20 governance (sdd wave): SDD p68 committee_members |
+| `qualificationNotes` | String `@db.Text` | yes |  |  |  |
+| `isFinanceExpert` | Boolean | no |  | `false` |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 
 Indexes and constraints:
@@ -1461,8 +1486,15 @@ Indexes and constraints:
 | `tenant` | Tenant | no | FK→Tenant |  | relation |
 | `meetingDate` | DateTime | no |  |  |  |
 | `status` | String | no |  | `"SCHEDULED"` |  |
+| `title` | String | yes |  |  | M20 governance (sdd wave): SDD p68 committee_meetings |
+| `minutesText` | String `@db.Text` | yes |  |  |  |
+| `quorumMet` | Boolean | yes |  |  |  |
+| `agendaPackAt` | DateTime | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 | `updatedAt` | DateTime | no |  |  |  |
+| `decisions` | CommitteeDecision[] | no | FK→CommitteeDecision |  |  |
+| `actionItems` | CommitteeActionItem[] | no | FK→CommitteeActionItem |  |  |
+| `reviewCompletions` | BoardReviewCompletion[] | no | FK→BoardReviewCompletion |  |  |
 
 Indexes and constraints:
 
@@ -3257,6 +3289,142 @@ Indexes and constraints:
 
 - `@@unique([tenantId, metricType, measure])`
 - `@@index([tenantId])`
+
+## CommitteeDecision
+
+/ A decision recorded in a committee meeting's minutes.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `meetingId` | String `@db.Uuid` | no |  |  |  |
+| `meeting` | CommitteeMeeting | no | FK→CommitteeMeeting |  | relation |
+| `sequence` | Int | no |  |  |  |
+| `text` | String `@db.Text` | no |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `actionItems` | CommitteeActionItem[] | no | FK→CommitteeActionItem |  |  |
+
+Indexes and constraints:
+
+- `@@unique([meetingId, sequence])`
+- `@@index([tenantId])`
+
+## CommitteeActionItem
+
+/ A follow-up action arising from a committee meeting.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `meetingId` | String `@db.Uuid` | no |  |  |  |
+| `meeting` | CommitteeMeeting | no | FK→CommitteeMeeting |  | relation |
+| `decisionId` | String `@db.Uuid` | yes |  |  |  |
+| `decision` | CommitteeDecision | yes | FK→CommitteeDecision |  | relation |
+| `description` | String `@db.Text` | no |  |  |  |
+| `ownerId` | String `@db.Uuid` | yes |  |  |  |
+| `owner` | User | yes | FK→User |  | relation |
+| `dueDate` | DateTime `@db.Date` | yes |  |  |  |
+| `status` | String | no |  | `"OPEN"` |  |
+| `completedAt` | DateTime | yes |  |  |  |
+| `completionNote` | String `@db.Text` | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([meetingId])`
+- `@@index([tenantId, status, dueDate])`
+
+## BoardReviewItem
+
+/ A recurring item RBI expects before the Board or ACB (SDD p67 Board / review calendar). Due dates come from governance-calendar-engine.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `title` | String | no |  |  |  |
+| `dueDayOffset` | Int | no |  | `45` |  |
+| `isMandated` | Boolean | no |  | `true` |  |
+| `isActive` | Boolean | no |  | `true` |  |
+| `committeeId` | String `@db.Uuid` | yes |  |  |  |
+| `committee` | Committee | yes | FK→Committee |  | relation |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `completions` | BoardReviewCompletion[] | no | FK→BoardReviewCompletion |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, code])`
+- `@@index([tenantId])`
+
+## BoardReviewCompletion
+
+/ One period of a BoardReviewItem placed before the committee.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `reviewItemId` | String `@db.Uuid` | no |  |  |  |
+| `reviewItem` | BoardReviewItem | no | FK→BoardReviewItem |  | relation |
+| `completedAt` | DateTime `@db.Date` | no |  |  |  |
+| `completedById` | String `@db.Uuid` | no |  |  |  |
+| `meetingId` | String `@db.Uuid` | yes |  |  |  |
+| `meeting` | CommitteeMeeting | yes | FK→CommitteeMeeting |  | relation |
+| `notes` | String `@db.Text` | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@unique([reviewItemId, periodKey])`
+- `@@index([tenantId])`
+
+## PolicyVersion
+
+/ Version history of a policy document (SDD p68): which text was in force / during an audit period.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `policyId` | String `@db.Uuid` | no |  |  |  |
+| `policy` | PolicyDocument | no | FK→PolicyDocument |  | relation |
+| `version` | String | no |  |  |  |
+| `fileName` | String | yes |  |  |  |
+| `approvalDate` | DateTime `@db.Date` | no |  |  |  |
+| `effectiveFrom` | DateTime `@db.Date` | no |  |  |  |
+| `effectiveTo` | DateTime `@db.Date` | yes |  |  |  |
+| `boardMinutesRef` | String | yes |  |  |  |
+| `changeSummary` | String `@db.Text` | yes |  |  |  |
+| `uploadedById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@unique([policyId, version])`
+- `@@index([tenantId])`
+- `@@index([policyId, effectiveFrom])`
 
 ---
 

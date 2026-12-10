@@ -279,6 +279,15 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "housekeeping:manage",
     "risk_mis:read",
     "risk_mis:manage",
+    // M20 governance (sdd wave): the HIA keeps the committee registry,
+    // policy library and Board review calendar and builds the ACB pack.
+    "committee:read",
+    "committee:manage",
+    "policy:read",
+    "policy:manage",
+    "board:workspace",
+    "board:agenda",
+    "board:reporting",
   ],
   CCO: [
     "compliance:read",
@@ -509,6 +518,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "committee:manage",
     "dashboard:cae",
     "module:manage",
+    // M20 governance (sdd wave): manage implies being able to open the pages.
+    "committee:read",
+    "policy:read",
   ],
 };
 

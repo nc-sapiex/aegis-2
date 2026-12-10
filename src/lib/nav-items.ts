@@ -203,6 +203,21 @@ export const navItems: NavItem[] = [
     requiredFeature: MODULE_FLAGS.treasury,
   },
   {
+    title: "Governance",
+    href: "/governance",
+    icon: Landmark,
+    requiredPermission: "board:workspace",
+    requiredFeature: MODULE_FLAGS.governance,
+    // Any governance read or manage key opens the module.
+    anyOfPermissions: [
+      "board:workspace",
+      "committee:read",
+      "committee:manage",
+      "policy:read",
+      "policy:manage",
+    ],
+  },
+  {
     title: "Audit Trail",
     href: "/audit-trail",
     icon: Clock,

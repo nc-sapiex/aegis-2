@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `036657e` (feat/sdd-module-wave)
+> Source commit: `b39468c` (feat/sdd-module-wave)
 
-Every addressable path in the application: **100 pages** and
-**16 HTTP endpoints**.
+Every addressable path in the application: **108 pages** and
+**17 HTTP endpoints**.
 
 Pages are React Server Components under the Next.js App Router. Route groups in
 parentheses — `(dashboard)`, `(auth)` — organise files without appearing in
@@ -70,6 +70,14 @@ the URL, so they are stripped here.
 | `/findings/[id]` | `src/app/(dashboard)/findings/[id]/page.tsx` |
 | `/findings/new` | `src/app/(dashboard)/findings/new/page.tsx` |
 | `/forgot-password` | `src/app/(auth)/forgot-password/page.tsx` |
+| `/governance` | `src/app/(dashboard)/governance/page.tsx` |
+| `/governance/agenda` | `src/app/(dashboard)/governance/agenda/page.tsx` |
+| `/governance/calendar` | `src/app/(dashboard)/governance/calendar/page.tsx` |
+| `/governance/committees` | `src/app/(dashboard)/governance/committees/page.tsx` |
+| `/governance/committees/[committeeId]` | `src/app/(dashboard)/governance/committees/[committeeId]/page.tsx` |
+| `/governance/meetings/[meetingId]` | `src/app/(dashboard)/governance/meetings/[meetingId]/page.tsx` |
+| `/governance/policies` | `src/app/(dashboard)/governance/policies/page.tsx` |
+| `/governance/policies/[policyId]` | `src/app/(dashboard)/governance/policies/[policyId]/page.tsx` |
 | `/insights` | `src/app/(dashboard)/insights/page.tsx` |
 | `/irac` | `src/app/(dashboard)/irac/page.tsx` |
 | `/irac/parameters` | `src/app/(dashboard)/irac/parameters/page.tsx` |
@@ -132,6 +140,7 @@ the URL, so they are stripped here.
 | `/api/exports/irac` | GET | force-dynamic | of exceptions, one branch-wise summary, one run log (hashes and parameter |
 | `/api/exports/quality/[cycleId]` | GET | force-dynamic | QA pack for a cycle (SDD M13 "External QA support"): conformance by |
 | `/api/exports/regulatory-atr` | GET | force-dynamic | Action Taken Report export for the Regulatory Hub (SDD M19). Tenant from |
+| `/api/governance/agenda-pack` | GET | force-dynamic | Downloads the ACB agenda pack. With a meetingId whose meeting has a pack |
 | `/api/health` | GET | force-dynamic |  |
 | `/api/loan-portfolio/template` | GET | force-dynamic | Returns a downloadable Excel template for the specified loan module. |
 | `/api/notifications` | GET | force-dynamic | The session user's bell: unread count and the newest 20 notifications, or |
