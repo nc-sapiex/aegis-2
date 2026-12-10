@@ -37,6 +37,22 @@ import {
 export const CA_MAX_ROWS_PER_UPLOAD = 50_000;
 const INSERT_CHUNK = 1_000;
 
+/** validRows of an upload whose rows are still being inserted. */
+export const INGESTING_VALID_ROWS = 0;
+
+/**
+ * The uploads a domain's dataset may be built from: those holding rows, all
+ * of them. An upload being ingested sits at INGESTING_VALID_ROWS until its
+ * last chunk is in, and a file with no valid rows has nothing to test, so
+ * both are excluded. The rule runner and the dashboard both select with this.
+ */
+export function readableUploadWhere(
+  tenantId: string,
+  domain: CaDomain,
+): Prisma.CaDataUploadWhereInput {
+  return { tenantId, domain, validRows: { gt: INGESTING_VALID_ROWS } };
+}
+
 function assertTenant(rows: { tenantId: string }[], tenantId: string) {
   for (const row of rows) {
     if (row.tenantId !== tenantId) {
@@ -79,6 +95,9 @@ export async function ingestCaBatch(
     batch.rows,
   );
 
+  // The upload is created unreadable (validRows 0, which readableUploadWhere
+  // excludes) and only gets its real count in a final write after the last
+  // chunk lands: a rule run or the dashboard never sees a half-loaded file.
   const upload = await withAuditedMutation(actor, "ca_data.uploaded", (tx) =>
     tx.caDataUpload.create({
       data: {
@@ -88,13 +107,14 @@ export async function ingestCaBatch(
         fileName: batch.fileName,
         asOfDate: new Date(`${batch.asOfDate}T00:00:00.000Z`),
         totalRows: report.totalRows,
-        validRows: report.validRows,
+        validRows: rows.length > 0 ? INGESTING_VALID_ROWS : report.validRows,
         qualityReport: report as unknown as Prisma.InputJsonValue,
         uploadedById,
       },
       select: { id: true },
     }),
   );
+  if (rows.length === 0) return { uploadId: upload.id, report };
 
   try {
     const db = prismaForTenant(tenantId);
@@ -110,8 +130,16 @@ export async function ingestCaBatch(
         })),
       });
     }
+    // Every chunk is in: make the upload readable.
+    await withAuditedMutation(actor, "ca_data.ingested", (tx) =>
+      tx.caDataUpload.updateMany({
+        where: { id: upload.id, tenantId },
+        data: { validRows: report.validRows },
+      }),
+    );
   } catch (error) {
-    // Never leave an upload claiming rows it does not hold.
+    // Never leave an upload claiming rows it does not hold. If this cleanup
+    // fails too, the upload stays at validRows 0 and so stays unreadable.
     await withAuditedMutation(actor, "ca_data.upload_failed", (tx) =>
       tx.caDataUpload.deleteMany({ where: { id: upload.id, tenantId } }),
     );
@@ -150,7 +178,7 @@ async function currentDatasets(
   const out = new Map<CaDomain, CurrentDataset>();
   for (const domain of CA_DOMAINS) {
     const latest = await db.caDataUpload.findFirst({
-      where: { tenantId, domain, validRows: { gt: 0 } },
+      where: { ...readableUploadWhere(tenantId, domain), tenantId },
       orderBy: [{ asOfDate: "desc" }, { createdAt: "desc" }],
       select: { tenantId: true, asOfDate: true },
     });
@@ -158,10 +186,9 @@ async function currentDatasets(
     assertTenant([latest], tenantId);
     const uploads = await db.caDataUpload.findMany({
       where: {
+        ...readableUploadWhere(tenantId, domain),
         tenantId,
-        domain,
         asOfDate: latest.asOfDate,
-        validRows: { gt: 0 },
       },
       orderBy: { createdAt: "desc" },
       select: { id: true, tenantId: true },

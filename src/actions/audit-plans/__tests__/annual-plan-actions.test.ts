@@ -78,6 +78,8 @@ function makeTx(
   } = {},
 ) {
   return {
+    // The FOR UPDATE row lock: one row when the plan is this tenant's.
+    $queryRaw: vi.fn().mockResolvedValue(row ? [{ id: row.id }] : []),
     annualAuditPlan: {
       findFirst: vi.fn().mockResolvedValue(row),
       updateMany: vi.fn().mockResolvedValue({ count: opts.updateCount ?? 1 }),
@@ -204,6 +206,29 @@ describe("submitAnnualPlan", () => {
       body: "Test User submitted 1 engagements.",
       href: "/audit-plans",
     });
+  });
+
+  it("locks the plan row before reading its status and its engagements", async () => {
+    as(USER_A, ["AUDIT_MANAGER"]);
+    const tx = makeTx(plan(), { engagements: [engagement("e1")] });
+    runTx(tx);
+
+    const result = await submitAnnualPlan({ annualPlanId: PLAN });
+
+    expect(result.success).toBe(true);
+    expect(tx.$queryRaw).toHaveBeenCalledTimes(1);
+    const [sql, ...params] = tx.$queryRaw.mock.calls[0];
+    expect((sql as string[]).join("?")).toMatch(
+      /FROM "AnnualAuditPlan"[\s\S]*"tenantId"[\s\S]*FOR UPDATE/,
+    );
+    expect(params).toEqual([PLAN, TENANT_A]);
+    const lockAt = tx.$queryRaw.mock.invocationCallOrder[0];
+    expect(lockAt).toBeLessThan(
+      tx.annualAuditPlan.findFirst.mock.invocationCallOrder[0],
+    );
+    expect(lockAt).toBeLessThan(
+      tx.auditEngagement.findMany.mock.invocationCallOrder[0],
+    );
   });
 
   it("refuses a plan with no engagements and writes nothing", async () => {
@@ -537,4 +562,43 @@ describe("reviseAnnualPlan", () => {
       expect(tx.annualAuditPlan.create).not.toHaveBeenCalled();
     }
   });
+});
+
+// ─── row lock ────────────────────────────────────────────────────────────────
+
+describe("every status move locks the plan row before reading it", () => {
+  const moves: [string, string, () => Promise<{ success: boolean }>][] = [
+    [
+      "return",
+      "SUBMITTED",
+      () => returnAnnualPlan({ annualPlanId: PLAN, reason: "Spread Q3." }),
+    ],
+    ["approve", "SUBMITTED", () => approveAnnualPlan({ annualPlanId: PLAN })],
+    [
+      "record board approval",
+      "APPROVED",
+      () =>
+        recordBoardApproval({
+          annualPlanId: PLAN,
+          resolutionRef: "ACB/2026/14",
+          resolutionDate: "2026-04-20",
+        }),
+    ],
+    ["revise", "APPROVED", () => reviseAnnualPlan({ annualPlanId: PLAN })],
+  ];
+
+  for (const [name, status, run] of moves) {
+    it(name, async () => {
+      as(USER_B, ["CAE"]);
+      const tx = makeTx(plan({ status, submittedById: USER_A }));
+      runTx(tx);
+
+      expect((await run()).success).toBe(true);
+      expect(tx.$queryRaw).toHaveBeenCalledTimes(1);
+      expect(tx.$queryRaw.mock.calls[0].slice(1)).toEqual([PLAN, TENANT_A]);
+      expect(tx.$queryRaw.mock.invocationCallOrder[0]).toBeLessThan(
+        tx.annualAuditPlan.findFirst.mock.invocationCallOrder[0],
+      );
+    });
+  }
 });

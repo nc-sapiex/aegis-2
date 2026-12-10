@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `6423bd7` (feat/sdd-module-wave)
+> Source commit: `ab23aa2` (feat/sdd-module-wave)
 
 AEGIS has two callable surfaces.
 
@@ -321,7 +321,7 @@ One-click RBI Inspection Support Pack (SDD p69). "zip" (default) bundles
 | `quality/complete-cycle.ts` | yes | `completeQaCycle` | QaAssessmentCycle |
 | `quality/create-action.ts` | yes | `createQaImprovementAction` | QaImprovementAction, User |
 | `quality/create-cycle.ts` | yes | `createQaCycle` | QaAssessmentCycle, QaSelfAssessment |
-| `quality/rate-criterion.ts` | yes | `rateQaCriterion` | QaSelfAssessment |
+| `quality/rate-criterion.ts` | yes | `rateQaCriterion` | QaAssessmentCycle, QaSelfAssessment |
 | `quality/update-action-status.ts` | yes | `updateQaActionStatus` | QaImprovementAction |
 
 ### ram

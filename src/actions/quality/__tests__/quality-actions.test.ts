@@ -35,11 +35,31 @@ const db = {
   qaImprovementAction: { findFirst: vi.fn() },
 };
 const tx = {
-  qaAssessmentCycle: { create: vi.fn(), update: vi.fn() },
-  qaSelfAssessment: { createMany: vi.fn(), update: vi.fn() },
+  // The FOR UPDATE row lock on the cycle.
+  $queryRaw: vi.fn(),
+  qaAssessmentCycle: {
+    create: vi.fn(),
+    findFirst: vi.fn(),
+    updateMany: vi.fn(),
+  },
+  qaSelfAssessment: {
+    createMany: vi.fn(),
+    findFirst: vi.fn(),
+    updateMany: vi.fn(),
+  },
   qaImprovementAction: { create: vi.fn(), update: vi.fn() },
   user: { findFirst: vi.fn() },
 };
+
+/** The lock SQL ran on the cycle, with (cycleId, tenantId) bound. */
+function expectCycleLocked() {
+  expect(tx.$queryRaw).toHaveBeenCalledTimes(1);
+  const [sql, ...params] = tx.$queryRaw.mock.calls[0];
+  expect((sql as string[]).join("?")).toMatch(
+    /FROM "QaAssessmentCycle"[\s\S]*"tenantId"[\s\S]*FOR UPDATE/,
+  );
+  expect(params).toEqual([CYCLE, TENANT_A]);
+}
 
 function asRole(roles: string[], userId = USER_A) {
   vi.mocked(getRequiredSession).mockResolvedValue(
@@ -52,6 +72,9 @@ beforeEach(() => {
   asRole(["CAE"]);
   vi.mocked(isFeatureEnabled).mockResolvedValue(true);
   vi.mocked(prismaForTenant).mockReturnValue(db as never);
+  tx.$queryRaw.mockResolvedValue([{ id: CYCLE }]);
+  tx.qaSelfAssessment.updateMany.mockResolvedValue({ count: 1 });
+  tx.qaAssessmentCycle.updateMany.mockResolvedValue({ count: 1 });
   vi.mocked(withAuditedMutation).mockImplementation((async (
     _actor: unknown,
     _action: unknown,
@@ -136,30 +159,48 @@ describe("rateQaCriterion", () => {
       evidence: "Charter",
     });
     expect(r.success).toBe(false);
-    expect(db.qaSelfAssessment.findFirst).not.toHaveBeenCalled();
+    expect(withAuditedMutation).not.toHaveBeenCalled();
   });
 
-  it("refuses to rate in a completed cycle", async () => {
-    db.qaSelfAssessment.findFirst.mockResolvedValue({
+  it("refuses to rate in a completed cycle, checked under the cycle lock", async () => {
+    tx.qaSelfAssessment.findFirst.mockResolvedValue({
       id: ROW,
       cycleId: CYCLE,
-      cycle: { status: "COMPLETED" },
     });
+    tx.qaAssessmentCycle.findFirst.mockResolvedValue({ status: "COMPLETED" });
     const r = await rateQaCriterion({
       assessmentId: ROW,
       rating: "CONFORMS",
       evidence: "Charter",
     });
-    expect(r.success).toBe(false);
-    expect(withAuditedMutation).not.toHaveBeenCalled();
+    expect(r).toEqual({
+      success: false,
+      error: "This cycle is completed; its ratings are frozen.",
+    });
+    expectCycleLocked();
+    expect(tx.$queryRaw.mock.invocationCallOrder[0]).toBeLessThan(
+      tx.qaAssessmentCycle.findFirst.mock.invocationCallOrder[0],
+    );
+    expect(tx.qaSelfAssessment.updateMany).not.toHaveBeenCalled();
   });
 
-  it("stores the rating and marks gaps", async () => {
-    db.qaSelfAssessment.findFirst.mockResolvedValue({
+  it("refuses a criterion that is not this tenant's", async () => {
+    tx.qaSelfAssessment.findFirst.mockResolvedValue(null);
+    const r = await rateQaCriterion({
+      assessmentId: ROW,
+      rating: "CONFORMS",
+      evidence: "Charter",
+    });
+    expect(r).toEqual({ success: false, error: "Criterion not found." });
+    expect(tx.$queryRaw).not.toHaveBeenCalled();
+  });
+
+  it("stores the rating only while the cycle is still IN_PROGRESS", async () => {
+    tx.qaSelfAssessment.findFirst.mockResolvedValue({
       id: ROW,
       cycleId: CYCLE,
-      cycle: { status: "IN_PROGRESS" },
     });
+    tx.qaAssessmentCycle.findFirst.mockResolvedValue({ status: "IN_PROGRESS" });
     const r = await rateQaCriterion({
       assessmentId: ROW,
       rating: "PARTIALLY_CONFORMS",
@@ -170,20 +211,46 @@ describe("rateQaCriterion", () => {
       success: true,
       data: { id: ROW, gapIdentified: true },
     });
-    expect(tx.qaSelfAssessment.update).toHaveBeenCalledWith({
-      where: { id: ROW, tenantId: TENANT_A },
+    expectCycleLocked();
+    expect(tx.qaSelfAssessment.updateMany).toHaveBeenCalledWith({
+      where: {
+        id: ROW,
+        tenantId: TENANT_A,
+        cycle: { tenantId: TENANT_A, status: "IN_PROGRESS" },
+      },
       data: expect.objectContaining({
         response: "PARTIALLY_CONFORMS",
         gapIdentified: true,
         ratedById: USER_A,
       }),
     });
+    expect(tx.$queryRaw.mock.invocationCallOrder[0]).toBeLessThan(
+      tx.qaSelfAssessment.updateMany.mock.invocationCallOrder[0],
+    );
+  });
+
+  it("refuses when the conditional update finds the cycle closed", async () => {
+    tx.qaSelfAssessment.findFirst.mockResolvedValue({
+      id: ROW,
+      cycleId: CYCLE,
+    });
+    tx.qaAssessmentCycle.findFirst.mockResolvedValue({ status: "IN_PROGRESS" });
+    tx.qaSelfAssessment.updateMany.mockResolvedValue({ count: 0 });
+    const r = await rateQaCriterion({
+      assessmentId: ROW,
+      rating: "CONFORMS",
+      evidence: "Charter",
+    });
+    expect(r).toEqual({
+      success: false,
+      error: "This cycle is completed; its ratings are frozen.",
+    });
   });
 });
 
 describe("completeQaCycle", () => {
   it("refuses while criteria are unrated", async () => {
-    db.qaAssessmentCycle.findFirst.mockResolvedValue({
+    tx.qaAssessmentCycle.findFirst.mockResolvedValue({
       status: "IN_PROGRESS",
       assessments: [
         { iiaStandard: "A", response: "CONFORMS" },
@@ -195,10 +262,32 @@ describe("completeQaCycle", () => {
       success: false,
       error: "1 criteria are not yet rated.",
     });
+    expect(tx.qaAssessmentCycle.updateMany).not.toHaveBeenCalled();
   });
 
-  it("records the overall rating when every criterion is rated", async () => {
-    db.qaAssessmentCycle.findFirst.mockResolvedValue({
+  it("refuses a completed cycle, checked under the lock", async () => {
+    tx.qaAssessmentCycle.findFirst.mockResolvedValue({
+      status: "COMPLETED",
+      assessments: [{ iiaStandard: "A", response: "CONFORMS" }],
+    });
+    const r = await completeQaCycle({ cycleId: CYCLE });
+    expect(r).toEqual({
+      success: false,
+      error: "This cycle is already completed.",
+    });
+    expectCycleLocked();
+    expect(tx.qaAssessmentCycle.updateMany).not.toHaveBeenCalled();
+  });
+
+  it("refuses a cycle that is not this tenant's", async () => {
+    tx.$queryRaw.mockResolvedValue([]);
+    const r = await completeQaCycle({ cycleId: CYCLE });
+    expect(r).toEqual({ success: false, error: "Cycle not found." });
+    expect(tx.qaAssessmentCycle.findFirst).not.toHaveBeenCalled();
+  });
+
+  it("locks, reads the criteria in the same transaction, then records the overall rating", async () => {
+    tx.qaAssessmentCycle.findFirst.mockResolvedValue({
       status: "IN_PROGRESS",
       assessments: [
         { iiaStandard: "A", response: "CONFORMS" },
@@ -207,10 +296,37 @@ describe("completeQaCycle", () => {
     });
     const r = await completeQaCycle({ cycleId: CYCLE });
     expect(r).toEqual({ success: true, data: { overallRating: "CONFORMS" } });
-    expect(tx.qaAssessmentCycle.update.mock.calls[0][0].data).toMatchObject({
+    expectCycleLocked();
+    expect(db.qaAssessmentCycle.findFirst).not.toHaveBeenCalled();
+    const lockAt = tx.$queryRaw.mock.invocationCallOrder[0];
+    const readAt = tx.qaAssessmentCycle.findFirst.mock.invocationCallOrder[0];
+    expect(lockAt).toBeLessThan(readAt);
+    expect(readAt).toBeLessThan(
+      tx.qaAssessmentCycle.updateMany.mock.invocationCallOrder[0],
+    );
+    const update = tx.qaAssessmentCycle.updateMany.mock.calls[0][0];
+    expect(update.where).toEqual({
+      id: CYCLE,
+      tenantId: TENANT_A,
+      status: "IN_PROGRESS",
+    });
+    expect(update.data).toMatchObject({
       status: "COMPLETED",
       overallRating: "CONFORMS",
       completedById: USER_A,
+    });
+  });
+
+  it("refuses when the conditional update finds the cycle already completed", async () => {
+    tx.qaAssessmentCycle.findFirst.mockResolvedValue({
+      status: "IN_PROGRESS",
+      assessments: [{ iiaStandard: "A", response: "CONFORMS" }],
+    });
+    tx.qaAssessmentCycle.updateMany.mockResolvedValue({ count: 0 });
+    const r = await completeQaCycle({ cycleId: CYCLE });
+    expect(r).toEqual({
+      success: false,
+      error: "This cycle is already completed.",
     });
   });
 });

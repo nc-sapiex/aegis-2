@@ -2,6 +2,7 @@ import "server-only";
 import { prismaForTenant } from "@/lib/prisma";
 import { Role, hasPermission } from "@/lib/permissions";
 import { CA_DOMAINS, type CaDomain } from "@/lib/ca-data-schemas";
+import { readableUploadWhere } from "./continuous-auditing-runner";
 import type { DataQualityReport } from "@/lib/ca-data-schemas";
 import {
   branchesBreaching,
@@ -473,7 +474,7 @@ export async function getCaDashboard(
   const latest: { domain: CaDomain; ids: string[]; validRows: number }[] = [];
   for (const domain of CA_DOMAINS) {
     const newest = await db.caDataUpload.findFirst({
-      where: { tenantId, domain, validRows: { gt: 0 } },
+      where: { ...readableUploadWhere(tenantId, domain), tenantId },
       orderBy: [{ asOfDate: "desc" }, { createdAt: "desc" }],
       select: { asOfDate: true, tenantId: true },
     });
@@ -481,10 +482,9 @@ export async function getCaDashboard(
     assertTenant([newest], tenantId);
     const sameDate = await db.caDataUpload.findMany({
       where: {
+        ...readableUploadWhere(tenantId, domain),
         tenantId,
-        domain,
         asOfDate: newest.asOfDate,
-        validRows: { gt: 0 },
       },
       select: { id: true, validRows: true, tenantId: true },
     });
