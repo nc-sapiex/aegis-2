@@ -272,8 +272,10 @@ test.describe.serial("@smoke core cycle", () => {
       await expect(
         page.getByRole("columnheader", { name: /ram score/i }),
       ).toBeVisible();
+      // `.first()`: annual-plan-approval.spec.ts runs earlier in this
+      // project, so an Existing Plans row may also list only BR012.
       await expect(
-        page.getByRole("cell", { name: "BR012", exact: true }),
+        page.getByRole("cell", { name: "BR012", exact: true }).first(),
       ).toBeVisible();
 
       await commitButton.click();
@@ -286,8 +288,12 @@ test.describe.serial("@smoke core cycle", () => {
       // table is stale until a reload. Assert the persisted row, not the DOM
       // that was already on screen.
       await page.reload();
+      // The commit files engagements by quarter, so the year now owns all
+      // four quarter rows: any one of them proves the persisted plan.
       await expect(
-        page.getByRole("cell", { name: new RegExp(`^FY ${FY_LABEL}$`) }),
+        page
+          .getByRole("cell", { name: new RegExp(`^FY ${FY_LABEL}$`) })
+          .first(),
       ).toBeVisible();
     });
 

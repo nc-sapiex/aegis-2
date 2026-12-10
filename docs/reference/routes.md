@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `508c397` (sapiex/gracious-cannon-l0ko3z)
+> Source commit: `8031d13` (feat/core-cycle-gaps)
 
-Every addressable path in the application: **51 pages** and
-**10 HTTP endpoints**.
+Every addressable path in the application: **54 pages** and
+**12 HTTP endpoints**.
 
 Pages are React Server Components under the Next.js App Router. Route groups in
 parentheses — `(dashboard)`, `(auth)` — organise files without appearing in
@@ -38,6 +38,7 @@ the URL, so they are stripped here.
 | `/audit-execution/[engagementId]/rbia/meetings` | `src/app/(dashboard)/audit-execution/[engagementId]/rbia/meetings/page.tsx` |
 | `/audit-execution/[engagementId]/rbia/module/[moduleCode]` | `src/app/(dashboard)/audit-execution/[engagementId]/rbia/module/[moduleCode]/page.tsx` |
 | `/audit-execution/[engagementId]/rbia/questions` | `src/app/(dashboard)/audit-execution/[engagementId]/rbia/questions/page.tsx` |
+| `/audit-execution/[engagementId]/rbia/requisition` | `src/app/(dashboard)/audit-execution/[engagementId]/rbia/requisition/page.tsx` |
 | `/audit-execution/[engagementId]/rbia/sampling` | `src/app/(dashboard)/audit-execution/[engagementId]/rbia/sampling/page.tsx` |
 | `/audit-execution/[engagementId]/rbia/score` | `src/app/(dashboard)/audit-execution/[engagementId]/rbia/score/page.tsx` |
 | `/audit-execution/[engagementId]/report` | `src/app/(dashboard)/audit-execution/[engagementId]/report/page.tsx` |
@@ -47,6 +48,8 @@ the URL, so they are stripped here.
 | `/auditee` | `src/app/(dashboard)/auditee/page.tsx` |
 | `/auditee/[id]` | `src/app/(dashboard)/auditee/[id]/page.tsx` |
 | `/auditee/[id]/action-points` | `src/app/(dashboard)/auditee/[id]/action-points/page.tsx` |
+| `/auditee/requisitions` | `src/app/(dashboard)/auditee/requisitions/page.tsx` |
+| `/auditee/requisitions/[requisitionId]` | `src/app/(dashboard)/auditee/requisitions/[requisitionId]/page.tsx` |
 | `/calendar` | `src/app/(dashboard)/calendar/page.tsx` |
 | `/compliance` | `src/app/(dashboard)/compliance/page.tsx` |
 | `/compliance/acb` | `src/app/(dashboard)/compliance/acb/page.tsx` |
@@ -76,10 +79,12 @@ the URL, so they are stripped here.
 | `/api/auth/[...all]` | — | default | Better Auth API route handler |
 | `/api/dashboard` | GET | force-dynamic |  |
 | `/api/download` | GET | force-dynamic | Generate a presigned S3 download URL and redirect to it. |
+| `/api/exports/annual-plan` | GET | force-dynamic | "Export for Board": one version's engagement schedule as XLSX — the frozen |
 | `/api/exports/audit-plans` | GET | force-dynamic |  |
 | `/api/exports/compliance` | GET | force-dynamic |  |
 | `/api/exports/findings` | GET | force-dynamic |  |
 | `/api/health` | GET | force-dynamic |  |
 | `/api/loan-portfolio/template` | GET | force-dynamic | Returns a downloadable Excel template for the specified loan module. |
+| `/api/notifications` | GET | force-dynamic | The session user's bell: unread count and the newest 20 notifications, or |
 | `/api/reports/board-report` | POST, GET | force-dynamic | Generate a PDF board report, store in S3, create audit trail record. |
 | `/api/reports/gap-analysis` | GET | force-dynamic | Generate XLSX gap analysis report from IS audit checklists (R104). |

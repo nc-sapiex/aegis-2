@@ -61,6 +61,10 @@ const AUDIT_TRIGGER_TABLES = [
   "AccountExamResponse",
   "PopulationRecord",
   "ContentPackInstall",
+  // Core-cycle gaps (2026-12-09)
+  "AnnualAuditPlan",
+  "DataRequisition",
+  "DataRequisitionItem",
 ] as const;
 
 export interface RequiredObjects {

@@ -95,7 +95,7 @@ asking:
 
 | Transition | Prerequisite | Why |
 | --- | --- | --- |
-| `PLANNED → TEAM_ASSIGNED` | `teamMemberCount > 0` | Fieldwork cannot start with nobody assigned |
+| `PLANNED → TEAM_ASSIGNED` | `annualPlanApproved`, then `teamMemberCount > 0` | No fieldwork under an unapproved annual plan; nor with nobody assigned |
 | `OPENING_MEETING → IN_PROGRESS` | `hasOpeningMeeting` | RBIA practice requires the meeting recorded and signed off before fieldwork begins |
 | `EXIT_MEETING → REPORT_DRAFT` | `hasExitMeeting` | Same discipline, at the other end of fieldwork |
 | `REPORT_DRAFT → COMPLETED` | `hasFrozenScore` | The branch's RBIA score must be frozen (see below) before the engagement can close |
@@ -115,6 +115,56 @@ The engagement machine's prerequisite is the *application-level* half of that
 guarantee: it stops a report draft from completing without a frozen score,
 while the database stops the frozen score from being un-frozen underneath a
 completed engagement.
+
+### The annual plan gate
+
+`annualPlanApproved` is built by `annualPlanGate()` from the engagement's
+quarter plan, so the transition action, `rbia/meetings.ts`, the engagement
+page and the RBIA layout agree. It is true for `auditType = "SURPRISE"`, for
+an ad-hoc engagement (quarter plan with no `annualPlanId`, labelled "Ad hoc"
+in the header), and when the annual plan is `APPROVED` or `BOARD_APPROVED`.
+The refusal names the year: "The annual audit plan for FY 2025-26 is not
+approved yet." It is checked before the team count so the reason names the
+binding constraint. `getBlockedEngagementTransition()` gives pages the
+disabled button and its reason instead of hiding it.
+
+## Annual plan lifecycle (`annual-plan-state-machine.ts`)
+
+One version of a fiscal year's plan (spec
+`docs/superpowers/specs/2026-12-09-core-cycle-gaps-design.md` §1):
+
+```
+DRAFT ──Submit──▶ SUBMITTED ──Approve──▶ APPROVED ──Record ACB approval──▶ BOARD_APPROVED
+  ▲                   │                     │                                   │
+  └──────Return───────┘                     └──────────Revise──▶ SUPERSEDED ◀───┘
+```
+
+| Action | Who | Guard |
+| --- | --- | --- |
+| Submit | `AUDIT_MANAGER`, `CAE` | at least one engagement (surprise and cancelled excluded) |
+| Return | `CAE` | reason required |
+| Approve | `CAE` | approver ≠ `submittedById` |
+| Record ACB approval | `CAE` | resolution reference and date |
+| Revise | `AUDIT_MANAGER`, `CAE` | from `APPROVED` or `BOARD_APPROVED` only |
+
+Guards come in two kinds. A **prerequisite** reads facts (engagement count,
+who submitted); when it fails the action is not offered, and
+`getBlockedAnnualPlanActions()` says why — a CAE looking at their own
+submission sees Return and "Another CAE must approve it", not Approve. An
+**input guard** reads what the user types (reason, resolution) and is checked
+only when the action is taken.
+
+Unlike the observation and report checks below, this maker-checker rule
+lives inside the state machine: the plan's only distinctness rule is
+approver ≠ submitter, and keeping it beside the transition keeps the offered
+action and the enforced one the same function. Recording the ACB resolution
+has no distinctness rule — it records the board's decision, it does not
+approve anyone's work.
+
+Submit freezes the schedule into `snapshot` (`src/lib/annual-plan-snapshot.ts`);
+Export for Board prints it for any version. Revise creates version n+1 as
+`DRAFT`, repoints the year's quarter rows, and marks version n `SUPERSEDED`.
+The generator refuses to regenerate a submitted or approved version.
 
 ## Maker-checker: a third, independent layer
 

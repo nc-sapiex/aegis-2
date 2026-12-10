@@ -13,15 +13,19 @@ failing spec. Specs replay under 5 role projects defined in
 a `setup` project that runs first. Target one with `--project <role>`.
 
 `core-cycle.spec.ts` and `tenant-isolation.spec.ts` run in their own `core`
-project instead, once each, in that order. They mutate the database — a RAM
+project instead, once each, in that order. `annual-plan-approval.spec.ts`
+runs there too, first; it drives next fiscal year's plan so it never meets
+the current-year plan core-cycle commits. They mutate the database — a RAM
 assessment, an annual plan, an engagement — so replaying them under five role
 projects against one database is not deterministic, and the isolation check
 is only meaningful after the cycle has run. Never reseed between the two.
 
-Nine specs live under `tests/e2e/`: the five-role set (smoke, observation
+Ten specs live under `tests/e2e/`: the five-role set (smoke, observation
 lifecycle, permission guards, RBIA sample register, a11y, module-admin a11y,
-report generation) plus the `core` pair above. `report-generation.spec.ts`
-clicks the real Generate PDF / Excel buttons; `module-admin-a11y.spec.ts`
+report generation, notification bell) plus the `core` pair above.
+`notification-bell.spec.ts` stubs `GET /api/notifications` with `page.route`
+for its populated and empty states, because no seed writes bell rows.
+`report-generation.spec.ts` clicks the real Generate PDF / Excel buttons; `module-admin-a11y.spec.ts`
 opens `/settings/modules` from the sidebar.
 
 ## The seed chain, not just `pnpm db:seed`

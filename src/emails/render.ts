@@ -34,6 +34,10 @@ import {
   AuditChainTamperEmail,
   getAuditChainTamperSubject,
 } from "./templates/audit-chain-tamper-email";
+import {
+  RequisitionSentEmail,
+  getRequisitionSentSubject,
+} from "./templates/requisition-sent-email";
 import { env } from "@/env";
 
 /**
@@ -194,6 +198,25 @@ export async function renderEmailTemplate(
         firstBadSequence: String(p.firstBadSequence ?? "?"),
       });
       subject = getAuditChainTamperSubject(bankName);
+      break;
+
+    case "requisition-sent":
+      element = createElement(RequisitionSentEmail, {
+        bankName,
+        appUrl,
+        recipientName: p.recipientName ?? "",
+        branchName: p.branchName ?? "",
+        dueDate: p.dueDate ?? "",
+        itemCount: Number(p.itemCount ?? 0),
+        requisitionUrl:
+          p.requisitionUrl ??
+          `${appUrl}/auditee/requisitions/${p.requisitionId ?? ""}`,
+      });
+      subject = getRequisitionSentSubject(
+        bankName,
+        p.branchName ?? "",
+        p.dueDate ?? "",
+      );
       break;
 
     case "password-reset":

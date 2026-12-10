@@ -47,6 +47,11 @@ export const AUDITED_TABLES = [
   "AccountExamResponse",
   "ContentPackInstall",
   "PopulationRecord",
+  // Core-cycle gaps (2026-12-09): plan approval and pre-audit requisition.
+  // Every write path goes through withAuditedMutation.
+  "AnnualAuditPlan",
+  "DataRequisition",
+  "DataRequisitionItem",
 ] as const;
 
 export type AuditedTable = (typeof AUDITED_TABLES)[number];

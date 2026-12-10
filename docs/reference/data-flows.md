@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `508c397` (sapiex/gracious-cannon-l0ko3z)
+> Source commit: `8031d13` (feat/core-cycle-gaps)
 
 Which processes read and write which tables.
 
@@ -22,16 +22,18 @@ reachability graph.
 | `account-examination` | 1 | `AccountExamResponse`, `AuditEngagement`, `ExaminationQuestion`, `PopulationRecord` |
 | `admin` | 5 | `AuditCalendar`, `Branch`, `ReportTemplate`, `Zone` |
 | `audit-execution` | 6 | `AuditEngagement`, `AuditModule`, `AuditTeamMember`, `Branch`, `CashCheck`, `EngagementModule` |
-| `audit-plans` | 3 | `AuditEngagement`, `AuditPlan`, `Branch` |
+| `audit-plans` | 8 | `AnnualAuditPlan`, `AuditEngagement`, `AuditPlan`, `Branch`, `User` |
 | `compliance` | 5 | `BoardReport`, `ComplianceItem`, `NotificationQueue`, `User` |
 | `examination-questions` | 1 | `ExaminationQuestion` |
 | `loan-portfolio` | 3 | `AuditEngagement`, `AuditModule`, `PopulationRecord` |
 | `module-admin` | 8 | `AuditModule`, `ExaminationNode` |
+| `notifications` | 1 | — |
 | `observations` | 3 | `ComplianceItem`, `Observation`, `ObservationTimeline` |
 | `ram` | 4 | `Branch`, `RamAssessment`, `RamAssessmentScore`, `RamParameterConfig` |
 | `rbia` | 8 | `ActionPoint`, `AuditEngagement`, `AuditModule`, `BmResponseBatch`, `BranchRbiaScore`, `EngagementMeeting`, `EngagementModule`, `EngagementSectionNa`, `EngagementStatement`, `Evidence`, `ExaminationNode`, `ExaminationResponse`, `Observation` |
 | `repeat-findings` | 2 | `Observation`, `ObservationTimeline` |
 | `reports` | 3 | `AuditEngagement`, `BoardReport`, `ReportTemplate` |
+| `requisitions` | 9 | `AuditEngagement`, `DataRequisition`, `DataRequisitionItem`, `Evidence`, `User` |
 | `sampling` | 2 | `PopulationRecord`, `SamplingConfig` |
 
 ## Background jobs
@@ -43,6 +45,7 @@ reachability graph.
 | `generate-board-report` | — | — |
 | `notification-processor` | — | — |
 | `overdue-escalation` | yes | `NotificationQueue`, `Observation`, `User` |
+| `purge-read-notifications` | — | — |
 | `rbia-overdue-escalation` | yes | `BmResponseBatch`, `NotificationQueue`, `User` |
 | `snapshot-metrics` | — | `DashboardSnapshot` |
 | `verify-audit-chain` | yes | `AuditChainHead`, `AuditChainVerification`, `NotificationQueue`, `User` |
@@ -54,17 +57,17 @@ Tables reached from the greatest number of domains — the ones where a schema c
 
 | Table | Domains | Reached from |
 |---|---|---|
-| `AuditEngagement` | 6 | `account-examination`, `audit-execution`, `audit-plans`, `loan-portfolio`, `rbia`, `reports` |
+| `AuditEngagement` | 7 | `account-examination`, `audit-execution`, `audit-plans`, `loan-portfolio`, `rbia`, `reports`, `requisitions` |
+| `User` | 5 | `(root)`, `audit-plans`, `compliance`, `jobs`, `requisitions` |
 | `Observation` | 5 | `(root)`, `jobs`, `observations`, `rbia`, `repeat-findings` |
 | `Branch` | 4 | `admin`, `audit-execution`, `audit-plans`, `ram` |
 | `AuditModule` | 4 | `audit-execution`, `loan-portfolio`, `module-admin`, `rbia` |
 | `PopulationRecord` | 3 | `account-examination`, `loan-portfolio`, `sampling` |
+| `Evidence` | 3 | `(root)`, `rbia`, `requisitions` |
 | `ObservationTimeline` | 3 | `(root)`, `observations`, `repeat-findings` |
-| `User` | 3 | `(root)`, `compliance`, `jobs` |
 | `ExaminationQuestion` | 2 | `account-examination`, `examination-questions` |
 | `ReportTemplate` | 2 | `admin`, `reports` |
 | `EngagementModule` | 2 | `audit-execution`, `rbia` |
-| `Evidence` | 2 | `(root)`, `rbia` |
 | `BoardReport` | 2 | `compliance`, `reports` |
 | `ComplianceItem` | 2 | `compliance`, `observations` |
 | `NotificationQueue` | 2 | `compliance`, `jobs` |
@@ -78,11 +81,11 @@ Domains that reach the most-shared tables. Edges mean direct Prisma access in th
 flowchart LR
     subgraph hubs [Shared tables]
         T_AuditEngagement["AuditEngagement"]
+        T_User["User"]
         T_Observation["Observation"]
         T_Branch["Branch"]
         T_AuditModule["AuditModule"]
         T_PopulationRecord["PopulationRecord"]
-        T_ObservationTimeline["ObservationTimeline"]
     end
     D_account_examination["account-examination"]
     D_account_examination --> T_AuditEngagement
@@ -96,9 +99,17 @@ flowchart LR
     D_rbia --> T_AuditEngagement
     D_reports["reports"]
     D_reports --> T_AuditEngagement
+    D_requisitions["requisitions"]
+    D_requisitions --> T_AuditEngagement
     D__root_["(root)"]
-    D__root_ --> T_Observation
+    D__root_ --> T_User
+    D_audit_plans --> T_User
+    D_compliance["compliance"]
+    D_compliance --> T_User
     D_jobs["jobs"]
+    D_jobs --> T_User
+    D_requisitions --> T_User
+    D__root_ --> T_Observation
     D_jobs --> T_Observation
     D_observations["observations"]
     D_observations --> T_Observation
@@ -120,9 +131,6 @@ flowchart LR
     D_loan_portfolio --> T_PopulationRecord
     D_sampling["sampling"]
     D_sampling --> T_PopulationRecord
-    D__root_ --> T_ObservationTimeline
-    D_observations --> T_ObservationTimeline
-    D_repeat_findings --> T_ObservationTimeline
 ```
 
 ## The observation lifecycle

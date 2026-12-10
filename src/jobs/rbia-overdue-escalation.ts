@@ -4,6 +4,8 @@ import {
   withAuditedMutation,
   systemActor,
 } from "@/data-access/audited-mutation";
+import { createInAppNotification } from "@/data-access/in-app-notifications";
+import { notificationCopy } from "@/lib/notification-copy";
 
 /**
  * RBIA overdue escalation cron job (BMRP-05).
@@ -102,22 +104,33 @@ async function processRbiaOverdueForTenant(tenantId: string): Promise<number> {
           data: { status: "OVERDUE" },
         });
 
-        // Queue notification for each Zonal Auditor
+        // Queue notification for each Zonal Auditor, with its bell row in
+        // the same transaction (email preferences never suppress it)
+        const payload = {
+          batchId: batch.id,
+          engagementId: batch.engagementId,
+          branchName,
+          overdueDays,
+        };
+        const copy = notificationCopy("BM_BATCH_OVERDUE", payload);
         for (const za of zonalAuditors) {
           await tx.notificationQueue.create({
             data: {
               tenantId,
               recipientId: za.id,
-              type: "BM_BATCH_OVERDUE" as any,
+              type: "BM_BATCH_OVERDUE",
               status: "PENDING",
-              payload: {
-                batchId: batch.id,
-                engagementId: batch.engagementId,
-                branchName,
-                overdueDays,
-              } as object,
+              payload: payload as object,
             },
           });
+          if (copy) {
+            await createInAppNotification(tx, {
+              tenantId,
+              recipientId: za.id,
+              type: "BM_BATCH_OVERDUE",
+              ...copy,
+            });
+          }
         }
       },
     );

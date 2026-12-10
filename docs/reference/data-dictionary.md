@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `508c397` (sapiex/gracious-cannon-l0ko3z)
+> Source commit: `8031d13` (feat/core-cycle-gaps)
 
 Every table AEGIS maintains, with its columns, types and relationships.
-**77 models** and **25 enumerations**.
+**81 models** and **28 enumerations**.
 
 Conventions used throughout the schema:
 
@@ -96,6 +96,10 @@ Conventions used throughout the schema:
 - [SamplingConfig](#samplingconfig)
 - [AccountExamResponse](#accountexamresponse)
 - [FailedLoginAttempt](#failedloginattempt)
+- [AnnualAuditPlan](#annualauditplan)
+- [DataRequisition](#datarequisition)
+- [DataRequisitionItem](#datarequisitionitem)
+- [InAppNotification](#inappnotification)
 - [Enumerations](#enumerations)
 
 ---
@@ -191,6 +195,10 @@ Conventions used throughout the schema:
 | `dashboardSnapshots` | DashboardSnapshot[] | no | FK→DashboardSnapshot |  |  |
 | `auditChainHead` | AuditChainHead | yes | FK→AuditChainHead |  |  |
 | `auditChainVerifications` | AuditChainVerification[] | no | FK→AuditChainVerification |  |  |
+| `annualAuditPlans` | AnnualAuditPlan[] | no | FK→AnnualAuditPlan |  | Core-cycle gaps (2026-12-09) |
+| `dataRequisitions` | DataRequisition[] | no | FK→DataRequisition |  |  |
+| `dataRequisitionItems` | DataRequisitionItem[] | no | FK→DataRequisitionItem |  |  |
+| `inAppNotifications` | InAppNotification[] | no | FK→InAppNotification |  |  |
 
 ## User
 
@@ -226,6 +234,7 @@ Conventions used throughout the schema:
 | `auditeeResponses` | AuditeeResponse[] | no | FK→AuditeeResponse |  | relation |
 | `notifications` | NotificationQueue[] | no | FK→NotificationQueue |  | relation |
 | `notificationPreference` | NotificationPreference | yes | FK→NotificationPreference |  | relation |
+| `inAppNotifications` | InAppNotification[] | no | FK→InAppNotification |  | relation |
 | `generatedReports` | BoardReport[] | no | FK→BoardReport |  | relation |
 | `installedPacks` | ContentPackInstall[] | no | FK→ContentPackInstall |  |  |
 | `auditTeamMemberships` | AuditTeamMember[] | no | FK→AuditTeamMember |  |  |
@@ -431,6 +440,8 @@ Indexes and constraints:
 | `actionPoint` | ActionPoint | yes | FK→ActionPoint |  | relation |
 | `accountExamResponseId` | String `@db.Uuid` | yes |  |  | v7.0: AccountExamResponse evidence |
 | `accountExamResponse` | AccountExamResponse | yes | FK→AccountExamResponse |  | relation |
+| `requisitionItemId` | String `@db.Uuid` | yes |  |  | Core-cycle gaps: pre-audit data requisition item attachments |
+| `requisitionItem` | DataRequisitionItem | yes | FK→DataRequisitionItem |  | relation |
 | `deletedAt` | DateTime | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
 
@@ -441,6 +452,7 @@ Indexes and constraints:
 - `@@index([newExaminationResponseId])`
 - `@@index([actionPointId])`
 - `@@index([accountExamResponseId])`
+- `@@index([requisitionItemId])`
 
 ## UploadIntent
 
@@ -612,6 +624,8 @@ Indexes and constraints:
 | `year` | Int | no |  |  |  |
 | `quarter` | Quarter | no |  |  |  |
 | `status` | AuditPlanStatus | no |  | `PLANNED` |  |
+| `annualPlanId` | String `@db.Uuid` | yes |  |  | / Fiscal-year plan version this quarter row belongs to. Null for plans / created outside the annual generator (ad-hoc engagements stay ungated). |
+| `annualPlan` | AnnualAuditPlan | yes | FK→AnnualAuditPlan |  | relation |
 | `startDate` | DateTime | yes |  |  |  |
 | `endDate` | DateTime | yes |  |  |  |
 | `createdAt` | DateTime | no |  | `now()` |  |
@@ -623,6 +637,7 @@ Indexes and constraints:
 - `@@unique([tenantId, year, quarter])`
 - `@@unique([tenantId, id])`
 - `@@index([tenantId])`
+- `@@index([annualPlanId])`
 
 ## AuditEngagement
 
@@ -687,6 +702,7 @@ Indexes and constraints:
 | `populationRecords` | PopulationRecord[] | no | FK→PopulationRecord |  | v7.0 Sample-Based Examination relations |
 | `samplingConfigs` | SamplingConfig[] | no | FK→SamplingConfig |  |  |
 | `accountExamResponses` | AccountExamResponse[] | no | FK→AccountExamResponse |  |  |
+| `dataRequisition` | DataRequisition | yes | FK→DataRequisition |  |  |
 
 Indexes and constraints:
 
@@ -2200,6 +2216,127 @@ Indexes and constraints:
 - `@@index([email, attemptedAt])`
 - `@@index([email, lockedUntil])`
 
+## AnnualAuditPlan
+
+/ One version of a fiscal year's audit plan (SDD M1). Quarter AuditPlan rows / point at the current version. DRAFT -> SUBMITTED -> APPROVED (CAE, not the / submitter) -> BOARD_APPROVED (ACB resolution recorded). Revising creates / version n+1 and marks this one SUPERSEDED.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `fiscalYear` | Int | no |  |  | / First calendar year of the fiscal year: 2025 means FY 2025-26. |
+| `version` | Int | no |  | `1` |  |
+| `status` | AnnualPlanStatus | no |  | `DRAFT` |  |
+| `submittedById` | String `@db.Uuid` | yes |  |  |  |
+| `submittedAt` | DateTime | yes |  |  |  |
+| `approvedById` | String `@db.Uuid` | yes |  |  |  |
+| `approvedAt` | DateTime | yes |  |  |  |
+| `returnReason` | String `@db.Text` | yes |  |  |  |
+| `boardResolutionRef` | String | yes |  |  |  |
+| `boardApprovedAt` | DateTime `@db.Date` | yes |  |  |  |
+| `boardRecordedById` | String `@db.Uuid` | yes |  |  |  |
+| `snapshot` | Json | yes |  |  | / Engagement schedule frozen at submit: what the CAE approved and what / "Export for Board" prints for any version. |
+| `supersedesId` | String `@db.Uuid` | yes | UQ |  |  |
+| `supersedes` | AnnualAuditPlan | yes | FK→AnnualAuditPlan |  | relation |
+| `supersededBy` | AnnualAuditPlan | yes | FK→AnnualAuditPlan |  | relation |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `quarterPlans` | AuditPlan[] | no | FK→AuditPlan |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, fiscalYear, version])`
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+
+## DataRequisition
+
+/ Pre-audit data requisition (SDD M2): what the branch must have ready / before fieldwork. One per engagement; requires engagement.branchId.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `engagementId` | String `@db.Uuid` | no | UQ |  |  |
+| `engagement` | AuditEngagement | no | FK→AuditEngagement |  | relation |
+| `status` | RequisitionStatus | no |  | `DRAFT` |  |
+| `dueDate` | DateTime `@db.Date` | no |  |  |  |
+| `sentById` | String `@db.Uuid` | yes |  |  |  |
+| `sentAt` | DateTime | yes |  |  |  |
+| `closedById` | String `@db.Uuid` | yes |  |  |  |
+| `closedAt` | DateTime | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | no |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `items` | DataRequisitionItem[] | no | FK→DataRequisitionItem |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+
+## DataRequisitionItem
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `requisitionId` | String `@db.Uuid` | no |  |  |  |
+| `requisition` | DataRequisition | no | FK→DataRequisition |  | relation |
+| `sortOrder` | Int | no |  |  |  |
+| `title` | String | no |  |  |  |
+| `description` | String `@db.Text` | yes |  |  |  |
+| `status` | RequisitionItemStatus | no |  | `REQUESTED` |  |
+| `branchRemark` | String `@db.Text` | yes |  |  |  |
+| `respondedById` | String `@db.Uuid` | yes |  |  |  |
+| `respondedAt` | DateTime | yes |  |  |  |
+| `reviewRemark` | String `@db.Text` | yes |  |  |  |
+| `reviewedById` | String `@db.Uuid` | yes |  |  |  |
+| `reviewedAt` | DateTime | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `evidence` | Evidence[] | no | FK→Evidence |  | relation |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([requisitionId])`
+
+## InAppNotification
+
+/ In-app notification shown in the top-bar bell. Written in the same / transaction as the email queue row (when there is one); never suppressed / by email preferences.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `recipientId` | String `@db.Uuid` | no |  |  |  |
+| `recipient` | User | no | FK→User |  | relation |
+| `type` | String | no |  |  |  |
+| `title` | String | no |  |  |  |
+| `body` | String `@db.Text` | yes |  |  |  |
+| `href` | String | yes |  |  |  |
+| `readAt` | DateTime | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([recipientId, readAt, createdAt])`
+
 ---
 
 ## Enumerations
@@ -2296,7 +2433,7 @@ Indian Financial Year quarters (D16) Q1 = Apr-Jun, Q2 = Jul-Sep, Q3 = Oct-Dec, Q
 
 ### NotificationType
 
-`OBSERVATION_ASSIGNED` · `RESPONSE_SUBMITTED` · `DEADLINE_REMINDER_7D` · `DEADLINE_REMINDER_3D` · `DEADLINE_REMINDER_1D` · `OVERDUE_ESCALATION` · `WEEKLY_DIGEST` · `BULK_DIGEST` · `INVITATION` · `AUDIT_CHAIN_TAMPER_DETECTED`
+`OBSERVATION_ASSIGNED` · `RESPONSE_SUBMITTED` · `DEADLINE_REMINDER_7D` · `DEADLINE_REMINDER_3D` · `DEADLINE_REMINDER_1D` · `OVERDUE_ESCALATION` · `WEEKLY_DIGEST` · `BULK_DIGEST` · `REQUISITION_SENT` · `BM_BATCH_OVERDUE` · `INVITATION` · `AUDIT_CHAIN_TAMPER_DETECTED`
 
 ### NotificationStatus
 
@@ -2304,5 +2441,17 @@ Indian Financial Year quarters (D16) Q1 = Apr-Jun, Q2 = Jul-Sep, Q3 = Oct-Dec, Q
 
 ### UploadPurpose
 
-`OBSERVATION_EVIDENCE` · `EXAMINATION_EVIDENCE`
+`OBSERVATION_EVIDENCE` · `EXAMINATION_EVIDENCE` · `REQUISITION_ITEM`
+
+### AnnualPlanStatus
+
+`DRAFT` · `SUBMITTED` · `APPROVED` · `BOARD_APPROVED` · `SUPERSEDED`
+
+### RequisitionStatus
+
+`DRAFT` · `SENT` · `CLOSED`
+
+### RequisitionItemStatus
+
+`REQUESTED` · `SUBMITTED` · `NOT_AVAILABLE` · `ACCEPTED` · `RETURNED`
 

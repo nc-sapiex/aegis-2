@@ -27,7 +27,9 @@ DECLARE
     'ActionPoint', 'RamAssessment', 'RamAssessmentScore', 'BranchRbiaScore',
     -- Remaining scoring tables; their write paths now set session context.
     'ExaminationResponse', 'EngagementSectionNa', 'AccountExamResponse', 'PopulationRecord',
-    'ContentPackInstall'
+    'ContentPackInstall',
+    -- Core-cycle gaps (2026-12-09): plan approval and pre-audit requisition.
+    'AnnualAuditPlan', 'DataRequisition', 'DataRequisitionItem'
   ];
 BEGIN
   FOREACH t IN ARRAY audited LOOP

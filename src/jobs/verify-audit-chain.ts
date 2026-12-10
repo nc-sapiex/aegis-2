@@ -5,6 +5,8 @@ import {
   systemActor,
 } from "@/data-access/audited-mutation";
 import { logger } from "@/lib/logger";
+import { createInAppNotifications } from "@/data-access/in-app-notifications";
+import { notificationCopy } from "@/lib/notification-copy";
 import type { Actor } from "@/lib/session-context";
 import { verifyChain, GENESIS_HASH, type LinkedRow } from "@/lib/audit-chain";
 
@@ -187,14 +189,29 @@ export async function verifyTenantAuditChain(
         },
         select: { id: true },
       });
+      const payload = {
+        firstBadSequence: verdict.firstBadSequence.toString(),
+      };
       await tx.notificationQueue.createMany({
         data: recipients.map((r) => ({
           tenantId,
           recipientId: r.id,
           type: "AUDIT_CHAIN_TAMPER_DETECTED" as const,
-          payload: { firstBadSequence: verdict.firstBadSequence.toString() },
+          payload,
         })),
       });
+      const copy = notificationCopy("AUDIT_CHAIN_TAMPER_DETECTED", payload);
+      if (copy) {
+        await createInAppNotifications(
+          tx,
+          recipients.map((r) => ({
+            tenantId,
+            recipientId: r.id,
+            type: "AUDIT_CHAIN_TAMPER_DETECTED",
+            ...copy,
+          })),
+        );
+      }
     },
   );
 

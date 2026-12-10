@@ -99,6 +99,12 @@ export const navItems: NavItem[] = [
     requiredPermission: "observation:read", // Auditees can read their assigned observations
   },
   {
+    title: "Requisitions",
+    href: "/auditee/requisitions",
+    icon: ClipboardCheck,
+    requiredPermission: "requisition:respond", // Branch Heads answer pre-audit requisitions
+  },
+  {
     title: "RAM Assessments",
     href: "/ram",
     icon: Gauge,
@@ -211,6 +217,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "observation:read",
       "observation:review",
       "observation:close_low_medium",
+      "audit_plan:read",
       "audit_plan:create",
       "audit_plan:manage",
       "compliance:read",
@@ -285,6 +292,8 @@ function getPermissionsForRole(role: Role): Permission[] {
       "examination:read",
       "bh_certificate:sign",
       "compliance:branch_response",
+      "requisition:read",
+      "requisition:respond",
     ],
     ZONAL_AUDITOR: [
       "observation:read",

@@ -1,6 +1,37 @@
 import "server-only";
 import { prismaForTenant } from "@/lib/prisma";
 import { deriveStatementState } from "@/lib/statement-state";
+import {
+  requisitionProgress,
+  type RequisitionProgress,
+  type RequisitionStatus,
+} from "@/lib/requisition-rules";
+
+export type EngagementRequisitionProgress = RequisitionProgress & {
+  requisitionId: string;
+  status: RequisitionStatus;
+};
+
+/**
+ * "Requisition: 9 of 15 received" for an engagement — informational, never a
+ * gate on any transition. Null when no requisition has been started.
+ */
+export async function getRequisitionProgress(
+  tenantId: string,
+  engagementId: string,
+): Promise<EngagementRequisitionProgress | null> {
+  const db = prismaForTenant(tenantId);
+  const requisition = await db.dataRequisition.findFirst({
+    where: { tenantId, engagementId },
+    select: { id: true, status: true, items: { select: { status: true } } },
+  });
+  if (!requisition) return null;
+  return {
+    requisitionId: requisition.id,
+    status: requisition.status,
+    ...requisitionProgress(requisition.items),
+  };
+}
 
 /**
  * A statement with no ExaminationResponse row yet (never touched — Task 6/13:
@@ -16,24 +47,26 @@ export async function getEngagementReadiness(
   engagementId: string,
 ) {
   const db = prismaForTenant(tenantId);
-  const [statements, responses, draftActionPoints] = await Promise.all([
-    db.engagementStatement.findMany({
-      where: { tenantId, engagementId, nodeId: { not: null } },
-      select: { nodeId: true },
-    }),
-    db.examinationResponse.findMany({
-      where: { tenantId, engagementId },
-      select: {
-        nodeId: true,
-        scoreLabel: true,
-        remarks: true,
-        isNotApplicable: true,
-      },
-    }),
-    db.actionPoint.count({
-      where: { tenantId, engagementId, status: "DRAFT" },
-    }),
-  ]);
+  const [statements, responses, draftActionPoints, requisition] =
+    await Promise.all([
+      db.engagementStatement.findMany({
+        where: { tenantId, engagementId, nodeId: { not: null } },
+        select: { nodeId: true },
+      }),
+      db.examinationResponse.findMany({
+        where: { tenantId, engagementId },
+        select: {
+          nodeId: true,
+          scoreLabel: true,
+          remarks: true,
+          isNotApplicable: true,
+        },
+      }),
+      db.actionPoint.count({
+        where: { tenantId, engagementId, status: "DRAFT" },
+      }),
+      getRequisitionProgress(tenantId, engagementId),
+    ]);
 
   const responseByNode = new Map(responses.map((r) => [r.nodeId, r]));
 
@@ -63,5 +96,42 @@ export async function getEngagementReadiness(
     notSaved,
     draftActionPoints,
     fieldworkComplete,
+    requisition,
+  };
+}
+
+/**
+ * The branch's most recent requisition, for the pre-audit profile. Null when
+ * the branch has never had one.
+ */
+export async function getLatestBranchRequisitionProgress(
+  tenantId: string,
+  branchId: string,
+): Promise<
+  | (EngagementRequisitionProgress & {
+      engagementId: string;
+      auditNumber: string | null;
+    })
+  | null
+> {
+  const db = prismaForTenant(tenantId);
+  const requisition = await db.dataRequisition.findFirst({
+    where: { tenantId, engagement: { branchId, tenantId } },
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      status: true,
+      engagementId: true,
+      engagement: { select: { auditNumber: true } },
+      items: { select: { status: true } },
+    },
+  });
+  if (!requisition) return null;
+  return {
+    requisitionId: requisition.id,
+    status: requisition.status,
+    engagementId: requisition.engagementId,
+    auditNumber: requisition.engagement.auditNumber,
+    ...requisitionProgress(requisition.items),
   };
 }

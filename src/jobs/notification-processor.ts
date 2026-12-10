@@ -32,6 +32,7 @@ const TEMPLATE_MAP: Record<string, string> = {
   OVERDUE_ESCALATION: "escalation",
   WEEKLY_DIGEST: "weekly-digest",
   BULK_DIGEST: "bulk-digest",
+  REQUISITION_SENT: "requisition-sent",
   INVITATION: "invitation",
   BM_BATCH_OVERDUE: "bm-batch-overdue",
   AUDIT_CHAIN_TAMPER_DETECTED: "audit-chain-tamper",

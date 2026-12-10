@@ -4,6 +4,8 @@ import {
   withAuditedMutation,
   systemActor,
 } from "@/data-access/audited-mutation";
+import { createInAppNotification } from "@/data-access/in-app-notifications";
+import { notificationCopy } from "@/lib/notification-copy";
 
 /**
  * Overdue escalation cron job (NOTF-04).
@@ -102,7 +104,7 @@ async function processOverdueForTenant(tenantId: string): Promise<number> {
       assigneeName: obs.assignedTo?.name,
       auditorName: obs.createdBy?.name,
       branchName: obs.branch?.name,
-    } as object;
+    };
 
     // Collect all recipients (deduplicated)
     const recipientIds = new Set<string>();
@@ -114,19 +116,35 @@ async function processOverdueForTenant(tenantId: string): Promise<number> {
 
     // Queue escalation for each recipient
     for (const recipientId of recipientIds) {
+      // The assignee works the observation from the auditee screens; the
+      // auditor and managers from findings.
+      const copy = notificationCopy("OVERDUE_ESCALATION", payload, {
+        audience: recipientId === obs.assignedToId ? "auditee" : "auditor",
+      });
       await withAuditedMutation(
         systemActor(tenantId),
         "notification.escalation_queued",
-        (tx) =>
-          tx.notificationQueue.create({
+        async (tx) => {
+          await tx.notificationQueue.create({
             data: {
               tenantId,
               recipientId,
               type: "OVERDUE_ESCALATION" as any,
               status: "PENDING",
-              payload,
+              payload: payload as object,
             },
-          }),
+          });
+          // Bell row in the same transaction; email preferences never
+          // suppress it.
+          if (copy) {
+            await createInAppNotification(tx, {
+              tenantId,
+              recipientId,
+              type: "OVERDUE_ESCALATION",
+              ...copy,
+            });
+          }
+        },
       );
       escalationsQueued++;
     }

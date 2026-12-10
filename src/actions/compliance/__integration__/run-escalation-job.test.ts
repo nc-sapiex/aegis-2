@@ -88,6 +88,31 @@ describe("runEscalationJobInternal", () => {
     expect(after.escalationLevel).toBeGreaterThan(0);
   });
 
+  it("writes a bell row beside each escalation email row", async () => {
+    const tenant = await createTenant();
+    await seedOverdueComplianceItem(tenant.id, 45); // L2: Zonal Auditor
+    const zonal = await createUser(tenant.id, ["ZONAL_AUDITOR"]);
+
+    const { runEscalationJobInternal } = await import("../run-escalation-job");
+    await runEscalationJobInternal(tenant.id);
+
+    const queued = await integrationOwner.notificationQueue.findMany({
+      where: { recipientId: zonal.id },
+      select: { type: true },
+    });
+    expect(queued).toEqual([{ type: "OVERDUE_ESCALATION" }]);
+    const bell = await integrationOwner.inAppNotification.findMany({
+      where: { recipientId: zonal.id },
+    });
+    expect(bell).toHaveLength(1);
+    expect(bell[0]).toMatchObject({
+      tenantId: tenant.id,
+      type: "OVERDUE_ESCALATION",
+      title: "Compliance overdue: Overdue item, Main",
+      href: "/compliance",
+    });
+  });
+
   it("touches no other tenant's items", async () => {
     const one = await createTenant("Bank One");
     const two = await createTenant("Bank Two");

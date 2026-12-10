@@ -2,35 +2,63 @@
 
 import { revalidatePath } from "next/cache";
 import { getRequiredSession } from "@/data-access/session";
-import { prismaForTenant } from "@/data-access/prisma";
-import { setAuditContext } from "@/data-access/audit-context";
-import { hasPermission, type Role } from "@/lib/permissions";
+import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
+import { hasPermission } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
 import { getBranchesForAnnualPlan } from "@/data-access/audit-plans";
-import type { BranchAuditSchedule } from "@/data-access/audit-plans";
+import { lockAnnualAuditPlan } from "@/data-access/row-locks";
+import { fiscalYearLabel, type Quarter } from "@/lib/fiscal-year";
+import { GENERATOR_SOURCE } from "@/lib/annual-plan-snapshot";
 import { GenerateAnnualPlanSchema } from "./schemas";
 import type { GenerateAnnualPlanInput } from "./schemas";
 
+const QUARTERS: Quarter[] = [
+  "Q1_APR_JUN",
+  "Q2_JUL_SEP",
+  "Q3_OCT_DEC",
+  "Q4_JAN_MAR",
+];
+
+/** A refusal whose message is safe to show the user as-is. */
+class PlanRefusal extends Error {}
+
+const PLAN_CHANGED =
+  "The plan changed while you were working on it. Reload the page.";
+
+/** Prisma's unique-constraint violation. */
+function isUniqueViolation(error: unknown): boolean {
+  return (error as { code?: string } | null)?.code === "P2002";
+}
+
 /**
- * Generate annual audit plan based on RAM scores and audit frequency.
+ * Generate the annual audit plan from RAM scores and audit frequency.
  *
  * Two modes:
- * 1. Preview (autoCreateEngagements=false): Returns computed schedules without DB writes
- * 2. Commit (autoCreateEngagements=true): Creates AuditPlan + AuditEngagement records
+ * 1. Preview (autoCreateEngagements=false): returns the computed schedule.
+ * 2. Commit (autoCreateEngagements=true), in one audited transaction:
+ *    - creates the year's DRAFT AnnualAuditPlan (v1), or locks the current
+ *      version FOR UPDATE and reuses it when it is still DRAFT under the
+ *      lock; refuses when it is submitted or approved ("Revise the plan
+ *      first");
+ *    - makes sure the year has all four quarter AuditPlan rows, linked to
+ *      that version;
+ *    - deletes the engagements an earlier commit generated that are still
+ *      PLANNED, so a repeat commit replaces rather than duplicates;
+ *    - files one engagement per branch in the quarter row its planned start
+ *      falls in, skipping branches whose generated engagement has already
+ *      moved past PLANNED (after a revise).
  *
- * Security: Requires audit_plan:create permission, uses session.tenantId for isolation.
- * Atomicity: Creates AuditPlan and all AuditEngagement records in a single transaction.
+ * Generated engagements carry `metadata.source = "annual_plan_generator"`:
+ * engagements created by hand or as surprise audits on the same quarter
+ * rows are never deleted by a regenerate.
  *
- * @param input - Fiscal year and mode flag
- * @returns { success: true, data: { preview?, planId?, engagementsCount? } } | { success: false, error: string }
+ * Security: audit_plan:create; tenantId from the session.
  */
 export async function generateAnnualPlan(input: GenerateAnnualPlanInput) {
-  // ─── Step 1: Authentication ────────────────────────────────────
   const session = await getRequiredSession();
   const userRoles = session.user.roles;
   const tenantId = session.user.tenantId;
 
-  // ─── Step 2: Permission Check ──────────────────────────────────
   if (!hasPermission(userRoles, "audit_plan:create")) {
     return {
       success: false as const,
@@ -38,7 +66,6 @@ export async function generateAnnualPlan(input: GenerateAnnualPlanInput) {
     };
   }
 
-  // ─── Step 3: Input Validation ──────────────────────────────────
   const parsed = GenerateAnnualPlanSchema.safeParse(input);
   if (!parsed.success) {
     return {
@@ -48,13 +75,10 @@ export async function generateAnnualPlan(input: GenerateAnnualPlanInput) {
   }
   const validated = parsed.data;
 
-  // Parse fiscal year label to year number (e.g., "2025-26" → 2025)
+  // "2025-26" → 2025
   const fyYear = parseInt(validated.fiscalYear.split("-")[0], 10);
+  const fyLabel = fiscalYearLabel(fyYear);
 
-  // ─── Step 4: Tenant-Scoped Database ────────────────────────────
-  const db = prismaForTenant(tenantId);
-
-  // ─── Step 5: Fetch Branch Schedules ────────────────────────────
   try {
     const schedules = await getBranchesForAnnualPlan(
       session,
@@ -68,7 +92,6 @@ export async function generateAnnualPlan(input: GenerateAnnualPlanInput) {
       };
     }
 
-    // ─── Preview Mode: Return schedules without DB writes ──────────
     if (!validated.autoCreateEngagements) {
       return {
         success: true as const,
@@ -76,85 +99,149 @@ export async function generateAnnualPlan(input: GenerateAnnualPlanInput) {
       };
     }
 
-    // ─── Commit Mode: Create AuditPlan + Engagements ───────────────
-    const result = await db.$transaction(async (tx: any) => {
-      // Set audit context for AuditLog trigger
-      await setAuditContext(tx, {
-        actionType: "audit_plan.generated",
-        userId: session.user.id,
-        tenantId,
-        sessionId: session.session.id,
-      });
+    const result = await withAuditedMutation(
+      userActor(session),
+      "audit_plan.generated",
+      async (tx) => {
+        // 1. The year's current version: create v1, reuse a DRAFT, or refuse.
+        //    An existing version is locked FOR UPDATE and read again under
+        //    the lock, so a regenerate and a submit (or revise) of the same
+        //    version run one after the other, never interleaved. Two first
+        //    commits for a year race on the (tenantId, fiscalYear, version)
+        //    unique constraint instead; the loser is rolled back and told
+        //    the plan changed (see the catch below).
+        const latestVersion = () =>
+          tx.annualAuditPlan.findFirst({
+            where: { tenantId, fiscalYear: fyYear },
+            orderBy: { version: "desc" },
+            select: { id: true, version: true, status: true },
+          });
 
-      // Check if plan already exists for this year/quarter
-      const existingPlan = await tx.auditPlan.findFirst({
-        where: {
-          tenantId,
-          year: fyYear,
-          quarter: "Q1_APR_JUN", // Default to Q1 for annual plan
-        },
-      });
+        const found = await latestVersion();
+        let current = found;
+        if (found) {
+          await lockAnnualAuditPlan(tx, tenantId, found.id);
+          current = await latestVersion();
+          // A revise committed while we waited: the locked row is now
+          // SUPERSEDED and a newer version is the current one.
+          if (!current || current.id !== found.id) {
+            throw new PlanRefusal(PLAN_CHANGED);
+          }
+        }
 
-      let auditPlanId: string;
+        if (current && current.status === "SUBMITTED") {
+          throw new PlanRefusal(
+            `The FY ${fyLabel} plan (v${current.version}) is submitted for approval. It can be regenerated after it is returned.`,
+          );
+        }
+        if (current && current.status !== "DRAFT") {
+          throw new PlanRefusal(
+            `The FY ${fyLabel} plan (v${current.version}) is approved. Revise the plan first.`,
+          );
+        }
 
-      if (existingPlan) {
-        // Update existing plan
-        auditPlanId = existingPlan.id;
-        await tx.auditPlan.update({
-          where: { id: existingPlan.id },
-          data: {
-            status: "PLANNED",
-            updatedAt: new Date(),
-          },
-        });
-      } else {
-        // Create new AuditPlan record
-        const auditPlan = await tx.auditPlan.create({
-          data: {
-            tenantId,
-            year: fyYear,
-            quarter: "Q1_APR_JUN", // Default quarter for annual plan
-            status: "PLANNED",
-          },
-        });
-        auditPlanId = auditPlan.id;
-      }
-
-      // Create AuditEngagement records for each branch
-      const engagements = await Promise.all(
-        schedules.map((schedule: BranchAuditSchedule) =>
-          tx.auditEngagement.create({
+        const annualPlan =
+          current ??
+          (await tx.annualAuditPlan.create({
             data: {
               tenantId,
-              auditPlanId,
-              branchId: schedule.branchId,
-              scheduledStartDate: schedule.nextAuditDate,
-              status: "PLANNED",
-              auditType: "RBIA",
+              fiscalYear: fyYear,
+              version: 1,
+              status: "DRAFT",
+              createdById: session.user.id,
             },
-          }),
-        ),
-      );
+            select: { id: true, version: true, status: true },
+          }));
 
-      return {
-        planId: auditPlanId,
-        engagementsCount: engagements.length,
-      };
-    });
+        // 2. Four quarter rows, all pointing at this version.
+        const quarterRowIds = {} as Record<Quarter, string>;
+        for (const quarter of QUARTERS) {
+          const existing = await tx.auditPlan.findFirst({
+            where: { tenantId, year: fyYear, quarter },
+            select: { id: true, annualPlanId: true },
+          });
+          if (existing) {
+            if (existing.annualPlanId !== annualPlan.id) {
+              await tx.auditPlan.update({
+                where: { id: existing.id },
+                data: { annualPlanId: annualPlan.id },
+              });
+            }
+            quarterRowIds[quarter] = existing.id;
+          } else {
+            const created = await tx.auditPlan.create({
+              data: {
+                tenantId,
+                year: fyYear,
+                quarter,
+                status: "PLANNED",
+                annualPlanId: annualPlan.id,
+              },
+              select: { id: true },
+            });
+            quarterRowIds[quarter] = created.id;
+          }
+        }
+        const rowIds = Object.values(quarterRowIds);
+        const generated = {
+          tenantId,
+          auditPlanId: { in: rowIds },
+          metadata: { path: ["source"], equals: GENERATOR_SOURCE },
+        };
 
-    // ─── Step 6: Cache Revalidation ────────────────────────────
+        // 3. Replace, don't duplicate: drop this draft's generated engagements
+        //    that have not started.
+        const removed = await tx.auditEngagement.deleteMany({
+          where: { ...generated, tenantId, status: "PLANNED" },
+        });
+
+        // 4. Branches whose generated engagement already moved on keep it.
+        const started = await tx.auditEngagement.findMany({
+          where: { ...generated, tenantId, status: { not: "CANCELLED" } },
+          select: { branchId: true },
+        });
+        const startedBranches = new Set(started.map((e) => e.branchId));
+        const toCreate = schedules.filter(
+          (s) => !startedBranches.has(s.branchId),
+        );
+
+        const created = await tx.auditEngagement.createMany({
+          data: toCreate.map((schedule) => ({
+            tenantId,
+            auditPlanId: quarterRowIds[schedule.quarterAssigned],
+            branchId: schedule.branchId,
+            scheduledStartDate: schedule.nextAuditDate,
+            status: "PLANNED" as const,
+            auditType: "RBIA",
+            metadata: { source: GENERATOR_SOURCE },
+          })),
+        });
+
+        return {
+          planId: annualPlan.id,
+          version: annualPlan.version,
+          engagementsCount: created.count,
+          replacedCount: removed.count,
+          skippedCount: schedules.length - toCreate.length,
+        };
+      },
+    );
+
     revalidatePath("/audit-plans");
 
-    // ─── Step 7: Success Response ──────────────────────────────
     return {
       success: true as const,
-      data: {
-        planId: result.planId,
-        engagementsCount: result.engagementsCount,
-      },
+      data: result,
     };
   } catch (error) {
-    // ─── Step 8: Error Handling ────────────────────────────────
+    if (error instanceof PlanRefusal) {
+      return { success: false as const, error: error.message };
+    }
+    // Two first commits for the same year: the (tenantId, fiscalYear,
+    // version) unique constraint let one create v1 and rolled this one back.
+    if (isUniqueViolation(error)) {
+      return { success: false as const, error: PLAN_CHANGED };
+    }
     logger.error(
       {
         error,
