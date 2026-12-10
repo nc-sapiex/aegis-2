@@ -22,12 +22,17 @@ import { detectRepeatFindings } from "@/actions/repeat-findings/detect";
 import type { RepeatCandidate } from "@/actions/repeat-findings/detect";
 import { RepeatFindingBanner } from "./repeat-finding-banner";
 import { RISK_CATEGORIES } from "@/lib/constants";
+import { SmartSuggestionsPanel } from "@/components/ai-insights/smart-suggestions-panel";
 
 interface ObservationFormProps {
   branches: { id: string; name: string }[];
   auditAreas: { id: string; name: string }[];
   modules: { id: string; code: string; name: string }[];
+  /** M11: show the smart-suggestions sidebar (flag on + ai_insights:read). */
+  smartSuggestions?: boolean;
 }
+
+type SeverityValue = "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
 
 const PERTAINS_TO_OPTIONS = [
   { value: "FINANCE", label: "Finance" },
@@ -69,6 +74,7 @@ export function ObservationForm({
   branches,
   auditAreas,
   modules,
+  smartSuggestions = false,
 }: ObservationFormProps) {
   const router = useRouter();
   const [state, formAction, isPending] = useActionState(submitAction, {});
@@ -79,6 +85,9 @@ export function ObservationForm({
 
   // Track form values for repeat detection
   const [title, setTitle] = React.useState("");
+  const [description, setDescription] = React.useState("");
+  const [recommendation, setRecommendation] = React.useState("");
+  const [severity, setSeverity] = React.useState<SeverityValue>("MEDIUM");
   const [branchId, setBranchId] = React.useState("");
   const [auditAreaId, setAuditAreaId] = React.useState("");
   const [observationId, setObservationId] = React.useState<string | null>(null);
@@ -177,6 +186,8 @@ export function ObservationForm({
                   required
                   minLength={10}
                   rows={6}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
                 />
               </div>
 
@@ -191,6 +202,8 @@ export function ObservationForm({
                   required
                   minLength={10}
                   rows={3}
+                  value={recommendation}
+                  onChange={(e) => setRecommendation(e.target.value)}
                 />
               </div>
             </CardContent>
@@ -206,7 +219,12 @@ export function ObservationForm({
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="severity">Severity *</Label>
-                <Select name="severity" required defaultValue="MEDIUM">
+                <Select
+                  name="severity"
+                  required
+                  value={severity}
+                  onValueChange={(v) => setSeverity(v as SeverityValue)}
+                >
                   <SelectTrigger id="severity">
                     <SelectValue placeholder="Select severity" />
                   </SelectTrigger>
@@ -317,6 +335,16 @@ export function ObservationForm({
           <Button type="submit" className="w-full" disabled={isPending}>
             {isPending ? "Creating..." : "Create Observation"}
           </Button>
+
+          {smartSuggestions && (
+            <SmartSuggestionsPanel
+              title={title}
+              description={description}
+              currentSeverity={severity}
+              onApplySeverity={setSeverity}
+              onApplyRecommendation={setRecommendation}
+            />
+          )}
         </div>
       </div>
     </form>

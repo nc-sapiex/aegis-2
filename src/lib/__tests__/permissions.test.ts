@@ -143,6 +143,28 @@ describe("ROLE_PERMISSIONS structure", () => {
       false,
     );
   });
+
+  it("irac:read is held by CAE, AUDIT_MANAGER, ACE_OFFICER, RISK_HEAD, ACB_MEMBER and LEAD_AUDITOR", () => {
+    const holders: Role[] = [
+      Role.CAE,
+      Role.AUDIT_MANAGER,
+      Role.ACE_OFFICER,
+      Role.RISK_HEAD,
+      Role.ACB_MEMBER,
+      Role.LEAD_AUDITOR,
+    ];
+    for (const role of Object.values(Role)) {
+      expect(hasPermission([role], "irac:read")).toBe(holders.includes(role));
+    }
+  });
+
+  it("irac:run is held by CAE and AUDIT_MANAGER only", () => {
+    for (const role of Object.values(Role)) {
+      expect(hasPermission([role], "irac:run")).toBe(
+        role === Role.CAE || role === Role.AUDIT_MANAGER,
+      );
+    }
+  });
 });
 
 // ─── getPermissions (multi-role union) ──────────────────────────────────────

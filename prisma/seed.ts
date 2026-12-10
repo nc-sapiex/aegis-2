@@ -113,6 +113,11 @@ async function main() {
   // (prisma/sql/090_audit_log_immutability.sql) turns DELETE into a no-op.
   // AuditChainHead goes with it so no tenant's head points at a vanished row.
   await prisma.$executeRawUnsafe(`TRUNCATE "AuditLog", "AuditChainHead"`);
+  // Same for the append-only tables of prisma/sql/095_append_only_tables.sql:
+  // their DELETE rules would make the tenant cascade below fail.
+  await prisma.$executeRawUnsafe(
+    `TRUNCATE "IracException", "IracPosition", "IracRun", "ConcurrentAuditEscalation"`,
+  );
   await prisma.emailLog.deleteMany();
   await prisma.dashboardSnapshot.deleteMany();
   await prisma.onboardingProgress.deleteMany();
@@ -1160,6 +1165,29 @@ async function main() {
     });
   }
   console.log(`    ✓ Created ${reportTemplatesData.length} report templates`);
+
+  // ─── M15: Concurrent audit scope templates (RBI-aligned, SDD p.60) ──────────
+  // Seeded for every tenant; the module stays off until its feature flag is set.
+  console.log("  Seeding concurrent audit scope templates...");
+  const concurrentTemplatesData = await import(
+    "../src/data/seed/concurrent-audit-templates.json",
+    {
+      with: { type: "json" },
+    }
+  ).then((m) => m.default);
+
+  await prisma.concurrentAuditTemplate.createMany({
+    data: concurrentTemplatesData.map((t) => ({
+      tenantId: tenantA.id,
+      scopeArea: t.scopeArea,
+      name: t.name,
+      description: t.description,
+      checklistItems: t.checklistItems,
+    })),
+  });
+  console.log(
+    `    ✓ Created ${concurrentTemplatesData.length} concurrent audit templates`,
+  );
 
   // ─── Phase 2: Calendar Events ────────────────────────────────────────────────
   console.log("  Seeding calendar events...");

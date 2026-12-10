@@ -19,6 +19,8 @@ import {
 } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, X } from "@/lib/icons";
+import { cn } from "@/lib/utils";
+import { SmartSuggestionsPanel } from "@/components/ai-insights/smart-suggestions-panel";
 import {
   createActionPoint,
   updateActionPoint,
@@ -71,6 +73,8 @@ interface FindingFormProps {
   /** Pre-fills severity on a fresh create from the register row's tick (never overrides existingData). */
   suggestedSeverity?: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL" | null;
   modules: { id: string; code: string; name: string }[];
+  /** M11: show the smart-suggestions sidebar (flag on + ai_insights:read). */
+  smartSuggestions?: boolean;
   onCancel: () => void;
   onSuccess: () => void;
 }
@@ -103,6 +107,7 @@ export function FindingForm({
   sourceActionPointId,
   suggestedSeverity,
   modules,
+  smartSuggestions = false,
   onCancel,
   onSuccess,
 }: FindingFormProps) {
@@ -235,6 +240,26 @@ export function FindingForm({
     });
   }
 
+  // ─── Smart suggestions (M11) ────────────────────────────────────────────
+
+  const draftTitle = isObservationMode
+    ? obsForm.watch("title")
+    : apForm.watch("title");
+  const draftDescription = isObservationMode
+    ? obsForm.watch("description")
+    : apForm.watch("description");
+  const draftSeverity = isObservationMode
+    ? obsForm.watch("severity")
+    : apForm.watch("severity");
+
+  function applySeverity(severity: ObservationFormValues["severity"]) {
+    if (isObservationMode) {
+      obsForm.setValue("severity", severity, { shouldDirty: true });
+    } else {
+      apForm.setValue("severity", severity, { shouldDirty: true });
+    }
+  }
+
   // ─── Render ─────────────────────────────────────────────────────────────
 
   return (
@@ -253,7 +278,11 @@ export function FindingForm({
           </Button>
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent
+        className={cn(
+          smartSuggestions && "grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]",
+        )}
+      >
         {isObservationMode ? (
           <form
             onSubmit={obsForm.handleSubmit(handleObsSubmit)}
@@ -485,6 +514,23 @@ export function FindingForm({
               </Button>
             </div>
           </form>
+        )}
+        {smartSuggestions && (
+          <SmartSuggestionsPanel
+            title={draftTitle}
+            description={draftDescription}
+            priorSeverity={suggestedSeverity ?? null}
+            currentSeverity={draftSeverity}
+            onApplySeverity={applySeverity}
+            onApplyRecommendation={
+              isObservationMode
+                ? (text) =>
+                    obsForm.setValue("recommendation", text, {
+                      shouldDirty: true,
+                    })
+                : undefined
+            }
+          />
         )}
       </CardContent>
     </Card>

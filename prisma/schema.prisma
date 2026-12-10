@@ -313,10 +313,13 @@ model Tenant {
   workProgramItems           WorkProgramItem[]
   issues                     Issue[]
   actionPlans                ActionPlan[]
+  actionPlanMilestones       ActionPlanMilestone[] // issues (sdd wave)
   qaSelfAssessments          QaSelfAssessment[]
   // Phase 4
   concurrentAuditTemplates   ConcurrentAuditTemplate[]
   regulatoryObservations     RegulatoryObservation[]
+  regulatoryParaActions      RegulatoryParaAction[]
+  regulatoryAtrEvents        RegulatoryAtrEvent[]
   policyDocuments            PolicyDocument[]
   committees                 Committee[]
   committeeMeetings          CommitteeMeeting[]
@@ -352,6 +355,49 @@ model Tenant {
   dataRequisitions         DataRequisition[]
   dataRequisitionItems     DataRequisitionItem[]
   inAppNotifications       InAppNotification[]
+  // M18 EDP / IS audit (sdd wave)
+  isDrDrills               IsDrDrill[]
+  // M16 IRAC (sdd wave)
+  iracImports              IracImport[]
+  iracLoanRecords          IracLoanRecord[]
+  iracRuns                 IracRun[]
+  iracPositions            IracPosition[]
+  iracExceptions           IracException[]
+  auditUniverseCoverages   AuditUniverseCoverage[] // risk register (sdd wave)
+  // quality (sdd wave)
+  qaAssessmentCycles       QaAssessmentCycle[]
+  qaImprovementActions     QaImprovementAction[]
+  // M15 Concurrent Audit (sdd wave)
+  concurrentAuditAssignments ConcurrentAuditAssignment[]
+  concurrentAuditPeriods     ConcurrentAuditPeriod[]
+  concurrentAuditEntries     ConcurrentAuditEntry[]
+  concurrentAuditEscalations ConcurrentAuditEscalation[]
+  // Treasury (sdd wave)
+  treasuryLimitConfig      TreasuryLimitConfig?
+  treasuryBalanceFigures   TreasuryBalanceFigure[]
+  approvedBrokers          ApprovedBroker[]
+  treasuryDeals            TreasuryDeal[]
+  treasuryReconciliations  TreasuryReconciliation[]
+  treasuryReconLines       TreasuryReconciliationLine[]
+  treasuryCertifications   TreasuryCertification[]
+  treasuryBreachNotes      TreasuryBreachNote[]
+  interbankCounterparties  InterbankCounterparty[]
+  interbankExposures       InterbankExposure[]
+  // Risk MIS (sdd wave)
+  regulatoryMetrics        RegulatoryMetric[]
+  housekeepingThresholds   HousekeepingThreshold[]
+  // M20 governance (sdd wave)
+  committeeDecisions       CommitteeDecision[]
+  committeeActionItems     CommitteeActionItem[]
+  boardReviewItems         BoardReviewItem[]
+  boardReviewCompletions   BoardReviewCompletion[]
+  policyVersions           PolicyVersion[]
+  // Continuous auditing (sdd wave)
+  caDataUploads            CaDataUpload[]
+  caDataRows               CaDataRow[]
+  caRules                  CaRule[]
+  caRuleRuns               CaRuleRun[]
+  dataExceptions           DataException[]
 }
 
 // ─── User ────────────────────────────────────────────────────────────────────
@@ -405,6 +451,16 @@ model User {
   auditTeamMemberships AuditTeamMember[]
   committeeMemberships CommitteeMember[]
   verifiedActionPlans  ActionPlan[]      @relation("ActionPlanVerifier")
+  // issues (sdd wave)
+  ownedIssues          Issue[]           @relation("IssueOwner")
+  raisedIssues         Issue[]           @relation("IssueRaisedBy")
+  ownedActionPlans     ActionPlan[]      @relation("ActionPlanOwner")
+  regulatoryParaActionsOwned RegulatoryParaAction[] @relation("RegulatoryParaActionOwner")
+  ownedRisks           RiskRegister[]    @relation("RiskRegisterOwner") // risk register (sdd wave)
+  concurrentAuditAssignments ConcurrentAuditAssignment[] @relation("ConcurrentAuditor")
+  // M20 governance (sdd wave)
+  ownedPolicies          PolicyDocument[]        @relation("PolicyOwner")
+  committeeActionItems   CommitteeActionItem[]   @relation("CommitteeActionOwner")
 
   @@unique([email])
   @@index([tenantId])
@@ -538,6 +594,8 @@ model Observation {
   rbiCirculars           ObservationRbiCircular[]
   complianceItem         ComplianceItem?
   issues                 Issue[]
+  regulatoryParaActions  RegulatoryParaAction[]
+  concurrentEntries      ConcurrentAuditEntry[] @relation("ConcurrentEntryLink")
 
   @@index([tenantId])
   @@index([severity])
@@ -759,6 +817,9 @@ model Branch {
   calendarEvents          AuditCalendar[]
   auditUniverseEntities   AuditUniverseEntity[]
   housekeepingMetrics     HousekeepingMetric[]
+  regulatoryParaActions   RegulatoryParaAction[]
+  iracLoanRecords         IracLoanRecord[] // M16 IRAC (sdd wave)
+  concurrentAuditAssignments ConcurrentAuditAssignment[]
 
   @@unique([tenantId, code])
   @@unique([tenantId, id])
@@ -1107,6 +1168,8 @@ model ComplianceItem {
   closedAt                DateTime?
   closedById              String?   @db.Uuid
 
+  regulatoryParaActions   RegulatoryParaAction[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -1181,7 +1244,7 @@ model AuditUniverseEntity {
   tenantId String @db.Uuid
   tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  entityType        String  // "BRANCH", "DEPARTMENT", "PROCESS", "CHANNEL", "VENDOR"
+  entityType        String  // "BRANCH", "HO_DEPARTMENT", "PROCESS", "PRODUCT", "CHANNEL", "IT_SYSTEM", "VENDOR", "ZONE", "PROJECT"
   name              String
   description       String?  @db.Text
   branchId          String?  @db.Uuid
@@ -1191,11 +1254,15 @@ model AuditUniverseEntity {
   lastAuditRating   String?
   requiredFrequency Int?     // months between audits
 
+  // risk register (sdd wave): M14 entity lifecycle
+  status            String   @default("ACTIVE") // "ACTIVE", "INACTIVE", "MERGED"
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   riskRegisters      RiskRegister[]
   riskAuditLinkages  RiskAuditLinkage[]
+  coverages          AuditUniverseCoverage[]
 
   @@unique([tenantId, entityType, name])
   @@index([tenantId])
@@ -1220,6 +1287,18 @@ model RiskRegister {
   riskOwner       String?
   mitigationPlan  String? @db.Text
   status          String  @default("OPEN") // "OPEN", "MITIGATED", "ACCEPTED", "CLOSED"
+
+  // risk register (sdd wave): SDD p.42-43 scoring inputs and review dates.
+  // inherentScore = sqrt(likelihood x impact) on 1-5; controlScore holds the
+  // residual multiplier for controlEffectiveness; residualScore = product,
+  // floored at 1. All three are written from src/lib/risk-register-engine.ts.
+  likelihood           Int       @default(3) // 1-5
+  impact               Int       @default(3) // 1-5
+  controlEffectiveness String    @default("ADEQUATE") // "STRONG", "ADEQUATE", "WEAK", "NON_EXISTENT"
+  riskOwnerId          String?   @db.Uuid
+  riskOwnerUser        User?     @relation("RiskRegisterOwner", fields: [riskOwnerId], references: [id], onDelete: SetNull)
+  lastAuditedAt        DateTime?
+  nextReviewDue        DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1251,6 +1330,12 @@ model KeyRiskIndicator {
   breachStatus  String   @default("NORMAL") // "NORMAL", "WARNING", "BREACH"
   frequency     String   @default("MONTHLY") // "DAILY", "WEEKLY", "MONTHLY", "QUARTERLY"
   lastUpdated   DateTime?
+
+  // risk register (sdd wave): which side of the [thresholdLow, thresholdHigh]
+  // warning band is a breach. HIGHER_IS_WORSE (e.g. gross NPA %) breaches at
+  // >= thresholdHigh; LOWER_IS_WORSE (e.g. CRAR) breaches at <= thresholdLow.
+  direction     String   @default("HIGHER_IS_WORSE") // "HIGHER_IS_WORSE", "LOWER_IS_WORSE"
+  unit          String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1306,6 +1391,12 @@ model ControlLibrary {
   riskRegisterId   String?       @db.Uuid
   riskRegister     RiskRegister? @relation(fields: [riskRegisterId], references: [id])
 
+  // ─── control library (sdd wave) ───
+  controlObjective String?  @db.Text // what the control aims to achieve (SDD M9)
+  isActive         Boolean  @default(true) // retired controls stay for history; never deleted
+  auditAreaId      String?  @db.Uuid // optional AuditArea link; plain id, no relation
+  branchTypes      String[] @default([]) // Branch.type values this applies to; empty = every branch
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -1335,6 +1426,12 @@ model TestProcedure {
   expectedEvidence String?        @db.Text
   passCriteria     String?        @db.Text
 
+  // ─── control library (sdd wave) ───
+  procedureCode    String? // e.g. CASH-CTL-012-OE1
+  testType         String  @default("OPERATING") // "DESIGN" | "OPERATING" effectiveness
+  sampleGuidance   String? @db.Text // free-text sample size guidance shown to the tester
+  isActive         Boolean @default(true)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -1363,9 +1460,19 @@ model WorkProgramItem {
   evidence        String[]         // S3 keys
   completedAt     DateTime?
 
+  // ─── control library (sdd wave) ───
+  // result is concluded as "EFFECTIVE" | "INEFFECTIVE" | "NOT_TESTED"
+  // (legacy "PARTIALLY_EFFECTIVE" rows count as ineffective in analytics).
+  actualSampleSize    Int?
+  workpaperRef        String? // evidence link (http/https URL) or workpaper reference
+  reviewedById        String?   @db.Uuid
+  reviewedAt          DateTime?
+  raisedObservationId String?   @db.Uuid // Observation raised from an ineffective conclusion; plain id
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@unique([engagementId, testProcedureId])
   @@index([tenantId])
   @@index([engagementId])
   @@index([status])
@@ -1380,8 +1487,8 @@ model Issue {
 
   title           String
   description     String          @db.Text
-  source          String          // "INTERNAL_AUDIT", "REGULATORY", "EXTERNAL_AUDIT", "SELF_ASSESSMENT", "CONCURRENT"
-  issueType       String          // "FINDING", "OBSERVATION", "EXCEPTION", "DEFICIENCY"
+  source          String          // ISSUE_SOURCES (src/lib/issue-state-machine.ts): "INTERNAL_AUDIT", "CONCURRENT_AUDIT", "RBI_INSPECTION", "STATUTORY_AUDIT", "SELF_ASSESSMENT", "OTHER"
+  issueType       String          // "CONTROL_DEFICIENCY", "POLICY_VIOLATION", "REGULATORY_BREACH", "PROCESS_GAP", "SYSTEM_WEAKNESS"
   severity        String          // "CRITICAL", "HIGH", "MEDIUM", "LOW"
   rootCause       String?         @db.Text
   riskTheme       String?         // "CREDIT", "OPERATIONAL", "COMPLIANCE", "IT", "GOVERNANCE"
@@ -1392,12 +1499,30 @@ model Issue {
   control         ControlLibrary? @relation(fields: [controlId], references: [id])
   complianceItemId String?        @db.Uuid
 
-  status          String          @default("OPEN") // "OPEN", "IN_PROGRESS", "CLOSED", "ACCEPTED_RISK"
+  status          String          @default("OPEN") // ISSUE_STATUSES: "OPEN", "ACTION_PLANNED", "IN_PROGRESS", "PARTIALLY_CLOSED", "CLOSED", "ACCEPTED_RISK"
   ownerId         String?         @db.Uuid
+  owner           User?           @relation("IssueOwner", fields: [ownerId], references: [id], onDelete: SetNull)
   acceptedById    String?         @db.Uuid
   acceptedAt      DateTime?
   acceptanceReason String?        @db.Text
   closedAt        DateTime?
+
+  // ─── issues (sdd wave) ───
+  /// ISS-<year>-<seq>, unique per tenant (SDD M12 issue_code).
+  issueCode            String?
+  /// Reference to the originating document when there is no Observation row:
+  /// RBI inspection para, statutory audit point, concurrent audit report.
+  sourceReference      String?
+  dueDate              DateTime? @db.Date
+  residualRiskAccepted Boolean   @default(false)
+  raisedById           String?   @db.Uuid
+  raisedBy             User?     @relation("IssueRaisedBy", fields: [raisedById], references: [id], onDelete: SetNull)
+  /// Maker step of closure maker-checker: who asked for the issue to be closed.
+  closureRequestedById String?   @db.Uuid
+  closureRequestedAt   DateTime?
+  closureRemarks       String?   @db.Text
+  /// Checker step: who approved closure. Must differ from closureRequestedById.
+  closedById           String?   @db.Uuid
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1405,10 +1530,13 @@ model Issue {
   actionPlans              ActionPlan[]
   regulatoryObservations   RegulatoryObservation[]
 
+  @@unique([tenantId, issueCode])
   @@index([tenantId])
   @@index([source])
   @@index([severity])
   @@index([status])
+  @@index([tenantId, status])
+  @@index([observationId])
 }
 
 // ─── M12: Action Plan (R61) ─────────────────────────────────────────────────
@@ -1423,15 +1551,24 @@ model ActionPlan {
 
   title          String
   description    String   @db.Text
-  milestone      String?
-  dueDate        DateTime
+  milestone      String?  // legacy free text; milestones live in ActionPlanMilestone
+  dueDate        DateTime // original target date (SDD original_due_date)
   assignedToId   String?  @db.Uuid
-  status         String   @default("PENDING") // "PENDING", "IN_PROGRESS", "COMPLETED", "OVERDUE"
+  assignedTo     User?    @relation("ActionPlanOwner", fields: [assignedToId], references: [id], onDelete: SetNull)
+  status         String   @default("NOT_STARTED") // ACTION_PLAN_STATUSES: "NOT_STARTED", "IN_PROGRESS", "COMPLETED", "CANCELLED" (overdue is derived)
   evidence       String[] // S3 keys
   verifiedById   String?  @db.Uuid
   verifiedBy     User?    @relation("ActionPlanVerifier", fields: [verifiedById], references: [id])
   verifiedAt     DateTime?
-  completionPct  Int      @default(0) // 0-100
+  completionPct  Int      @default(0) // 0-100, cached from milestones by src/lib/action-plan-engine.ts
+
+  // ─── issues (sdd wave) ───
+  priority         String    @default("SHORT_TERM") // "IMMEDIATE", "SHORT_TERM", "MEDIUM_TERM", "LONG_TERM"
+  revisedDueDate   DateTime?
+  /// [{ from, to, reason, byId, at }] — every due-date revision, oldest first.
+  dueDateRevisions Json      @default("[]")
+  createdById      String?   @db.Uuid
+  milestones       ActionPlanMilestone[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1457,12 +1594,28 @@ model QaSelfAssessment {
   gapIdentified  Boolean @default(false)
   issueCreated   Boolean @default(false)
 
+  // ─── quality (sdd wave) ───
+  // A row created by a QA cycle is one criterion of the seeded framework
+  // (src/data/seed/qa-framework.json); iiaStandard then holds the group code
+  // and question a snapshot of the criterion text. Rows from before the cycle
+  // model keep cycleId null.
+  cycleId       String?            @db.Uuid
+  cycle         QaAssessmentCycle? @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  criterionCode String?
+  remarks       String?            @db.Text
+  ratedById     String?            @db.Uuid
+  ratedAt       DateTime?
+
+  improvementActions QaImprovementAction[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@unique([cycleId, criterionCode])
   @@index([tenantId])
   @@index([assessmentYear])
   @@index([gapIdentified])
+  @@index([cycleId])
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -1485,23 +1638,29 @@ model ConcurrentAuditTemplate {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  entries ConcurrentAuditEntry[]
+
   @@unique([tenantId, scopeArea, name])
   @@index([tenantId])
 }
 
 // ─── M19: Regulatory Observation (R77) ──────────────────────────────────────
+// One row per para of an assurance-source report (RBI inspection, statutory,
+// concurrent or internal audit). Extended by the regulatory hub (sdd wave):
+// para-to-action rows live in RegulatoryParaAction, ATR history in
+// RegulatoryAtrEvent; status values are owned by src/lib/atr-state-machine.ts.
 
 model RegulatoryObservation {
   id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   tenantId String @db.Uuid
   tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  source        String  // "RBI_INSPECTION", "NABARD", "STATUTORY_AUDITOR", "EXTERNAL"
-  referenceNo   String
+  source        String  // REGULATORY_SOURCES in src/lib/regulatory-hub.ts: "RBI_INSPECTION", "STATUTORY_AUDIT", "CONCURRENT_AUDIT", "INTERNAL_AUDIT", "NABARD_INSPECTION", "OTHER"
+  referenceNo   String  // inspection reference / RBI letter no. / audit report reference
   paraNo        String?
   description   String  @db.Text
   severity      String  // "CRITICAL", "HIGH", "MEDIUM", "LOW"
-  atrStatus     String  @default("DRAFT") // "DRAFT", "SUBMITTED", "ACCEPTED", "FURTHER_INFO", "CLOSED"
+  atrStatus     String  @default("DRAFT") // ATR_STATUSES in src/lib/atr-state-machine.ts
   atrText       String? @db.Text
   submittedAt   DateTime?
   acceptedAt    DateTime?
@@ -1510,13 +1669,32 @@ model RegulatoryObservation {
   issueId       String? @db.Uuid
   issue         Issue?  @relation(fields: [issueId], references: [id])
 
+  // ── regulatory hub (sdd wave) ──
+  riskCategory        String?   // RBI inspection risk category, REGULATORY_RISK_CATEGORIES
+  dateReceived        DateTime  @default(now()) @db.Date
+  responseDueDate     DateTime? @db.Date
+  createdById         String?   @db.Uuid
+  atrPreparedById     String?   @db.Uuid // maker: sent the ATR for review
+  atrReviewRequestedAt DateTime?
+  atrApprovedById     String?   @db.Uuid // checker: CAE approval
+  atrApprovedAt       DateTime?
+  submittedById       String?   @db.Uuid
+  submissionReference String?   // forwarding letter no. to RBI / authority
+  rbiComments         String?   @db.Text // latest comments received on reopen
+  reopenCount         Int       @default(0)
+  escalationLevel     Int       @default(0) // highest escalation already notified, 0–3
+
+  paraActions RegulatoryParaAction[]
+  atrEvents   RegulatoryAtrEvent[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([tenantId, referenceNo])
+  @@unique([tenantId, source, referenceNo, paraNo])
   @@index([tenantId])
   @@index([atrStatus])
   @@index([source])
+  @@index([tenantId, referenceNo])
 }
 
 // ─── M20: Policy Document (R84) ─────────────────────────────────────────────
@@ -1535,8 +1713,19 @@ model PolicyDocument {
   documentUrl   String? // S3 key
   summary       String? @db.Text
 
+  // M20 governance (sdd wave): SDD p68 policy library. approvalDate,
+  // reviewDueDate (next_review_due), version and documentUrl mirror the
+  // current PolicyVersion; history lives in PolicyVersion.
+  ownerId               String?   @db.Uuid
+  owner                 User?     @relation("PolicyOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  lastReviewDate        DateTime? @db.Date
+  boardMinutesRef       String?
+  reviewFrequencyMonths Int       @default(12)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  versions PolicyVersion[]
 
   @@index([tenantId])
   @@index([category])
@@ -1554,11 +1743,19 @@ model Committee {
   description String? @db.Text
   isActive    Boolean @default(true)
 
+  // M20 governance (sdd wave): registry metadata, SDD p68 board_committees
+  committeeType           String  @default("OTHER") // "BOARD", "ACB", "RMC", "ALCO", "CREDIT", "IT_STRATEGY", "OTHER"
+  quorum                  Int? // members present for a valid meeting
+  meetingFrequency        String? // "MONTHLY", "QUARTERLY", "HALF_YEARLY", "ANNUAL", "AS_REQUIRED"
+  minMeetingsPerYear      Int?
+  compositionRequirements String? @db.Text // RBI-mandated composition rules, free text
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   members   CommitteeMember[]
   meetings  CommitteeMeeting[]
+  boardReviewItems BoardReviewItem[]
 
   @@unique([tenantId, name])
   @@index([tenantId])
@@ -1571,6 +1768,11 @@ model CommitteeMember {
   userId      String    @db.Uuid
   user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   role        String    // "CHAIRMAN", "MEMBER", "SECRETARY", "INVITEE"
+
+  // M20 governance (sdd wave): SDD p68 committee_members
+  appointedDate      DateTime? @db.Date
+  qualificationNotes String?   @db.Text
+  isFinanceExpert    Boolean   @default(false) // RBI: at least one CA / finance expert on the ACB
 
   createdAt DateTime @default(now())
 
@@ -1590,8 +1792,20 @@ model CommitteeMeeting {
   status        String   @default("SCHEDULED") // "SCHEDULED", "COMPLETED", "CANCELLED"
   attendees     String[] // user IDs
 
+  // M20 governance (sdd wave): SDD p68 committee_meetings
+  title            String?
+  minutesText      String?   @db.Text
+  quorumMet        Boolean?
+  reportsPresented Json? // [{ kind, ref, title }] RBIAS reports placed before the meeting
+  agendaPack       Json? // AgendaPack snapshot attached by the ACB agenda builder
+  agendaPackAt     DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  decisions         CommitteeDecision[]
+  actionItems       CommitteeActionItem[]
+  reviewCompletions BoardReviewCompletion[]
 
   @@index([committeeId])
   @@index([tenantId])
@@ -1647,6 +1861,13 @@ model InvestmentRecord {
   reconciled      Boolean  @default(false)
   period          String   // "2025-Q4"
 
+  // Treasury (sdd wave): register detail. holdingForm supersedes sglAccount
+  // for new rows ("SGL", "CSGL", "PHYSICAL", "DEMAT").
+  securityName String?
+  holdingForm  String?
+  rating       String? // external rating, e.g. "AA+"; non-SLR rating checks
+  maturityDate DateTime? @db.Date
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -1654,6 +1875,7 @@ model InvestmentRecord {
   @@index([securityType])
   @@index([classification])
   @@index([brokerName])
+  @@index([tenantId, period])
 }
 
 // ─── M18: Application Inventory (R98) ───────────────────────────────────────
@@ -1674,10 +1896,19 @@ model ApplicationInventory {
   dataClassification String? // "PUBLIC", "INTERNAL", "CONFIDENTIAL", "RESTRICTED"
   description   String?  @db.Text
 
+  // M18 EDP / IS audit (sdd wave) — SDD p.63 application inventory columns
+  appType          String  @default("OTHER") // "CBS", "INTERNET_BANKING", "MOBILE_BANKING", "UPI", "ATM_SWITCH", "CARD_HOST", "LOS_LMS", "EMAIL", "OTHER"
+  slaRef           String? // reference to the vendor SLA document
+  visitorialRights Boolean @default(false) // contract carries the RBI visitorial-rights clause
+  internetFacing   Boolean @default(false)
+  isActive         Boolean @default(true)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   vendorRiskAssessments VendorRiskAssessment[]
+  isAuditChecklists     IsAuditChecklist[]
+  drDrills              IsDrDrill[]
 
   @@unique([tenantId, appName])
   @@index([tenantId])
@@ -1703,11 +1934,24 @@ model VendorRiskAssessment {
   findings        String?  @db.Text
   mitigations     String?  @db.Text
 
+  // M18 EDP / IS audit (sdd wave) — outsourcing risk factors; riskRating is
+  // derived from these by src/lib/is-risk-engine.ts when saved
+  rightToAudit      Boolean?
+  dataLocalised     Boolean?
+  exitPlan          Boolean?
+  bcpTested         Boolean?
+  securityCertified Boolean?
+  subcontracting    Boolean?
+  riskScore         Int?
+  nextReviewDate    DateTime?
+  assessedById      String?   @db.Uuid
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([tenantId])
   @@index([vendorName])
+  @@index([applicationId])
 }
 
 // ─── M18: IS Audit Checklist (R99, R101, R103) ─────────────────────────────
@@ -1726,12 +1970,20 @@ model IsAuditChecklist {
   completedAt     DateTime?
   overallRating   String? // "SATISFACTORY", "NEEDS_IMPROVEMENT", "UNSATISFACTORY"
 
+  // M18 EDP / IS audit (sdd wave) — which seeded template the items came
+  // from, and the application under review (gap analysis by application)
+  templateCode    String?
+  templateVersion String?
+  applicationId   String?               @db.Uuid
+  application     ApplicationInventory? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([tenantId])
   @@index([category])
   @@index([engagementId])
+  @@index([applicationId])
 }
 
 // ─── User Branch Assignment (Phase 7 — auditee branch scoping) ──────────────
@@ -2754,4 +3006,1143 @@ model InAppNotification {
 
   @@index([tenantId])
   @@index([recipientId, readAt, createdAt])
+}
+
+// ─── issues (sdd wave) ───
+
+/// A dated, weighted step of an ActionPlan. Weights of a plan's non-cancelled
+/// milestones sum to 100; the plan's completion is the completed share
+/// (src/lib/action-plan-engine.ts). Overdue is derived from targetDate.
+model ActionPlanMilestone {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  actionPlanId String     @db.Uuid
+  actionPlan   ActionPlan @relation(fields: [actionPlanId], references: [id], onDelete: Cascade)
+
+  sortOrder  Int
+  title      String
+  targetDate DateTime @db.Date
+  weightPct  Int // 1-100
+  status     String   @default("PENDING") // MILESTONE_STATUSES: "PENDING", "IN_PROGRESS", "COMPLETED", "CANCELLED"
+
+  completedAt       DateTime?
+  completedById     String?   @db.Uuid
+  /// Set when the overdue notification was sent, so the daily job notifies once.
+  overdueNotifiedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([actionPlanId])
+  @@index([tenantId, status, targetDate])
+}
+
+// ─── regulatory hub (sdd wave) ──────────────────────────────────────────────
+
+/// Para-to-action mapping: what the bank will do about one regulatory para,
+/// who owns it (department and/or branch, optionally a named officer), and
+/// which internal record it rides on, if any.
+model RegulatoryParaAction {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  regulatoryObservationId String                @db.Uuid
+  regulatoryObservation   RegulatoryObservation @relation(fields: [regulatoryObservationId], references: [id], onDelete: Cascade)
+
+  description     String    @db.Text
+  ownerDepartment String?   // REGULATORY_DEPARTMENTS in src/lib/regulatory-hub.ts
+  ownerBranchId   String?   @db.Uuid
+  ownerBranch     Branch?   @relation(fields: [ownerBranchId], references: [id], onDelete: SetNull)
+  ownerUserId     String?   @db.Uuid
+  ownerUser       User?     @relation("RegulatoryParaActionOwner", fields: [ownerUserId], references: [id], onDelete: SetNull)
+  targetDate      DateTime? @db.Date
+  status          String    @default("OPEN") // "OPEN", "IN_PROGRESS", "DONE"
+  completedAt     DateTime?
+  completionNote  String?   @db.Text
+
+  linkedObservationId    String?         @db.Uuid
+  linkedObservation      Observation?    @relation(fields: [linkedObservationId], references: [id], onDelete: SetNull)
+  linkedComplianceItemId String?         @db.Uuid
+  linkedComplianceItem   ComplianceItem? @relation(fields: [linkedComplianceItemId], references: [id], onDelete: SetNull)
+
+  createdById String?  @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([regulatoryObservationId])
+  @@index([ownerUserId])
+}
+
+/// One row per ATR workflow step (src/lib/atr-state-machine.ts), with the
+/// actor and the remark or RBI comment that came with it. Append-only.
+model RegulatoryAtrEvent {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  regulatoryObservationId String                @db.Uuid
+  regulatoryObservation   RegulatoryObservation @relation(fields: [regulatoryObservationId], references: [id], onDelete: Cascade)
+
+  action     String  // AtrAction
+  fromStatus String
+  toStatus   String
+  comment    String? @db.Text
+  actorId    String? @db.Uuid
+
+  createdAt DateTime @default(now())
+
+  @@index([tenantId])
+  @@index([regulatoryObservationId, createdAt])
+}
+
+// ─── M18 EDP / IS audit (sdd wave) ───────────────────────────────────────────
+
+/// A disaster-recovery drill for one application: planned, then conducted
+/// with the RTO/RPO actually achieved against the target. Conducting a drill
+/// stamps ApplicationInventory.lastDrTestDate.
+model IsDrDrill {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  applicationId String               @db.Uuid
+  application   ApplicationInventory @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  drillType     String // "FULL_SWITCHOVER", "PARTIAL", "TABLETOP"
+  scope         String?   @db.Text
+  status        String    @default("PLANNED") // "PLANNED", "CONDUCTED", "CANCELLED"
+  plannedDate   DateTime
+  conductedDate DateTime?
+
+  rtoTargetMinutes   Int
+  rpoTargetMinutes   Int
+  rtoAchievedMinutes Int?
+  rpoAchievedMinutes Int?
+  outcome            String? // "MET", "PARTIALLY_MET", "NOT_MET" — derived by is-risk-engine
+  issues             String? @db.Text
+
+  createdById String @db.Uuid
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([applicationId])
+  @@index([tenantId, plannedDate])
+}
+
+// ─── irac (sdd wave) ───
+// M16 IRAC & Provisioning Engine (SDD p.61, NFR p.71–72). CBS loan data is
+// imported as an as-on-date batch (IracImport + IracLoanRecord, the SDD's
+// loan_raw_imports), recomputed by the pure engine in src/lib/irac-engine.ts
+// (IracRun + IracPosition, the SDD's irac_computed_positions), and every
+// mismatch becomes an IracException. A run is written once, in one
+// transaction, and never updated: it stores the inputs hash, the parameter
+// version and snapshot, and an outputs summary + hash for RBI examination.
+
+enum IracAssetClass {
+  STANDARD
+  SUB_STANDARD
+  DOUBTFUL_1
+  DOUBTFUL_2
+  DOUBTFUL_3
+  LOSS
+}
+
+enum IracFacilityType {
+  TERM_LOAN
+  CC_OD
+  BILLS
+  AGRI_SHORT
+  AGRI_LONG
+}
+
+enum IracSector {
+  AGRICULTURE
+  SME
+  CRE
+  CRE_RH
+  HOUSING
+  OTHER
+}
+
+enum IracDeviationType {
+  DELAYED_NPA_RECOGNITION
+  UNDER_CLASSIFICATION
+  OVER_CLASSIFICATION
+  PROVISION_SHORTFALL
+}
+
+/// One CBS loan-data upload for an as-on date. Rows rejected by schema
+/// validation are counted and their first errors kept in validationErrors.
+model IracImport {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  asOnDate         DateTime @db.Date
+  fileName         String
+  fileHash         String // sha256 of the uploaded file text
+  totalRows        Int
+  acceptedRows     Int
+  rejectedRows     Int
+  validationErrors Json? // [{ rowNumber, field, message }], first 200
+
+  uploadedById String   @db.Uuid
+  createdAt    DateTime @default(now())
+
+  records IracLoanRecord[]
+  runs    IracRun[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId, asOnDate])
+}
+
+/// One loan account row of an import (SDD loan_raw_imports). Never edited.
+model IracLoanRecord {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  importId String     @db.Uuid
+  import   IracImport @relation(fields: [importId], references: [id], onDelete: Restrict)
+
+  branchId String @db.Uuid
+  branch   Branch @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  rowNumber          Int
+  accountNo          String
+  borrowerName       String?
+  product            String
+  facilityType       IracFacilityType @default(TERM_LOAN)
+  sector             IracSector       @default(OTHER)
+  sanctionLimit      Decimal          @db.Decimal(18, 2)
+  outstanding        Decimal          @db.Decimal(18, 2)
+  overdueSince       DateTime?        @db.Date // first unpaid due / out-of-order date
+  dpd                Int // days past due as on the import's asOnDate
+  securityValue      Decimal          @db.Decimal(18, 2) // realisable value of security
+  bankClassification IracAssetClass
+  bankProvision      Decimal          @db.Decimal(18, 2)
+
+  createdAt DateTime @default(now())
+
+  positions IracPosition[]
+
+  @@unique([importId, accountNo])
+  @@index([tenantId])
+  @@index([importId, branchId])
+}
+
+/// Immutable log of one IRAC recomputation. Created complete; never updated.
+model IracRun {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  importId String     @db.Uuid
+  import   IracImport @relation(fields: [importId], references: [id], onDelete: Restrict)
+
+  asOnDate           DateTime @db.Date
+  parameterVersion   Int
+  parametersSnapshot Json // the exact parameter set the engine used
+  inputsHash         String // sha256 of the canonical engine input
+  outputsHash        String // sha256 of the canonical per-account output
+  outputsSummary     Json // totals, by class, by deviation type, by branch
+  accountCount       Int
+  exceptionCount     Int
+
+  runById     String   @db.Uuid
+  completedAt DateTime @default(now())
+
+  positions  IracPosition[]
+  exceptions IracException[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId, completedAt])
+  @@index([importId])
+}
+
+/// Per-account engine output of a run (SDD irac_computed_positions).
+model IracPosition {
+  id       String @id @db.Uuid // assigned by the run action so exceptions can reference it in one batch
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  runId String  @db.Uuid
+  run   IracRun @relation(fields: [runId], references: [id], onDelete: Restrict)
+
+  recordId String         @db.Uuid
+  record   IracLoanRecord @relation(fields: [recordId], references: [id], onDelete: Restrict)
+
+  branchId  String @db.Uuid
+  accountNo String
+
+  dpd                    Int
+  npaDate                DateTime?           @db.Date
+  computedClassification IracAssetClass
+  computedProvision      Decimal             @db.Decimal(18, 2)
+  securedPortion         Decimal             @db.Decimal(18, 2)
+  unsecuredPortion       Decimal             @db.Decimal(18, 2)
+  bankClassification     IracAssetClass
+  bankProvision          Decimal             @db.Decimal(18, 2)
+  provisionShortfall     Decimal             @db.Decimal(18, 2) // max(0, computed - bank)
+  deviations             IracDeviationType[]
+
+  exceptions IracException[]
+
+  @@index([tenantId])
+  @@index([runId, branchId])
+}
+
+/// Audit exception raised by a run for a classification or provision deviation.
+model IracException {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  runId String  @db.Uuid
+  run   IracRun @relation(fields: [runId], references: [id], onDelete: Restrict)
+
+  positionId String       @db.Uuid
+  position   IracPosition @relation(fields: [positionId], references: [id], onDelete: Restrict)
+
+  branchId  String            @db.Uuid
+  accountNo String
+  type      IracDeviationType
+  severity  Severity
+  amount    Decimal           @db.Decimal(18, 2) // provision shortfall at the run (0 for classification-only)
+  detail    String            @db.Text
+
+  createdAt DateTime @default(now())
+
+  @@index([tenantId])
+  @@index([runId, branchId])
+  @@index([runId, type])
+}
+
+// ─── risk register (sdd wave) ───────────────────────────────────────────────
+
+/// M14: one row per (auditable entity, audit type) the entity is subject to.
+/// The RBI-required periodicity is derived in src/lib/audit-universe-engine.ts
+/// (RBIA from the entity's composite risk score; other types fixed);
+/// frequencyOverride is the bank's planned periodicity when it differs.
+model AuditUniverseCoverage {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  entityId String              @db.Uuid
+  entity   AuditUniverseEntity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+
+  auditType         String    // "RBIA", "INTERNAL_INSPECTION", "CONCURRENT", "IS_AUDIT", "STATUTORY"
+  frequencyOverride Int?      // months; null = RBI-required periodicity
+  surpriseRequired  Boolean   @default(false)
+  lastAuditDate     DateTime?
+  lastAuditRating   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, id])
+  @@unique([entityId, auditType])
+  @@index([tenantId])
+}
+
+// ─── quality (sdd wave) ───
+
+enum QaCycleKind {
+  INTERNAL_ANNUAL
+  EXTERNAL_PERIODIC
+}
+
+enum QaCycleStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum QaActionStatus {
+  OPEN
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+/// One quality assessment of the internal audit function (SDD M13): the
+/// annual internal self-assessment, or support for a periodic external
+/// review. Creating a cycle snapshots every criterion of the framework into
+/// QaSelfAssessment rows; completing it freezes the ratings.
+model QaAssessmentCycle {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  kind             QaCycleKind
+  /// First calendar year of the fiscal year: 2025 means FY 2025-26.
+  fiscalYear       Int
+  title            String
+  frameworkVersion String
+  status           QaCycleStatus @default(IN_PROGRESS)
+  /// External reviewer (firm or person) for an EXTERNAL_PERIODIC cycle.
+  externalAssessor String?
+  /// Overall conformance at completion: CONFORMS, PARTIALLY_CONFORMS, DOES_NOT_CONFORM.
+  overallRating    String?
+  summary          String?       @db.Text
+
+  completedById String?   @db.Uuid
+  completedAt   DateTime?
+  createdById   String    @db.Uuid
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  assessments        QaSelfAssessment[]
+  improvementActions QaImprovementAction[]
+
+  @@unique([tenantId, kind, fiscalYear])
+  @@unique([tenantId, id])
+  @@index([tenantId])
+}
+
+/// An improvement action raised against a QA gap: owner, target date, status.
+/// issueId is reserved for conversion into an M12 issue once that module lands.
+model QaImprovementAction {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  cycleId      String            @db.Uuid
+  cycle        QaAssessmentCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  assessmentId String?           @db.Uuid
+  assessment   QaSelfAssessment? @relation(fields: [assessmentId], references: [id], onDelete: SetNull)
+
+  title       String
+  description String?        @db.Text
+  ownerId     String         @db.Uuid
+  targetDate  DateTime       @db.Date
+  status      QaActionStatus @default(OPEN)
+  completedAt DateTime?
+  closureNote String?        @db.Text
+  issueId     String?        @db.Uuid
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@index([cycleId])
+  @@index([ownerId, status])
+}
+
+// ─── M15 Concurrent Audit (sdd wave) ───
+// SDD v3 p.60 (scope templates, rapid entry workbench, serious-irregularity
+// escalation, de-duplication with RBIA) and p.8 (Concurrent Auditor sees
+// assigned entities only). Scope templates reuse ConcurrentAuditTemplate.
+
+enum ConcurrentAuditPeriodicity {
+  WEEKLY
+  MONTHLY
+}
+
+enum ConcurrentPeriodStatus {
+  OPEN
+  SUBMITTED
+}
+
+/// SDD p.60 quick status: satisfactory / observation raised / serious irregularity.
+enum ConcurrentEntryStatus {
+  SATISFACTORY
+  EXCEPTION
+  SERIOUS_IRREGULARITY
+}
+
+/// Who audits what: one concurrent auditor (internal staff or a CA firm's
+/// user) on one branch or one HO function, at a weekly or monthly cadence,
+/// against a set of scope templates.
+model ConcurrentAuditAssignment {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  auditorId String @db.Uuid
+  auditor   User   @relation("ConcurrentAuditor", fields: [auditorId], references: [id])
+
+  /// CA firm name and ICAI firm registration number; null for internal staff.
+  firmName           String?
+  firmRegistrationNo String?
+
+  /// Exactly one of branchId / hoFunction is set.
+  branchId   String? @db.Uuid
+  branch     Branch? @relation(fields: [branchId], references: [id])
+  hoFunction String?
+
+  periodicity ConcurrentAuditPeriodicity @default(MONTHLY)
+  templateIds String[]                   @db.Uuid
+
+  startDate DateTime  @db.Date
+  endDate   DateTime? @db.Date
+  isActive  Boolean   @default(true)
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  periods ConcurrentAuditPeriod[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@index([tenantId, auditorId])
+  @@index([tenantId, branchId])
+}
+
+/// One week or month of an assignment. Created on the first entry.
+model ConcurrentAuditPeriod {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  assignmentId String                    @db.Uuid
+  assignment   ConcurrentAuditAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+
+  periodStart DateTime               @db.Date
+  periodEnd   DateTime               @db.Date
+  status      ConcurrentPeriodStatus @default(OPEN)
+
+  submittedById String?   @db.Uuid
+  submittedAt   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  entries ConcurrentAuditEntry[]
+
+  @@unique([assignmentId, periodStart])
+  @@unique([tenantId, id])
+  @@index([tenantId])
+}
+
+/// One checkpoint's result in one period. Checkpoint text is snapshotted so
+/// a later template edit does not rewrite what the auditor examined.
+model ConcurrentAuditEntry {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  periodId String                @db.Uuid
+  period   ConcurrentAuditPeriod @relation(fields: [periodId], references: [id], onDelete: Cascade)
+
+  templateId     String                  @db.Uuid
+  template       ConcurrentAuditTemplate @relation(fields: [templateId], references: [id])
+  scopeArea      String
+  checkpointCode String
+  checkpointText String                  @db.Text
+
+  status         ConcurrentEntryStatus
+  amountInvolved Decimal?              @db.Decimal(15, 2)
+  remarks        String?               @db.Text
+
+  enteredById String   @db.Uuid
+  enteredAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  /// De-duplication: the open RBIA observation this exception repeats.
+  linkedObservationId String?      @db.Uuid
+  linkedObservation   Observation? @relation("ConcurrentEntryLink", fields: [linkedObservationId], references: [id], onDelete: SetNull)
+  linkedById          String?      @db.Uuid
+  linkedAt            DateTime?
+
+  escalations ConcurrentAuditEscalation[]
+
+  @@unique([periodId, templateId, checkpointCode])
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([linkedObservationId])
+}
+
+/// Append-only record of a serious-irregularity escalation. escalatedAt is
+/// set server-side at insert, never supplied by the client (RBI timestamp
+/// integrity); rows are never updated or deleted by the application.
+model ConcurrentAuditEscalation {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  entryId String               @db.Uuid
+  entry   ConcurrentAuditEntry @relation(fields: [entryId], references: [id], onDelete: Restrict)
+
+  escalatedById String   @db.Uuid
+  escalatedAt   DateTime @default(now())
+  /// CAE and audit manager user ids notified in the same transaction.
+  recipientIds  String[] @db.Uuid
+  summary       String   @db.Text
+
+  @@index([tenantId])
+  @@index([tenantId, escalatedAt])
+  @@index([entryId])
+}
+
+// ─── treasury (sdd wave) ───
+// M17 Investment & Treasury Audit Controls and inter-bank exposure monitoring
+// (RBIAS SDD v3.0 pp. 62, 66). Limits are tenant parameters; the pure engine
+// in src/lib/treasury-engine.ts evaluates them.
+
+/// One row per tenant. Every percentage is a parameter the bank must confirm
+/// against current RBI guidelines; the defaults are placeholders.
+model TreasuryLimitConfig {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @unique @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  brokerSharePct          Decimal @db.Decimal(7, 4) // max share of a broker in the year's deal volume
+  nonSlrCapPct            Decimal @db.Decimal(7, 4) // non-SLR book value vs total deposits
+  nonSlrMinRating         String // lowest acceptable rating for non-SLR holdings
+  htmCeilingPct           Decimal @db.Decimal(7, 4) // HTM book value vs total investments
+  singleBankPct           Decimal @db.Decimal(7, 4)
+  singleBankBasis         String // "TOTAL_DEPOSITS" | "NET_WORTH"
+  aggregateInterbankPct   Decimal @db.Decimal(7, 4)
+  aggregateInterbankBasis String
+  ucbToUcbPct             Decimal @db.Decimal(7, 4)
+  ucbToUcbBasis           String
+  weakBankProvisionPct    Decimal @db.Decimal(7, 4) // provision expected on exposure to banks under RBI directions
+
+  updatedById String?  @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+/// Balance-sheet bases the limits are measured against (total deposits, net
+/// worth), recorded per as-of date. The engine uses the latest figure on or
+/// before the date being checked.
+model TreasuryBalanceFigure {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  asOfDate      DateTime @db.Date
+  totalDeposits Decimal  @db.Decimal(18, 2)
+  netWorth      Decimal  @db.Decimal(18, 2)
+  source        String? // e.g. "Audited balance sheet 31 Mar 2026"
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+
+  @@unique([tenantId, asOfDate])
+  @@index([tenantId])
+}
+
+model ApprovedBroker {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  name           String
+  registrationNo String?
+  approvedOn     DateTime  @db.Date
+  validUntil     DateTime? @db.Date
+  active         Boolean   @default(true)
+  remark         String?   @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+/// A purchase or sale deal. brokerName is null for a direct deal.
+model TreasuryDeal {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  dealDate         DateTime @db.Date
+  dealRef          String?
+  isin             String?
+  side             String // "BUY" | "SELL"
+  amount           Decimal  @db.Decimal(18, 2)
+  brokerName       String?
+  counterpartyType String // "BANK" | "OTHER"; broker on a BANK deal is a breach
+
+  importBatchId String?  @db.Uuid
+  createdAt     DateTime @default(now())
+
+  @@index([tenantId, dealDate])
+  @@index([tenantId, brokerName])
+}
+
+model TreasuryReconciliation {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  period             String // register period reconciled, e.g. "2026-Q3"
+  source             String // "SGL" | "CSGL"
+  statementDate      DateTime @db.Date
+  statementFileName  String
+  matchedCount       Int
+  differenceCount    Int
+  registerOnlyCount  Int
+  statementOnlyCount Int
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+
+  lines TreasuryReconciliationLine[]
+
+  @@index([tenantId, period])
+}
+
+model TreasuryReconciliationLine {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  reconciliationId String                 @db.Uuid
+  reconciliation   TreasuryReconciliation @relation(fields: [reconciliationId], references: [id], onDelete: Cascade)
+
+  isin          String
+  registerFace  Decimal? @db.Decimal(18, 2)
+  statementFace Decimal? @db.Decimal(18, 2)
+  difference    Decimal  @db.Decimal(18, 2) // register - statement
+  status        String // "MATCHED" | "DIFFERENCE" | "REGISTER_ONLY" | "STATEMENT_ONLY"
+
+  @@index([tenantId])
+  @@index([reconciliationId])
+}
+
+/// Quarterly auditor certification that reported investments are held.
+/// DRAFT -> CERTIFIED (auditor) -> REVIEWED (CAE); CAE may return to DRAFT.
+model TreasuryCertification {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  period    String // "2026-Q3"
+  status    String @default("DRAFT") // "DRAFT" | "CERTIFIED" | "REVIEWED"
+  checklist Json // [{ key, answer: "YES"|"NO"|"NA"|null, remark }]
+
+  auditorRemark String?   @db.Text
+  certifiedById String?   @db.Uuid
+  certifiedAt   DateTime?
+  reviewRemark  String?   @db.Text
+  reviewedById  String?   @db.Uuid
+  reviewedAt    DateTime?
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, period])
+  @@index([tenantId])
+}
+
+/// Reason recorded against a flagged limit breach, for ACB review.
+model TreasuryBreachNote {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  area       String // "BROKER" | "NON_SLR" | "HTM" | "INTERBANK"
+  subjectKey String // broker name, counterparty id, or "PORTFOLIO"
+  period     String // FY label ("FY 2026-27") or as-of date (ISO)
+  reason     String @db.Text
+
+  recordedById String   @db.Uuid
+  createdAt    DateTime @default(now())
+
+  @@index([tenantId, area])
+}
+
+model InterbankCounterparty {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  name               String
+  bankType           String // "COMMERCIAL" | "UCB" | "STCB_DCCB" | "SFB" | "OTHER"
+  underRbiDirections Boolean @default(false) // weak / all-inclusive-directions bank
+  active             Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  exposures InterbankExposure[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model InterbankExposure {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  counterpartyId String                @db.Uuid
+  counterparty   InterbankCounterparty @relation(fields: [counterpartyId], references: [id], onDelete: Cascade)
+
+  asOfDate      DateTime @db.Date
+  exposureType  String // "TERM_DEPOSIT" | "CALL_NOTICE" | "CD" | "OTHER"
+  amount        Decimal  @db.Decimal(18, 2)
+  provisionHeld Decimal  @default(0) @db.Decimal(18, 2)
+
+  createdById String   @db.Uuid
+  createdAt   DateTime @default(now())
+
+  @@index([tenantId, asOfDate])
+  @@index([counterpartyId])
+}
+
+// ─── Risk MIS (sdd wave) ───
+
+/// Quarterly RMC/Board risk input (SDD p70 regulatory_metrics): CRAR, NPA
+/// ratios, concentration ratios and the like, entered where no source system
+/// feed exists. One value per tenant, fiscal-year quarter and metric key; the
+/// catalogue of keys lives in src/lib/risk-mis-engine.ts.
+model RegulatoryMetric {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  /// First calendar year of the fiscal year: 2026 means FY 2026-27.
+  fiscalYear Int
+  quarter    Quarter
+  metricKey  String
+  value      Decimal @db.Decimal(18, 4)
+  remarks    String? @db.Text
+  /// "MANUAL" (entered on the inputs page), "CSV", or "FEED" (future MIS feed).
+  source     String  @default("MANUAL")
+
+  enteredById String   @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, fiscalYear, quarter, metricKey])
+  @@index([tenantId])
+}
+
+/// Bank-specific RAG threshold for one housekeeping measure, overriding the
+/// default in src/lib/housekeeping-engine.ts. A value at or above `amber` is
+/// amber, at or above `red` is red.
+model HousekeepingThreshold {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  metricType String
+  /// "COUNT", "AMOUNT" or "AGE_DAYS"
+  measure    String
+  amber      Decimal @db.Decimal(18, 2)
+  red        Decimal @db.Decimal(18, 2)
+
+  updatedById String   @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, metricType, measure])
+  @@index([tenantId])
+}
+
+// ─── M20 governance (sdd wave) ───────────────────────────────────────────────
+
+/// A decision recorded in a committee meeting's minutes.
+model CommitteeDecision {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  meetingId String           @db.Uuid
+  meeting   CommitteeMeeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+
+  sequence    Int
+  agendaRef   String? // agenda item number the decision answers, e.g. "3"
+  text        String  @db.Text
+  createdById String  @db.Uuid
+
+  createdAt DateTime @default(now())
+
+  actionItems CommitteeActionItem[]
+
+  @@unique([meetingId, sequence])
+  @@index([tenantId])
+}
+
+/// A follow-up action arising from a committee meeting.
+model CommitteeActionItem {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  meetingId  String             @db.Uuid
+  meeting    CommitteeMeeting   @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  decisionId String?            @db.Uuid
+  decision   CommitteeDecision? @relation(fields: [decisionId], references: [id], onDelete: SetNull)
+
+  description    String    @db.Text
+  ownerId        String?   @db.Uuid
+  owner          User?     @relation("CommitteeActionOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  dueDate        DateTime? @db.Date
+  status         String    @default("OPEN") // "OPEN", "DONE", "DROPPED"
+  completedAt    DateTime?
+  completionNote String?   @db.Text
+  createdById    String    @db.Uuid
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([meetingId])
+  @@index([tenantId, status, dueDate])
+}
+
+/// A recurring item RBI expects before the Board or ACB (SDD p67 Board
+/// review calendar). Due dates come from governance-calendar-engine.
+model BoardReviewItem {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  code         String // stable key, e.g. "ASSET_QUALITY_NPA"
+  title        String
+  category     String // "ASSET_QUALITY", "INVESTMENT", "AUDIT_FOLLOW_UP", "RISK", "POLICY", "IT_CYBER", "FRAUD", "OTHER"
+  frequency    String // "MONTHLY", "QUARTERLY", "HALF_YEARLY", "ANNUAL"
+  dueDayOffset Int     @default(45) // days after period end the review is due
+  dataSource   String? // where the review's data comes from
+  isMandated   Boolean @default(true)
+  isActive     Boolean @default(true)
+
+  committeeId String?    @db.Uuid
+  committee   Committee? @relation(fields: [committeeId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  completions BoardReviewCompletion[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+}
+
+/// One period of a BoardReviewItem placed before the committee.
+model BoardReviewCompletion {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  reviewItemId String          @db.Uuid
+  reviewItem   BoardReviewItem @relation(fields: [reviewItemId], references: [id], onDelete: Cascade)
+
+  periodKey     String // e.g. "2026-Q2", "2026-H1", "2026-FY", "2026-07"
+  completedAt   DateTime          @db.Date
+  completedById String            @db.Uuid
+  meetingId     String?           @db.Uuid
+  meeting       CommitteeMeeting? @relation(fields: [meetingId], references: [id], onDelete: SetNull)
+  notes         String?           @db.Text
+
+  createdAt DateTime @default(now())
+
+  @@unique([reviewItemId, periodKey])
+  @@index([tenantId])
+}
+
+/// Version history of a policy document (SDD p68): which text was in force
+/// during an audit period.
+model PolicyVersion {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  policyId String         @db.Uuid
+  policy   PolicyDocument @relation(fields: [policyId], references: [id], onDelete: Cascade)
+
+  version         String
+  fileRef         String? // object-store key, ${tenantId}/policies/${policyId}/...
+  fileName        String?
+  approvalDate    DateTime  @db.Date
+  effectiveFrom   DateTime  @db.Date
+  effectiveTo     DateTime? @db.Date // set when the next version takes effect
+  boardMinutesRef String?
+  changeSummary   String?   @db.Text
+  uploadedById    String    @db.Uuid
+
+  createdAt DateTime @default(now())
+
+  @@unique([policyId, version])
+  @@index([tenantId])
+  @@index([policyId, effectiveFrom])
+}
+
+// ─── Continuous auditing (sdd wave) ───
+// SDD M10, pages 46–47. Behind MODULE_FLAGS.continuousAuditing
+// ("continuous_auditing"). Data arrives as CSV uploads today; a live CBS/LOS
+// connector later writes the same CaDataUpload/CaDataRow shape with its own
+// sourceKind (see src/lib/ca-data-source.ts).
+
+enum CaDomain {
+  DEPOSITS
+  LOANS
+  GL
+  TRANSACTIONS
+  KYC
+  STAFF
+}
+
+enum CaRuleCategory {
+  CREDIT
+  CASH
+  KYC_AML
+  NPA
+  OPERATIONAL
+  STAFF
+}
+
+enum DataExceptionStatus {
+  OPEN
+  UNDER_REVIEW
+  EXPLAINED
+  ESCALATED
+  CLOSED
+}
+
+/// One ingested dataset for a domain, with its data-quality report. Only the
+/// rows that passed validation are kept (CaDataRow); the report counts the rest.
+model CaDataUpload {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  domain        CaDomain
+  /// "FILE_UPLOAD" today; a connector records its own kind, e.g. "CBS_CONNECTOR".
+  sourceKind    String   @default("FILE_UPLOAD")
+  fileName      String
+  /// The business date the data describes; rule date gaps measure to it.
+  asOfDate      DateTime @db.Date
+  totalRows     Int
+  validRows     Int
+  /// DataQualityReport from src/lib/ca-data-schemas.ts.
+  qualityReport Json
+  /// Null when a connector, not a person, delivered the data.
+  uploadedById  String?  @db.Uuid
+  createdAt     DateTime @default(now())
+
+  rows CaDataRow[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@index([tenantId, domain, createdAt])
+}
+
+/// A validated, normalised row of a CaDataUpload (numbers as numbers, dates as
+/// YYYY-MM-DD). Bulk data: not a candidate for the audit trigger.
+model CaDataRow {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  uploadId String       @db.Uuid
+  upload   CaDataUpload @relation(fields: [uploadId], references: [id], onDelete: Cascade)
+
+  rowNumber  Int
+  rowKey     String
+  branchCode String?
+  data       Json
+
+  @@index([tenantId])
+  @@index([uploadId])
+}
+
+/// A declarative continuous-auditing rule (CaRuleDefinition in
+/// src/lib/ca-rule-engine.ts). Pack rules carry packCode; bank rules do not.
+model CaRule {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  code        String
+  name        String
+  description String?        @db.Text
+  category    CaRuleCategory
+  domain      CaDomain
+  severity    Severity
+  definition  Json
+  isActive    Boolean        @default(true)
+  packCode    String?
+  packVersion Int?
+
+  createdById String?  @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  exceptions DataException[]
+
+  @@unique([tenantId, code])
+  @@unique([tenantId, id])
+  @@index([tenantId])
+}
+
+/// One evaluation of every active rule against the latest upload per domain.
+model CaRuleRun {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  /// "MANUAL" or "SCHEDULED".
+  trigger           String
+  startedById       String?  @db.Uuid
+  startedAt         DateTime @default(now())
+  rulesEvaluated    Int
+  rowsIngested      Int
+  rowsTested        Int
+  matches           Int
+  exceptionsCreated Int
+  /// Per-rule outcome: [{ ruleId, code, uploadId, rows, matches, created, skipped }].
+  results           Json
+
+  @@unique([tenantId, id])
+  @@index([tenantId, startedAt])
+}
+
+/// The SDD's data_exceptions table: one rule hit on one row (or one group of
+/// rows for duplicate/split rules). fingerprint makes re-runs idempotent, so a
+/// scheduled run over unchanged data never duplicates or reopens an exception.
+model DataException {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  ruleId String @db.Uuid
+  rule   CaRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  runId       String  @db.Uuid
+  uploadId    String? @db.Uuid
+  fingerprint String
+  rowRef      String
+  branchCode  String?
+  branchId    String? @db.Uuid
+
+  severity Severity
+  status   DataExceptionStatus @default(OPEN)
+  summary  String
+  detail   Json
+
+  assigneeId    String? @db.Uuid
+  notes         String? @db.Text
+  observationId String? @db.Uuid
+  engagementId  String? @db.Uuid
+
+  statusChangedById String?   @db.Uuid
+  statusChangedAt   DateTime?
+  detectedAt        DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@unique([tenantId, ruleId, fingerprint])
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, detectedAt])
+  @@index([tenantId, branchCode])
 }

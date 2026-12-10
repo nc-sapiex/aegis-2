@@ -66,16 +66,18 @@ async function main() {
     }
 
     // A DISABLEd rule counts as missing: disabling one is how a superuser
-    // edits the audit trail.
-    const rules = await client.query<{ rulename: string }>(
-      `SELECT r.rulename FROM pg_rewrite r
+    // edits the audit trail (090) or an append-only table (095).
+    const rules = await client.query<{ relname: string; rulename: string }>(
+      `SELECT c.relname, r.rulename FROM pg_rewrite r
          JOIN pg_class c ON c.oid = r.ev_class
-        WHERE c.relname = 'AuditLog' AND r.ev_enabled <> 'D'`,
+        WHERE r.ev_enabled <> 'D'`,
     );
-    const haveRules = new Set(rules.rows.map((r) => r.rulename));
-    for (const rule of REQUIRED_OBJECTS.rules) {
-      if (!haveRules.has(rule))
-        missing.push(`enabled rule ${rule} on AuditLog`);
+    const haveRules = new Set(
+      rules.rows.map((r) => `${r.relname}.${r.rulename}`),
+    );
+    for (const { table, rule } of REQUIRED_OBJECTS.rules) {
+      if (!haveRules.has(`${table}.${rule}`))
+        missing.push(`enabled rule ${rule} on ${table}`);
     }
 
     const role = await client.query<{

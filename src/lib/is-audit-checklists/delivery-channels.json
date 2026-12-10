@@ -1,0 +1,64 @@
+{
+  "code": "IS-CHN",
+  "version": "1.0",
+  "category": "CHANNELS",
+  "name": "Delivery channels",
+  "description": "Internet banking, mobile banking, UPI, ATM and card channels.",
+  "reference": "RBI Comprehensive Cyber Security Framework for Primary (Urban) Co-operative Banks, 2019",
+  "items": [
+    {
+      "code": "CHN-01",
+      "area": "Authentication",
+      "question": "Internet and mobile banking use two-factor authentication for login and for every financial transaction.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "CHN-02",
+      "area": "Authentication",
+      "question": "Customer session timeout, device binding and SIM binding (mobile/UPI) are enforced.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CHN-03",
+      "area": "Limits",
+      "question": "Per-transaction and daily limits are configured per channel and customers can set lower limits.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CHN-04",
+      "area": "Alerts",
+      "question": "SMS / email alerts are sent for every channel transaction and for beneficiary additions.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CHN-05",
+      "area": "Fraud",
+      "question": "A fraud and risk monitoring system screens channel transactions against rules, with alerts actioned within defined timelines.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "CHN-06",
+      "area": "ATM",
+      "question": "ATM switch, EJ and CBS are reconciled daily; cash-retract and failed-transaction reversals are within TAT.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CHN-07",
+      "area": "ATM",
+      "question": "ATMs run a supported operating system, have anti-skimming devices and whitelisting solutions installed.",
+      "riskLevel": "HIGH"
+    },
+    {
+      "code": "CHN-08",
+      "area": "Security",
+      "question": "Channel applications underwent VAPT before go-live and after major changes, with findings closed.",
+      "riskLevel": "CRITICAL"
+    },
+    {
+      "code": "CHN-09",
+      "area": "Disputes",
+      "question": "Customer complaints on failed or unauthorised channel transactions are logged and resolved within the RBI-prescribed TAT.",
+      "riskLevel": "MEDIUM"
+    }
+  ]
+}

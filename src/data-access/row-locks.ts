@@ -31,3 +31,16 @@ export async function lockAnnualAuditPlan(
   `;
   return rows.length === 1;
 }
+
+export async function lockQaAssessmentCycle(
+  tx: Prisma.TransactionClient,
+  tenantId: string,
+  cycleId: string,
+): Promise<boolean> {
+  const rows = await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "QaAssessmentCycle"
+    WHERE id = ${cycleId}::uuid AND "tenantId" = ${tenantId}::uuid
+    FOR UPDATE
+  `;
+  return rows.length === 1;
+}

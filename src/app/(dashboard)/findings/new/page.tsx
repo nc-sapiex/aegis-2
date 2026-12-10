@@ -3,11 +3,19 @@ import { ObservationForm } from "@/components/findings/observation-form";
 import { ChevronLeft } from "@/lib/icons";
 import Link from "next/link";
 import { requirePermission } from "@/lib/guards";
+import { hasPermission } from "@/lib/permissions";
+import { isFeatureEnabled } from "@/data-access/feature-flags";
+import { MODULE_FLAGS } from "@/lib/module-flags";
 
 export default async function CreateObservationPage() {
   const session = await requirePermission("observation:create");
   const tenantId = session.user.tenantId;
   const db = prismaForTenant(tenantId);
+
+  // M11 smart suggestions: only with the flag on and the read permission.
+  const smartSuggestions =
+    hasPermission(session.user.roles, "ai_insights:read") &&
+    (await isFeatureEnabled(tenantId, MODULE_FLAGS.aiAnalytics));
 
   // Fetch dropdown options for form
   const [branches, auditAreas, modules] = await Promise.all([
@@ -50,6 +58,7 @@ export default async function CreateObservationPage() {
         branches={branches}
         auditAreas={auditAreas}
         modules={modules}
+        smartSuggestions={smartSuggestions}
       />
     </div>
   );

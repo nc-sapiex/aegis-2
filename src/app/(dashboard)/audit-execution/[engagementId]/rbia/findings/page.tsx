@@ -5,6 +5,8 @@ import { hasPermission } from "@/lib/permissions";
 import { requirePermission } from "@/lib/guards";
 import { notFound } from "next/navigation";
 import { FindingsList } from "@/components/rbia/findings-list";
+import { isFeatureEnabled } from "@/data-access/feature-flags";
+import { MODULE_FLAGS } from "@/lib/module-flags";
 
 // ---- Page Props --------------------------------------------------------------
 
@@ -37,6 +39,11 @@ export default async function FindingsPage({ params }: PageProps) {
   ]);
 
   const canManageFindings = hasPermission(userRoles, "action_point:manage");
+  // M11 smart suggestions: only with the flag on and the read permission.
+  const smartSuggestions =
+    canManageFindings &&
+    hasPermission(userRoles, "ai_insights:read") &&
+    (await isFeatureEnabled(session.user.tenantId, MODULE_FLAGS.aiAnalytics));
 
   return (
     <FindingsList
@@ -48,6 +55,7 @@ export default async function FindingsPage({ params }: PageProps) {
       branchId={engagement.branchId ?? ""}
       engagementStatus={engagement.status}
       canManageFindings={canManageFindings}
+      smartSuggestions={smartSuggestions}
     />
   );
 }

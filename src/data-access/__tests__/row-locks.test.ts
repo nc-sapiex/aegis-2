@@ -1,11 +1,12 @@
 import { describe, it, expect, vi } from "vitest";
-import { lockAnnualAuditPlan } from "../row-locks";
+import { lockAnnualAuditPlan, lockQaAssessmentCycle } from "../row-locks";
 import { TENANT_A } from "@/test/factories";
 
 const ROW = "91919191-9191-4191-8191-919191919191";
 
 describe.each([
   ["lockAnnualAuditPlan", lockAnnualAuditPlan, "AnnualAuditPlan"],
+  ["lockQaAssessmentCycle", lockQaAssessmentCycle, "QaAssessmentCycle"],
 ] as const)("%s", (_name, lock, table) => {
   it("locks the tenant's row FOR UPDATE on the transaction it is given", async () => {
     const tx = { $queryRaw: vi.fn().mockResolvedValue([{ id: ROW }]) };
