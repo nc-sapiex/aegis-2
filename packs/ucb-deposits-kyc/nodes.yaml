@@ -758,18 +758,17 @@
   isLeaf: false
   weight: 0.16
   isCritical: false
-  description: "Claims on deceased depositors' accounts are settled within the bank's timeline, to the right claimant, on simplified documentation."
-# SME-REVIEW: confirm the current settlement timeline and any compensation for delay in the 2025 UCB Directions
+  description: "Claims on deceased depositors' accounts are settled within the timeline in the Directions, to the right claimant, on simplified documentation."
 - code: DEP-UNC-DCS-01
   moduleCode: DEP-UNC
-  name: "Claims settled within bank's timeline"
+  name: "Claims settled within 15 calendar days"
   path: DEP-UNC/DEP-UNC-DCS/DEP-UNC-DCS-01
   depth: 3
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Claims on deceased depositors' accounts are settled within the period stated in the bank's Board-approved policy and the Directions, and delays beyond it attract the compensation the policy provides."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+  description: "Claims on deceased depositors' accounts are settled within 15 calendar days of receipt of all the required documents, or any shorter period in the bank's Board-approved policy; where a delay is the bank's fault, the claimant is told why and paid interest at no less than Bank Rate plus 4% a year from the date all documents were received."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (paras 249, 251)"
 - code: DEP-UNC-DCS-02
   moduleCode: DEP-UNC
   name: "Survivor or nominee paid without succession papers"

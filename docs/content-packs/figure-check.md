@@ -19,3 +19,14 @@ Base URL for directions: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id
 | 13  | CONFIRMED, with a qualifier                                                                                           | "credit (shadow reversal) ... within 10 working days from the date of such notification" (para 61); resolution "not exceeding 90 days from the date of receipt of the complaint" (para 62(1)). Zero liability within 3 working days is the third-party-breach case (para 56(2), Table 3). Where the UCB is at fault, zero liability applies "irrespective of whether the transaction is reported by the customer or not" (para 56(1)).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | id=13013, paras 56, 59 (Table 3), 61, 62                                                                                                                              |
 
 Counts: 12 CONFIRMED (#2, #4, #13 with qualifiers; #12 rests on the RBI FAQ only), 1 PARTLY CONTRADICTED (#8), 0 NOT FOUND, 0 fully CONTRADICTED.
+
+## Follow-up check (2026-12-11)
+
+Deceased customers' claims, read verbatim from id=13013 (UCB Responsible Business Conduct Directions, 2025, updated 1 Jul 2026), section F.4 and F.5:
+
+- Para 249: deposit-account claims settled "within a period not exceeding 15 calendar days from the date of receipt of all the required documents associated with the claim".
+- Para 250: for lockers and safe custody articles, within 15 calendar days of receipt of all the required documents, the UCB processes the claim and communicates with the claimants to fix the inventory date. The text sets no deadline for handing over the contents.
+- Para 251: for deposit accounts, where the delay is attributable to the UCB, compensation is interest at not less than Bank Rate + 4% a year from the date all required documents were received.
+- Para 252: for lockers and safe custody articles, ₹5,000 for each day of delay beyond the para 250 timeline.
+
+Applied to DEP-UNC-DCS-01, OPS-CSG-FPC-05 and LKR-OPS-NOM-02. Items #6, #7 and #12 above also settled the SME flags on CRD-GL-INT-03, CRD-CC-NPA-02 and the coverage half of OPS-CSG-OMB-02, so those flags were removed or narrowed.

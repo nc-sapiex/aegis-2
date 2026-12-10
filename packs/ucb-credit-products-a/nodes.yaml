@@ -669,7 +669,6 @@
   isCritical: true
   description: "A CC or OD account is classified as NPA when it stays out of order for 90 days: the balance continuously exceeds the limit or drawing power, or there are no credits, or credits do not cover the interest debited, over that period."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
-# SME-REVIEW: The 2025 UCB IRAC Directions were read as "limits not reviewed within 90 days of due date"; the withdrawn master circular used 180 days. Confirm 90 days in the direction text before signing (also CRD-CC-Q19).
 - code: CRD-CC-NPA-02
   moduleCode: CRD-CC
   name: "Unrenewed limits classified per IRAC norms"
@@ -678,8 +677,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "An account whose regular or ad hoc limit has not been reviewed or renewed within 90 days of the due date is classified as NPA, and the CBS flags limits past their review date."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+  description: "An account whose regular or ad hoc limit has not been reviewed or renewed within 90 days of the due date or the date of ad hoc sanction is classified as NPA, and the CBS flags limits past their review date."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025 (para 34)"
 - code: CRD-CC-NPA-03
   moduleCode: CRD-CC
   name: "No evergreening of irregular accounts"
@@ -874,7 +873,6 @@
   weight: 1.0
   isCritical: false
   description: "A loan is renewed only after interest due is paid and the ornaments are re-valued at the current price, and renewal is not used to roll over unpaid interest into a larger loan."
-# SME-REVIEW: The UCB Credit Facilities Directions, 2025 (Ch. IV) set a 12-month tenor cap for bullet repayment gold loans and no regulatory amount ceiling was found; confirm no amount ceiling applies and whether the bank's policy sets one.
 - code: CRD-GL-INT-03
   moduleCode: CRD-GL
   name: "Bullet repayment loans within tenor cap"
@@ -883,7 +881,7 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Bullet repayment gold loans have a tenor of no more than 12 months, are renewed only after accrued interest is paid, stay within any amount limit in the bank's Board-approved policy, and are repaid, principal and interest in one sum, by the due date."
+  description: "Bullet repayment gold loans have a tenor of no more than 12 months, are renewed only after accrued interest is paid, stay within any amount limit in the bank's Board-approved policy (the Directions set none), and are repaid, principal and interest in one sum, by the due date."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
 - code: CRD-GL-INT-04
   moduleCode: CRD-GL

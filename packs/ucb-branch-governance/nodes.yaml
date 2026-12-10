@@ -85,7 +85,7 @@
   isCritical: false
   description: "Where the bank is covered by the Reserve Bank - Integrated Ombudsman Scheme, 2026 (scheduled UCBs, and non-scheduled UCBs with deposits of ₹50 crore and above), the name and contact details of the bank's Principal Nodal Officer are displayed at the branch and are current."
   regulatoryRef: "Reserve Bank - Integrated Ombudsman Scheme, 2026"
-# SME-REVIEW: Confirm the display and language requirements of the Reserve Bank - Integrated Ombudsman Scheme, 2026 and whether the bank is covered.
+# SME-REVIEW: Confirm the display and language requirements of the Reserve Bank - Integrated Ombudsman Scheme, 2026.
 - code: OPS-CSG-OMB-02
   moduleCode: OPS-CSG
   name: "Ombudsman scheme features displayed"
@@ -210,7 +210,6 @@
   isCritical: false
   description: "Customers using electronic banking are registered for SMS alerts on their mobile number, and alerts are sent for every electronic debit, as the RBI directions on customer liability for unauthorised electronic transactions require."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. IV, Section C)"
-# SME-REVIEW: Confirm the claim settlement timeline in the current RBI instructions for co-operative banks and the bank's policy.
 - code: OPS-CSG-FPC-05
   moduleCode: OPS-CSG
   name: "Deceased depositors' claims settled promptly"
@@ -219,7 +218,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Claims on accounts of deceased depositors are settled in favour of nominees or survivors within the time set in the bank's Board-approved policy, with simplified documentation where a nomination exists."
+  description: "Claims on accounts of deceased depositors are settled in favour of nominees or survivors within 15 calendar days of receipt of all the required documents, or any shorter time in the bank's Board-approved policy, with simplified documentation where a nomination exists."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (para 249)"
 - code: OPS-CSG-INC
   moduleCode: OPS-CSG
   name: "Senior Citizens and Persons with Disabilities"

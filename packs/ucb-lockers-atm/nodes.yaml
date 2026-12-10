@@ -264,7 +264,6 @@
   isCritical: false
   description: "Hirers are offered nomination at allotment; the nomination, or the hirer's written decision not to nominate, is recorded in CBS and acknowledged to the hirer."
   regulatoryRef: Banking Companies (Nomination) Rules, 2025, as applied by Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025
-# SME-REVIEW: confirm the claim settlement timeline (15 days from receipt of claim in the withdrawn 2021 locker circular) under the UCB RBC Directions, 2025; the Directions (para 252) set compensation of ₹5,000 per day for delayed settlement.
 - code: LKR-OPS-NOM-02
   moduleCode: LKR-OPS
   name: Claims settled within timeline
@@ -273,8 +272,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Claims from nominees or surviving joint hirers are settled within the timeline in the Directions and the bank's Board-approved policy, counted from receipt of the claim with proof of death and identity, and delay beyond it is compensated at ₹5,000 per day as the Directions provide."
-  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
+  description: "Within 15 calendar days of receiving all the required documents, the bank processes each claim on a deceased hirer's locker or safe custody articles and tells the claimants the date fixed for taking the inventory, and pays the claimants ₹5,000 for each day it misses that timeline."
+  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (paras 250, 252)
 - code: LKR-OPS-NOM-03
   moduleCode: LKR-OPS
   name: Inventory taken on release of contents
