@@ -6,6 +6,7 @@ import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
 import { hasPermission } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
 import { getBranchesForAnnualPlan } from "@/data-access/audit-plans";
+import { lockAnnualAuditPlan } from "@/data-access/row-locks";
 import { fiscalYearLabel, type Quarter } from "@/lib/fiscal-year";
 import { GENERATOR_SOURCE } from "@/lib/annual-plan-snapshot";
 import { GenerateAnnualPlanSchema } from "./schemas";
@@ -21,15 +22,24 @@ const QUARTERS: Quarter[] = [
 /** A refusal whose message is safe to show the user as-is. */
 class PlanRefusal extends Error {}
 
+const PLAN_CHANGED =
+  "The plan changed while you were working on it. Reload the page.";
+
+/** Prisma's unique-constraint violation. */
+function isUniqueViolation(error: unknown): boolean {
+  return (error as { code?: string } | null)?.code === "P2002";
+}
+
 /**
  * Generate the annual audit plan from RAM scores and audit frequency.
  *
  * Two modes:
  * 1. Preview (autoCreateEngagements=false): returns the computed schedule.
  * 2. Commit (autoCreateEngagements=true), in one audited transaction:
- *    - creates the year's DRAFT AnnualAuditPlan (v1), or reuses the current
- *      version when it is still DRAFT; refuses when it is submitted or
- *      approved ("Revise the plan first");
+ *    - creates the year's DRAFT AnnualAuditPlan (v1), or locks the current
+ *      version FOR UPDATE and reuses it when it is still DRAFT under the
+ *      lock; refuses when it is submitted or approved ("Revise the plan
+ *      first");
  *    - makes sure the year has all four quarter AuditPlan rows, linked to
  *      that version;
  *    - deletes the engagements an earlier commit generated that are still
@@ -94,11 +104,30 @@ export async function generateAnnualPlan(input: GenerateAnnualPlanInput) {
       "audit_plan.generated",
       async (tx) => {
         // 1. The year's current version: create v1, reuse a DRAFT, or refuse.
-        const current = await tx.annualAuditPlan.findFirst({
-          where: { tenantId, fiscalYear: fyYear },
-          orderBy: { version: "desc" },
-          select: { id: true, version: true, status: true },
-        });
+        //    An existing version is locked FOR UPDATE and read again under
+        //    the lock, so a regenerate and a submit (or revise) of the same
+        //    version run one after the other, never interleaved. Two first
+        //    commits for a year race on the (tenantId, fiscalYear, version)
+        //    unique constraint instead; the loser is rolled back and told
+        //    the plan changed (see the catch below).
+        const latestVersion = () =>
+          tx.annualAuditPlan.findFirst({
+            where: { tenantId, fiscalYear: fyYear },
+            orderBy: { version: "desc" },
+            select: { id: true, version: true, status: true },
+          });
+
+        const found = await latestVersion();
+        let current = found;
+        if (found) {
+          await lockAnnualAuditPlan(tx, tenantId, found.id);
+          current = await latestVersion();
+          // A revise committed while we waited: the locked row is now
+          // SUPERSEDED and a newer version is the current one.
+          if (!current || current.id !== found.id) {
+            throw new PlanRefusal(PLAN_CHANGED);
+          }
+        }
 
         if (current && current.status === "SUBMITTED") {
           throw new PlanRefusal(
@@ -207,6 +236,11 @@ export async function generateAnnualPlan(input: GenerateAnnualPlanInput) {
   } catch (error) {
     if (error instanceof PlanRefusal) {
       return { success: false as const, error: error.message };
+    }
+    // Two first commits for the same year: the (tenantId, fiscalYear,
+    // version) unique constraint let one create v1 and rolled this one back.
+    if (isUniqueViolation(error)) {
+      return { success: false as const, error: PLAN_CHANGED };
     }
     logger.error(
       {

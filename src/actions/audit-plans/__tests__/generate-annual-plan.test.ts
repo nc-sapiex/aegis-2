@@ -60,12 +60,22 @@ type Current = { id: string; version: number; status: string } | null;
 
 function makeTx(opts: {
   current: Current;
+  /** What the re-read under the row lock sees; defaults to `current`. */
+  afterLock?: Current;
   existingRows?: { quarter: string; id: string; annualPlanId: string | null }[];
   started?: { branchId: string }[];
 }) {
   return {
+    $queryRaw: vi
+      .fn()
+      .mockResolvedValue(opts.current ? [{ id: opts.current.id }] : []),
     annualAuditPlan: {
-      findFirst: vi.fn().mockResolvedValue(opts.current),
+      findFirst: vi
+        .fn()
+        .mockResolvedValueOnce(opts.current)
+        .mockResolvedValue(
+          opts.afterLock === undefined ? opts.current : opts.afterLock,
+        ),
       create: vi
         .fn()
         .mockResolvedValue({ id: ANNUAL_PLAN, version: 1, status: "DRAFT" }),
@@ -287,4 +297,90 @@ describe("generateAnnualPlan", () => {
       expect(tx.auditPlan.create).not.toHaveBeenCalled();
     },
   );
+
+  it("locks an existing version FOR UPDATE and re-reads it before deciding", async () => {
+    const tx = makeTx({
+      current: { id: ANNUAL_PLAN, version: 2, status: "DRAFT" },
+    });
+    runTx(tx);
+
+    await generateAnnualPlan({
+      fiscalYear: "2026-27",
+      autoCreateEngagements: true,
+    });
+
+    expect(tx.$queryRaw).toHaveBeenCalledTimes(1);
+    const [sql, ...params] = tx.$queryRaw.mock.calls[0];
+    expect((sql as string[]).join("?")).toMatch(
+      /FROM "AnnualAuditPlan"[\s\S]*"tenantId"[\s\S]*FOR UPDATE/,
+    );
+    expect(params).toEqual([ANNUAL_PLAN, TENANT_A]);
+    const [first, second] =
+      tx.annualAuditPlan.findFirst.mock.invocationCallOrder;
+    const lockAt = tx.$queryRaw.mock.invocationCallOrder[0];
+    expect(first).toBeLessThan(lockAt);
+    expect(lockAt).toBeLessThan(second);
+    expect(lockAt).toBeLessThan(
+      tx.auditEngagement.deleteMany.mock.invocationCallOrder[0],
+    );
+  });
+
+  it("refuses when a submit committed while it waited for the lock", async () => {
+    const tx = makeTx({
+      current: { id: ANNUAL_PLAN, version: 1, status: "DRAFT" },
+      afterLock: { id: ANNUAL_PLAN, version: 1, status: "SUBMITTED" },
+    });
+    runTx(tx);
+
+    const result = await generateAnnualPlan({
+      fiscalYear: "2026-27",
+      autoCreateEngagements: true,
+    });
+
+    expect(result).toEqual({
+      success: false,
+      error:
+        "The FY 2026-27 plan (v1) is submitted for approval. It can be regenerated after it is returned.",
+    });
+    expect(tx.auditPlan.create).not.toHaveBeenCalled();
+    expect(tx.auditEngagement.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it("refuses when a revise made a newer version current while it waited", async () => {
+    const tx = makeTx({
+      current: { id: ANNUAL_PLAN, version: 1, status: "DRAFT" },
+      afterLock: { id: "newer-version", version: 2, status: "DRAFT" },
+    });
+    runTx(tx);
+
+    const result = await generateAnnualPlan({
+      fiscalYear: "2026-27",
+      autoCreateEngagements: true,
+    });
+
+    expect(result).toEqual({
+      success: false,
+      error: "The plan changed while you were working on it. Reload the page.",
+    });
+    expect(tx.auditEngagement.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it("a first commit takes no lock and loses a v1 race with a clean refusal", async () => {
+    const tx = makeTx({ current: null });
+    tx.annualAuditPlan.create.mockRejectedValue(
+      Object.assign(new Error("Unique constraint failed"), { code: "P2002" }),
+    );
+    runTx(tx);
+
+    const result = await generateAnnualPlan({
+      fiscalYear: "2026-27",
+      autoCreateEngagements: true,
+    });
+
+    expect(tx.$queryRaw).not.toHaveBeenCalled();
+    expect(result).toEqual({
+      success: false,
+      error: "The plan changed while you were working on it. Reload the page.",
+    });
+  });
 });

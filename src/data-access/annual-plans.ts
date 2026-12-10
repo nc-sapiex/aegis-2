@@ -1,5 +1,6 @@
 import "server-only";
 import { prismaForTenant } from "./prisma";
+import { lockAnnualAuditPlan } from "./row-locks";
 import type { Prisma } from "@/generated/prisma/client";
 import type { AnnualPlanStatus } from "@/generated/prisma/enums";
 import type { AuthSession as Session } from "@/lib/auth";
@@ -260,11 +261,23 @@ export async function getAnnualPlanExport(
 /** A refusal whose message is safe to show the user as-is. */
 export class AnnualPlanActionError extends Error {}
 
+/**
+ * Lock one version's row FOR UPDATE, then read it. Every status move
+ * (submit, return, approve, board approval, revise) starts here, and a
+ * regenerate takes the same lock (generate-annual-plan.ts), so they queue
+ * on the row: the second one reads the first one's
+ * committed status and its transition check refuses it. Anything the caller
+ * reads after this call (engagements for the snapshot, say) is read under
+ * the lock too.
+ */
 export async function findAnnualPlanInTx(
   tx: Prisma.TransactionClient,
   tenantId: string,
   annualPlanId: string,
 ) {
+  if (!(await lockAnnualAuditPlan(tx, tenantId, annualPlanId))) {
+    throw new AnnualPlanActionError("Annual plan not found.");
+  }
   const plan = await tx.annualAuditPlan.findFirst({
     where: { id: annualPlanId, tenantId },
     select: {
