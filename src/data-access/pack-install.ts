@@ -5,7 +5,7 @@ import { withAuditedMutation } from "@/data-access/audited-mutation";
 import type { Actor } from "@/lib/session-context";
 import { readPackArchive } from "@/lib/pack/inspect";
 import { verifyPackManifest } from "@/lib/pack/sign";
-import { checkEntitlement } from "@/lib/pack/entitlement";
+import { CORE_PACK_CODE, checkEntitlement } from "@/lib/pack/entitlement";
 import type { PackFiles } from "@/lib/pack/types";
 import { parentPath } from "@/lib/examination-path";
 
@@ -87,6 +87,12 @@ async function upsertPack(
     },
   });
 
+  // Only core's modules start switched on. Every other pack's modules are
+  // created off, so installing a pack never changes what new engagements
+  // auto-select until an admin switches a module on (spec 2026-09-12 §7.6:
+  // "modules rows appear off by default"; library design §3).
+  const modulesStartActive = files.manifest.id === CORE_PACK_CODE;
+
   const moduleIdByCode = new Map<string, string>();
   for (const mod of files.modules) {
     const existing = await tx.auditModule.findUnique({
@@ -105,6 +111,7 @@ async function upsertPack(
           packId: install.id,
           packVersion: files.manifest.version,
           weight: mod.weight, // first install only; bank edits to weight after this are never overwritten below
+          isActive: modulesStartActive, // first install only; the bank's on/off choice is never overwritten below
         },
         update: {
           name: mod.name,
@@ -244,16 +251,18 @@ async function upsertPack(
     });
   }
 
-  // A reinstall after an uninstall must undo uninstallPack's isActive:false —
-  // otherwise the ledger row says installed but every module/node/question
-  // stays dark, with no error anywhere (the bug this comment prevents).
+  // A reinstall after an uninstall must undo uninstallPack's isActive:false
+  // on the pack's content — otherwise the ledger row says installed but every
+  // node/question stays dark, with no error anywhere (the bug this comment
+  // prevents). Modules return to the same state a first install gives them:
+  // on for core, off for every other pack, which an admin then switches on.
   // Scoped to origin: "PACK" for nodes/questions so a bank's own deliberate
   // off-switch on its own BANK-origin content isn't silently overridden.
   if (isReinstall) {
     const reinstalledModuleIds = [...moduleIdByCode.values()];
     await tx.auditModule.updateMany({
       where: { tenantId, id: { in: reinstalledModuleIds } },
-      data: { isActive: true },
+      data: { isActive: modulesStartActive },
     });
     await tx.examinationNode.updateMany({
       where: {

@@ -158,19 +158,25 @@ describe("content pack library, installed over core", () => {
     expect(forex?.applicability).toEqual({ hasForex: true });
   });
 
-  // Records today's installer behaviour, which contradicts the approved
-  // wireframe (spec 2026-09-12 §7.6, "modules rows appear off by default").
-  // Library design §3 and §9 item 6: when the installer creates non-core
-  // pack modules switched off, flip this to `false`.
-  it("installs add-on pack modules active (known gap, library design §9 item 6)", async () => {
-    const libraryModules = await integrationOwner.auditModule.findMany({
-      where: {
-        tenantId,
-        packInstall: { packCode: { in: libraryPackIds } },
+  // Spec 2026-09-12 §7.6 and library design §3: core's modules install on,
+  // every other pack's modules install off, so adding a library pack changes
+  // nothing new engagements auto-select until an admin switches a module on.
+  it("installs core modules on and every library module off", async () => {
+    const modules = await integrationOwner.auditModule.findMany({
+      where: { tenantId, packId: { not: null } },
+      select: {
+        code: true,
+        isActive: true,
+        packInstall: { select: { packCode: true } },
       },
-      select: { isActive: true },
     });
-    expect(libraryModules.length).toBeGreaterThan(0);
-    expect(libraryModules.every((m) => m.isActive)).toBe(true);
+    const core = modules.filter((m) => m.packInstall?.packCode === "core");
+    const library = modules.filter((m) =>
+      libraryPackIds.includes(m.packInstall?.packCode ?? ""),
+    );
+    expect(core.length).toBeGreaterThan(0);
+    expect(library.length).toBeGreaterThan(0);
+    expect(core.filter((m) => !m.isActive).map((m) => m.code)).toEqual([]);
+    expect(library.filter((m) => m.isActive).map((m) => m.code)).toEqual([]);
   });
 });

@@ -44,27 +44,28 @@ head-office pack.
 
 ## 3. Coexistence with core
 
-The approved module-admin wireframe (spec 2026-09-12 §7.6) says an
-installed pack's "modules rows appear off by default". The installer does
-not do that yet. `upsertPack` creates `AuditModule` rows without setting
-`isActive`, so they take the schema default `true`. `createEngagement`
-then auto-selects every active module whose applicability matches the
-branch. Checked on the disposable database after installing core and the
-library: `CASH`, `OPS-CASH` and `HO-INV` all came back `isActive = true`.
+The installer creates core's modules switched on and every other pack's
+modules switched off, as the approved module-admin wireframe requires
+(spec 2026-09-12 §7.6: "modules rows appear off by default"). A reinstall
+after an uninstall puts modules back the same way. Once a module exists,
+the admin's on/off choice survives upgrades. `createEngagement`
+auto-selects only active modules, so installing a library pack changes
+nothing on new engagements until an admin switches a module on.
 
-Until the installer is fixed (§9 item 6), installing a library pack has two
-effects:
+Before that fix, `upsertPack` left `isActive` at the schema default
+`true`. On the disposable database, `CASH`, `OPS-CASH` and `HO-INV` all
+came back active, so a library pack would have doubled up against core and
+put `ucb-head-office` on every branch engagement.
 
-- Its always-on modules sit beside core's IA areas on every new branch
-  engagement and count the same ground twice in the composite. The bank
-  has to switch off one side by hand, using the crosswalk in §5.
-- `ucb-head-office` modules (applicability `{}`) land on every branch
-  engagement. Do not install that pack on a branch-audit tenant until
-  item 6 is done.
-
-Retiring core 1.0.0's IA areas in favour of this library needs a
-core 2.0.0 that deactivates the old codes, and the installer does not yet
-deactivate codes a new version drops. That is follow-up work (§9).
+One gap remains. `toggleModule` refuses to switch off a core module ("A
+core module cannot be switched off."), so a bank cannot follow the §5
+crosswalk by turning off a core IA area and turning on its library
+replacement. A bank that switches on a library module that overlaps core
+still counts that ground twice in the composite. Until core 2.0.0 retires
+the IA areas (§9 items 2–3), switch on only library modules with no core
+counterpart in §5: CRD-TL, CRD-CC, CRD-MSE, CRD-LAD, the three
+`ucb-currency-chest` modules, and HO-CAP, HO-GOV and HO-FRM on head-office
+tenants. Every other library module overlaps a core area.
 
 ## 4. Pack portfolio
 
@@ -84,8 +85,8 @@ deactivate codes a new version drops. That is follow-up work (§9).
 
 `ucb-head-office`: spec 2026-09-12 §6.2 (Q13) keeps head-office RBIA
 engagements out of 2.0. The pack is authored now so the content exists.
-It must not be installed on a branch-audit tenant until add-on modules
-install switched off (§3, §9 item 6).
+Its modules install switched off (§3); keep them off on branch-audit
+tenants.
 
 `loanProducts` tokens (no UI writes the field yet, so this table is the
 vocabulary; `HOUSING`, `GOLD`, `VEHICLE` already appear in tests):
@@ -287,8 +288,8 @@ Every remaining uncertainty is a `# SME-REVIEW` comment, collected into
    (`docs/content-packs/sme-review-register.md`), reviewing every statement flagged
    `# SME-REVIEW` and every regulatory reference before a pack is signed.
 5. A UI to set `Branch.loanProducts`, using the tokens in §4.
-6. Installer creates the modules of every pack except `core` with
-   `isActive = false`, as the approved wireframe (spec 2026-09-12 §7.6)
-   requires, so that installing a pack never changes what new engagements
-   auto-select until an admin switches a module on. This blocks shipping
-   any library pack to a bank that runs core (§3).
+6. Done on this branch: the installer creates the modules of every pack
+   except `core` with `isActive = false` (§3).
+7. Let a bank switch off a core module that a switched-on library module
+   replaces, or ship core 2.0.0 (item 3), so overlapping modules stop
+   counting twice.

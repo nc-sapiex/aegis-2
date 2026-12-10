@@ -147,6 +147,9 @@ describe("installPack", () => {
       where: { tenantId, code: "FX" },
     });
     expect(auditModule?.packId).toBe(install?.id);
+    // Add-on pack modules start switched off (spec 2026-09-12 §7.6), so the
+    // install changes nothing new engagements auto-select.
+    expect(auditModule?.isActive).toBe(false);
 
     const node = await integrationOwner.examinationNode.findFirst({
       where: { tenantId, code: "FX-01" },
@@ -184,7 +187,25 @@ describe("installPack", () => {
     expect(Number(node?.weight)).toBe(2.5);
   });
 
-  it("reactivates the pack's module and PACK-origin nodes on reinstall after an uninstall", async () => {
+  it("keeps an admin's switch-on across a reinstall of the same version", async () => {
+    await integrationOwner.auditModule.update({
+      where: { tenantId_code: { tenantId, code: "FX" } },
+      data: { isActive: true },
+    });
+    await installPack(
+      tenantId,
+      actorFor(userId, tenantId),
+      packFile,
+      publicKeyPem,
+      ["pack:example-forex@*"],
+    );
+    const auditModule = await integrationOwner.auditModule.findFirst({
+      where: { tenantId, code: "FX" },
+    });
+    expect(auditModule?.isActive).toBe(true);
+  });
+
+  it("reactivates PACK-origin nodes on reinstall after an uninstall, with the add-on module back off", async () => {
     await integrationOwner.$transaction(async (tx) => {
       await setSessionContext(tx, {
         actor: { kind: "user", userId, tenantId },
@@ -211,10 +232,12 @@ describe("installPack", () => {
     });
     expect(install?.uninstalledAt).toBeNull();
 
+    // A reinstall is an install: an add-on module comes back off, the same
+    // as a first install, and the admin switches it on again.
     const auditModule = await integrationOwner.auditModule.findFirst({
       where: { tenantId, code: "FX" },
     });
-    expect(auditModule?.isActive).toBe(true);
+    expect(auditModule?.isActive).toBe(false);
 
     const node = await integrationOwner.examinationNode.findFirst({
       where: { tenantId, code: "FX-01" },
