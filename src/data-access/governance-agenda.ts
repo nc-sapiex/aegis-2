@@ -1,6 +1,7 @@
 import "server-only";
 import { prismaForTenant } from "./prisma";
 import { getAcbEligibleItems } from "./compliance-items";
+import { SDD_AGENDA_SECTION_PROVIDERS } from "./sdd-pack-providers";
 import type { AuthSession as Session } from "@/lib/auth";
 import { formatAmount } from "@/lib/format-amount";
 import { getQuarterLabel, type Quarter } from "@/lib/fiscal-year";
@@ -76,7 +77,10 @@ export type AgendaSectionProvider = (
 
 export const AGENDA_SECTION_PROVIDERS: Partial<
   Record<ExternalSectionKey, AgendaSectionProvider>
-> = {};
+> = {
+  // M16 IRAC, M19 regulatory hub, M15 concurrent audit (./sdd-pack-providers)
+  ...SDD_AGENDA_SECTION_PROVIDERS,
+};
 
 const EXTERNAL_TITLES: Record<ExternalSectionKey, string> = {
   irac_deviations: "IRAC deviation summary",

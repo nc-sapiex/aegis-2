@@ -7,6 +7,7 @@ import {
   type InspectionPackContext,
 } from "./inspection-pack-registry";
 import { registerCoreInspectionProviders } from "./inspection-pack-providers";
+import { registerSddInspectionProviders } from "./sdd-pack-providers";
 import { getFiscalYearDateRange } from "@/lib/fiscal-year";
 import { logger } from "@/lib/logger";
 import { formatDate } from "@/lib/utils";
@@ -22,6 +23,7 @@ import {
 // Provider modules register on import. A module that adds a component
 // provider adds its import line here, below the core one.
 registerCoreInspectionProviders();
+registerSddInspectionProviders();
 
 export interface ComponentReadiness {
   order: number;
