@@ -85,7 +85,6 @@
   isCritical: false
   description: "A Basic Savings Bank Deposit Account is offered to every eligible applicant as a normal banking service, with no minimum-balance requirement and with the free facilities the Responsible Business Conduct Directions prescribe."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
-# SME-REVIEW: confirm the current rule on a BSBDA holder keeping another savings account
 - code: DEP-CASA-BSB-02
   moduleCode: DEP-CASA
   name: "BSBDA holders hold no other savings account"
@@ -94,8 +93,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "A BSBDA holder does not maintain another savings account at the bank, and where one is found it is closed within the period the Directions allow after notice to the customer."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+  description: "Before opening a BSBD account or converting a savings account to one, the bank obtains the customer's declaration that the customer holds no BSBD account in any other bank, and no customer holds more than one BSBD account with the bank."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. V, Section A.1 (Basic Savings Bank Deposit Account), paras 71-72 (as replaced w.e.f. April 1, 2026)"
 - code: DEP-CASA-BSB-03
   moduleCode: DEP-CASA
   name: "Charges levied per Board-approved schedule"
@@ -106,7 +105,6 @@
   isCritical: false
   description: "Minimum-balance, cheque-book, statement and other service charges are levied only at the rates in the Board-approved schedule of charges, which is displayed in the branch and on the bank's website."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
-# SME-REVIEW: confirm the minimum-balance penalty conditions as they apply to UCBs under the 2025 Directions
 - code: DEP-CASA-BSB-04
   moduleCode: DEP-CASA
   name: "Minimum-balance penalty notified and proportionate"
@@ -115,8 +113,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Penal charges for non-maintenance of minimum balance are levied only after notice to the customer, are proportionate to the shortfall, and never turn the account balance negative."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+  description: "Penal charges for non-maintenance of minimum balance in savings accounts are levied under the Board-approved policy only after the customer is notified by SMS, email or letter and the balance is not restored within at least one month of that notice, are recovered under intimation, are a fixed percentage of the shortfall (slab-based) and reasonable relative to the cost of the service, are not levied on BSBD or inoperative accounts, and never turn the balance negative solely on account of the charge."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. VII, Section A.2, para 102; Ch. V para 66; Ch. VII para 140"
 - code: DEP-CASA-NOM
   moduleCode: DEP-CASA
   name: "Nomination and Special Accounts"
@@ -228,7 +226,6 @@
   weight: 0.12
   isCritical: false
   description: "Current accounts are opened after due diligence on the business and are not allowed to run into unauthorised debit."
-# SME-REVIEW: check whether RBI's exposure-based current-account opening discipline applies to UCBs, and cite it if so
 - code: DEP-CASA-CUR-01
   moduleCode: DEP-CASA
   name: "Current accounts opened after business verification"
@@ -237,7 +234,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Current accounts are opened only after verifying the business activity, its registration or licence, and the applicant's declaration of credit facilities enjoyed with other banks, as the bank's Board-approved policy requires."
+  description: "Before opening or keeping a current or OD account, the bank obtains the customer's banking-system exposure and, where it is ₹10 crore or more, opens a full current/OD account only if it holds at least 10% of the aggregate or fund-based exposure (or qualifies under the two-largest-lender or NOC provisos), otherwise only a collection account; such accounts are flagged in CBS and reviewed at least half-yearly, alongside verification of the business activity, its registration or licence and the applicant's declaration of credit facilities with other banks, as the bank's Board-approved policy requires."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025, Chapter VIIIA, paras 51C-51J"
 - code: DEP-CASA-CUR-02
   moduleCode: DEP-CASA
   name: "Turnover reviewed against business profile"
@@ -331,7 +329,7 @@
   isCritical: false
   description: "Every term deposit is booked at the rate in the Board-approved rate card applicable on the date of deposit for its tenor and amount, and the CBS rate master matches the card for each effective date."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
-# SME-REVIEW: confirm which additional rates UCBs may pay and the restriction on rates to directors and their relatives
+# SME-REVIEW: Whether an elected, non-executive Chairman of the UCB falls within para 11 (the 'fixed tenure' and 'drawing regular salary' qualifiers are ambiguous as to the Chairman); and whether any bank bye-law or RBI instruction outside 13029 sets a director/relative-specific deposit-rate rule, since 13029 itself has none beyond uniform rates (6(2)) and the para 11 list.
 - code: DEP-TD-RAT-02
   moduleCode: DEP-TD
   name: "No unauthorised preferential rates"
@@ -340,8 +338,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "No depositor, including a director of the bank or a director's relative, receives a rate above the card, except the additional rates for senior citizens, staff and bulk deposits that the Board-approved policy and the Interest Rate on Deposits Directions permit."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+  description: "No depositor, including a director or a director's relative, receives a rate other than the published card rate, except the one per cent additional interest for staff, their exclusive associations and the Chairman, CMD, Executive Director, fixed-tenure executives and salaried MD/CEO named in the Directions, senior-citizen scheme rates, and bulk-deposit rates that the Board-approved policy and the Interest Rate on Deposits Directions permit."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025, paras 5(2), 6(2)-(4), 9(2), 11-13"
 - code: DEP-TD-RAT-03
   moduleCode: DEP-TD
   name: "Rate card displayed and disclosed"
@@ -425,7 +423,6 @@
   weight: 1.0
   isCritical: false
   description: "The depositor's maturity instruction (auto-renew, credit to account or pay out) is captured at opening, and each deposit is renewed or paid on its due date per that instruction."
-# SME-REVIEW: confirm the rate rule for the overdue period under the 2025 UCB Directions
 - code: DEP-TD-MAT-03
   moduleCode: DEP-TD
   name: "Interest on overdue deposits per Directions"
@@ -434,8 +431,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Interest for the period a matured deposit remained unpaid or unrenewed is paid at the rate the Interest Rate on Deposits Directions and the bank's policy prescribe, and the CBS applies it consistently on renewal or payment."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+  description: "Matured term deposits left unpaid earn, for the overdue period, the savings account rate or the contracted rate on the matured deposit, whichever is lower; overdue deposits renewed are priced under the Board-approved interest rate policy, and the CBS applies this consistently."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025, paras 14-15"
 - code: DEP-TD-MAT-04
   moduleCode: DEP-TD
   name: "Overdue deposits reviewed and followed up"
@@ -546,7 +543,6 @@
   weight: 1.0
   isCritical: false
   description: "The branch displays the bank's registration with DICGC and information on deposit-insurance coverage in the form DICGC requires, and staff can explain the coverage to depositors."
-# SME-REVIEW: confirm the prohibition on deposit brokerage and the carve-out for daily-deposit agents in the 2025 UCB Directions
 - code: DEP-TD-INS-02
   moduleCode: DEP-TD
   name: "No brokerage for deposit mobilisation"
@@ -555,8 +551,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "No brokerage, commission or incentive in cash or kind is paid to any person for mobilising term deposits, other than the commission to daily-deposit (pigmy) agents under the Board-approved scheme."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+  description: "No remuneration, fee, commission, brokerage or incentive is paid on deposits to any person except commission to door-to-door (pigmy) deposit agents under the Board-approved scheme, remuneration to Business Facilitators or Correspondents, and RBI-approved staff incentives, and no prize or chance-based scheme is used to mobilise deposits."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025, para 40(1)-(2)"
 - code: DEP-TD-INS-03
   moduleCode: DEP-TD
   name: "Only Board-approved deposit schemes offered"
@@ -607,7 +603,6 @@
   isCritical: false
   description: "Savings interest continues to be credited to inoperative accounts regularly, whether or not the account is operated."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
-# SME-REVIEW: confirm the charge restrictions on inoperative accounts under the 2025 UCB Directions
 - code: DEP-UNC-INO-03
   moduleCode: DEP-UNC
   name: "No charges for inoperativity or activation"
@@ -617,7 +612,7 @@
   weight: 1.0
   isCritical: false
   description: "No penal charge for non-maintenance of minimum balance is levied on inoperative accounts, and no charge is levied for activating an inoperative account."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. VII, Section C.1.7, paras 140-141"
 - code: DEP-UNC-INO-04
   moduleCode: DEP-UNC
   name: "Matured unclaimed deposits tracked"
@@ -636,7 +631,6 @@
   weight: 0.16
   isCritical: false
   description: "Accounts at risk of becoming inoperative are reviewed, and the bank makes and records efforts to reach the customer."
-# SME-REVIEW: confirm the review periodicity and intimation requirements in the 2025 UCB Directions
 - code: DEP-UNC-REV-01
   moduleCode: DEP-UNC
   name: "Annual review with customer intimation"
@@ -645,8 +639,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Accounts with no customer-induced activity for the period the Directions set are reviewed at least annually, and holders are informed by letter, e-mail or SMS that the account may become inoperative, with the reasons for non-operation recorded where known."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+  description: "Accounts with no customer-induced transaction for more than a year, and matured term deposits without a renewal mandate whose proceeds remain unclaimed, are reviewed at least annually; holders are informed in writing by letter, email or SMS that the account has not been operated for a year and will become inoperative if not operated in the next year, requiring fresh KYC to reactivate; undelivered or unanswered notices trigger an immediate enquiry into the whereabouts of the holder, nominee or legal heirs; and accounts whose holders reply with reasons are kept operative for one more year."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. VII, Section C.1.1, paras 123-126"
 - code: DEP-UNC-REV-02
   moduleCode: DEP-UNC
   name: "Tracing efforts recorded"
@@ -779,7 +773,6 @@
   isCritical: false
   description: "Where a survivorship mandate or nomination exists, the balance is paid to the survivor or nominee against the death certificate and identity proof, without insisting on a succession certificate or legal-heir documents."
   regulatoryRef: "Banking Regulation Act, 1949, s.45ZA read with s.56; Banking Companies (Nomination) Rules, 2025"
-# SME-REVIEW: confirm the threshold and documents for claims without nomination
 - code: DEP-UNC-DCS-03
   moduleCode: DEP-UNC
   name: "Claims without nomination per simplified procedure"
@@ -788,7 +781,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Claims on accounts with no nomination or survivorship clause are settled under the simplified procedure and the threshold in the bank's Board-approved policy, against the indemnity and documents that policy lists."
+  description: "Claims on deposit accounts with no nomination or survivorship clause, no Will, no contesting claim and no restraining order, where the amount payable is below the threshold of ₹5 lakh (or the higher limit the Board fixes), are settled under the simplified procedure against the Annex VI claim form, death certificate, claimants' OVDs, Annex VII indemnity bond, Annex VIII disclaimer from non-claimant heirs where applicable and a Legal Heir Certificate or Annex IX declaration, without third-party surety, within 15 calendar days of receipt of all documents."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. VII, Section F.1.2 (Deposit Accounts without nominee / survivorship clause), paras 213(3), 217-220, and Section F.4, para 249"
 - code: DEP-UNC-DCS-04
   moduleCode: DEP-UNC
   name: "Deceased claim register maintained"
@@ -961,7 +955,7 @@
   weight: 0.16
   isCritical: false
   description: "KYC is refreshed at the risk-based periodicity, and overdue updation is followed up as the Directions require."
-# SME-REVIEW: confirm the updation periodicities are unchanged in the 2025 UCB KYC Directions
+# SME-REVIEW: Comparison with the pre-2025 (repealed) KYC Master Direction figures to confirm 'unchanged' was not done.
 - code: KYC-CDD-UPD-01
   moduleCode: KYC-CDD
   name: "KYC updated at risk-based periodicity"
@@ -970,8 +964,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "KYC is updated at the periodicity the KYC Directions prescribe for each risk category and the CBS flags accounts falling due."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  description: "KYC is updated at least once every two years for high-risk, eight years for medium-risk and ten years for low-risk customers from account opening or last updation, as the Board-approved KYC policy documents, and the CBS flags accounts falling due."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025, para 41(1)-(2)"
 - code: KYC-CDD-UPD-02
   moduleCode: KYC-CDD
   name: "Self-declaration route applied correctly"
@@ -982,7 +976,7 @@
   isCritical: false
   description: "Where KYC information is unchanged, the customer's self-declaration through a channel the Directions allow is accepted and recorded, and a change of address is supported by a fresh document as required."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
-# SME-REVIEW: confirm the notice sequence before partial freezing for overdue KYC
+# SME-REVIEW: Whether, when and how the bank's Board-approved KYC policy restricts operations (partial freezing) for customers still non-compliant after the reminders; RBI's UCB KYC Directions 2025 prescribe no such step.
 - code: KYC-CDD-UPD-03
   moduleCode: KYC-CDD
   name: "Overdue updation followed up before restriction"
@@ -991,8 +985,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Customers with KYC updation falling due are notified in advance and reminded, and operations are partially restricted only after the notices and time the KYC Directions require."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  description: "Before KYC updation falls due the bank sends at least three advance intimations, at least one by letter, and after the due date at least three reminders, at least one by letter, each recorded in the CBS against the customer; low-risk individuals keep full operations for one year after the due date, and any restriction of operations follows the Board-approved KYC policy."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025, para 41(2) and 41(7)"
 - code: KYC-CDD-UPD-04
   moduleCode: KYC-CDD
   name: "Updation recorded and acknowledged"
@@ -1434,7 +1428,6 @@
   weight: 1.0
   isCritical: false
   description: "Cash deposited by a third party into a customer's account above the threshold in the bank's policy records the depositor's name and identity, and frequent third-party deposits are referred for monitoring."
-# SME-REVIEW: confirm the current cash limit for drafts and pay orders and the purchaser-name requirement for UCBs
 - code: KYC-AML-CSH-04
   moduleCode: KYC-AML
   name: "Cash-funded drafts within prescribed limits"
@@ -1443,5 +1436,5 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Demand drafts, pay orders and similar instruments above the limit the Directions set are issued only by debit to the customer's account or against cheques, and the purchaser's name is shown on the instrument."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  description: "Demand drafts, pay orders, banker's cheques and other remittances of ₹50,000 and above are issued only by debit to the customer's account or against cheques, never against cash, and every demand draft, pay order and banker's cheque carries the purchaser's name on its face whatever its amount."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025, para 74(1) and 74(2)"

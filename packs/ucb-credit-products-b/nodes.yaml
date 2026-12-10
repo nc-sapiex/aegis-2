@@ -206,7 +206,7 @@
   weight: 1.0
   isCritical: false
   description: "The vehicle is inspected at the frequency set in the bank's policy, with commercial vehicles also checked for a valid permit, fitness certificate and road tax."
-# SME-REVIEW: title verified (RBC Directions Ch. VIII, Section E); confirm the release timeline and that it covers vehicle loans of UCBs
+# SME-REVIEW: Confirm the XBRL definition of 'personal loans', which the UCB Responsible Business Conduct Directions (para 3(23)) adopt 'as amended from time to time', still includes auto loans other than for commercial use, so that the 30-day rule covers this vehicle loan.
 - code: CRD-VEH-PDC-04
   moduleCode: CRD-VEH
   name: "Hypothecation released on closure"
@@ -215,8 +215,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "On full repayment, the bank issues the no-objection letter and Form 35 for termination of hypothecation and returns original documents within the regulatory timeline."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section E)"
+  description: "Within 30 days of full repayment or settlement of a vehicle loan to an individual (other than for commercial use), the bank returns the original documents and issues the no-objection letter and Form 35 for termination of hypothecation. For any delay beyond 30 days, the borrower is told the reasons and, where the bank is at fault, compensated at Rs 5,000 per day."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, para 3(23) and Ch. VIII, Section E, paras 262-268"
 - code: CRD-VEH-REC
   moduleCode: CRD-VEH
   name: "Repayment and Recovery"
@@ -245,7 +245,7 @@
   isCritical: true
   description: "Overdue vehicle loans are classified and provided for under the IRAC norms applicable to UCBs, from system-driven identification, with no manual override lacking recorded approval."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
-# SME-REVIEW: reference not verified on rbi.org.in; choose between RBC Directions, 2025 Ch. VIII (Responsible Lending Conduct) and Miscellaneous Supervisory Directions, 2026 Ch. IV
+# SME-REVIEW: The notice period, inventory and redemption-before-sale steps rest on the bank's recovery policy and the loan agreement. No RBI UCB paragraph sets them.
 - code: CRD-VEH-REC-03
   moduleCode: CRD-VEH
   name: "Repossession per fair practices policy"
@@ -254,8 +254,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "A vehicle is repossessed only after notice to the borrower as laid down in the bank's Board-approved fair practices code and recovery policy, with an inventory prepared and the borrower given time to redeem before sale."
-  regulatoryRef: "RBI guidelines on Fair Practices Code for Lenders"
+  description: "A vehicle is repossessed only after notice to the borrower under the bank's Board-approved recovery policy, with an inventory prepared and time given to redeem before sale. Neither the bank nor its agents use intimidation or harassment, including calls before 8:00 a.m. or after 7:00 p.m."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. VIII, Section I, para 325; bank's Board-approved recovery policy"
 - code: CRD-VEH-REC-04
   moduleCode: CRD-VEH
   name: "Repossessed vehicles sold transparently"
@@ -390,7 +390,6 @@
   weight: 0.2
   isCritical: false
   description: "The borrower receives the all-in cost of the loan before signing, and documents are complete."
-# SME-REVIEW: title verified (RBC Directions Ch. VIII, Section A); confirm the effective date of the KFS requirement for UCBs
 - code: CRD-PER-DSC-01
   moduleCode: CRD-PER
   name: "Key Facts Statement issued and acknowledged"
@@ -599,7 +598,7 @@
   weight: 1.0
   isCritical: false
   description: "Every MSME loan application is acknowledged with a reference number and recorded in a register or CBS module showing its date of receipt and status."
-# SME-REVIEW: confirm the policy sets disposal timelines by loan size, and any RBI timelines applicable to UCBs
+# SME-REVIEW: Check that the bank's Board-approved policy actually prescribes the decision time limit(s) (by loan size if it chooses) and whether it requires delays to be reported to the controlling office; RBI does not prescribe either for UCBs.
 - code: CRD-MSE-APR-02
   moduleCode: CRD-MSE
   name: "Applications decided within policy timelines"
@@ -608,8 +607,9 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Applications are disposed of within the timelines in the bank's Board-approved MSME policy, and delays are reported to the controlling office."
-# SME-REVIEW: confirm whether a higher-authority review of MSE rejections is prescribed for UCBs
+  description: "Receipt of every MSE loan application is acknowledged, the dates of receipt, sanction, rejection and disbursement are recorded, and the decision is communicated to the applicant in writing within the time limit prescribed by the Board."
+  regulatoryRef: "Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025, para 30(iii) and (iv)"
+# SME-REVIEW: Bank-specific: which authority, if any, the bank's policy designates to review rejections, and whether the policy requires the reasons (not only the decision) to be given in writing.
 - code: CRD-MSE-APR-03
   moduleCode: CRD-MSE
   name: "Rejection reasons recorded and communicated"
@@ -618,7 +618,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "The reasons for each rejected application are recorded, communicated to the applicant in writing and reviewed at the level the bank's policy requires."
+  description: "The reasons for each rejected MSE application are recorded and the decision is communicated to the applicant in writing within the Board-prescribed time limit, and rejections are reviewed at the level the bank's policy requires."
+  regulatoryRef: "Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025, para 30(iii) and (iv)"
 # SME-REVIEW: confirm the turnover-method threshold the policy uses
 - code: CRD-MSE-APR-04
   moduleCode: CRD-MSE
@@ -658,16 +659,17 @@
   weight: 0.2
   isCritical: false
   description: "Security is taken as the MSE rules allow, and credit guarantee cover is obtained and kept alive."
-# SME-REVIEW: confirm the current collateral-free limit for MSE loans and its applicability to UCBs
+# SME-REVIEW: Confirm against the Nov 28, 2025 UCB repeal list (or any later UCB direction) that no UCB-specific collateral-free MSE limit survives; then check what collateral and credit-guarantee rule the bank's own MSME/loan policy sets.
 - code: CRD-MSE-SEC-01
   moduleCode: CRD-MSE
-  name: "Collateral-free limit for MSEs honoured"
+  name: "MSE collateral and unsecured exposure within limits"
   path: CRD-MSE/CRD-MSE-SEC/CRD-MSE-SEC-01
   depth: 3
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Loans to micro and small enterprises within the regulatory collateral-free limit are sanctioned without collateral security or a third-party guarantee."
+  description: "Collateral for loans to micro and small enterprises is taken as the bank's Board-approved policy provides, and any part of the loan not covered by primary or collateral security stays within the tier-wise single-borrower unsecured limit (₹5 lakh Tier 1, ₹7.5 lakh Tier 2, ₹10 lakh Tier 3 and 4) and the 20 per cent aggregate unsecured ceiling."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025, para 203; Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025, paras 4(6) and 19"
 # SME-REVIEW: confirm the bank's member lending institution status and the CGTMSE fee payment timelines
 - code: CRD-MSE-SEC-02
   moduleCode: CRD-MSE
@@ -716,7 +718,6 @@
   weight: 2.0
   isCritical: true
   description: "Stock statements are received as stipulated, drawing power is recalculated in CBS from the latest one, and drawings above drawing power are not allowed."
-# SME-REVIEW: confirm the SMA sub-categories and their day bands as they apply to UCBs
 - code: CRD-MSE-MON-02
   moduleCode: CRD-MSE
   name: "Special mention accounts identified"
@@ -725,7 +726,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Accounts showing overdues are tagged in CBS into special mention categories (SMA-0, SMA-1, SMA-2) and acted on, so stress is addressed before the account becomes NPA."
+  description: "Accounts are tagged in CBS in the day-end process as SMA-0 (overdue up to 30 days, non-revolving loans only), SMA-1 (more than 30 and up to 60 days) and SMA-2 (more than 60 and up to 90 days); for cash credit/overdraft this is counted on continuous excess over the sanctioned limit or drawing power, whichever is lower; all loans except crop-season agricultural advances are covered and acted on before the account becomes NPA."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Resolution of Stressed Assets) Directions, 2025, paras 10-11; Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025, para 25"
 - code: CRD-MSE-MON-03
   moduleCode: CRD-MSE
   name: "End use and unit visits recorded"
@@ -763,7 +765,7 @@
   weight: 0.2
   isCritical: false
   description: "Stressed MSMEs are referred for revival, and restructured accounts are approved and classified correctly."
-# SME-REVIEW: reference not verified for UCBs; the framework now sits in the MSME lending Master Direction para 4.6, which applies to scheduled commercial banks only
+# SME-REVIEW: Confirm from the Nov 28, 2025 UCB repeal circular (DOR.RRC.REC.302/33-01-010/2025-26) whether any UCB circular had applied the 2016 MSME Revival Framework and whether it was repealed. Whether the bank has a committee for MSME revival is a matter for its own policy (bank-specific).
 - code: CRD-MSE-RST-01
   moduleCode: CRD-MSE
   name: "Revival framework applied to stressed units"
@@ -772,8 +774,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Stressed MSME accounts are identified early and referred to the committee or process set under the bank's Board-approved policy for revival and rehabilitation of MSMEs."
-  regulatoryRef: "RBI Framework for Revival and Rehabilitation of Micro, Small and Medium Enterprises"
+  description: "Stress in MSME accounts is recognised early through SMA classification and dealt with under the bank's Board-approved policy for restructuring / rehabilitation of stressed assets, including any committee or process that policy sets."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Resolution of Stressed Assets) Directions, 2025, paras 8, 10-11 (and 97, 99 for sick SSI units)"
 - code: CRD-MSE-RST-02
   moduleCode: CRD-MSE
   name: "Restructuring viable and approved"
@@ -783,7 +785,6 @@
   weight: 1.0
   isCritical: false
   description: "Each restructured account has a viability assessment, approval by the competent authority, and recorded terms and cut-off date."
-# SME-REVIEW: confirm which RBI restructuring norms for MSMEs currently apply to UCBs (IRAC Directions or Resolution of Stressed Assets Directions, 2025)
 - code: CRD-MSE-RST-03
   moduleCode: CRD-MSE
   name: "Restructured accounts classified correctly"
@@ -792,8 +793,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Restructured accounts are classified and provided for under the restructuring norms applicable to UCBs, and are not upgraded before the specified period of satisfactory performance."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+  description: "Restructured accounts, including MSME accounts, are classified and provided for under the UCB stressed-asset restructuring norms (asset-classification provision plus provision for diminution in fair value), and a restructured NPA is not upgraded before satisfactory performance over the specified period of one year from the first payment due under the package."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Resolution of Stressed Assets) Directions, 2025, paras 5(15), 5(17), 28-33, 38, 41-44; read with Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025, paras 5 and 65"
 
 # ---- CRD-LAD Loans Against Deposits
 - code: CRD-LAD
@@ -814,7 +815,6 @@
   weight: 0.25
   isCritical: false
   description: "Loans are granted only against eligible deposits with the depositor's valid authority."
-# SME-REVIEW: confirm the RBI restriction on advances against deposits of other banks for UCBs
 - code: CRD-LAD-SAN-01
   moduleCode: CRD-LAD
   name: "Own deposits with the bank only"
@@ -823,8 +823,9 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Loans are granted against term deposits held with the bank itself; deposits of other banks are not accepted as security."
-# SME-REVIEW: confirm the RBI position on loans against third-party deposits for UCBs
+  description: "Loans against deposits are granted only under the Board-approved policy and with its prescribed margin maintained at all times, and no credit facility is sanctioned against fixed or term deposit receipts of other banks."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025, para 177; Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025, para 40(7)"
+# SME-REVIEW: Check whether the bank's policy allows loans against third-party deposits at all, and its documentation (depositor's written consent, letter of lien and set-off). Both rest on bank policy and contract law, not on RBI text.
 - code: CRD-LAD-SAN-02
   moduleCode: CRD-LAD
   name: "Third-party deposits only with consent"
@@ -833,7 +834,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "A loan against another person's deposit is granted only where the bank's policy permits it, with the depositor's written consent and a letter of lien and set-off signed by the depositor."
+  description: "Loans against deposits, including any against another person's deposit, are granted only as the Board-approved policy on credit against deposits permits, with its margin maintained, and loans to non-members or nominal members against deposits only within the Co-operative Societies Act, bye-laws and Board ceiling."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025, paras 177-178; Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025, para 25(2)"
 - code: CRD-LAD-SAN-03
   moduleCode: CRD-LAD
   name: "All joint holders sign"
@@ -843,7 +845,7 @@
   weight: 1.0
   isCritical: false
   description: "For joint deposits, the loan application and letter of lien are signed by all joint holders, whatever the operating instruction on the deposit."
-# SME-REVIEW: confirm the conditions for loans against minors' deposits that apply to UCBs
+# SME-REVIEW: Does the bank's policy allow loans against minors' deposits at all, and does it require the guardian's declaration that the loan benefits the minor? These come from bank policy and guardianship law, not RBI's directions.
 - code: CRD-LAD-SAN-04
   moduleCode: CRD-LAD
   name: "Minors' deposits restricted"
@@ -852,7 +854,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Loans against deposits in a minor's name are granted only as the bank's policy permits, with the guardian's declaration that the loan is for the minor's benefit."
+  description: "Loans against deposits in a minor's name are granted only as the Board-approved policy on credit against deposits permits, with its margin maintained, and never so as to leave the minor's account overdrawn."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025, para 177; Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, paras 117-122"
 - code: CRD-LAD-SAN-05
   moduleCode: CRD-LAD
   name: "Deposit receipt verified to CBS"
@@ -1066,7 +1069,6 @@
   weight: 2.0
   isCritical: true
   description: "Cash margin at the rate in the sanction is held in a margin account or a term deposit under lien before the instrument is issued."
-# SME-REVIEW: title and ceilings verified (Concentration Risk Management Directions); confirm the credit conversion factors used for non-fund exposure
 - code: CRD-NFB-SAN-04
   moduleCode: CRD-NFB
   name: "Exposure counted in borrower limits"
@@ -1075,9 +1077,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Outstanding guarantees and letters of credit are counted in the borrower's and group's exposure, which stays within 15% of Tier-I capital for a single borrower and 25% for a group of connected borrowers, and within the bank's policy."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025"
-# SME-REVIEW: confirm the current RBI ceiling on unsecured guarantees for UCBs
+  description: "Guarantees, letters of credit and other non-fund-based facilities are counted in the borrower's and group's exposure at 100% of the sanctioned limit or the outstanding, whichever is higher, and total exposure stays within the Board-fixed ceiling and in any case within 15% (single borrower) and 25% (group) of Tier-I capital."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025, paras 4(1)(ii) and 6"
 - code: CRD-NFB-SAN-05
   moduleCode: CRD-NFB
   name: "Unsecured guarantees within ceiling"
@@ -1086,7 +1087,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Unsecured guarantees stay within the ceiling in RBI's directions for UCBs and the lower limit in the bank's policy."
+  description: "Unsecured guarantees stay within 1.25% and total guaranteed obligations outstanding within 5% of total assets as per the previous year's balance sheet (or are on track to by April 1, 2027 if in breach at issue), and within the lower internal aggregate and individual ceilings the Board policy sets."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025, para 85"
 - code: CRD-NFB-SEC
   moduleCode: CRD-NFB
   name: "Counter-Guarantee and Security"

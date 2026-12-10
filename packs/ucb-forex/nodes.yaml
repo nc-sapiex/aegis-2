@@ -274,7 +274,7 @@
     Unmatched nostro and mirror entries are aged, followed up with the
     correspondent, and long-outstanding items are reported to the controlling
     office.
-# SME-REVIEW: Confirm which UCB AD categories must route forex through a Category I correspondent, and the scope of that arrangement.
+# SME-REVIEW: Check the bank's own RBI authorisation letter (AD Category-I or II) and FEMA 401/2026-RB for any condition on routing through a correspondent. Message, cut-off and settlement procedures are bank-specific.
 - code: FX-ADB-REC-04
   moduleCode: FX-ADB
   name: Correspondent arrangement documented
@@ -283,9 +283,8 @@
   isLeaf: true
   weight: 1
   isCritical: false
-  description: Where the bank routes forex business through a correspondent or
-    sponsor AD bank, the arrangement is documented and the branch follows its
-    message, cut-off and settlement procedures.
+  description: "Where the bank routes forex business through a correspondent or sponsor AD Category-I bank, the arrangement is documented and followed, and if the bank is an AD Category-II, forex prepaid card settlement goes through an AD Category-I bank and any Nostro account it holds has Regional Office approval, one per currency, with no idle balance and no use for prepaid card settlement."
+  regulatoryRef: "Master Direction - Money Changing Activities, Section V paras 5(III) and 21; Foreign Exchange Management (Authorised Persons) Regulations, 2026 (FEMA 401/2026-RB) read with A.P. (DIR Series) Circular No. 09 dated May 06, 2026"
 - code: FX-ADB-REC-05
   moduleCode: FX-ADB
   name: Payment messaging access controlled
@@ -306,7 +305,7 @@
   weight: 0.15
   isCritical: false
   description: Returns to RBI on forex transactions and their accuracy.
-# SME-REVIEW: Confirm the current reporting regime for a UCB AD (FETERS / R-returns, any successor system) and which returns the branch feeds. Reference needs confirming: the cited R-Returns/FETERS Master Direction is not in RBI's current FEMA list (possibly withdrawn); the only reporting direction listed is Master Direction – Reporting under Foreign Exchange Management Act, 1999.
+# SME-REVIEW: Read the body of the Reporting MD (PDF) to confirm the current list of returns, whether FETERS (BOP and QE files) is still current or has a successor, and which returns apply to an AD Category-I vs AD Category-II UCB.
 - code: FX-ADB-RPT-01
   moduleCode: FX-ADB
   name: Forex transactions reported to RBI
@@ -315,11 +314,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description:
-    Forex transactions are reported to RBI in the returns applicable to
-    the bank's AD category within the prescribed timelines, and the branch
-    submits its data to the reporting office on time.
-  regulatoryRef: "RBI Master Direction – Compilation of R-Returns: Reporting under FETERS"
+  description: "Forex transactions are reported to RBI in the returns that Master Direction – Reporting under FEMA, 1999 prescribes for the bank's AD category, including FETERS reporting of purchase and sale transactions, within the prescribed timelines, and the branch submits its data to the reporting office on time."
+  regulatoryRef: "Master Direction – Reporting under Foreign Exchange Management Act, 1999 (FED Master Direction No. 18/2015-16, updated as on October 01, 2026); A.P. (DIR Series) Circular No. 25 dated March 20, 2019 (Compilation of R-Returns: Reporting under FETERS)"
 - code: FX-ADB-RPT-02
   moduleCode: FX-ADB
   name: Correct purpose codes recorded
@@ -330,7 +326,7 @@
   isCritical: false
   description: Every forex transaction carries the purpose code that matches its
     underlying documents, both in CBS and in the data reported to RBI.
-# SME-REVIEW: List the specific statements a UCB AD branch must submit (LRS daily reporting, EDPMS/IDPMS-related statements, others) for this bank's permission scope.
+# SME-REVIEW: Read the full list of returns in the Reporting MD body and map it to the bank's own AD authorisation scope (bank-specific).
 - code: FX-ADB-RPT-03
   moduleCode: FX-ADB
   name: Other prescribed statements submitted
@@ -339,9 +335,8 @@
   isLeaf: true
   weight: 1
   isCritical: false
-  description: Other statements required for the bank's permissions, such as LRS
-    transaction reporting and statements of outstanding export and import items,
-    are submitted on time and agree with branch records.
+  description: "Statements required for the bank's permissions, such as LRS reporting in FETERS and the quarterly statement of doubtful export-advance cases, are submitted on time and agree with branch records, and outstanding export and import items are reported through EDPMS and IDPMS (the XOS and BEF statements are discontinued)."
+  regulatoryRef: "Master Direction – Reporting under FEMA, 1999; Master Direction – Export of Goods and Services, paras C.2(4)(ii), C.15; Master Direction – Import of Goods and Services, para C.10(ii); Master Direction – LRS, Part B para 12"
 - code: FX-ADB-RPT-04
   moduleCode: FX-ADB
   name: Returns agree with ledgers
@@ -419,7 +414,7 @@
   weight: 0.1
   isCritical: false
   description: Independent review of forex business and closure of earlier findings.
-# SME-REVIEW: Confirm the concurrent audit requirement for forex business at UCB AD branches and the bank's Board-approved coverage.
+# SME-REVIEW: Whether the bank's Board-approved concurrent audit policy covers this AD branch (RBI makes branch coverage discretionary), and whether any FEMA / AD-bank direction imposes a separate concurrent audit requirement for AD branches.
 - code: FX-ADB-AUD-01
   moduleCode: FX-ADB
   name: Forex covered by concurrent audit
@@ -428,9 +423,8 @@
   isLeaf: true
   weight: 1
   isCritical: false
-  description: Forex business at the branch is covered by concurrent audit where
-    the bank's policy or RBI guidance requires it, and the auditor's scope
-    includes FEMA compliance.
+  description: "The HO departments handling foreign exchange business are under concurrent audit, any AD branch is covered as the Board-approved concurrent audit policy decides, and the auditor's scope includes the foreign exchange checks RBI lists (LC bills, non-resident accounts, remittances, forward contracts, nostro limits and reconciliation, positions and dealing-room rules)."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Concurrent Audit) Directions, 2026, paras 10, 11(1) and 12(5)"
 - code: FX-ADB-AUD-02
   moduleCode: FX-ADB
   name: Earlier forex observations complied with
@@ -479,7 +473,7 @@
   description:
     Eligibility, limits and purposes of outward remittances by resident
     individuals.
-# SME-REVIEW: Confirm the current LRS limit per financial year and the method of counting remittances across banks.
+# SME-REVIEW: Confirm from Form A2 and the Reporting MD what declaration of remittances made through other ADs is required, and how the AD checks it.
 - code: FX-REM-LRS-01
   moduleCode: FX-REM
   name: Remittances within LRS limit
@@ -488,11 +482,8 @@
   isLeaf: true
   weight: 2
   isCritical: true
-  description:
-    Remittances under LRS stay within the regulatory limit per resident
-    individual per financial year, counting all remittances the remitter
-    declares across banks.
-  regulatoryRef: RBI Master Direction – Liberalised Remittance Scheme (LRS)
+  description: "Remittances under LRS stay within USD 2,50,000 per resident individual per financial year, made through the branch the remitter has designated for LRS, on Form A2 and PAN, and the branch checks the remitter's declared LRS use in the year before remitting."
+  regulatoryRef: "Master Direction - Liberalised Remittance Scheme (LRS), Part A paras 1, 15, 16"
 - code: FX-REM-LRS-02
   moduleCode: FX-REM
   name: Only eligible resident individuals remit
@@ -767,7 +758,7 @@
   description: Inward remittances are credited within the bank's service
     standards, and unapplied receipts are parked in a designated account and
     followed up until applied or returned.
-# SME-REVIEW: Confirm current practice on FIRC/FIRA versus system-generated advices and e-BRC for the bank.
+# SME-REVIEW: Whether RBI prescribes FIRC/FIRA issuance or duplicate-marking rules (none found in the MDs read); otherwise this is bank policy.
 - code: FX-REM-INW-04
   moduleCode: FX-REM
   name: Inward remittance certificates properly issued
@@ -776,9 +767,8 @@
   isLeaf: true
   weight: 1
   isCritical: false
-  description: Foreign inward remittance certificates or advices are issued from
-    the system on request, and duplicates are issued only under control and
-    marked as duplicate.
+  description: "Foreign inward remittance certificates or advices are issued from the system, electronic FIRCs issued against export receipts are reported to EDPMS, and duplicates are issued only under control and marked as duplicate."
+  regulatoryRef: "Master Direction – Export of Goods and Services, paras C.2 and C.30"
 - code: FX-REM-INW-05
   moduleCode: FX-REM
   name: Prize and lottery receipts scrutinised
@@ -813,7 +803,6 @@
     Scheme, the arrangement with the Indian Agent and Overseas Principal is
     approved and documented as the scheme requires.
   regulatoryRef: RBI Master Direction – Money Transfer Service Scheme
-# SME-REVIEW: Confirm current MTSS per-remittance cap, annual number cap and cash payout ceiling.
 - code: FX-REM-MTS-02
   moduleCode: FX-REM
   name: MTSS payouts within scheme caps
@@ -822,10 +811,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: MTSS payouts stay within the per-transaction and annual caps per
-    beneficiary, and cash payouts are limited to the regulatory ceiling with the
-    balance credited to a bank account.
-  regulatoryRef: RBI Master Direction – Money Transfer Service Scheme
+  description: "MTSS payouts stay within USD 2,500 per remittance and 30 remittances per beneficiary per calendar year. Cash payouts do not exceed Rs. 50,000, except to foreign tourists with full details on record, and any larger amount is paid by account payee cheque, demand draft or payment order, or credited to the beneficiary's bank account."
+  regulatoryRef: "Master Direction – Money Transfer Service Scheme (MTSS), para 3.4(b)-(c)"
 - code: FX-REM-MTS-03
   moduleCode: FX-REM
   name: MTSS beneficiary KYC and settlement
@@ -858,7 +845,6 @@
   weight: 0.15
   isCritical: false
   description: Scrutiny and handling of export documents.
-# SME-REVIEW: Confirm the current period for submission of export documents by the exporter and by the AD bank.
 - code: FX-TRD-EXP-01
   moduleCode: FX-TRD
   name: Export documents handled on time
@@ -867,11 +853,8 @@
   isLeaf: true
   weight: 1
   isCritical: false
-  description:
-    Export documents are scrutinised against the contract or letter of
-    credit and submitted or dispatched within the period the Export Master
-    Direction allows.
-  regulatoryRef: RBI Master Direction – Export of Goods and Services
+  description: "Export documents are received from the exporter within 21 days from the date of export (later submissions are handled only with the reasons for the delay recorded), are scrutinised against the contract or letter of credit, and are dispatched to the overseas branch or correspondent expeditiously."
+  regulatoryRef: "Master Direction – Export of Goods and Services, paras B.1(iv), B.2(ii), C.7, C.10"
 - code: FX-TRD-EXP-02
   moduleCode: FX-TRD
   name: Exporter IEC and KYC verified
@@ -928,7 +911,7 @@
     Shipping bills in EDPMS reported against the bank are marked off on
     realisation, and the bank's EDPMS data agrees with CBS.
   regulatoryRef: RBI Master Direction – Export of Goods and Services
-# SME-REVIEW: Confirm the current export realisation and repatriation period.
+# SME-REVIEW: For exports shipped between 13 November 2025 and 5 June 2026, which realisation period applies, nine or fifteen months? The Export Master Direction records both substitutions but does not say; the two amending notifications would.
 - code: FX-TRD-EDP-02
   moduleCode: FX-TRD
   name: Proceeds realised within prescribed period
@@ -940,7 +923,7 @@
   description: Export proceeds are realised and repatriated within the period
     prescribed under FEMA, or within an extension granted by the competent
     authority.
-  regulatoryRef: RBI Master Direction – Export of Goods and Services
+  regulatoryRef: "Master Direction – Export of Goods and Services, para A.2 (and C.20 for extensions)"
 - code: FX-TRD-EDP-03
   moduleCode: FX-TRD
   name: Overdue export bills followed up
@@ -953,7 +936,7 @@
     exporter is followed up in writing, and persistent defaults are reported as
     the direction requires.
   regulatoryRef: RBI Master Direction – Export of Goods and Services
-# SME-REVIEW: Confirm the current e-BRC / realisation certificate flow between EDPMS and DGFT.
+# SME-REVIEW: Confirm the EDPMS-to-DGFT eBRC flow from A.P. (DIR Series) Circular No. 04/2017 or DGFT procedure; the MD does not describe it.
 - code: FX-TRD-EDP-04
   moduleCode: FX-TRD
   name: Realisation reported for certificates
@@ -962,9 +945,8 @@
   isLeaf: true
   weight: 1
   isCritical: false
-  description: Realisation is reported through EDPMS so that electronic
-    realisation certificates are generated, with no manual certificate issued
-    outside the system.
+  description: "Realisation is reported in EDPMS as and when realised, and electronic realisation certificates are generated only from EDPMS data, with no manual certificate issued outside the system."
+  regulatoryRef: "Master Direction – Export of Goods and Services, para C.30"
 - code: FX-TRD-EDP-05
   moduleCode: FX-TRD
   name: Export receipts linked to shipping bills
@@ -1007,7 +989,6 @@
   description: Import payments are made only for importers with a valid
     Importer-Exporter Code, except where the direction exempts the importer.
   regulatoryRef: RBI Master Direction – Import of Goods and Services
-# SME-REVIEW: Confirm current time limits for import payments and the AD's powers for delayed payments.
 - code: FX-TRD-IMP-03
   moduleCode: FX-TRD
   name: Import payments made on time
@@ -1019,7 +1000,7 @@
   description: Import payments are made within the time the Import Master
     Direction allows, and delayed payments carry approval within the bank's
     delegated powers.
-  regulatoryRef: RBI Master Direction – Import of Goods and Services
+  regulatoryRef: "Master Direction – Import of Goods and Services, paras B.5.1, B.5.4"
 - code: FX-TRD-IMP-04
   moduleCode: FX-TRD
   name: Payment to named overseas supplier
@@ -1042,7 +1023,6 @@
   weight: 0.2
   isCritical: false
   description: Bill of entry follow-up and IDPMS record keeping.
-# SME-REVIEW: Confirm the current period for submission of evidence of import.
 - code: FX-TRD-IDP-01
   moduleCode: FX-TRD
   name: Evidence of import obtained
@@ -1051,11 +1031,8 @@
   isLeaf: true
   weight: 2
   isCritical: true
-  description:
-    Evidence of import, a bill of entry or other permitted document, is
-    obtained or matched in IDPMS for every import payment within the prescribed
-    period.
-  regulatoryRef: RBI Master Direction – Import of Goods and Services
+  description: "Evidence of import, a bill of entry or other permitted document, is obtained or matched in IDPMS for every import payment within the prescribed period, or the IDPMS entry, if of Rs. 10 lakh or less, is closed on the importer's declaration as the Import Master Direction (para C.17) allows."
+  regulatoryRef: "Master Direction – Import of Goods and Services, paras C.7.1, C.10"
 - code: FX-TRD-IDP-02
   moduleCode: FX-TRD
   name: IDPMS remittance messages closed
@@ -1099,7 +1076,6 @@
   weight: 0.1
   isCritical: false
   description: Advance payments for imports and advance receipts against exports.
-# SME-REVIEW: Confirm the current threshold for unsecured advance import remittances and permitted exemptions.
 - code: FX-TRD-ADV-01
   moduleCode: FX-TRD
   name: Import advances backed by guarantee
@@ -1111,7 +1087,7 @@
   description: Advance remittances for imports above the threshold set in the
     Import Master Direction are backed by a guarantee or standby letter of
     credit from an international bank, unless the direction permits otherwise.
-  regulatoryRef: RBI Master Direction – Import of Goods and Services
+  regulatoryRef: "Master Direction – Import of Goods and Services, paras C.1.1-C.1.4"
 - code: FX-TRD-ADV-02
   moduleCode: FX-TRD
   name: Import advances tracked to goods
@@ -1191,7 +1167,7 @@
   weight: 0.1
   isCritical: false
   description: Use of delegated powers for extensions, write-offs and references to RBI.
-# SME-REVIEW: Confirm the AD bank's current delegated powers for extensions on EDPMS and IDPMS items.
+# SME-REVIEW: Which 'extant guidelines' limit an extension of the period for submitting evidence of import (BoE)? The Import MD gives no figure in C.8(ix).
 - code: FX-TRD-DEL-01
   moduleCode: FX-TRD
   name: Extensions within delegated powers
@@ -1200,11 +1176,8 @@
   isLeaf: true
   weight: 1
   isCritical: false
-  description: Extensions of the export realisation or evidence-of-import period
-    are granted only within the AD bank's delegated powers, with reasons
-    recorded.
-  regulatoryRef: RBI Master Direction – Export of Goods and Services
-# SME-REVIEW: Confirm current write-off limits and conditions for export and import items.
+  description: "Extensions of the export realisation period (up to six months at a time, with the one-year outstanding test in C.20) and of the time for settling import dues (up to six months at a time, three years at most, with the B.5.4 outstanding test) are granted only within the AD bank's powers, on recorded grounds, and reported in EDPMS or IDPMS."
+  regulatoryRef: "Master Direction – Export of Goods and Services, para C.20; Master Direction – Import of Goods and Services, paras B.5.4, C.8(ix)-(xiv)"
 - code: FX-TRD-DEL-02
   moduleCode: FX-TRD
   name: Write-offs within delegated powers
@@ -1213,11 +1186,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description:
-    Write-off of unrealised export bills or closure of unmatched import
-    items is permitted only within the delegated limits and conditions of the
-    Master Directions, with supporting evidence.
-  regulatoryRef: RBI Master Direction – Export of Goods and Services
+  description: "Write-off of unrealised export bills or closure of unmatched import items is permitted only within the delegated limits and conditions of the Master Directions, with supporting evidence; EDPMS and IDPMS entries of Rs. 10 lakh or less closed on the customer's declaration (Export para C.31, Import para C.17) are covered by the same test."
+  regulatoryRef: "Master Direction – Export of Goods and Services, paras C.23-C.24; Master Direction – Import of Goods and Services, para C.8(x)-(xiv)"
 - code: FX-TRD-DEL-03
   moduleCode: FX-TRD
   name: Cases beyond powers referred to RBI
@@ -1405,7 +1375,6 @@
     are repatriated on request without undue delay and paid in the currency the
     regulations allow.
   regulatoryRef: RBI Master Direction – Deposits and Accounts
-# SME-REVIEW: Confirm the current annual limit on remittances from NRO balances.
 - code: FX-NRI-REP-02
   moduleCode: FX-NRI
   name: NRO repatriation within limit
@@ -1414,10 +1383,8 @@
   isLeaf: true
   weight: 2
   isCritical: true
-  description: Remittances and transfers from NRO balances stay within the
-    regulatory limit per financial year and are made only after tax compliance
-    is evidenced.
-  regulatoryRef: RBI Master Direction – Deposits and Accounts
+  description: "Repatriation of NRO balances, sale proceeds and inherited assets by NRIs and PIOs, including transfers to NRE and SNRR accounts, stays within USD 1 million per financial year, through one AD, on documentary evidence and the remitter's undertaking on the source of funds, with applicable tax paid. Current income is remitted separately."
+  regulatoryRef: "Master Direction - Deposits and Accounts, para 6.8; Master Direction - Remittance of Assets, paras 3.2 and 5"
 - code: FX-NRI-REP-03
   moduleCode: FX-NRI
   name: Property sale proceeds repatriated correctly
@@ -1439,7 +1406,6 @@
   weight: 0.15
   isCritical: false
   description: Interest rates within the ceiling and correct application in CBS.
-# SME-REVIEW: Confirm the current ceiling on NRE and FCNR(B) deposit rates applicable to UCBs.
 - code: FX-NRI-INT-01
   moduleCode: FX-NRI
   name: Rates within regulatory ceiling
@@ -1448,10 +1414,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description:
-    Interest rates on NRE term deposits and FCNR(B) deposits are within
-    the regulatory ceiling and the bank's Board-approved rate card.
-  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025
+  description: "NRE term deposit rates do not exceed the bank's rates on comparable domestic rupee term deposits, and FCNR(B) rates stay within Overnight ARR or swap for the currency plus 250 bps (1 to under 3 years) or 350 bps (3 to 5 years), reset monthly from FBIL rates, within the bank's Board-approved rate card and only if the bank is FEMA-authorised."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025, paras 23, 24(4), 28, 29(3)-(8)"
 - code: FX-NRI-INT-02
   moduleCode: FX-NRI
   name: Rates correctly applied in CBS

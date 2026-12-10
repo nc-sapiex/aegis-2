@@ -202,7 +202,6 @@
   isCritical: false
   description: "The locker room is under working surveillance and alarms, and the locker cabinets are inspected and kept in sound condition."
 
-# SME-REVIEW: confirm the CCTV recording retention period (180 days in the withdrawn 2021 locker circular) is carried into the UCB RBC Directions, 2025, Ch. VII D.
 - code: LKR-OPS-SEC-01
   moduleCode: LKR-OPS
   name: CCTV covers locker room entry
@@ -211,8 +210,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "CCTV cameras cover the entry and exit of the strong room and the common areas of the locker room, and recordings are preserved for at least the period the Directions prescribe and are retrievable on demand."
-  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
+  description: "Where the bank's internal security policy provides for CCTV, the entry and exit of the strong room and the common areas of locker operation are covered and recordings are preserved for not less than 180 days, and beyond that until the police investigation is complete and the dispute settled where a customer complains of unauthorised locker opening or a theft or security breach is noticed."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. VII, Section D.3.1, para 161"
 - code: LKR-OPS-SEC-02
   moduleCode: LKR-OPS
   name: Alarms and fire protection tested
@@ -231,7 +230,6 @@
   weight: 1.0
   isCritical: false
   description: "Locker cabinets, hinges, locks and the strong room structure are inspected periodically for damage, dampness, seepage and pest entry, and defects are repaired and recorded."
-# SME-REVIEW: confirm the UCB RBC Directions, 2025, Ch. VII D still bar banks from offering insurance of locker contents.
 - code: LKR-OPS-SEC-04
   moduleCode: LKR-OPS
   name: No insurance of contents tied to lockers
@@ -241,7 +239,7 @@
   weight: 0.8
   isCritical: false
   description: "The branch does not sell or bundle any insurance product covering locker contents with the locker facility."
-  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. VII, Section D.9.2, para 190"
 
 - code: LKR-OPS-NOM
   moduleCode: LKR-OPS
@@ -253,7 +251,7 @@
   isCritical: false
   description: "Nominations are recorded for lockers and claims on a hirer's death are settled to nominees or survivors within the bank's timeline."
 
-# SME-REVIEW: per the UCB RBC Directions, 2025 (paras 194–196) UCBs follow the BR Act nomination sections and the Banking Companies (Nomination) Rules, 2025 from 1 Nov 2025; confirm the Co-operative Banks (Nomination) Rules, 1985 no longer apply and which BR Act sections to cite for locker nomination
+# SME-REVIEW: Are the Co-operative Banks (Nomination) Rules, 1985 superseded? This is Government of India text, not RBI's. A lead not checked against the e-Gazette: Ministry of Finance notification G.S.R. 790(E) of 27 October 2025, making the Banking Companies (Nomination) Rules, 2025, is reported to supersede both 1985 rule sets. Also confirm whether the 2025 Rules require a written declaration from a hirer who declines to nominate.
 - code: LKR-OPS-NOM-01
   moduleCode: LKR-OPS
   name: Nomination recorded and acknowledged
@@ -262,8 +260,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Hirers are offered nomination at allotment; the nomination, or the hirer's written decision not to nominate, is recorded in CBS and acknowledged to the hirer."
-  regulatoryRef: Banking Companies (Nomination) Rules, 2025, as applied by Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025
+  description: "Locker hirers are informed of and offered nomination at allotment through the nomination space in the locker application form, and each nomination, cancellation or variation is registered in the bank's records (CBS) in line with BR Act ss. 45ZC-45ZG (read with s. 56) and the Banking Companies (Nomination) Rules, 2025, and acknowledged to the hirer within three working days, with any rejection communicated in writing with reasons within three working days."
+  regulatoryRef: "Banking Regulation Act, 1949, ss. 45ZC to 45ZG read with s. 56; Banking Companies (Nomination) Rules, 2025; Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. VII, Section E, paras 194, 196, 202-206, 210"
 - code: LKR-OPS-NOM-02
   moduleCode: LKR-OPS
   name: Claims settled within timeline
@@ -303,7 +301,6 @@
   isCritical: false
   description: "Lockers are broken open only after due notice and under a witnessed, recorded procedure, and contents are safeguarded until returned."
 
-# SME-REVIEW: the UCB RBC Directions, 2025, Ch. VII D allow break-open after three years of unpaid rent; confirm the inoperative-locker period that triggers break-open (seven years in the withdrawn 2021 locker circular) and the notice steps.
 - code: LKR-OPS-BRK-01
   moduleCode: LKR-OPS
   name: Notice served before break-open
@@ -312,8 +309,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Before a locker is broken open, the hirer is notified by letter, email and SMS, a public notice is issued where the hirer cannot be traced, and either rent has stayed unpaid for three years or the inoperative period the Directions set has elapsed."
-  regulatoryRef: Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)
+  description: "A locker is broken open only where rent has been unpaid for three years in a row, or where it has been inoperative for seven years and the hirer cannot be located, and only after notice to the hirer by letter, email and SMS, a public notice in two dailies (one English, one local language) where the letter is undelivered or the hirer untraceable, and opening in the presence of a bank officer and two independent witnesses with video recording, inventory, and entry in CBS and the locker register."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. VII, Sections D.7 and D.7.1, paras 180-184"
 - code: LKR-OPS-BRK-02
   moduleCode: LKR-OPS
   name: Witnessed and recorded break-open
@@ -564,7 +561,7 @@
   weight: 1.0
   isCritical: false
   description: "ATM uptime is monitored daily through the switch or monitoring console, faults are logged with the vendor against a ticket, and downtime beyond the vendor SLA is escalated and penalised as the contract provides."
-# SME-REVIEW: confirm how a sponsor bank passes the ATM cash-out penalty on to a sub-member UCB.
+# SME-REVIEW: How does the sponsor bank pass the ATM cash-out penalty to this sub-member UCB? RBI's direction is silent, so check the sponsor/sub-member agreement.
 - code: ATM-OPS-AVL-02
   moduleCode: ATM-OPS
   name: Cash-out monitored and prevented
@@ -573,8 +570,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Cash levels are tracked against a replenishment forecast, cash-out alerts reach the branch and CIT agency, and cash-out hours are recorded monthly per ATM so that no ATM is out of cash for more than 10 hours in a month, beyond which RBI levies a flat penalty of ₹10,000 per ATM."
-  regulatoryRef: Master Direction on Incentives for Currency Distribution and Exchange and Penalties / Penal Provisions for Bank Branches and Currency Chests for Deficiency in Rendering Customer Service and Reporting of Transactions / Balances
+  description: "Cash levels are tracked against a replenishment forecast, cash-out alerts reach the branch and CIT agency, and cash-out hours are recorded monthly per ATM so that no ATM is out of cash for more than 10 hours in a month (beyond which RBI levies a flat penalty of ₹10,000 per ATM). An audited system-generated statement for ATMs exceeding 10 hours is submitted to the RBI Issue Office by the end of the following month."
+  regulatoryRef: "Master Direction on Incentives for Currency Distribution and Exchange and Penalties / Penal Provisions for Bank Branches and Currency Chests for Deficiency in Rendering Customer Service and Reporting of Transactions / Balances, Chapter III para 2.1"
 - code: ATM-OPS-AVL-03
   moduleCode: ATM-OPS
   name: Downtime and cash-out reported upward

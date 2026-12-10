@@ -176,7 +176,6 @@
   weight: 0.15
   isCritical: false
   description: "Counterfeit and Soiled Notes"
-# SME-REVIEW: confirm the denomination coverage for machine processing before reissue in the current Master Direction on Counterfeit Notes
 - code: OPS-CASH-CFT-01
   moduleCode: OPS-CASH
   name: "Notes authenticated before reissue"
@@ -185,8 +184,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Banknotes received over the counter are checked for authenticity and fitness through note-sorting or authentication machines before they are reissued to the public."
-  regulatoryRef: "Master Direction on Counterfeit Notes – Detection, Reporting and Monitoring"
+  description: "All banknotes tendered over the counter or received in bulk at the back office or currency chest are examined for authenticity through machines, and no note of ₹100 and above is reissued over the counter or loaded into ATMs unless it has been machine-processed for authenticity and fitness, at every branch irrespective of its daily cash receipts."
+  regulatoryRef: "Master Direction on Counterfeit Notes – Detection, Reporting and Monitoring, paras 2.1 and 7.1; Master Direction on Note Sorting Machines, para 2.2"
 - code: OPS-CASH-CFT-02
   moduleCode: OPS-CASH
   name: "Counterfeits impounded, never returned"
@@ -197,7 +196,6 @@
   isCritical: true
   description: 'Counterfeit notes detected at the counter or back office are impounded, stamped "COUNTERFEIT BANKNOTE", recorded in the counterfeit register, and a receipt is given to the tenderer; no counterfeit note is returned to the tenderer.'
   regulatoryRef: "Master Direction on Counterfeit Notes – Detection, Reporting and Monitoring"
-# SME-REVIEW: confirm the current RBI note-count thresholds for an FIR versus a consolidated monthly police report
 - code: OPS-CASH-CFT-03
   moduleCode: OPS-CASH
   name: "Counterfeit detection reported on time"
@@ -206,8 +204,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Each detection is reported to the police in the manner and within the thresholds set by the RBI, and Counterfeit Currency Reports are filed with FIU-IND through the bank's Principal Officer."
-  regulatoryRef: "Master Direction on Counterfeit Notes – Detection, Reporting and Monitoring; Prevention of Money-laundering (Maintenance of Records) Rules, 2005"
+  description: "Counterfeit detections of up to four pieces in a single transaction are reported through the district Nodal Bank Officer to the police in a consolidated monthly report with the notes at month-end, and detections of five or more pieces are forwarded immediately with an FIR, with police acknowledgement on file in both cases. The Principal Officer reports counterfeit-cash transactions to FIU-IND on FINnet by the 15th of the following month."
+  regulatoryRef: "Master Direction on Counterfeit Notes – Detection, Reporting and Monitoring, paras 5.1, 5.2, 5.4, 6 and 10.2; Prevention of Money-laundering (Maintenance of Records) Rules, 2005, Rule 8(1)"
 - code: OPS-CASH-CFT-04
   moduleCode: OPS-CASH
   name: "Soiled and mutilated notes exchanged"
@@ -347,7 +345,7 @@
   weight: 1.0
   isCritical: false
   description: "Cheques deposited before the cut-off time displayed in the banking hall are scanned and presented in the next CTS clearing session, and the deposit date and time are recorded."
-# SME-REVIEW: reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (CTS-2010 Standard)
+# SME-REVIEW: Confirm against Procedural Guidelines for CTS Version 3.0 (13 Nov 2026, not read in this check) that these instructions are not superseded or renumbered; how the bank handles a non-CTS cheque tendered for collection outside CTS is set by its own policy.
 - code: OPS-CLR-OUT-02
   moduleCode: OPS-CLR
   name: "Only CTS-2010 instruments presented"
@@ -356,8 +354,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Only instruments meeting the CTS-2010 standard are presented through CTS, and non-standard instruments are handled through the arrangement the clearing house permits."
-  regulatoryRef: "RBI – CTS-2010 Standard for Cheque Forms"
+  description: "Only CTS-2010 standard compliant cheques are presented through CTS, non-CTS cheques are not presented in clearing, and customers still holding non-CTS cheque leaves are asked to replace them."
+  regulatoryRef: "RBI circular DPSS.CO.CHD.No.1832/04.07.05/2009-10 dated February 22, 2010 – Standardisation and Enhancement of Security Features in Cheque Forms (para 6, 'CTS-2010 standard'); RBI circular DPSS.CO.CHD.No.1112/04.07.05/2011-12 dated December 27, 2011, para 5; RBI FAQs on Cheque Clearing (Jan 07, 2026), Q4–Q5"
 - code: OPS-CLR-OUT-03
   moduleCode: OPS-CLR
   name: "Image quality failures re-scanned"
@@ -403,7 +401,7 @@
   weight: 2.0
   isCritical: true
   description: "Inward cheque images are examined for signature, date, amount in words and figures, alterations and stop-payment marks before they are passed, and doubtful items are referred to an officer."
-# SME-REVIEW: reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (URRBCH)
+# SME-REVIEW: Confirm in URRBCH Version 2.0 and Procedural Guidelines for CTS Version 3.0 (both 13 Nov 2026, not read in this check) the current confirmation-session timings and return-reason rules, and that Phase 2 (T+3 clear hours Item Expiry Time) is still postponed.
 - code: OPS-CLR-INW-02
   moduleCode: OPS-CLR
   name: "Unpaid cheques returned in session"
@@ -412,8 +410,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Inward instruments that cannot be paid are returned within the return-clearing session prescribed for CTS, and no instrument is held over beyond it."
-  regulatoryRef: "Uniform Regulations and Rules for Bankers' Clearing Houses (URRBCH)"
+  description: "Inward CTS cheques that cannot be paid are negatively confirmed, with a valid return reason, before their Item Expiry Time in the CTS confirmation session, and no presented cheque is left unconfirmed so that it is deemed approved."
+  regulatoryRef: "Uniform Regulations and Rules for Bankers' Clearing Houses (Version 2.0, November 2026); RBI circular RBI/2025-26/73 dated August 13, 2025 – Introduction of Continuous Clearing and Settlement on Realisation in Cheque Truncation System, Annex paras 2–3; RBI circular RBI/2025-26/156 dated December 24, 2025, para 2"
 - code: OPS-CLR-INW-03
   moduleCode: OPS-CLR
   name: "Return memo states valid reason"
@@ -451,7 +449,7 @@
   weight: 0.2
   isCritical: false
   description: "High-Value and Fraud Checks"
-# SME-REVIEW: confirm the bank's Positive Pay threshold and whether it is mandatory for the bank's customers; reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (Positive Pay circular)
+# SME-REVIEW: Has the bank made Positive Pay mandatory, at what amount, and is that in a Board-approved policy? Also confirm against Procedural Guidelines for CTS Version 3.0 (13 Nov 2026, not read in this check) that the 2020 circular is not superseded.
 - code: OPS-CLR-HVF-01
   moduleCode: OPS-CLR
   name: "Positive Pay details matched"
@@ -460,8 +458,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "For cheques at or above the Positive Pay threshold set in the bank's Board-approved policy, the details confirmed by the drawer are matched before payment, and mismatches are returned or referred to the drawer."
-  regulatoryRef: "RBI circular – Positive Pay System for Cheque Truncation System"
+  description: "Positive Pay is enabled for all account holders issuing cheques of ₹50,000 and above, any amount at or above which the bank makes it mandatory (RBI suggests considering ₹5,00,000 and above) is fixed in the bank's policy, and discrepancies that CTS flags between a presented cheque and the drawer's Positive Pay details are acted on through the bank's redressal process before the cheque is confirmed."
+  regulatoryRef: "RBI circular DPSS.CO.RPPD.No.309/04.07.005/2020-21 dated September 25, 2020 – Positive Pay System for Cheque Truncation System, paras 2–4; RBI FAQs on Cheque Clearing (Jan 07, 2026), Q8"
 - code: OPS-CLR-HVF-02
   moduleCode: OPS-CLR
   name: "High-value instruments checked physically"
@@ -608,7 +606,7 @@
   weight: 0.25
   isCritical: false
   description: "NEFT, RTGS, IMPS and UPI"
-# SME-REVIEW: reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (NEFT Procedural Guidelines, RTGS System Regulations)
+# SME-REVIEW: Which NPCI document governs IMPS and should be cited? Do NEFT Procedural Guidelines v1.2 or RTGS Regulations v1.1 (not read in this check) say anything on customer request documentation? The retention period is set by the bank's record-retention policy.
 - code: OPS-REM-EPS-01
   moduleCode: OPS-REM
   name: "Customer authorisation evidenced"
@@ -618,7 +616,7 @@
   weight: 2.0
   isCritical: true
   description: "Every outward NEFT, RTGS or IMPS initiated at the branch is supported by the customer's signed request or an authenticated digital-channel instruction, retained for the period set by the bank's record-retention policy."
-  regulatoryRef: "RBI – NEFT Procedural Guidelines; RBI – RTGS System Regulations"
+  regulatoryRef: "RBI – NEFT Procedural Guidelines, Version 1.2 (October 2026); RBI – RTGS System Regulations, Version 1.1 (May 2026); NPCI rules for IMPS"
 - code: OPS-REM-EPS-02
   moduleCode: OPS-REM
   name: "Payment messages under maker-checker"
@@ -628,7 +626,7 @@
   weight: 1.0
   isCritical: false
   description: "Outward payment messages are created and authorised by different users in CBS or SFMS, within the authorisation limits delegated to each user."
-# SME-REVIEW: confirm the current RBI limit and KYC requirements for cash-based walk-in NEFT remittances; reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (NEFT Procedural Guidelines)
+# SME-REVIEW: The UCB KYC Directions (para 74(1)) bar cash for NEFT of ₹50,000 and above, while the Domestic Money Transfer Directions, 2026 were read as allowing cash walk-in NEFT 'up to ₹50,000': confirm the boundary. Also whether DMT paras 10-11 (remitter registration on a verified mobile number, self-certified OVD, additional factor of authentication) apply to branch walk-in NEFT (para 8) or only to the BC/ATM channel (para 9), and that NEFT Procedural Guidelines v1.2 (not read in this check) has no different figure.
 - code: OPS-REM-EPS-03
   moduleCode: OPS-REM
   name: "Beneficiary details validated"
@@ -637,8 +635,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Beneficiary account number, IFSC and name are checked against the customer's request before release, and cash-funded walk-in NEFT is accepted only within the regulatory limit and with the KYC details required."
-  regulatoryRef: "RBI – NEFT Procedural Guidelines; Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  description: "Beneficiary account number, IFSC and name are checked against the customer's request before release; NEFT of ₹50,000 and above is funded only by debit to the customer's account or by cheque, never cash, so cash-funded walk-in NEFT is accepted only below ₹50,000 with a unique transaction reference traceable to the remitter, and walk-in remittances that appear split to stay below ₹50,000 trigger customer identification."
+  regulatoryRef: "Reserve Bank of India (Domestic Money Transfer) Directions, 2026, paras 8 and 10-14; RBI – NEFT Procedural Guidelines, Version 1.2 (October 2026); Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025, paras 20(5)-(6), 73(1)(iv), 73(2)(i)(b) and 74(1)"
 - code: OPS-REM-EPS-04
   moduleCode: OPS-REM
   name: "Sub-membership arrangement documented"
@@ -667,7 +665,7 @@
   weight: 0.2
   isCritical: false
   description: "Inward Remittances and Returns"
-# SME-REVIEW: confirm the current crediting timelines for inward NEFT and RTGS; reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (NEFT Procedural Guidelines, RTGS System Regulations)
+# SME-REVIEW: Confirm the two-hour (NEFT) and 30-minute (RTGS) crediting figures, taken from RBI's FAQs, and their paragraph numbers in NEFT Procedural Guidelines v1.2 and RTGS Regulations v1.1 (not read in this check); obtain the IMPS crediting timeline from NPCI's IMPS rules.
 - code: OPS-REM-INR-01
   moduleCode: OPS-REM
   name: "Inward credits within timeline"
@@ -676,9 +674,9 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Inward NEFT, RTGS and IMPS credits are posted to beneficiary accounts within the time the respective system prescribes, with no inward item left unapplied at day end."
-  regulatoryRef: "RBI – NEFT Procedural Guidelines; RBI – RTGS System Regulations"
-# SME-REVIEW: reference unverified on rbi.org.in (regulatory-reference-map, 2026-12-09); confirm the cited title is current (NEFT Procedural Guidelines, RTGS System Regulations)
+  description: "Inward NEFT credits are posted within two hours of batch settlement, inward RTGS credits within 30 minutes of receipt of the message, and inward IMPS credits within the time NPCI prescribes, with no inward item left unapplied at day end."
+  regulatoryRef: "RBI – NEFT Procedural Guidelines, Version 1.2 (October 2026); RBI – RTGS System Regulations, Version 1.1 (May 2026); RBI FAQs on NEFT (updated as on November 20, 2026) Q17; RBI FAQs on RTGS (updated as on October 14, 2026) Q13"
+# SME-REVIEW: Confirm the NEFT return window (B+2, from the 5 Feb 2010 circular) in NEFT Procedural Guidelines v1.2 and the RTGS return window in RTGS Regulations v1.1 (neither read in this check).
 - code: OPS-REM-INR-02
   moduleCode: OPS-REM
   name: "Unapplied inwards returned on time"
@@ -688,7 +686,7 @@
   weight: 1.5
   isCritical: false
   description: "Inward remittances that cannot be credited are returned to the remitting bank within the time the system prescribes, and are not parked in sundry or suspense accounts."
-  regulatoryRef: "RBI – NEFT Procedural Guidelines; RBI – RTGS System Regulations"
+  regulatoryRef: "RBI – NEFT Procedural Guidelines, Version 1.2 (October 2026); RBI – RTGS System Regulations, Version 1.1 (May 2026)"
 - code: OPS-REM-INR-03
   moduleCode: OPS-REM
   name: "Name mismatches referred before credit"
@@ -799,7 +797,6 @@
   weight: 0.2
   isCritical: false
   description: "Demand Drafts and Pay Orders"
-# SME-REVIEW: confirm the current KYC Direction threshold for issuing DDs and pay orders against cash
 - code: OPS-REM-DDP-01
   moduleCode: OPS-REM
   name: "Drafts issued against account debit"
@@ -808,8 +805,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Demand drafts and pay orders at or above the regulatory threshold are issued only by debit to the purchaser's account or against a cheque, not against cash, and carry the purchaser's name on the face."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  description: "Demand drafts, pay orders, banker's cheques and other remittances of ₹50,000 and above are issued only by debit to the customer's account or against cheques, never against cash, and every demand draft, pay order and banker's cheque carries the purchaser's name on its face whatever its amount."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025, para 74(1) and 74(2)"
 - code: OPS-REM-DDP-02
   moduleCode: OPS-REM
   name: "Instruments signed by two officials"

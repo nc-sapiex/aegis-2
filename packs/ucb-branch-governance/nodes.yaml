@@ -85,7 +85,7 @@
   isCritical: false
   description: "Where the bank is covered by the Reserve Bank - Integrated Ombudsman Scheme, 2026 (scheduled UCBs, and non-scheduled UCBs with deposits of ₹50 crore and above), the name and contact details of the bank's Principal Nodal Officer are displayed at the branch and are current."
   regulatoryRef: "Reserve Bank - Integrated Ombudsman Scheme, 2026"
-# SME-REVIEW: Confirm the display and language requirements of the Reserve Bank - Integrated Ombudsman Scheme, 2026.
+# SME-REVIEW: Confirm clause 18 against the English text of RB-IOS, 2026 (this check could read only the Hindi text), in particular whether 18(3) requires the PNO, portal and CRPC details at branches as well as on the website, and the clause numbering.
 - code: OPS-CSG-OMB-02
   moduleCode: OPS-CSG
   name: "Ombudsman scheme features displayed"
@@ -94,9 +94,9 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Where the bank is covered, the salient features of the Integrated Ombudsman Scheme and the RBI complaint portal address are displayed prominently in English, Hindi and the regional language."
-  regulatoryRef: "Reserve Bank - Integrated Ombudsman Scheme, 2026"
-# SME-REVIEW: Confirm the time allowed under the Reserve Bank - Integrated Ombudsman Scheme, 2026 for the bank to furnish documents and comply with awards.
+  description: "Where the bank is covered by RB-IOS, 2026 (scheduled UCB, or non-scheduled UCB with deposits of ₹50 crore or more), the salient features of the scheme are displayed in English, Hindi and the regional language at all offices and branches, the Principal Nodal Officer's name and contact details, the CMS portal link (https://cms.rbi.org.in) and the CRPC address are displayed prominently, a copy of the scheme is available at every branch on request, and the scheme, its salient features and the PNO details are on the bank's website."
+  regulatoryRef: "Reserve Bank - Integrated Ombudsman Scheme, 2026, clauses 1(3)(a) and 18"
+# SME-REVIEW: Confirm the 15-day reply period against the English text of RB-IOS, 2026 (this check could read only the Hindi text). The branch-to-Head-Office turnaround for furnishing documents is set by the bank's own policy.
 - code: OPS-CSG-OMB-03
   moduleCode: OPS-CSG
   name: "Ombudsman references answered and awards complied"
@@ -105,8 +105,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Complaints referred by the RBI Ombudsman are tracked, documents are furnished to Head Office within the time the scheme allows, and awards or advisories are complied with and recorded."
-  regulatoryRef: "Reserve Bank - Integrated Ombudsman Scheme, 2026"
+  description: "Complaints referred by the RBI Ombudsman are tracked, the bank's written reply with copies of the documents relied on is filed with the Ombudsman's office within 15 days (or any extension granted on written request), and awards are complied with and compliance intimated to the Ombudsman, or an appeal preferred, within 30 days of receiving the complainant's acceptance letter, with each step recorded."
+  regulatoryRef: "Reserve Bank - Integrated Ombudsman Scheme, 2026, clauses 14(2)-(3) and 15(5)"
 - code: OPS-CSG-DSP
   moduleCode: OPS-CSG
   name: "Mandatory Displays and Disclosures"
@@ -189,7 +189,7 @@
   weight: 1.0
   isCritical: false
   description: "Customers are compensated as the Board-approved customer compensation policy provides, for example for delayed collection or wrong debits, without the customer having to ask."
-# SME-REVIEW: Confirm the limited-liability caps for account types other than BSBD (₹5,000) and SB / MSME / small-limit accounts (₹10,000), and the bank's policy for reports made after 7 working days.
+# SME-REVIEW: What the bank's Board-approved customer-protection policy sets for liability where the report is made after 7 working days (para 58), and its own resolution timeline (para 62(1), at most 90 days); confirm the policy is disclosed at account opening, in public domain and displayed at branches (paras 58, 63).
 - code: OPS-CSG-FPC-03
   moduleCode: OPS-CSG
   name: "Unauthorised electronic transactions handled per framework"
@@ -198,8 +198,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Customer reports of unauthorised electronic banking transactions are recorded, shadow-credited within 10 working days and resolved within 90 days, with zero customer liability where the bank is at fault (whether or not the customer reports it) and for third-party breaches reported within 3 working days, and liability otherwise as the RBI Responsible Business Conduct Directions for UCBs and the bank's Board-approved policy provide."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. IV, Section C)"
+  description: "Customer reports of unauthorised electronic banking transactions are recorded and acknowledged, shadow-credited (value-dated to the transaction date) within 10 working days and resolved within the Board-approved policy's timeline but not later than 90 days, with zero liability where the bank is at fault or a third-party breach is reported within 3 working days, liability capped per transaction at the lower of the transaction value and ₹5,000 (BSBD), ₹10,000 (other SB, PPIs/gift cards, MSME current/CC/OD, individuals' current/CC/OD with average balance or limit up to ₹25 lakh, credit cards up to ₹5 lakh) or ₹25,000 (other current/CC/OD, credit cards above ₹5 lakh) for third-party breaches reported in 4 to 7 working days, and liability beyond 7 working days as the Board-approved policy provides."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. IV, Section C (Limiting Liability of Customers in Unauthorised Electronic Banking Transactions), paras 56-62 and Table 2"
 - code: OPS-CSG-FPC-04
   moduleCode: OPS-CSG
   name: "Customers registered for transaction alerts"
@@ -813,7 +813,7 @@
   weight: 0.25
   isCritical: false
   description: "The bank's authority to distribute each product and the certification of the staff who sell it."
-# SME-REVIEW: Confirm the current RBI conditions for UCBs to distribute insurance, mutual funds and other products, and whether the bank meets them.
+# SME-REVIEW: Whether the bank meets the para 22 eligibility conditions (exposure norms, directors' loans, minimum CRAR), holds the Board resolutions under para 6, and reported each MF tie-up and agreement to DoS within ten days (para 20). Which arrangements it actually runs (corporate agency or referral). Compliance with IRDAI/SEBI rules. For any other product (NPS PoP, online trading, PPI, PAN), whether the bank meets that product's separate eligibility in paras 31-43.
 - code: OPS-TPP-AUT-01
   moduleCode: OPS-TPP
   name: "Only permitted products distributed"
@@ -822,7 +822,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "The branch distributes only third-party products approved by Head Office under the Board-approved policy and permitted to UCBs by RBI, and no product of an unapproved entity is offered."
+  description: "The branch distributes only the mutual fund units and insurance products covered by the bank's Board resolution and permitted under RBI's UCB financial-services directions. Mutual fund units are sold only through branches, with no assured return and no buy-back. Customers are not compelled to use a particular insurer, and banking services are not linked to buying insurance. All commissions and fees received are disclosed to customers."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Undertaking of Financial Services) Directions, 2025, paras 6 and 19-27"
 # SME-REVIEW: Confirm the IRDAI regulation currently governing corporate agents and the bank's registration validity.
 - code: OPS-TPP-AUT-02
   moduleCode: OPS-TPP
@@ -1244,7 +1245,6 @@
   weight: 0.15
   isCritical: false
   description: "Reporting of cyber incidents, staff awareness and control of physical and vendor access."
-# SME-REVIEW: Confirm the cyber-incident reporting timeline to RBI under the UCB Cybersecurity Directions, 2026 for the bank's level (the Level I–IV tiers are now Chapters III–VI).
 - code: OPS-ITC-CYB-01
   moduleCode: OPS-ITC
   name: "Cyber incidents reported to Head Office"
@@ -1253,8 +1253,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Every cyber incident at the branch, such as malware, phishing or unauthorised access, is reported to Head Office IT immediately so that the bank can report it to RBI within the regulatory timeline."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026"
+  description: "Every cyber incident at the branch, such as malware, phishing or unauthorised access, is reported to Head Office IT immediately so that the bank can report it to RBI on the DAKSH platform within six hours of detection and notify CERT-In."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026, paras 4, 87 and 88"
 - code: OPS-ITC-CYB-02
   moduleCode: OPS-ITC
   name: "Staff trained in cyber hygiene"

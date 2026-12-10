@@ -19,7 +19,7 @@
   weight: 0.15
   isCritical: false
   description: "The branch is authorised for each government receipt it accepts and is set up to collect it."
-# SME-REVIEW: Confirm whether UCBs can be authorised directly for direct-tax and GST collection or only as sub-agents of a sponsor agency bank, and which UCB tiers qualify.
+# SME-REVIEW: Do CBDT (TIN 2.0) and GSTN/CBIC permit a UCB to collect as a sub-agent of a sponsor agency bank, and on what terms? This is government text, not RBI's; RBI's directions set no UCB criteria for it.
 - code: GOV-TAX-AUT-01
   moduleCode: GOV-TAX
   name: "Authorisation to collect government receipts held"
@@ -28,8 +28,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "The branch holds a current written authorisation for each receipt type it accepts, whether as an RBI-appointed agency bank, a bank authorised by the tax administration, or a sub-agent under an agreement with a sponsor agency bank, and it collects nothing outside that authority."
-  regulatoryRef: "Banking Regulation Act, 1949, s.6 (forms of business) read with s.56"
+  description: "The bank, which as a UCB cannot be an RBI-appointed agency bank, accepts direct-tax, GST or other government receipts only under a current written sub-agency agreement with a sponsor agency bank (or other written authority from the government department concerned) for each receipt type, and collects nothing outside that authority."
+  regulatoryRef: "RBI [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026, paras 4(a), 6 and 7; Banking Regulation Act, 1949, s.6 read with s.56"
 - code: GOV-TAX-AUT-02
   moduleCode: GOV-TAX
   name: "Sub-agency agreement terms on file"
@@ -122,7 +122,7 @@
   weight: 0.25
   isCritical: false
   description: "Challan data reaches the tax system and money reaches the government account on time."
-# SME-REVIEW: Confirm the direct-tax collection channel currently in force for authorised banks and sub-agents (OLTAS or its successor) and the upload cut-off.
+# SME-REVIEW: What cut-off must this UCB meet towards its sponsor bank? It is set by the sponsor agreement and CBDT/GSTN rules, not RBI's directions. ('Working day' in RBI's para 18 means days other than RBI Global Holidays.)
 - code: GOV-TAX-REM-01
   moduleCode: GOV-TAX
   name: "Challan data uploaded on day of receipt"
@@ -131,8 +131,9 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Challan data is uploaded to the direct-tax collection system in force or the GST system, or transmitted to the sponsor bank, on the day of receipt and within the scheme cut-off."
-# SME-REVIEW: Confirm the remittance timeline that applies to UCB sub-agents under current sponsor-bank arrangements.
+  description: "Direct-tax (TIN 2.0) and GST challan data is passed to the sponsor agency bank (or uploaded, where the bank is itself authorised) within the cut-off the authority sets, so that the luggage files reach RBI's QPX/e-Kuber by 1800 hours on the working day of receipt."
+  regulatoryRef: "RBI [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026, para 18"
+# SME-REVIEW: What remittance period does the sponsor agreement, and any CBDT/GST/State treasury rule, set for this UCB? RBI's directions cover only the sponsor agency bank's side.
 - code: GOV-TAX-REM-02
   moduleCode: GOV-TAX
   name: "Collections remitted within the scheme timeline"
@@ -142,6 +143,7 @@
   weight: 2.0
   isCritical: true
   description: "Collections are remitted to the government account, through the nodal branch or sponsor bank, within the period the scheme prescribes, and are never held in branch suspense or used as the bank's own funds."
+  regulatoryRef: "RBI [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026, paras 18 and 36"
 - code: GOV-TAX-REM-03
   moduleCode: GOV-TAX
   name: "Tax collection account cleared daily"
@@ -280,7 +282,7 @@
   weight: 0.15
   isCritical: false
   description: "The branch operates only schemes it is authorised for, on current rules and correctly configured products."
-# SME-REVIEW: Confirm whether, and under what arrangement, a UCB may operate PPF, Sukanya Samriddhi and SCSS accounts; these are generally restricted to post offices and authorised agency banks.
+# SME-REVIEW: Does any Government of India notification or scheme rule permit a UCB to open PPF, SSY or SCSS accounts, directly or under an agency-bank tie-up? This is government text, not RBI's.
 - code: GOV-SSS-AUT-01
   moduleCode: GOV-SSS
   name: "Authorisation to operate each scheme held"
@@ -289,7 +291,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "The branch is authorised to open and service each small savings scheme it holds, as an agency bank or under an arrangement the Government recognises, and no scheme account exists without that authority."
+  description: "The bank holds PPF, Sukanya Samriddhi, SCSS or other small savings scheme accounts only where a Government of India scheme notification authorises it or an arrangement recognised under one, since it cannot act as an RBI agency bank, and no scheme account exists without that authority."
+  regulatoryRef: "RBI [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026, paras 4(a), 6 and 17; the relevant GoI (Ministry of Finance) small savings scheme notifications"
 - code: GOV-SSS-AUT-02
   moduleCode: GOV-SSS
   name: "Current scheme rules and rate notifications held"
@@ -555,7 +558,7 @@
   weight: 0.2
   isCritical: false
   description: "The branch pays only pensions it is authorised for, against a PPO received through the official channel."
-# SME-REVIEW: Confirm which pension categories UCBs may disburse directly and which only through a sponsor agency bank or state treasury arrangement.
+# SME-REVIEW: Which pension categories does each paying authority (CPAO, defence/railway PCDA, State treasuries) allow a UCB to pay, directly or through a sponsor bank? This is government text, not RBI's.
 - code: GOV-PEN-AUT-01
   moduleCode: GOV-PEN
   name: "Authorisation to disburse pension held"
@@ -564,8 +567,9 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "The branch is authorised to pay each category of pension it disburses (central civil, defence, railway, state or other), by the paying authority or as a sub-agent of a sponsor bank, and the authority is on file."
-# SME-REVIEW: Reference needs confirming: the title of the government pension scheme cited was not verified on rbi.org.in; the related RBI instructions are now the Reserve Bank of India [Disbursement of Government Pension by Agency Banks (ABs)] Directions, 2026.
+  description: "The branch pays each category of pension it handles (central civil, defence, railway, state or other) only under a written authority on file from the paying authority or treasury, or as a sub-agent of a sponsor agency bank, since a UCB cannot be a pension-paying agency bank under RBI's directions."
+  regulatoryRef: "Reserve Bank of India [Disbursement of Government Pension by Agency Banks (ABs)] Directions, 2026, paras 3 and 4(1); RBI [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026, paras 4(a), 10 and 33"
+# SME-REVIEW: Confirm the exact title of the CPAO scheme ('Scheme for Payment of Pensions to Central Government Civil Pensioners by Authorised Banks') and its bank-half PPO rule. This is government (CPAO) text, not RBI's.
 - code: GOV-PEN-AUT-02
   moduleCode: GOV-PEN
   name: "PPO received through official channel"
@@ -574,8 +578,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "A Pension Payment Order (bank half or e-PPO) received from the paying authority, never from the pensioner, is held for every pension account, and payment starts only after it is received."
-  regulatoryRef: "Scheme for Payment of Pensions to Central Government Civil Pensioners by Authorised Banks"
+  description: "A Pension Payment Order (bank half or e-PPO) issued by the pension sanctioning or paying authority, never one handed in by the pensioner, is held for every pension account, its number is recorded in the passbook, and payment starts only after it is received."
+  regulatoryRef: "Reserve Bank of India [Disbursement of Government Pension by Agency Banks (ABs)] Directions, 2026, paras 7 and 24"
 - code: GOV-PEN-AUT-03
   moduleCode: GOV-PEN
   name: "PPO particulars captured accurately"
@@ -613,7 +617,7 @@
   weight: 0.2
   isCritical: false
   description: "Pension continues only while the branch holds current proof that the pensioner is alive and eligible."
-# SME-REVIEW: Confirm the life-certificate window for each pension category paid (November for central civil pensioners, earlier for those aged 80 and above; state schemes differ).
+# SME-REVIEW: Confirm the October window for pensioners aged 80 and above, the State-scheme windows and the rule to stop pension when no certificate is received. These come from DoPPW, CPAO and State rules, not RBI's directions.
 - code: GOV-PEN-LCF-01
   moduleCode: GOV-PEN
   name: "Annual life certificate received in time"
@@ -622,8 +626,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "An annual life certificate, physical or digital through Jeevan Pramaan, is held for every pensioner within the window the paying authority prescribes, and pension is withheld where none is received."
-  regulatoryRef: "Reserve Bank of India [Disbursement of Government Pension by Agency Banks (ABs)] Directions, 2026"
+  description: "An annual life certificate, physical or digital through Jeevan Pramaan, is obtained from every pensioner in November or within any other window the paying authority prescribes, a signed, system-generated or digital acknowledgement is issued for each, and pension is withheld where none is received."
+  regulatoryRef: "Reserve Bank of India [Disbursement of Government Pension by Agency Banks (ABs)] Directions, 2026, paras 15 and 16 and Annex I item 3(g)"
 - code: GOV-PEN-LCF-02
   moduleCode: GOV-PEN
   name: "Digital life certificates verified on portal"

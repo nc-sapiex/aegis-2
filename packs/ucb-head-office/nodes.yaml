@@ -56,7 +56,6 @@
   weight: 1.0
   isCritical: false
   description: "The policy sets portfolio limits by category, duration and issuer, and the treasury reports every breach to the Board with the action taken."
-# SME-REVIEW: frequency of the Board's investment portfolio review under the 2025 investment directions
 - code: HO-INV-POL-05
   moduleCode: HO-INV
   name: "Periodic portfolio review placed before Board"
@@ -65,8 +64,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "The Board, or its investment committee, reviews the portfolio's composition, yield, valuation, limit compliance and transactions at the frequency the directions and the policy require."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025"
+  description: "A half-yearly review of the investment portfolio as of 31 March and 30 September, covering SGL/CSGL reconciliation, SGL bouncing, policy amendments, audit irregularities and compliance, is placed before the Board by end-May and end-November and sent to the RBI DoS Regional Office by 15 June and 15 December; a copy of the monthly review of investment transactions, including large transactions, goes to the Board every month; and the Board reviews non-SLR investments at least quarterly."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025, paras 17, 18, 22, 119, 146, 148 and 149"
 - code: HO-INV-SLR
   moduleCode: HO-INV
   name: "SLR Securities"
@@ -114,7 +113,6 @@
   weight: 0.2
   isCritical: false
   description: "Investments are classified, valued and provided for as the RBI investment directions for UCBs require."
-# SME-REVIEW: categories taken from the 2025 investment directions as updated May 2026; confirm no later change
 - code: HO-INV-CLS-01
   moduleCode: HO-INV
   name: "Portfolio classified into HTM, AFS, HFT"
@@ -125,7 +123,6 @@
   isCritical: false
   description: "The entire portfolio, SLR and non-SLR, is classified as Held to Maturity, Available for Sale or Held for Trading, with the category decided and recorded at the time of acquisition."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025"
-# SME-REVIEW: current HTM ceiling and HTM eligibility for UCBs under the 2025 investment directions
 - code: HO-INV-CLS-02
   moduleCode: HO-INV
   name: "HTM holdings within the permitted ceiling"
@@ -134,8 +131,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Holdings under Held to Maturity are within the ceiling the directions set, and only securities eligible for that category are placed in it."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025"
+  description: "Holdings in HTM do not exceed 25 per cent of total investments, any excess consists only of SLR securities with total SLR securities in HTM not above 25 per cent of NDTL as on the last Friday of the second preceding fortnight, and HTM holds only SLR securities, non-SLR securities placed there before 18 September 2007, and infrastructure-company long-term bonds that had at least seven years' residual maturity when bought."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025, paras 33-36"
 - code: HO-INV-CLS-03
   moduleCode: HO-INV
   name: "Category shifts only as permitted"
@@ -165,7 +162,6 @@
   weight: 1.0
   isCritical: false
   description: "Non-performing investments are identified, income on them is not recognised until received, and provisions are made as the directions require."
-# SME-REVIEW: whether the IFR requirement and its computation continue under the 2025 investment directions for UCBs
 - code: HO-INV-CLS-06
   moduleCode: HO-INV
   name: "Investment Fluctuation Reserve maintained"
@@ -174,7 +170,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "The bank builds and maintains an Investment Fluctuation Reserve as RBI requires, and draws on it only for the purposes permitted."
+  description: "The bank keeps an Investment Fluctuation Reserve of at least 5 per cent of the book value of its AFS and HFT investments at the balance-sheet date (assessed annually, or a higher Board-approved level), builds it from excess IDR and by transferring the maximum of realised gains on sale until 5 per cent is reached, and draws on it only for the purposes and limits in paragraph 154."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025, paras 19, 153 and 154 (153(4) and 154(1) as substituted w.e.f. 18 May 2026)"
 - code: HO-INV-NSL
   moduleCode: HO-INV
   name: "Non-SLR Investments"
@@ -184,7 +181,6 @@
   weight: 0.15
   isCritical: false
   description: "Non-SLR investments stay within regulatory and Board limits and exclude prohibited instruments."
-# SME-REVIEW: current non-SLR investment limit for UCBs and the base it is measured against
 - code: HO-INV-NSL-01
   moduleCode: HO-INV
   name: "Non-SLR investments within regulatory limit"
@@ -193,9 +189,9 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Total non-SLR investments are within the regulatory limit, measured against the base the directions prescribe, and within any lower limit the Board has set."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025"
-# SME-REVIEW: sub-limit for unlisted and unrated non-SLR securities for UCBs
+  description: "Total non-SLR investments, apart from the holdings that paragraph 107 allows outside the limit, do not exceed 10 per cent of the bank's total deposits as on 31 March of the previous year, and stay within the non-SLR limits the Board has set."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025, paras 104, 107 and 119"
+# SME-REVIEW: SME to confirm that para 101 is an exhaustive list, so unrated corporate bonds, CPs and CDs may not be bought at all rather than being allowed within a sub-limit. Para 62(3)(ii) still sets valuation rules for 'un-rated debentures / bonds', presumably for holdings that later lose their rating.
 - code: HO-INV-NSL-02
   moduleCode: HO-INV
   name: "Unlisted and unrated securities within sub-limit"
@@ -204,7 +200,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Investment in unlisted or unrated non-SLR securities is made only to the extent the directions permit and stays within the sub-limit."
+  description: "Unlisted non-SLR securities carry at least the minimum rating in paragraph 101(1)-(2) and do not exceed 10 per cent of total non-SLR securities as on 31 March of the previous year (counting to-be-listed securities not listed in time), no further non-SLR investment is made while that limit is breached, and corporate bonds, CPs and CDs are acquired only at or above the minimum rating."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025, paras 101, 102 and 105"
 - code: HO-INV-NSL-03
   moduleCode: HO-INV
   name: "Minimum rating and concentration limits observed"
@@ -270,7 +267,6 @@
   weight: 1.0
   isCritical: false
   description: "Deals through brokers go only to brokers on a panel the Board approved after due diligence, and the panel is reviewed at the interval the policy sets."
-# SME-REVIEW: per-broker transaction limit for UCBs under the 2025 investment directions
 - code: HO-INV-DLG-04
   moduleCode: HO-INV
   name: "Business per broker within limit"
@@ -279,7 +275,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Business routed through each approved broker stays within the per-broker limit in the directions and the policy, and any excess is placed before the Board with reasons."
+  description: "Business through each approved broker in a financial year stays within 5 per cent of the bank's total transactions through brokers (purchases and sales, both legs of repos, excluding direct deals and dealings through PDs), and any breach is recorded with specific reasons and reported to the Board post facto."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025, paras 13 and 139"
 - code: HO-INV-DLG-05
   moduleCode: HO-INV
   name: "Trades on permitted platforms at market prices"
@@ -316,7 +313,6 @@
   weight: 1.0
   isCritical: false
   description: "Government securities transactions settle on delivery versus payment through CCIL or the SGL system, and no funds are released before securities are received."
-# SME-REVIEW: required reconciliation frequency and certification of SGL/CSGL holdings for UCBs
 - code: HO-INV-SET-02
   moduleCode: HO-INV
   name: "SGL, CSGL and gilt holdings reconciled"
@@ -325,7 +321,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Holdings in the SGL, CSGL and gilt accounts are reconciled with the investment register and the general ledger at the frequency the directions require, with no unexplained difference."
+  description: "SGL/CSGL balances are reconciled with the PDO's books at least monthly (more often if volumes warrant), the reconciliation is checked by internal audit and placed before the Audit Committee of the Board, a quarterly reconciliation certificate is sent to the PDO, certificates are obtained quarterly or half-yearly for securities lodged with other institutions such as gilt-account holders, and the investment book is reconciled at least once a quarter with no unexplained difference."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025, paras 14, 133(6), 133(8), 143, 147 and 148"
 - code: HO-INV-SET-03
   moduleCode: HO-INV
   name: "Custodian statements received by back office"
@@ -373,7 +370,6 @@
   weight: 0.25
   isCritical: false
   description: "Reserve requirements are computed correctly and met without default."
-# SME-REVIEW: current CRR rate and the daily and average maintenance requirement for scheduled and non-scheduled UCBs
 - code: HO-ALM-CRR-01
   moduleCode: HO-ALM
   name: "CRR maintained without default"
@@ -382,9 +378,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "CRR is maintained with RBI at the required proportion of NDTL, on the daily and fortnightly basis the directions prescribe for the bank, with no default in the audit period."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025; Reserve Bank of India Act, 1934, s.42 (scheduled UCBs)"
-# SME-REVIEW: current SLR rate applicable to UCBs
+  description: "A scheduled UCB keeps with RBI an average daily balance of at least 3.0 per cent of NDTL as on the last day of the second preceding fortnight, holding on every day at least the daily minimum share of the requirement in force for the period (90 per cent from the fortnight beginning 1 December 2026). A non-scheduled UCB keeps at least 3.0 per cent every day as cash with itself or as balances with RBI, the State or District Central Co-operative Bank, or net balances in current accounts. There is no shortfall in the audit period."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025, paras 7, 9, 10, 11 and 22; Reserve Bank of India Act, 1934, s.42 (scheduled UCBs); Banking Regulation Act, 1949, s.18 read with s.56 (non-scheduled UCBs)"
 - code: HO-ALM-CRR-02
   moduleCode: HO-ALM
   name: "SLR maintained every day"
@@ -393,8 +388,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "SLR is maintained every day at not less than the prescribed proportion of NDTL, in eligible assets, with no default in the audit period."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025; Banking Regulation Act, 1949, s.24 read with s.56"
+  description: "SLR assets (cash, gold valued at not more than current market price, unencumbered approved securities and SDF balances) are held at the close of business every day at not less than 18 per cent of NDTL as on the last day of the second preceding fortnight, with no default in the audit period."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025, paras 25, 26 and 28; Banking Regulation Act, 1949, s.24 read with s.56"
 - code: HO-ALM-CRR-03
   moduleCode: HO-ALM
   name: "NDTL computed correctly and checked"
@@ -510,7 +505,6 @@
   isCritical: false
   description: "Slotting of non-maturity deposits, overdues and investments follows behavioural assumptions approved by ALCO and reviewed periodically against actual behaviour."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Asset Liability Management) Directions, 2025"
-# SME-REVIEW: current tolerance limits on negative mismatches in the short-term buckets for UCBs
 - code: HO-ALM-LIQ-03
   moduleCode: HO-ALM
   name: "Mismatches within tolerance limits"
@@ -519,8 +513,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Negative mismatches in the short-term buckets are within the tolerance limits of the directions and the Board-approved policy, and breaches are reported with corrective action."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Asset Liability Management) Directions, 2025"
+  description: "For a scheduled UCB, net cumulative negative mismatches in the next-day, 2-7, 8-14 and 15-28 day buckets do not exceed 5, 10, 15 and 20 per cent of cumulative cash outflows in those buckets. For a non-scheduled UCB, negative mismatches in the 1-14 and 15-28 day buckets do not exceed 20 per cent of the cash outflows in each bucket. Cumulative mismatches across all buckets stay within the Board-approved internal limits."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Asset Liability Management) Directions, 2025, paras 8, 30, 31, 32 and 33"
 - code: HO-ALM-LIQ-04
   moduleCode: HO-ALM
   name: "Short-term dynamic liquidity reviewed"
@@ -596,7 +590,7 @@
   weight: 0.1
   isCritical: false
   description: "Inter-bank borrowing and placements stay within regulatory and Board limits."
-# SME-REVIEW: current regulatory limit on inter-bank liabilities for UCBs and the direction that now carries it
+# SME-REVIEW: Check whether any other UCB direction (not read here) sets an overall inter-bank liability ceiling for UCBs. Also decide whether the node should cover only money-market borrowing (2 per cent) and inter-UCB deposits (10 per cent), and drop the SCB term 'inter-bank liabilities'.
 - code: HO-ALM-INB-01
   moduleCode: HO-ALM
   name: "Inter-bank liabilities within limit"
@@ -605,7 +599,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Inter-bank borrowings, including call and term money, are within the regulatory limit on inter-bank liabilities and the Board-approved limit."
+  description: "Outstanding borrowings in the call, notice and term money markets stay within 2.0 per cent of aggregate deposits as at the end of the previous financial year and within any Board-approved internal limit conveyed to the NDS-CALL operator. Deposits accepted from other UCBs do not exceed 10 per cent of total deposits as on 31 March of the previous financial year and are accepted only while the bank meets the paragraph 127 criteria."
+  regulatoryRef: "Reserve Bank of India (Call, Notice and Term Money Markets) Directions, 2026, paras 5(b) Table 1 and 5(c); Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025, paras 120, 121, 126-128"
 - code: HO-ALM-INB-02
   moduleCode: HO-ALM
   name: "Inter-bank exposures within limits"
@@ -682,7 +677,6 @@
   weight: 0.25
   isCritical: false
   description: "Capital stays above the regulatory minimum and is computed in the prescribed format."
-# SME-REVIEW: minimum CRAR by UCB tier and any glide path still in force
 - code: HO-CAP-CRA-01
   moduleCode: HO-CAP
   name: "CRAR at or above regulatory minimum"
@@ -691,8 +685,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "CRAR at every quarter-end and year-end is at or above the minimum the capital adequacy directions prescribe for the bank's tier, and the Board reviews the trend."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Prudential Norms on Capital Adequacy) Directions, 2025"
+  description: "CRAR is maintained on an ongoing basis (and verified at every quarter-end and year-end) at or above 9 per cent for a Tier 1 UCB or 12 per cent for a Tier 2-4 UCB, the tier being fixed by the bank's deposits, and the Board reviews the trend."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks - Prudential Norms on Capital Adequacy) Directions, 2025, para 9 (minimum CRAR) and para 6 Explanation (tiers)"
 - code: HO-CAP-CRA-02
   moduleCode: HO-CAP
   name: "CRAR computed in prescribed format"
@@ -712,7 +706,6 @@
   weight: 1.0
   isCritical: false
   description: "The CRAR computation is checked by someone other than its preparer and verified by the statutory auditor at year-end."
-# SME-REVIEW: minimum net worth by UCB tier
 - code: HO-CAP-CRA-04
   moduleCode: HO-CAP
   name: "Net worth meets regulatory minimum"
@@ -721,8 +714,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Net worth is positive and meets the minimum regulatory capital the directions prescribe for the bank's tier."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Prudential Norms on Capital Adequacy) Directions, 2025"
+  description: "Net worth, computed as the capital adequacy directions prescribe, is at least Rs 2 crore for a Tier 1 UCB operating in a single district or Rs 5 crore for any other UCB, or, where the bank is still short, it has reached at least 50 per cent of that minimum by 31 March 2026 and is on track to reach the full minimum by 31 March 2028."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks - Prudential Norms on Capital Adequacy) Directions, 2025, paras 6-7"
 - code: HO-CAP-CRA-05
   moduleCode: HO-CAP
   name: "Board-approved capital plan"
@@ -820,7 +813,7 @@
   isCritical: false
   description: "Regulatory capital instruments are issued with Board approval, on terms meeting the eligibility criteria, with the risk disclosures and investor safeguards the directions require."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Prudential Norms on Capital Adequacy) Directions, 2025"
-# SME-REVIEW: current share-linking norms for UCB borrowers
+# SME-REVIEW: (1) Whether the bank currently meets minimum CRAR and Tier 1 CRAR 5.5% on the latest audited statements and RBI's last assessed CRAR, and so may apply a discretionary Board policy; (2) what its bye-laws and policy prescribe and whether they are no lower than paras 23-24 when the bank does not qualify; (3) the membership / nominal-membership rule before disbursement and the specific section of the applicable Co-operative Societies Act: RBI's text defers to those Acts and does not cite a section.
 - code: HO-CAP-CMP-04
   moduleCode: HO-CAP
   name: "Share linking to borrowings applied"
@@ -829,8 +822,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Share linking to borrowings is applied at the rates in the bank's bye-laws and within what the directions permit."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Prudential Norms on Capital Adequacy) Directions, 2025"
+  description: "Unless the bank meets the minimum regulatory CRAR and a Tier 1 CRAR of 5.5% (and then applies a Board-approved share-linking policy transparently, consistently and without discrimination), every borrowing member other than for advances against fixed deposits holds shares equal to 5% of unsecured and 2.5% of secured borrowings (MSE secured loans: 1% upfront and the balance 1.5% within two years), capped at 5% of the bank's total paid-up share capital."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks - Prudential Norms on Capital Adequacy) Directions, 2025, Chapter IV-A, paras 23-26; membership of borrowers: applicable State Co-operative Societies Act / Multi-State Co-operative Societies Act, 2002 and the bank's bye-laws (see also Credit Facilities Directions, 2025, para 178)"
 - code: HO-CAP-SHR
   moduleCode: HO-CAP
   name: "Share Capital and Dividend"
@@ -840,7 +833,6 @@
   weight: 0.15
   isCritical: false
   description: "Share capital is refunded and dividend declared only within RBI and Co-operative Societies Act conditions."
-# SME-REVIEW: CRAR threshold and approval conditions for refund of share capital by UCBs
 - code: HO-CAP-SHR-01
   moduleCode: HO-CAP
   name: "Share refunds within CRAR restrictions"
@@ -849,8 +841,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Share capital is refunded to members only when CRAR stays at or above the level the directions set after the refund, with prior RBI approval where required, and within the bye-laws."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Prudential Norms on Capital Adequacy) Directions, 2025"
+  description: "Share capital is refunded only to eligible members or nominees / heirs of deceased members, and only when the bank meets its minimum regulatory CRAR both per the latest audited financial statements and per RBI's last inspection assessment and the refund does not take CRAR below that minimum (computed with post-balance-sheet capital accretions other than profits and all reductions including losses), within the bye-laws."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks - Prudential Norms on Capital Adequacy) Directions, 2025, para 27; Banking Regulation Act, 1949, s.12(2)(ii) read with s.56"
 - code: HO-CAP-SHR-02
   moduleCode: HO-CAP
   name: "Member and share register agrees"
@@ -860,7 +852,7 @@
   weight: 1.0
   isCritical: false
   description: "The register of members and share capital agrees with the general ledger, and allotments and transfers are approved under the bye-laws and the State or Multi-State Co-operative Societies Act, as applicable."
-# SME-REVIEW: current RBI conditions for dividend declaration by UCBs and the State-Act dividend ceiling
+# SME-REVIEW: The dividend rate ceiling and statutory appropriations (e.g. reserve fund transfer) under the State or Multi-State Co-operative Societies Act and the bank's bye-laws.
 - code: HO-CAP-SHR-03
   moduleCode: HO-CAP
   name: "Dividend declared only within conditions"
@@ -869,7 +861,8 @@
   isLeaf: true
   weight: 2.0
   isCritical: true
-  description: "Dividend is declared only when RBI's conditions for UCBs and those of the State or Multi-State Co-operative Societies Act are met, at a rate within the legal ceiling, after the required appropriations."
+  description: "Dividend is declared only when the bank meets its regulatory capital requirement, NNPA is below 5 per cent after all provisions including those RBI assessed at the last inspection (or below 10 per cent with the RBI Regional Office's permission), there was no CRR/SLR default in the year, all required provisions are made, and the dividend is paid out of the year's net profit after statutory provisions and full adjustment of accumulated losses, at a rate within the governing Co-operative Societies Act and bye-laws."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Prudential Norms on Declaration of Dividends) Directions, 2025, paras 6, 8 and 9"
 - code: HO-CAP-SHR-04
   moduleCode: HO-CAP
   name: "Dividend approved by general body"
@@ -1037,7 +1030,6 @@
   weight: 1.0
   isCritical: false
   description: "Board minutes record the papers considered, any dissent and decisions with owners, and action-taken reports are reviewed at the next meeting."
-# SME-REVIEW: asset-size threshold for the mandatory Risk Management Committee of the Board
 - code: HO-GOV-BRD-06
   moduleCode: HO-GOV
   name: "Risk Management Committee where required"
@@ -1046,8 +1038,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Where the bank's asset size requires it, a Risk Management Committee of the Board is constituted, with membership, scope and meeting frequency decided by the Board."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Governance) Directions, 2025"
+  description: "Where the bank's asset size was Rs 5000 crore or more on 31 March of the previous year, a Risk Management Committee of the Board is constituted, with membership, scope of work and meeting frequency decided by the Board."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks - Governance) Directions, 2025, paras 16-17"
 - code: HO-GOV-BRD-07
   moduleCode: HO-GOV
   name: "Registrar matters complied and reported"
@@ -1066,7 +1058,6 @@
   weight: 0.15
   isCritical: false
   description: "The BoM and the MD/CEO are in place as RBI requires, and management acts within delegated powers."
-# SME-REVIEW: whether a BoM is mandatory for this bank and the size threshold that triggers it
 - code: HO-GOV-MGT-01
   moduleCode: HO-GOV
   name: "Board of Management constituted where required"
@@ -1075,9 +1066,9 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Where the Governance directions require it for the bank, a Board of Management is constituted with qualified members, and its role, meetings and minutes are documented."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Governance) Directions, 2025"
-# SME-REVIEW: current tenure and age limits for UCB MD/CEO
+  description: "Where the bank has deposits of Rs 100 crore or more and is not a Salary Earners' bank, a Board of Management of 5 to 12 fit-and-proper members (not more than half from the Board) is constituted under amended bye-laws, its meetings, quorum and minutes are documented and put up to the Board, and the annual BoM return is filed with RBI."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks - Governance) Directions, 2025, Chapter VI, paras 18-28"
+# SME-REVIEW: Whether any current RBI instruction still sets tenure and age limits for UCB MD/CEO (e.g. the 2021 circular on prior approval for appointment of MD/WTD in UCBs, if not repealed by DOR.RRC.REC.302/33-01-010/2025-26), and if so the figures; until settled, drop 'tenure and age limits RBI prescribes' or keep it as a pointer only.
 - code: HO-GOV-MGT-02
   moduleCode: HO-GOV
   name: "MD/CEO appointed with RBI approval"
@@ -1163,7 +1154,6 @@
   weight: 1.0
   isCritical: false
   description: "Transactions with directors, key management, their relatives and entities they control are approved by the Board on arm's-length terms and disclosed in the notes to accounts."
-# SME-REVIEW: the 2026-12-09 reference map found no general bar on directors' relatives standing surety, only the Tier 1 to Tier 3 bar on lending to firms or companies for which relatives stood surety (Credit Risk Management Directions paras 14G–14H); confirm the s.20 guarantor coverage stated here
 - code: HO-GOV-DIR-06
   moduleCode: HO-GOV
   name: "Directors not guarantors where prohibited"
@@ -1172,8 +1162,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "No facility is granted where a director stands as guarantor in a case s.20 of the Banking Regulation Act prohibits, a Tier 1 to Tier 3 bank grants none to a firm or company for which a director's relative has stood surety, and any existing cases are reported to the Board."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
+  description: "No loan or commitment is made to a firm in which a director is guarantor, to a company (other than a subsidiary, a section 8 company or a Government company) of which a director is guarantor, or to an individual for whom a director is guarantor, except under a para 7B exception; a Tier 1 to Tier 3 bank lends nothing to a firm, company or concern (or its subsidiary or holding company) for which a director's relative has given surety or guarantee; and in a Tier 4 bank any such facility is treated as lending to a related party, sanctioned by the Board above the materiality threshold in its credit policy, with any deviation from the related-party policy reported to the Audit Committee."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025, paras 7A-7B, 14G-14K (and para 4(1)(vie)(g)); Banking Regulation Act, 1949, s.20(1)(b) read with s.56"
 - code: HO-GOV-AUD
   moduleCode: HO-GOV
   name: "Internal and Concurrent Audit"
@@ -1192,7 +1182,6 @@
   weight: 1.5
   isCritical: false
   description: "The annual internal audit plan, covering branches and head-office departments, is approved by the Audit Committee of the Board, and completion is reported against it."
-# SME-REVIEW: deposit-size threshold at which RBIA is mandatory for UCBs
 - code: HO-GOV-AUD-02
   moduleCode: HO-GOV
   name: "Risk-based internal audit where required"
@@ -1201,7 +1190,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Where RBI requires it for the bank, internal audit follows a Board-approved risk-based internal audit policy under an independent head of internal audit."
+  description: "Where the bank's asset size is Rs 500 crore or more and it is not a Salary Earners', Unit or All-Inclusive-Directions UCB, internal audit follows a Board-approved risk-based internal audit policy and plan under an independent Head of Internal Audit; otherwise it follows the inspection and internal audit system RBI prescribes for smaller UCBs."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks - Internal Audit Function) Directions, 2026, para 3 and Chapters II-V"
 - code: HO-GOV-AUD-03
   moduleCode: HO-GOV
   name: "Concurrent audit coverage approved"
@@ -1247,7 +1237,7 @@
   weight: 2.0
   isCritical: true
   description: "Compliance with RBI inspection findings is approved by the Board, submitted within the time RBI allows, and verified as implemented."
-# SME-REVIEW: current supervisory action framework for UCBs and whether the bank is under it
+# SME-REVIEW: Whether this bank is currently under PCA, enhanced monitoring or All Inclusive Directions, and what actions RBI prescribed (bank-specific).
 - code: HO-GOV-CMP-02
   moduleCode: HO-GOV
   name: "Supervisory action requirements tracked"
@@ -1256,7 +1246,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Any requirements under RBI's supervisory action framework or a risk mitigation plan are tracked by the Board, with progress reported to RBI."
+  description: "Where RBI has placed the bank under the Prompt Corrective Action Framework (or, for a Tier 1 bank, enhanced monitoring, or All Inclusive Directions), the mandatory and discretionary actions RBI prescribed are tracked by the Board, and progress is reported to RBI."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks - Miscellaneous) Supervisory Directions, 2026, Chapter III (paras 7-12)"
 - code: HO-GOV-CMP-03
   moduleCode: HO-GOV
   name: "Statutory audit observations reviewed and closed"
@@ -1349,7 +1340,6 @@
   weight: 0.15
   isCritical: false
   description: "The Board sets fraud risk policy and oversees fraud monitoring."
-# SME-REVIEW: required review periodicity of the fraud risk policy
 - code: HO-FRM-POL-01
   moduleCode: HO-FRM
   name: "Board-approved fraud risk policy"
@@ -1358,9 +1348,9 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "A fraud risk management policy approved by the Board sets roles, prevention, detection, classification, reporting and accountability, and is reviewed at the frequency the directions require."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
-# SME-REVIEW: committee required for fraud monitoring in UCBs and the value threshold for individual review under the 2026 UCB fraud risk management directions (not covered by the 2026-12-09 reference map)
+  description: "A Board-approved fraud risk management policy sets the roles of the Board, its committees and senior management, covers prevention, early detection, investigation, staff accountability, monitoring, recovery and reporting of frauds and time-bound natural-justice steps, and is reviewed by the Board at least once in three years or more often if the Board so prescribes."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026, paras 5, 6 and 7"
+# SME-REVIEW: Bank documents: the threshold amount the Board has fixed, the coverage and periodicity it set, whether a Tier 1/2 bank has opted for a Committee of Executives, and whether the committee's membership meets para 8(1).
 - code: HO-FRM-POL-02
   moduleCode: HO-FRM
   name: "Board-level fraud monitoring"
@@ -1369,8 +1359,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "The Board, or the committee the directions require, monitors frauds, their causes and the effectiveness of controls, with large-value frauds placed before it individually."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
+  description: "A Special Committee of the Board for Monitoring and Follow-up of cases of Frauds (at least the CEO and two qualified directors, headed by a director; or, for a Tier 1 or 2 bank that opts for it, a Committee of Executives of at least three including the CEO) reviews frauds, their root causes and the effectiveness of controls, with fraud cases at or above the threshold amount fixed by the Board placed before it, at the coverage and periodicity the Board decides."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026, para 8 (also para 9)"
 - code: HO-FRM-POL-03
   moduleCode: HO-FRM
   name: "Dedicated fraud monitoring function"
@@ -1398,7 +1388,7 @@
   isLeaf: false
   weight: 0.2
   isCritical: false
-  description: "Early warning signals are captured, examined and acted on, and red-flagged accounts are investigated in time."
+  description: "Early warning signals are captured, examined and acted on, and accounts showing suspicion of fraud are investigated within the timelines the bank's policy sets."
 - code: HO-FRM-EWS-01
   moduleCode: HO-FRM
   name: "Early warning signals framework in place"
@@ -1419,17 +1409,17 @@
   isCritical: false
   description: "EWS alerts are examined within the time the policy sets, and decisions to red-flag or clear an account are recorded with reasons."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
-# SME-REVIEW: time limit for concluding the red-flagged account process
+# SME-REVIEW: Bank-specific: the internal time limit, if any, that the bank's policy sets for concluding these investigations, and the report timeline written into its auditor contracts.
 - code: HO-FRM-EWS-03
   moduleCode: HO-FRM
-  name: "Red-flagged accounts investigated and decided"
+  name: "Suspected-fraud accounts investigated and decided"
   path: HO-FRM/HO-FRM-EWS/HO-FRM-EWS-03
   depth: 3
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Red-flagged accounts are investigated through internal or external audit, and a decision on fraud classification is taken within the time the directions prescribe."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
+  description: "Accounts showing suspicion or indication of fraud (for Tier 3 and 4 banks, including EWS alerts) are investigated through an internal or external audit under the Board-approved policy, the external auditor's contract fixes the Board-approved timeline for the audit report, and where the report is inconclusive or delayed by borrower non-cooperation the bank concludes on fraud status on its own records after the natural-justice process."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026, paras 24, 25, 26 and 6 (paras 12 and 19 for Tier 3 and 4 UCBs)"
 - code: HO-FRM-EWS-04
   moduleCode: HO-FRM
   name: "Multiple alert sources feed EWS"
@@ -1486,7 +1476,6 @@
   weight: 1.0
   isCritical: false
   description: "The decision to classify an account as fraud is taken by the committee or authority the Board policy names."
-# SME-REVIEW: debarment period for fraud borrowers under the 2026 UCB fraud risk management directions
 - code: HO-FRM-CLS-04
   moduleCode: HO-FRM
   name: "Penal measures applied to fraud borrowers"
@@ -1495,8 +1484,8 @@
   isLeaf: true
   weight: 1.0
   isCritical: false
-  description: "Penal measures for borrowers classified as fraud, including debarment from fresh finance for the prescribed period, are applied and recorded."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
+  description: "Persons and entities classified and reported as fraud, and their associated entities and persons, are debarred from raising funds or seeking additional credit facilities for five years from the date of full repayment of the defrauded or compromise-settlement amount, and the debarment and its start date are recorded and applied in credit decisions, except for entities resolved under IBC or the RBI resolution framework, where it continues to apply to the erstwhile promoters and directors."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026, paras 33, 34, 36 and 37"
 - code: HO-FRM-CLS-05
   moduleCode: HO-FRM
   name: "Fraud accounts classified and provided"
@@ -1525,7 +1514,6 @@
   isCritical: true
   description: "Every fraud, whatever the amount, is reported to RBI through its online reporting system within 14 days of classification, with updates as the case progresses."
   regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
-# SME-REVIEW: amount thresholds and agencies for law-enforcement reporting
 - code: HO-FRM-RPT-02
   moduleCode: HO-FRM
   name: "Frauds reported to law enforcement"
@@ -1534,8 +1522,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Frauds are reported to the police or other law enforcement agencies as the directions require by amount and nature, and complaint or FIR details are recorded."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
+  description: "Frauds are reported immediately to the appropriate law enforcement agency (the State Police), with every fraud of ₹1 lakh or more reported without exception, through the designated nodal officer, and complaint or FIR details are recorded."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026, paras 38 (footnote 3) and 39"
 - code: HO-FRM-RPT-03
   moduleCode: HO-FRM
   name: "Frauds reported to Board and Registrar"
@@ -1609,7 +1597,6 @@
   weight: 0.1
   isCritical: false
   description: "Losses are recovered or provided for, and cases are closed only when the directions allow."
-# SME-REVIEW: current conditions for closure of fraud cases
 - code: HO-FRM-CLO-01
   moduleCode: HO-FRM
   name: "Fraud cases closed only per directions"
@@ -1618,8 +1605,8 @@
   isLeaf: true
   weight: 1.5
   isCritical: false
-  description: "Fraud cases are closed only when the conditions in the directions are met, such as law-enforcement action concluded, staff accountability completed and recovery or write-off approved, and closure is reported to RBI."
-  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
+  description: "Reported fraud cases are closed through the Closure Module only after the cases pending with law enforcement agencies or courts are disposed of and the examination of staff accountability is complete, and details of every closed case are kept for examination by auditors."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026, paras 46 and 47"
 - code: HO-FRM-CLO-02
   moduleCode: HO-FRM
   name: "Recovery and insurance claims pursued"

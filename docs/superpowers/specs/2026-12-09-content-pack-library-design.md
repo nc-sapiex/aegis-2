@@ -288,6 +288,14 @@ amounts are tier ceilings within which each bank sets its own threshold.
 Those statements were corrected. Figures outside the 13 rest on a single
 read and are not independently confirmed.
 
+On 2026-12-11 the SME flags were checked against RBI's own text
+(`docs/content-packs/sme-check-2026-12-11.md`). 143 of the 220 flags asked
+something RBI's text can answer; each was read on the RBI page by a checker
+working from that source alone. 65 flags were settled and removed, 66 narrowed
+to what RBI's text leaves open, and 12 could not be settled; 117 statements
+changed. The other 77 turn on bank policy or non-RBI law and were not checked.
+155 flags remain.
+
 Every remaining uncertainty is a `# SME-REVIEW` comment, collected into
 `docs/content-packs/sme-review-register.md` by
 `scripts/sme-review-register.ts`.

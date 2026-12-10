@@ -71,11 +71,11 @@
   text: "Where a mandate or power-of-attorney holder operated the locker, is a verified authority on file?"
   weight: 1.0
   isCritical: false
-# SME-REVIEW: confirm the Co-operative Banks (Nomination) Rules, 1985 no longer apply to locker nomination now that the UCB RBC Directions, 2025 apply the Banking Companies (Nomination) Rules, 2025
+# SME-REVIEW: Are the Co-operative Banks (Nomination) Rules, 1985 superseded? This is Government of India text, not RBI's. A lead not checked against the e-Gazette: Ministry of Finance notification G.S.R. 790(E) of 27 October 2025 is reported to supersede both 1985 rule sets. The 'written decision not to nominate' limb depends on whether the 2025 Rules require such a declaration.
 - code: LKR-OPS-Q14
   moduleCode: LKR-OPS
   text: "Is a nomination recorded in CBS for the locker, or the hirer's written decision not to nominate on file?"
-  rbiReference: "Banking Companies (Nomination) Rules, 2025, as applied by Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+  rbiReference: "Banking Regulation Act, 1949, ss. 45ZC to 45ZG read with s. 56; Banking Companies (Nomination) Rules, 2025; Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. VII, Section E, paras 194, 196, 202-206, 210"
   weight: 1.0
   isCritical: false
 - code: LKR-OPS-Q15

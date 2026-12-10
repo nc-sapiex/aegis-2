@@ -235,7 +235,7 @@
   isCritical: false
 - code: CRD-MSE-Q09
   moduleCode: CRD-MSE
-  text: "If the loan is within the collateral-free limit for MSEs, was it sanctioned without collateral or a third-party guarantee?"
+  text: "Was collateral for the MSE loan taken as the bank's policy provides, and is any unsecured portion within the tier-wise single-borrower unsecured limit?"
   weight: 1.0
   isCritical: false
 - code: CRD-MSE-Q10
