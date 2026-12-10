@@ -392,6 +392,12 @@ model Tenant {
   boardReviewItems         BoardReviewItem[]
   boardReviewCompletions   BoardReviewCompletion[]
   policyVersions           PolicyVersion[]
+  // Continuous auditing (sdd wave)
+  caDataUploads            CaDataUpload[]
+  caDataRows               CaDataRow[]
+  caRules                  CaRule[]
+  caRuleRuns               CaRuleRun[]
+  dataExceptions           DataException[]
 }
 
 // ─── User ────────────────────────────────────────────────────────────────────
@@ -3968,4 +3974,175 @@ model PolicyVersion {
   @@unique([policyId, version])
   @@index([tenantId])
   @@index([policyId, effectiveFrom])
+}
+
+// ─── Continuous auditing (sdd wave) ───
+// SDD M10, pages 46–47. Behind MODULE_FLAGS.continuousAuditing
+// ("continuous_auditing"). Data arrives as CSV uploads today; a live CBS/LOS
+// connector later writes the same CaDataUpload/CaDataRow shape with its own
+// sourceKind (see src/lib/ca-data-source.ts).
+
+enum CaDomain {
+  DEPOSITS
+  LOANS
+  GL
+  TRANSACTIONS
+  KYC
+  STAFF
+}
+
+enum CaRuleCategory {
+  CREDIT
+  CASH
+  KYC_AML
+  NPA
+  OPERATIONAL
+  STAFF
+}
+
+enum DataExceptionStatus {
+  OPEN
+  UNDER_REVIEW
+  EXPLAINED
+  ESCALATED
+  CLOSED
+}
+
+/// One ingested dataset for a domain, with its data-quality report. Only the
+/// rows that passed validation are kept (CaDataRow); the report counts the rest.
+model CaDataUpload {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  domain        CaDomain
+  /// "FILE_UPLOAD" today; a connector records its own kind, e.g. "CBS_CONNECTOR".
+  sourceKind    String   @default("FILE_UPLOAD")
+  fileName      String
+  /// The business date the data describes; rule date gaps measure to it.
+  asOfDate      DateTime @db.Date
+  totalRows     Int
+  validRows     Int
+  /// DataQualityReport from src/lib/ca-data-schemas.ts.
+  qualityReport Json
+  /// Null when a connector, not a person, delivered the data.
+  uploadedById  String?  @db.Uuid
+  createdAt     DateTime @default(now())
+
+  rows CaDataRow[]
+
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@index([tenantId, domain, createdAt])
+}
+
+/// A validated, normalised row of a CaDataUpload (numbers as numbers, dates as
+/// YYYY-MM-DD). Bulk data: not a candidate for the audit trigger.
+model CaDataRow {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  uploadId String       @db.Uuid
+  upload   CaDataUpload @relation(fields: [uploadId], references: [id], onDelete: Cascade)
+
+  rowNumber  Int
+  rowKey     String
+  branchCode String?
+  data       Json
+
+  @@index([tenantId])
+  @@index([uploadId])
+}
+
+/// A declarative continuous-auditing rule (CaRuleDefinition in
+/// src/lib/ca-rule-engine.ts). Pack rules carry packCode; bank rules do not.
+model CaRule {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  code        String
+  name        String
+  description String?        @db.Text
+  category    CaRuleCategory
+  domain      CaDomain
+  severity    Severity
+  definition  Json
+  isActive    Boolean        @default(true)
+  packCode    String?
+  packVersion Int?
+
+  createdById String?  @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  exceptions DataException[]
+
+  @@unique([tenantId, code])
+  @@unique([tenantId, id])
+  @@index([tenantId])
+}
+
+/// One evaluation of every active rule against the latest upload per domain.
+model CaRuleRun {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  /// "MANUAL" or "SCHEDULED".
+  trigger           String
+  startedById       String?  @db.Uuid
+  startedAt         DateTime @default(now())
+  rulesEvaluated    Int
+  rowsIngested      Int
+  rowsTested        Int
+  matches           Int
+  exceptionsCreated Int
+  /// Per-rule outcome: [{ ruleId, code, uploadId, rows, matches, created, skipped }].
+  results           Json
+
+  @@unique([tenantId, id])
+  @@index([tenantId, startedAt])
+}
+
+/// The SDD's data_exceptions table: one rule hit on one row (or one group of
+/// rows for duplicate/split rules). fingerprint makes re-runs idempotent, so a
+/// scheduled run over unchanged data never duplicates or reopens an exception.
+model DataException {
+  id       String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId String @db.Uuid
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  ruleId String @db.Uuid
+  rule   CaRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  runId       String  @db.Uuid
+  uploadId    String? @db.Uuid
+  fingerprint String
+  rowRef      String
+  branchCode  String?
+  branchId    String? @db.Uuid
+
+  severity Severity
+  status   DataExceptionStatus @default(OPEN)
+  summary  String
+  detail   Json
+
+  assigneeId    String? @db.Uuid
+  notes         String? @db.Text
+  observationId String? @db.Uuid
+  engagementId  String? @db.Uuid
+
+  statusChangedById String?   @db.Uuid
+  statusChangedAt   DateTime?
+  detectedAt        DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@unique([tenantId, ruleId, fingerprint])
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, detectedAt])
+  @@index([tenantId, branchCode])
 }

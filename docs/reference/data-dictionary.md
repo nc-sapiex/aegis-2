@@ -4,10 +4,10 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `25f57b7` (feat/sdd-module-wave)
+> Source commit: `820e943` (feat/sdd-module-wave)
 
 Every table AEGIS maintains, with its columns, types and relationships.
-**114 models** and **38 enumerations**.
+**119 models** and **41 enumerations**.
 
 Conventions used throughout the schema:
 
@@ -133,6 +133,11 @@ Conventions used throughout the schema:
 - [BoardReviewItem](#boardreviewitem)
 - [BoardReviewCompletion](#boardreviewcompletion)
 - [PolicyVersion](#policyversion)
+- [CaDataUpload](#cadataupload)
+- [CaDataRow](#cadatarow)
+- [CaRule](#carule)
+- [CaRuleRun](#carulerun)
+- [DataException](#dataexception)
 - [Enumerations](#enumerations)
 
 ---
@@ -263,6 +268,11 @@ Conventions used throughout the schema:
 | `boardReviewItems` | BoardReviewItem[] | no | FK→BoardReviewItem |  |  |
 | `boardReviewCompletions` | BoardReviewCompletion[] | no | FK→BoardReviewCompletion |  |  |
 | `policyVersions` | PolicyVersion[] | no | FK→PolicyVersion |  |  |
+| `caDataUploads` | CaDataUpload[] | no | FK→CaDataUpload |  | Continuous auditing (sdd wave) |
+| `caDataRows` | CaDataRow[] | no | FK→CaDataRow |  |  |
+| `caRules` | CaRule[] | no | FK→CaRule |  |  |
+| `caRuleRuns` | CaRuleRun[] | no | FK→CaRuleRun |  |  |
+| `dataExceptions` | DataException[] | no | FK→DataException |  |  |
 
 ## User
 
@@ -3426,6 +3436,156 @@ Indexes and constraints:
 - `@@index([tenantId])`
 - `@@index([policyId, effectiveFrom])`
 
+## CaDataUpload
+
+/ One ingested dataset for a domain, with its data-quality report. Only the / rows that passed validation are kept (CaDataRow); the report counts the rest.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `domain` | CaDomain | no |  |  |  |
+| `sourceKind` | String | no |  | `"FILE_UPLOAD"` | / "FILE_UPLOAD" today; a connector records its own kind, e.g. "CBS_CONNECTOR". |
+| `fileName` | String | no |  |  |  |
+| `asOfDate` | DateTime `@db.Date` | no |  |  | / The business date the data describes; rule date gaps measure to it. |
+| `totalRows` | Int | no |  |  |  |
+| `validRows` | Int | no |  |  |  |
+| `qualityReport` | Json | no |  |  | / DataQualityReport from src/lib/ca-data-schemas.ts. |
+| `uploadedById` | String `@db.Uuid` | yes |  |  | / Null when a connector, not a person, delivered the data. |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `rows` | CaDataRow[] | no | FK→CaDataRow |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+- `@@index([tenantId, domain, createdAt])`
+
+## CaDataRow
+
+/ A validated, normalised row of a CaDataUpload (numbers as numbers, dates as / YYYY-MM-DD). Bulk data: not a candidate for the audit trigger.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `uploadId` | String `@db.Uuid` | no |  |  |  |
+| `upload` | CaDataUpload | no | FK→CaDataUpload |  | relation |
+| `rowNumber` | Int | no |  |  |  |
+| `rowKey` | String | no |  |  |  |
+| `branchCode` | String | yes |  |  |  |
+| `data` | Json | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@index([tenantId])`
+- `@@index([uploadId])`
+
+## CaRule
+
+/ A declarative continuous-auditing rule (CaRuleDefinition in / src/lib/ca-rule-engine.ts). Pack rules carry packCode; bank rules do not.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `code` | String | no |  |  |  |
+| `name` | String | no |  |  |  |
+| `description` | String `@db.Text` | yes |  |  |  |
+| `category` | CaRuleCategory | no |  |  |  |
+| `domain` | CaDomain | no |  |  |  |
+| `severity` | Severity | no |  |  |  |
+| `definition` | Json | no |  |  |  |
+| `isActive` | Boolean | no |  | `true` |  |
+| `packCode` | String | yes |  |  |  |
+| `packVersion` | Int | yes |  |  |  |
+| `createdById` | String `@db.Uuid` | yes |  |  |  |
+| `createdAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+| `exceptions` | DataException[] | no | FK→DataException |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, code])`
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+
+## CaRuleRun
+
+/ One evaluation of every active rule against the latest upload per domain.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `trigger` | String | no |  |  | / "MANUAL" or "SCHEDULED". |
+| `startedById` | String `@db.Uuid` | yes |  |  |  |
+| `startedAt` | DateTime | no |  | `now()` |  |
+| `rulesEvaluated` | Int | no |  |  |  |
+| `rowsIngested` | Int | no |  |  |  |
+| `rowsTested` | Int | no |  |  |  |
+| `matches` | Int | no |  |  |  |
+| `exceptionsCreated` | Int | no |  |  |  |
+| `results` | Json | no |  |  | / Per-rule outcome: [{ ruleId, code, uploadId, rows, matches, created, skipped }]. |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, id])`
+- `@@index([tenantId, startedAt])`
+
+## DataException
+
+/ The SDD's data_exceptions table: one rule hit on one row (or one group of / rows for duplicate/split rules). fingerprint makes re-runs idempotent, so a / scheduled run over unchanged data never duplicates or reopens an exception.
+
+*Tenant-scoped:* **yes** — always filter by `tenantId`
+
+| Column | Type | Null | Key | Default | Notes |
+|---|---|---|---|---|---|
+| `id` | String `@db.Uuid` | no | PK | `dbgenerated("gen_random_uuid()")` |  |
+| `tenantId` | String `@db.Uuid` | no |  |  |  |
+| `tenant` | Tenant | no | FK→Tenant |  | relation |
+| `ruleId` | String `@db.Uuid` | no |  |  |  |
+| `rule` | CaRule | no | FK→CaRule |  | relation |
+| `runId` | String `@db.Uuid` | no |  |  |  |
+| `uploadId` | String `@db.Uuid` | yes |  |  |  |
+| `fingerprint` | String | no |  |  |  |
+| `rowRef` | String | no |  |  |  |
+| `branchCode` | String | yes |  |  |  |
+| `branchId` | String `@db.Uuid` | yes |  |  |  |
+| `severity` | Severity | no |  |  |  |
+| `status` | DataExceptionStatus | no |  | `OPEN` |  |
+| `summary` | String | no |  |  |  |
+| `detail` | Json | no |  |  |  |
+| `assigneeId` | String `@db.Uuid` | yes |  |  |  |
+| `notes` | String `@db.Text` | yes |  |  |  |
+| `observationId` | String `@db.Uuid` | yes |  |  |  |
+| `engagementId` | String `@db.Uuid` | yes |  |  |  |
+| `statusChangedById` | String `@db.Uuid` | yes |  |  |  |
+| `statusChangedAt` | DateTime | yes |  |  |  |
+| `detectedAt` | DateTime | no |  | `now()` |  |
+| `updatedAt` | DateTime | no |  |  |  |
+
+Indexes and constraints:
+
+- `@@unique([tenantId, ruleId, fingerprint])`
+- `@@unique([tenantId, id])`
+- `@@index([tenantId])`
+- `@@index([tenantId, status])`
+- `@@index([tenantId, detectedAt])`
+- `@@index([tenantId, branchCode])`
+
 ---
 
 ## Enumerations
@@ -3585,4 +3745,16 @@ Indian Financial Year quarters (D16) Q1 = Apr-Jun, Q2 = Jul-Sep, Q3 = Oct-Dec, Q
 / SDD p.60 quick status: satisfactory / observation raised / serious irregularity.
 
 `SATISFACTORY` · `EXCEPTION` · `SERIOUS_IRREGULARITY`
+
+### CaDomain
+
+`DEPOSITS` · `LOANS` · `GL` · `TRANSACTIONS` · `KYC` · `STAFF`
+
+### CaRuleCategory
+
+`CREDIT` · `CASH` · `KYC_AML` · `NPA` · `OPERATIONAL` · `STAFF`
+
+### DataExceptionStatus
+
+`OPEN` · `UNDER_REVIEW` · `EXPLAINED` · `ESCALATED` · `CLOSED`
 

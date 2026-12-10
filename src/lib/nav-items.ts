@@ -24,6 +24,7 @@ import {
   LayoutGrid,
   Lightbulb,
   Repeat2,
+  Zap,
 } from "@/lib/icons";
 import { hasPermission, type Permission, type Role } from "./permissions";
 import { MODULE_FLAGS, type ModuleFlag } from "./module-flags";
@@ -258,6 +259,13 @@ export const navItems: NavItem[] = [
     requiredFeature: MODULE_FLAGS.riskMis,
     anyOfPermissions: ["risk_mis:read", "housekeeping:read", "report:generate"],
   },
+  {
+    title: "Continuous Auditing",
+    href: "/continuous-auditing",
+    icon: Zap,
+    requiredPermission: "ca:read",
+    requiredFeature: MODULE_FLAGS.continuousAuditing,
+  },
 ];
 
 /**
@@ -367,6 +375,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       // M15 Concurrent Audit (sdd wave)
       "concurrent_audit:read",
       "treasury:read", // Treasury (sdd wave)
+      "ca:read", // Continuous auditing (M10)
     ],
     CAE: [
       "observation:read",
@@ -402,6 +411,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       // M15 Concurrent Audit (sdd wave)
       "concurrent_audit:read",
       "treasury:read", // Treasury (sdd wave)
+      "ca:read", // Continuous auditing (M10)
     ],
     CCO: [
       "compliance:read",
@@ -442,6 +452,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "control_library:read",
       // M11 AI & Advanced Analytics (sdd wave)
       "ai_insights:read",
+      "ca:read", // Continuous auditing (M10)
     ],
     FIELD_AUDITOR: [
       "observation:create",
@@ -492,6 +503,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       "audit_universe:read",
       "dashboard:cae",
       "treasury:read", // Treasury (sdd wave)
+      "ca:read", // Continuous auditing (M10)
     ],
     CONCURRENT_AUDITOR: [
       "observation:create",
@@ -539,6 +551,7 @@ function getPermissionsForRole(role: Role): Permission[] {
       // M11 AI & Advanced Analytics (sdd wave)
       "ai_insights:read",
       "treasury:read", // Treasury (sdd wave)
+      "ca:read", // Continuous auditing (M10)
     ],
     ACB_MEMBER: [
       "board:workspace",

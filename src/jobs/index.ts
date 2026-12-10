@@ -11,6 +11,7 @@ import { verifyAuditChain } from "./verify-audit-chain";
 import { processGenerateBoardReport } from "./generate-board-report";
 import { purgeReadNotifications } from "./purge-read-notifications";
 import { processGovernanceReminders } from "./governance-reminders";
+import { processCaRuleRuns } from "./ca-rule-run";
 import { logger } from "@/lib/logger";
 
 // Job names (duplicated from job-queue.ts to avoid server-only import)
@@ -25,6 +26,7 @@ const JOBS = {
   VERIFY_AUDIT_CHAIN_FULL: "verify-audit-chain-full",
   PURGE_READ_NOTIFICATIONS: "purge-read-notifications",
   GOVERNANCE_REMINDERS: "governance-reminders",
+  CA_RULE_RUN: "ca-rule-run",
 } as const;
 
 /**
@@ -122,6 +124,11 @@ export async function registerJobs(boss: PgBoss): Promise<void> {
   // reviews, overdue committee actions. Skips tenants with the flag off.
   await boss.work(JOBS.GOVERNANCE_REMINDERS, async () => {
     await processGovernanceReminders();
+  });
+
+  // Nightly continuous-auditing rule run (01:30 IST), flag-gated per tenant
+  await boss.work(JOBS.CA_RULE_RUN, async () => {
+    await processCaRuleRuns();
   });
 
   logger.info(

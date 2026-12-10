@@ -29,6 +29,7 @@ const BARE_IMPORT_ALLOWLIST = new Set<string>([
   "src/jobs/verify-audit-chain.ts", // lists tenants before looping prismaForTenant
   "src/jobs/weekly-digest.ts",
   "src/jobs/governance-reminders.ts", // M20: lists tenants before looping prismaForTenant
+  "src/jobs/ca-rule-run.ts", // lists tenants before each per-tenant audited run
   "tests/integration/harness.ts",
 ]);
 

@@ -138,7 +138,11 @@ export type Permission =
   | "treasury:manage"
   | "treasury:certify"
   // Risk MIS (sdd wave): quarterly RMC/Board risk inputs
-  | "risk_mis:manage";
+  | "risk_mis:manage"
+  // Continuous auditing (M10, sdd wave)
+  | "ca:read"
+  | "ca:manage"
+  | "ca:triage";
 
 /**
  * Role-to-permission mapping.
@@ -205,6 +209,10 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     // Risk MIS (sdd wave)
     "housekeeping:read",
     "housekeeping:manage",
+    // Continuous auditing (M10)
+    "ca:read",
+    "ca:manage",
+    "ca:triage",
   ],
   CAE: [
     "audit_plan:submit",
@@ -288,6 +296,10 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "board:workspace",
     "board:agenda",
     "board:reporting",
+    // Continuous auditing (M10)
+    "ca:read",
+    "ca:manage",
+    "ca:triage",
   ],
   CCO: [
     "compliance:read",
@@ -364,6 +376,9 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     // Risk MIS (sdd wave)
     "housekeeping:read",
     "housekeeping:manage",
+    // Continuous auditing (M10)
+    "ca:read",
+    "ca:triage",
   ],
   FIELD_AUDITOR: [
     "requisition:read",
@@ -426,6 +441,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "treasury:read",
     // Risk MIS (sdd wave)
     "housekeeping:read",
+    // Continuous auditing (M10)
+    "ca:read",
   ],
   CONCURRENT_AUDITOR: [
     "observation:create",
@@ -481,6 +498,8 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "treasury:read",
     // Risk MIS (sdd wave)
     "risk_mis:manage",
+    // Continuous auditing (M10)
+    "ca:read",
   ],
   ACB_MEMBER: [
     "board:workspace",

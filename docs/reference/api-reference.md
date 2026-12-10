@@ -4,15 +4,15 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `25f57b7` (feat/sdd-module-wave)
+> Source commit: `820e943` (feat/sdd-module-wave)
 
 AEGIS has two callable surfaces.
 
 **HTTP endpoints** (17) are conventional routes under `/api`, used
 for file downloads, streamed exports and health checks.
 
-**Server actions** (236 exported
-functions across 125 modules) are the primary surface. They are
+**Server actions** (246 exported
+functions across 131 modules) are the primary surface. They are
 invoked directly from React components rather than over HTTP, so they have no
 URL — the function signature is the contract. Every one runs on the server and
 derives the caller's tenant from the session.
@@ -217,6 +217,17 @@ One-click RBI Inspection Support Pack (SDD p69). "zip" (default) bundles
 | `concurrent-audit/assignments.ts` | yes | `saveConcurrentAssignment`, `setConcurrentAssignmentActive` | Branch, ConcurrentAuditAssignment, ConcurrentAuditTemplate, User |
 | `concurrent-audit/templates.ts` | yes | `saveConcurrentTemplate`, `loadStandardConcurrentTemplates` | ConcurrentAuditTemplate |
 | `concurrent-audit/workbench.ts` | yes | `saveConcurrentEntry`, `markRemainingSatisfactory`, `submitConcurrentPeriod`, `linkConcurrentEntry` | ConcurrentAuditAssignment, ConcurrentAuditEntry, ConcurrentAuditEscalation, ConcurrentAuditPeriod, ConcurrentAuditTemplate, Observation, User |
+
+### continuous-auditing
+
+| Module | Audited | Exported functions | Tables touched |
+|---|---|---|---|
+| `continuous-auditing/escalate.ts` | yes | `escalateExceptions` | AuditEngagement, AuditModule, DataException, Observation, ObservationTimeline |
+| `continuous-auditing/guard.ts` | — | `continuousAuditingEnabled` | — |
+| `continuous-auditing/rules.ts` | yes | `installCaRulePack`, `saveCaRule`, `toggleCaRule` | CaRule |
+| `continuous-auditing/run-rules.ts` | — | `runCaRulesNow` | — |
+| `continuous-auditing/triage.ts` | yes | `changeExceptionStatus`, `assignExceptions`, `addExceptionNote` | DataException, User |
+| `continuous-auditing/upload-data.ts` | — | `uploadCaData` | — |
 
 ### control-library
 

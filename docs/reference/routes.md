@@ -4,9 +4,9 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `25f57b7` (feat/sdd-module-wave)
+> Source commit: `820e943` (feat/sdd-module-wave)
 
-Every addressable path in the application: **108 pages** and
+Every addressable path in the application: **113 pages** and
 **17 HTTP endpoints**.
 
 Pages are React Server Components under the Next.js App Router. Route groups in
@@ -62,6 +62,11 @@ the URL, so they are stripped here.
 | `/concurrent-audit/reports` | `src/app/(dashboard)/concurrent-audit/reports/page.tsx` |
 | `/concurrent-audit/templates` | `src/app/(dashboard)/concurrent-audit/templates/page.tsx` |
 | `/concurrent-audit/workbench/[assignmentId]` | `src/app/(dashboard)/concurrent-audit/workbench/[assignmentId]/page.tsx` |
+| `/continuous-auditing` | `src/app/(dashboard)/continuous-auditing/page.tsx` |
+| `/continuous-auditing/data` | `src/app/(dashboard)/continuous-auditing/data/page.tsx` |
+| `/continuous-auditing/data/[uploadId]` | `src/app/(dashboard)/continuous-auditing/data/[uploadId]/page.tsx` |
+| `/continuous-auditing/exceptions` | `src/app/(dashboard)/continuous-auditing/exceptions/page.tsx` |
+| `/continuous-auditing/rules` | `src/app/(dashboard)/continuous-auditing/rules/page.tsx` |
 | `/controls` | `src/app/(dashboard)/controls/page.tsx` |
 | `/controls/[controlId]` | `src/app/(dashboard)/controls/[controlId]/page.tsx` |
 | `/controls/effectiveness` | `src/app/(dashboard)/controls/effectiveness/page.tsx` |

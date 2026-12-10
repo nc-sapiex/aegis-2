@@ -176,6 +176,34 @@ CREATE POLICY tenant_isolation ON "BranchRbiaScore"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
+ALTER TABLE "CaDataRow" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CaDataRow" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "CaDataRow";
+CREATE POLICY tenant_isolation ON "CaDataRow"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "CaDataUpload" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CaDataUpload" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "CaDataUpload";
+CREATE POLICY tenant_isolation ON "CaDataUpload"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "CaRule" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CaRule" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "CaRule";
+CREATE POLICY tenant_isolation ON "CaRule"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "CaRuleRun" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "CaRuleRun" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "CaRuleRun";
+CREATE POLICY tenant_isolation ON "CaRuleRun"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
 ALTER TABLE "CashCheck" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "CashCheck" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON "CashCheck";
@@ -278,6 +306,13 @@ ALTER TABLE "DashboardSnapshot" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "DashboardSnapshot" FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON "DashboardSnapshot";
 CREATE POLICY tenant_isolation ON "DashboardSnapshot"
+  USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
+  WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
+
+ALTER TABLE "DataException" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "DataException" FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON "DataException";
+CREATE POLICY tenant_isolation ON "DataException"
   USING ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK ("tenantId" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
