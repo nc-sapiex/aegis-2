@@ -491,6 +491,104 @@ describe("toggleModule", () => {
       });
     });
   });
+
+  it("does not count a module of an uninstalled pack as a replacement, and will not switch it on", async () => {
+    vi.resetModules();
+    mockSessionModule(await caeSession());
+    const { toggleModule } =
+      await import("@/actions/module-admin/toggle-module");
+
+    // FOREX replaces CORE-MOD and is on, but its pack is uninstalled.
+    await withFixtures(async () => {
+      await integrationOwner.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "FOREX" } },
+        data: { replaces: ["CORE-MOD"], isActive: true },
+      });
+      await integrationOwner.contentPackInstall.updateMany({
+        where: { tenantId, packCode: "example-forex" },
+        data: { uninstalledAt: new Date() },
+      });
+    });
+    const coreMod = await integrationOwner.auditModule.findFirstOrThrow({
+      where: { tenantId, code: "CORE-MOD" },
+    });
+    const forex = await integrationOwner.auditModule.findFirstOrThrow({
+      where: { tenantId, code: "FOREX" },
+    });
+
+    const rows = await getModuleAdminView(tenantId);
+    expect(rows.find((r) => r.code === "CORE-MOD")?.replacedBy).toEqual([]);
+
+    const offCore = await toggleModule(coreMod.id, false);
+    expect(offCore.success).toBe(false);
+
+    await withFixtures(async () => {
+      await integrationOwner.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "FOREX" } },
+        data: { isActive: false },
+      });
+    });
+    const onForex = await toggleModule(forex.id, true);
+    expect(onForex.success).toBe(false);
+    if (!onForex.success) expect(onForex.error).toContain("uninstalled pack");
+
+    // restore for later tests
+    await withFixtures(async () => {
+      await integrationOwner.contentPackInstall.updateMany({
+        where: { tenantId, packCode: "example-forex" },
+        data: { uninstalledAt: null },
+      });
+      await integrationOwner.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "FOREX" } },
+        data: { replaces: [], isActive: true },
+      });
+    });
+  });
+
+  it("lets only one of two concurrent toggles through when together they would break the rule", async () => {
+    vi.resetModules();
+    mockSessionModule(await caeSession());
+    const { toggleModule } =
+      await import("@/actions/module-admin/toggle-module");
+
+    // Both on: switching off either alone is allowed, both together is not.
+    await withFixtures(async () => {
+      await integrationOwner.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "FOREX" } },
+        data: { replaces: ["CORE-MOD"], isActive: true },
+      });
+    });
+    const coreMod = await integrationOwner.auditModule.findFirstOrThrow({
+      where: { tenantId, code: "CORE-MOD" },
+    });
+    const forex = await integrationOwner.auditModule.findFirstOrThrow({
+      where: { tenantId, code: "FOREX" },
+    });
+
+    const results = await Promise.all([
+      toggleModule(coreMod.id, false),
+      toggleModule(forex.id, false),
+    ]);
+    expect(results.filter((r) => r.success)).toHaveLength(1);
+
+    const after = await integrationOwner.auditModule.findMany({
+      where: { tenantId, code: { in: ["CORE-MOD", "FOREX"] } },
+      select: { isActive: true },
+    });
+    expect(after.some((m) => m.isActive)).toBe(true);
+
+    // restore for later tests
+    await withFixtures(async () => {
+      await integrationOwner.auditModule.updateMany({
+        where: { tenantId, code: { in: ["CORE-MOD", "FOREX"] } },
+        data: { isActive: true },
+      });
+      await integrationOwner.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "FOREX" } },
+        data: { replaces: [] },
+      });
+    });
+  });
 });
 
 describe("editStatement", () => {

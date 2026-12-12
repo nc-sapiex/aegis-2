@@ -188,6 +188,56 @@ describe("content pack library, installed over core", () => {
     expect(opsCash?.replaces).toEqual(["CASH"]);
   });
 
+  it("an install switches back on a core module whose replacement is off", async () => {
+    // CASH is off behind OPS-CASH. Then a module replacing CASH appears
+    // switched off, as when a pack upgrade splits OPS-CASH in two.
+    await integrationOwner.$transaction(async (tx) => {
+      await setSessionContext(tx, {
+        actor: { kind: "user", userId, tenantId },
+        actionType: "module.toggled",
+      });
+      await tx.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "OPS-CASH" } },
+        data: { isActive: true },
+      });
+      await tx.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "CASH" } },
+        data: { isActive: false },
+      });
+      await tx.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "OPS-CLR" } },
+        data: { replaces: ["CLEARING", "CASH"], isActive: false },
+      });
+    });
+
+    // Reinstalling another pack runs the installer's restore step.
+    const result = await installPack(
+      tenantId,
+      { kind: "user", userId, tenantId },
+      archives.get("ucb-deposits-kyc")!,
+      publicKeyPem,
+      libraryPackIds.map((id) => `pack:${id}@^1.0.0`),
+    );
+    expect(result.success).toBe(true);
+
+    const cash = await integrationOwner.auditModule.findFirst({
+      where: { tenantId, code: "CASH" },
+    });
+    expect(cash?.isActive).toBe(true);
+
+    // restore OPS-CLR's pack-declared replaces for the tests below
+    await integrationOwner.$transaction(async (tx) => {
+      await setSessionContext(tx, {
+        actor: { kind: "user", userId, tenantId },
+        actionType: "module.toggled",
+      });
+      await tx.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "OPS-CLR" } },
+        data: { replaces: ["CLEARING"] },
+      });
+    });
+  }, 60_000);
+
   // Runs last: it uninstalls ucb-branch-operations.
   it("uninstalling a library pack switches back on the core modules it replaced", async () => {
     await integrationOwner.$transaction(async (tx) => {

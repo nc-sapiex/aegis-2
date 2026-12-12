@@ -8,6 +8,12 @@ import { verifyPackManifest } from "@/lib/pack/sign";
 import { CORE_PACK_CODE, checkEntitlement } from "@/lib/pack/entitlement";
 import type { PackFiles } from "@/lib/pack/types";
 import { parentPath } from "@/lib/examination-path";
+import { lockTenantModules } from "@/data-access/row-locks";
+import {
+  coreModulesToRestore,
+  replacementSelect,
+  toReplaceable,
+} from "@/lib/module-replacement";
 
 type InstallResult =
   | { success: true; data: { packCode: string; version: string } }
@@ -65,6 +71,10 @@ async function upsertPack(
   files: PackFiles,
   actorId: string,
 ): Promise<void> {
+  // Same lock as toggleModule, taken before any module write so the two
+  // serialize instead of deadlocking (src/data-access/row-locks.ts).
+  await lockTenantModules(tx, tenantId);
+
   const existingInstall = await tx.contentPackInstall.findUnique({
     where: { tenantId_packCode: { tenantId, packCode: files.manifest.id } },
     select: { uninstalledAt: true },
@@ -283,6 +293,35 @@ async function upsertPack(
       data: { isActive: true },
     });
   }
+
+  await restoreCoreModules(tx, tenantId);
+}
+
+/**
+ * Switches back on every core module that is off although the replacement
+ * invariant no longer allows it (src/lib/module-replacement.ts). An install
+ * or upgrade can drop a `replaces` entry or add a replacement that starts
+ * off; an uninstall removes replacements. Either way the core area comes
+ * back rather than going unaudited.
+ */
+async function restoreCoreModules(
+  tx: Prisma.TransactionClient,
+  tenantId: string,
+): Promise<void> {
+  const modules = await tx.auditModule.findMany({
+    where: { tenantId },
+    select: replacementSelect,
+  });
+  const codes = coreModulesToRestore(modules.map(toReplaceable));
+  if (codes.length === 0) return;
+  await tx.auditModule.updateMany({
+    where: {
+      tenantId,
+      code: { in: codes },
+      packInstall: { packCode: CORE_PACK_CODE },
+    },
+    data: { isActive: true },
+  });
 }
 
 /** Deactivates, never deletes (spec §7.3). The install ledger row stays for history. */
@@ -296,31 +335,16 @@ export async function uninstallPack(
   });
   if (!install) return;
 
+  await lockTenantModules(tx, tenantId);
   await tx.auditModule.updateMany({
     where: { tenantId, packId: install.id },
     data: { isActive: false },
   });
   const modules = await tx.auditModule.findMany({
     where: { tenantId, packId: install.id },
-    select: { id: true, replaces: true },
+    select: { id: true },
   });
   const moduleIds = modules.map((m) => m.id);
-
-  // A core module switched off because this pack's modules replaced it must
-  // come back on, or uninstalling would leave that ground unaudited
-  // (src/lib/module-replacement.ts keeps the same invariant on toggle).
-  const replacedCoreCodes = [...new Set(modules.flatMap((m) => m.replaces))];
-  if (replacedCoreCodes.length > 0 && packCode !== CORE_PACK_CODE) {
-    await tx.auditModule.updateMany({
-      where: {
-        tenantId,
-        code: { in: replacedCoreCodes },
-        isActive: false,
-        packInstall: { packCode: CORE_PACK_CODE },
-      },
-      data: { isActive: true },
-    });
-  }
   await tx.examinationNode.updateMany({
     where: { tenantId, moduleId: { in: moduleIds } },
     data: { isActive: false },
@@ -333,4 +357,8 @@ export async function uninstallPack(
     where: { id: install.id },
     data: { uninstalledAt: new Date() },
   });
+
+  // A core module switched off because this pack's modules replaced it must
+  // come back on, or uninstalling would leave that ground unaudited.
+  if (packCode !== CORE_PACK_CODE) await restoreCoreModules(tx, tenantId);
 }

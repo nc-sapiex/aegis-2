@@ -5,6 +5,8 @@ import {
   parseLastModuleScores,
 } from "@/lib/module-shares";
 import { evaluateApplicability } from "@/lib/module-applicability";
+import { CORE_PACK_CODE } from "@/lib/pack/entitlement";
+import { replacementsOf, toReplaceable } from "@/lib/module-replacement";
 
 export type ModuleAdminRow = {
   id: string;
@@ -14,7 +16,7 @@ export type ModuleAdminRow = {
   group: "core" | "pack";
   packLabel: string | null; // "Pack · example-forex 1.0.0", or null for core
   isCore: boolean;
-  // Codes of modules that declare they replace this one (AuditModule.replaces).
+  // Codes of installed modules that declare they replace this one (AuditModule.replaces).
   // A core module with any can be switched off once all of them are on.
   replacedBy: string[];
   share: number;
@@ -70,15 +72,12 @@ export async function getModuleAdminView(
     return `${matching} of ${branches.length} branches`;
   }
 
-  const replacedBy = new Map<string, string[]>();
-  for (const m of modules) {
-    for (const code of m.replaces) {
-      replacedBy.set(code, [...(replacedBy.get(code) ?? []), m.code]);
-    }
-  }
+  // Same rule toggleModule applies: modules of an uninstalled pack are not
+  // replacements (src/lib/module-replacement.ts).
+  const replaceable = modules.map(toReplaceable);
 
   return modules.map((m) => {
-    const isCore = m.packInstall?.packCode === "core";
+    const isCore = m.packInstall?.packCode === CORE_PACK_CODE;
     const allContent = [...m.nodes, ...m.questions];
     return {
       id: m.id,
@@ -93,7 +92,9 @@ export async function getModuleAdminView(
         ? `Pack · ${m.packInstall.packCode} ${m.packInstall.version}`
         : null,
       isCore,
-      replacedBy: isCore ? (replacedBy.get(m.code) ?? []) : [],
+      replacedBy: isCore
+        ? replacementsOf(m.code, replaceable).map((r) => r.code)
+        : [],
       share: shareByCode.get(m.code) ?? 0,
       weight: Number(m.weight),
       isActive: m.isActive,

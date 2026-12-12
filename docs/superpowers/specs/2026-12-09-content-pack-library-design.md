@@ -70,8 +70,24 @@ gives three rules:
   modules to switch on first.
 - A module that replaces a switched-off core module cannot be switched off
   until the core module is back on.
-- Uninstalling a library pack switches back on any core module its modules
-  replaced.
+- A module whose pack is uninstalled is not a replacement, and cannot be
+  switched on until the pack is reinstalled: its statements are off.
+- After every install, upgrade or uninstall the installer switches back on
+  any core module the invariant no longer allows to be off
+  (`coreModulesToRestore`): a new version that drops a `replaces` entry or
+  adds a replacement that starts off, or an uninstall that removes one.
+
+Toggles, installs and uninstalls lock the tenant's module rows first
+(`lockTenantModules`), so two admins acting at once cannot both pass the
+check against the same state.
+
+**Open: applicability.** The check counts whether replacements are on, not
+which branches they apply to. Every core module applies to all branches,
+but the forex, government business, locker, ATM, gold loan, retail asset and
+non-fund-based replacements apply only where a branch profile flag or
+`loanProducts` entry is set, and no screen sets those yet (§9 item 5).
+Switching off one of those core modules today drops the area from every new
+engagement. This needs a product decision before the PR merges.
 
 So to adopt, say, OPS-CASH, an admin switches on OPS-CASH and then switches
 off CASH. Core areas with no replacement cannot be switched off: the

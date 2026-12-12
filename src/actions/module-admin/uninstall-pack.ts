@@ -5,6 +5,7 @@ import { hasPermission } from "@/lib/permissions";
 import { uninstallPack } from "@/data-access/pack-install";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
 import { revalidatePath } from "next/cache";
+import { CORE_PACK_CODE } from "@/lib/pack/entitlement";
 
 export async function uninstallPackAction(
   packCode: string,
@@ -16,7 +17,7 @@ export async function uninstallPackAction(
       error: "You do not have permission to manage modules.",
     };
   }
-  if (packCode === "core") {
+  if (packCode === CORE_PACK_CODE) {
     return { success: false, error: "The core pack cannot be uninstalled." };
   }
 

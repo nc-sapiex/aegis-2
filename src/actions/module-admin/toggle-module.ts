@@ -2,10 +2,14 @@
 
 import { getRequiredSession } from "@/data-access/session";
 import { hasPermission } from "@/lib/permissions";
-import { prismaForTenant } from "@/lib/prisma";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
+import { lockTenantModules } from "@/data-access/row-locks";
 import { revalidatePath } from "next/cache";
-import { checkModuleToggle } from "@/lib/module-replacement";
+import {
+  checkModuleToggle,
+  replacementSelect,
+  toReplaceable,
+} from "@/lib/module-replacement";
 
 export async function toggleModule(
   moduleId: string,
@@ -19,45 +23,40 @@ export async function toggleModule(
     };
   }
   const tenantId = session.user.tenantId;
-  const db = prismaForTenant(tenantId);
-  const modules = await db.auditModule.findMany({
-    where: { tenantId },
-    select: {
-      id: true,
-      code: true,
-      isActive: true,
-      replaces: true,
-      packInstall: { select: { packCode: true } },
-    },
-  });
-  const toReplaceable = (m: (typeof modules)[number]) => ({
-    code: m.code,
-    packCode: m.packInstall?.packCode ?? null,
-    isActive: m.isActive,
-    replaces: m.replaces,
-  });
-  const mod = modules.find((m) => m.id === moduleId);
-  if (!mod) return { success: false, error: "Module not found." };
-  // A core module may be switched off only while every module that replaces
-  // it is on; a replacement may not be switched off while the core module it
-  // replaces is off (src/lib/module-replacement.ts).
-  const verdict = checkModuleToggle(
-    toReplaceable(mod),
-    isActive,
-    modules.map(toReplaceable),
-  );
-  if (!verdict.ok) return { success: false, error: verdict.error };
 
-  return withAuditedMutation(
+  const result = await withAuditedMutation(
     userActor(session),
     "module.toggled",
-    async (tx) => {
+    async (
+      tx,
+    ): Promise<{ success: true } | { success: false; error: string }> => {
+      // Lock, then read and check: two admins toggling a core module and its
+      // replacement at once must not both pass the check against the same
+      // snapshot (src/data-access/row-locks.ts).
+      await lockTenantModules(tx, tenantId);
+      const modules = await tx.auditModule.findMany({
+        where: { tenantId },
+        select: replacementSelect,
+      });
+      const mod = modules.find((m) => m.id === moduleId);
+      if (!mod) return { success: false, error: "Module not found." };
+      // A core module may be switched off only while every installed module
+      // that replaces it is on; a replacement may not be switched off while
+      // the core module it replaces is off (src/lib/module-replacement.ts).
+      const verdict = checkModuleToggle(
+        toReplaceable(mod),
+        isActive,
+        modules.map(toReplaceable),
+      );
+      if (!verdict.ok) return { success: false, error: verdict.error };
+
       await tx.auditModule.update({
         where: { id: moduleId, tenantId },
         data: { isActive },
       });
-      revalidatePath("/settings/modules");
       return { success: true };
     },
   );
+  if (result.success) revalidatePath("/settings/modules");
+  return result;
 }

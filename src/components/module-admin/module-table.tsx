@@ -144,8 +144,9 @@ export function ModuleTable({
                   type="checkbox"
                   checked={isActive}
                   // A core module can be switched off only when another
-                  // module replaces it; toggleModule enforces the rest.
-                  disabled={m.isCore && m.replacedBy.length === 0}
+                  // module replaces it, and can always be switched back on;
+                  // toggleModule enforces the rest.
+                  disabled={m.isCore && isActive && m.replacedBy.length === 0}
                   onChange={(e) => void handleToggle(m, e.target.checked)}
                   aria-label={`${m.name} on`}
                   className="accent-[color:hsl(var(--primary))]"

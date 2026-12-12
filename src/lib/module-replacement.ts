@@ -10,7 +10,12 @@ import { CORE_PACK_CODE } from "@/lib/pack/entitlement";
  *   replaces it and all of those are on;
  * - a module that replaces a core module that is currently off cannot be
  *   switched off until that core module is back on;
- * - switching a module on is always allowed.
+ * - switching a module on is allowed, unless its pack is uninstalled.
+ *
+ * A module whose pack is uninstalled is not a replacement: its statements are
+ * deactivated, so counting it would let a core area go unaudited.
+ * The installer restores the invariant after every install and uninstall
+ * with `coreModulesToRestore`.
  *
  * Content pack library design §3; `AuditModule.replaces`.
  */
@@ -21,6 +26,8 @@ export type ReplaceableModule = {
   packCode: string | null;
   isActive: boolean;
   replaces: string[];
+  /** False when the module's pack is uninstalled; true for bank-authored modules. */
+  installed: boolean;
 };
 
 export type ToggleVerdict = { ok: true } | { ok: false; error: string };
@@ -29,17 +36,35 @@ function list(codes: string[]): string {
   return codes.join(", ");
 }
 
+/** Installed modules, other than the core module itself, that replace `coreCode`. */
+export function replacementsOf(
+  coreCode: string,
+  modules: ReplaceableModule[],
+): ReplaceableModule[] {
+  return modules.filter(
+    (m) => m.code !== coreCode && m.installed && m.replaces.includes(coreCode),
+  );
+}
+
 export function checkModuleToggle(
   target: ReplaceableModule,
   nextActive: boolean,
   modules: ReplaceableModule[],
 ): ToggleVerdict {
-  if (nextActive) return { ok: true };
+  if (nextActive) {
+    if (!target.installed) {
+      return {
+        ok: false,
+        error: `${target.code} belongs to an uninstalled pack. Reinstall the pack to switch it on.`,
+      };
+    }
+    return { ok: true };
+  }
 
   const others = modules.filter((m) => m.code !== target.code);
 
   if (target.packCode === CORE_PACK_CODE) {
-    const replacements = others.filter((m) => m.replaces.includes(target.code));
+    const replacements = replacementsOf(target.code, others);
     if (replacements.length === 0) {
       return {
         ok: false,
@@ -69,3 +94,46 @@ export function checkModuleToggle(
   }
   return { ok: true };
 }
+
+/**
+ * Codes of core modules that are off although the invariant no longer
+ * allows it: nothing installed replaces them any more, or a replacement is
+ * off. Run after a pack install, upgrade or uninstall, which can drop a
+ * `replaces` entry, add a replacement that starts off, or remove one.
+ */
+export function coreModulesToRestore(modules: ReplaceableModule[]): string[] {
+  return modules
+    .filter((m) => m.packCode === CORE_PACK_CODE && !m.isActive)
+    .filter((m) => {
+      const replacements = replacementsOf(m.code, modules);
+      return replacements.length === 0 || replacements.some((r) => !r.isActive);
+    })
+    .map((m) => m.code);
+}
+
+/** The AuditModule fields, with its pack install, that the rules above read. */
+export type ModuleRowForReplacement = {
+  code: string;
+  isActive: boolean;
+  replaces: string[];
+  packInstall: { packCode: string; uninstalledAt: Date | null } | null;
+};
+
+export function toReplaceable(m: ModuleRowForReplacement): ReplaceableModule {
+  return {
+    code: m.code,
+    packCode: m.packInstall?.packCode ?? null,
+    isActive: m.isActive,
+    replaces: m.replaces,
+    installed: m.packInstall?.uninstalledAt == null,
+  };
+}
+
+/** Prisma `select` for ModuleRowForReplacement. */
+export const replacementSelect = {
+  id: true,
+  code: true,
+  isActive: true,
+  replaces: true,
+  packInstall: { select: { packCode: true, uninstalledAt: true } },
+} as const;
