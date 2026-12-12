@@ -302,6 +302,40 @@ describe("pack library as a whole", () => {
     expect(uncovered).toEqual([]);
   });
 
+  // src/lib/module-replacement.ts counts only replacements that apply to
+  // every branch. These core areas are replaced only by modules gated on a
+  // branch profile field no screen sets yet, so they stay on until the branch
+  // profile screen exists (library design §3, §9). A content change that
+  // moves an area in or out of this list should be deliberate.
+  it("core areas replaced only by branch-gated modules are exactly the known list", () => {
+    const coreCodes = loadPack("core").modules.map((m) => m.code);
+    const ungated = new Set<string>();
+    const gated = new Set<string>();
+    for (const id of libraryPackIds) {
+      for (const mod of loadPack(id).modules) {
+        const everywhere = Object.keys(mod.applicability ?? {}).length === 0;
+        for (const code of mod.replaces ?? []) {
+          (everywhere ? ungated : gated).add(code);
+        }
+      }
+    }
+    expect(
+      coreCodes.filter((c) => gated.has(c) && !ungated.has(c)).sort(),
+    ).toEqual([
+      "ATM",
+      "FEMA_COMPLIANCE",
+      "FOREIGN_EXCHANGE",
+      "GOLD_LOANS",
+      "GOVERNMENT_BUSINESS",
+      "GOVERNMENT_TRANSACTIONS",
+      "LOCKERS_SAFE_DEPOSIT",
+      "NON_FUND_BASED",
+      "PENSION",
+      "RETAIL_ASSETS",
+      "TRADE_FINANCE",
+    ]);
+  });
+
   it("catalog.json lists every pack directory and nothing else", () => {
     const catalog = JSON.parse(
       readFileSync(join(PACKS_DIR, "catalog.json"), "utf8"),

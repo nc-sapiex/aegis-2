@@ -12,8 +12,13 @@ import { CORE_PACK_CODE } from "@/lib/pack/entitlement";
  *   switched off until that core module is back on;
  * - switching a module on is allowed, unless its pack is uninstalled.
  *
- * A module whose pack is uninstalled is not a replacement: its statements are
- * deactivated, so counting it would let a core area go unaudited.
+ * Only an installed module that applies to every branch (applicability {})
+ * is a replacement. A module whose pack is uninstalled has its statements
+ * deactivated; a module gated on a branch profile field (hasForex,
+ * loanProducts, ...) applies to no branch until a screen sets those fields,
+ * while every core module applies to all branches. Counting either would let
+ * a core area drop out of new engagements. Lifting the applicability rule
+ * waits for the branch profile screen (library design §9).
  * The installer restores the invariant after every install and uninstall
  * with `coreModulesToRestore`.
  *
@@ -28,6 +33,8 @@ export type ReplaceableModule = {
   replaces: string[];
   /** False when the module's pack is uninstalled; true for bank-authored modules. */
   installed: boolean;
+  /** True when the module's applicability is {} (it applies to every branch). */
+  appliesToAllBranches: boolean;
 };
 
 export type ToggleVerdict = { ok: true } | { ok: false; error: string };
@@ -36,13 +43,26 @@ function list(codes: string[]): string {
   return codes.join(", ");
 }
 
-/** Installed modules, other than the core module itself, that replace `coreCode`. */
-export function replacementsOf(
+/** Modules, other than the core module itself, that declare they replace `coreCode`. */
+function declaredReplacementsOf(
   coreCode: string,
   modules: ReplaceableModule[],
 ): ReplaceableModule[] {
   return modules.filter(
-    (m) => m.code !== coreCode && m.installed && m.replaces.includes(coreCode),
+    (m) => m.code !== coreCode && m.replaces.includes(coreCode),
+  );
+}
+
+/**
+ * Modules that count as replacements of `coreCode`: installed, applying to
+ * every branch, and declaring it in `replaces`.
+ */
+export function replacementsOf(
+  coreCode: string,
+  modules: ReplaceableModule[],
+): ReplaceableModule[] {
+  return declaredReplacementsOf(coreCode, modules).filter(
+    (m) => m.installed && m.appliesToAllBranches,
   );
 }
 
@@ -66,6 +86,15 @@ export function checkModuleToggle(
   if (target.packCode === CORE_PACK_CODE) {
     const replacements = replacementsOf(target.code, others);
     if (replacements.length === 0) {
+      const gated = declaredReplacementsOf(target.code, others)
+        .filter((m) => m.installed && !m.appliesToAllBranches)
+        .map((m) => m.code);
+      if (gated.length > 0) {
+        return {
+          ok: false,
+          error: `${target.code} cannot be switched off yet: ${list(gated)} ${gated.length === 1 ? "applies" : "apply"} only to branches whose profile sets ${gated.length === 1 ? "it" : "them"} on, and ${target.code} applies to every branch.`,
+        };
+      }
       return {
         ok: false,
         error: `A core module can be switched off only when an installed module replaces it, and none replaces ${target.code}.`,
@@ -116,6 +145,7 @@ export type ModuleRowForReplacement = {
   code: string;
   isActive: boolean;
   replaces: string[];
+  applicability: unknown;
   packInstall: { packCode: string; uninstalledAt: Date | null } | null;
 };
 
@@ -126,6 +156,11 @@ export function toReplaceable(m: ModuleRowForReplacement): ReplaceableModule {
     isActive: m.isActive,
     replaces: m.replaces,
     installed: m.packInstall?.uninstalledAt == null,
+    appliesToAllBranches:
+      m.applicability == null ||
+      (typeof m.applicability === "object" &&
+        !Array.isArray(m.applicability) &&
+        Object.keys(m.applicability).length === 0),
   };
 }
 
@@ -135,5 +170,6 @@ export const replacementSelect = {
   code: true,
   isActive: true,
   replaces: true,
+  applicability: true,
   packInstall: { select: { packCode: true, uninstalledAt: true } },
 } as const;

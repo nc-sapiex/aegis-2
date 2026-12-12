@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   checkModuleToggle,
+  toReplaceable,
   coreModulesToRestore,
   replacementsOf,
   type ReplaceableModule,
@@ -12,7 +13,15 @@ const mod = (
   isActive: boolean,
   replaces: string[] = [],
   installed = true,
-): ReplaceableModule => ({ code, packCode, isActive, replaces, installed });
+  appliesToAllBranches = true,
+): ReplaceableModule => ({
+  code,
+  packCode,
+  isActive,
+  replaces,
+  installed,
+  appliesToAllBranches,
+});
 
 describe("checkModuleToggle", () => {
   it("always allows switching a module on", () => {
@@ -159,5 +168,72 @@ describe("coreModulesToRestore", () => {
     const bank = mod("OPS", null, false);
     const opsCash = mod("OPS-CASH", "ucb-branch-operations", false, ["CASH"]);
     expect(coreModulesToRestore([cash, bank, opsCash])).toEqual([]);
+  });
+});
+
+describe("replacements gated on a branch profile field", () => {
+  const gold = () => mod("GOLD_LOANS", "core", true);
+  const crdGl = (isActive = true) =>
+    mod(
+      "CRD-GL",
+      "ucb-credit-products-a",
+      isActive,
+      ["GOLD_LOANS"],
+      true,
+      false,
+    );
+
+  it("refuse to let a core module that applies everywhere be switched off, naming why", () => {
+    const verdict = checkModuleToggle(gold(), false, [gold(), crdGl()]);
+    expect(verdict.ok).toBe(false);
+    if (!verdict.ok) {
+      expect(verdict.error).toMatch(/^GOLD_LOANS cannot be switched off yet/);
+      expect(verdict.error).toContain("CRD-GL");
+    }
+  });
+
+  it("are not listed as replacements", () => {
+    expect(replacementsOf("GOLD_LOANS", [gold(), crdGl()])).toEqual([]);
+  });
+
+  it("do not keep a core module off: the installer restores it", () => {
+    const off = mod("GOLD_LOANS", "core", false);
+    expect(coreModulesToRestore([off, crdGl()])).toEqual(["GOLD_LOANS"]);
+  });
+
+  it("can be switched off freely, since the core module stays on", () => {
+    expect(checkModuleToggle(crdGl(), false, [gold(), crdGl()])).toEqual({
+      ok: true,
+    });
+  });
+});
+
+describe("toReplaceable", () => {
+  const row = (applicability: unknown, uninstalledAt: Date | null = null) => ({
+    code: "X",
+    isActive: true,
+    replaces: [],
+    applicability,
+    packInstall: { packCode: "p", uninstalledAt },
+  });
+
+  it("treats {} and a missing predicate as applying to every branch", () => {
+    expect(toReplaceable(row({})).appliesToAllBranches).toBe(true);
+    expect(toReplaceable(row(null)).appliesToAllBranches).toBe(true);
+  });
+
+  it("treats any predicate as gated", () => {
+    expect(toReplaceable(row({ hasForex: true })).appliesToAllBranches).toBe(
+      false,
+    );
+    expect(
+      toReplaceable(row({ loanProducts: { contains: "GOLD" } }))
+        .appliesToAllBranches,
+    ).toBe(false);
+  });
+
+  it("marks a module of an uninstalled pack as not installed", () => {
+    expect(toReplaceable(row({}, new Date())).installed).toBe(false);
+    expect(toReplaceable(row({})).installed).toBe(true);
   });
 });

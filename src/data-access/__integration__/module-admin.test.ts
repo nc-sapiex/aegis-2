@@ -545,6 +545,44 @@ describe("toggleModule", () => {
     });
   });
 
+  it("does not let a branch-gated module replace a core module that applies everywhere", async () => {
+    vi.resetModules();
+    mockSessionModule(await caeSession());
+    const { toggleModule } =
+      await import("@/actions/module-admin/toggle-module");
+
+    // FOREX replaces CORE-MOD and is on, but applies only to forex branches.
+    await withFixtures(async () => {
+      await integrationOwner.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "FOREX" } },
+        data: {
+          replaces: ["CORE-MOD"],
+          applicability: { hasForex: true },
+          isActive: true,
+        },
+      });
+    });
+    const coreMod = await integrationOwner.auditModule.findFirstOrThrow({
+      where: { tenantId, code: "CORE-MOD" },
+    });
+
+    const rows = await getModuleAdminView(tenantId);
+    expect(rows.find((r) => r.code === "CORE-MOD")?.replacedBy).toEqual([]);
+
+    const result = await toggleModule(coreMod.id, false);
+    expect(result.success).toBe(false);
+    if (!result.success)
+      expect(result.error).toMatch(/^CORE-MOD cannot be switched off yet/);
+
+    // restore for later tests
+    await withFixtures(async () => {
+      await integrationOwner.auditModule.update({
+        where: { tenantId_code: { tenantId, code: "FOREX" } },
+        data: { replaces: [], applicability: {} },
+      });
+    });
+  });
+
   it("lets only one of two concurrent toggles through when together they would break the rule", async () => {
     vi.resetModules();
     mockSessionModule(await caeSession());

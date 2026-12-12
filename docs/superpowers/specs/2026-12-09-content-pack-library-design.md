@@ -81,13 +81,17 @@ Toggles, installs and uninstalls lock the tenant's module rows first
 (`lockTenantModules`), so two admins acting at once cannot both pass the
 check against the same state.
 
-**Open: applicability.** The check counts whether replacements are on, not
-which branches they apply to. Every core module applies to all branches,
-but the forex, government business, locker, ATM, gold loan, retail asset and
-non-fund-based replacements apply only where a branch profile flag or
-`loanProducts` entry is set, and no screen sets those yet (§9 item 5).
-Switching off one of those core modules today drops the area from every new
-engagement. This needs a product decision before the PR merges.
+**Only modules that apply to every branch count as replacements**
+(decided 2026-12-12). Every core module applies to all branches
+(`applicability: {}`), and a replacement gated on a branch profile field
+(`hasForex`, `hasGovtBusiness`, `hasLockers`, `hasAtm`, `loanProducts`)
+applies to no branch until a screen sets those fields. So these 11 core
+areas cannot be switched off yet: ATM, FEMA_COMPLIANCE, FOREIGN_EXCHANGE,
+GOLD_LOANS, GOVERNMENT_BUSINESS, GOVERNMENT_TRANSACTIONS,
+LOCKERS_SAFE_DEPOSIT, NON_FUND_BASED, PENSION, RETAIL_ASSETS and
+TRADE_FINANCE. Their library modules can still be switched on beside them.
+`library-packs.test.ts` pins the list. The branch profile screen (§9 item 5)
+is what lifts the rule.
 
 So to adopt, say, OPS-CASH, an admin switches on OPS-CASH and then switches
 off CASH. Core areas with no replacement cannot be switched off: the
@@ -328,7 +332,11 @@ Every remaining uncertainty is a `# SME-REVIEW` comment, collected into
 4. A UCB subject-matter expert works through the SME review register
    (`docs/content-packs/sme-review-register.md`), reviewing every statement flagged
    `# SME-REVIEW` and every regulatory reference before a pack is signed.
-5. A UI to set `Branch.loanProducts`, using the tokens in §4.
+5. A branch profile screen that sets `hasForex`, `hasCurrencyChest`,
+   `hasGovtBusiness`, `hasLockers`, `hasAtm` and `Branch.loanProducts` (the
+   tokens in §4). No screen sets any of them today; only `prisma/seed.ts`
+   does. Once it exists, relax the §3 rule that only replacements applying
+   to every branch count, so the 11 gated core areas can be switched off.
 6. Done on this branch: the installer creates the modules of every pack
    except `core` with `isActive = false` (§3).
 7. Done on this branch: a core module can be switched off while every
