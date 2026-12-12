@@ -1,0 +1,20 @@
+# packs/ucb-credit-products-a/modules.yaml
+- code: CRD-TL
+  name: "Term Loans"
+  domain: CREDIT
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: { loanProducts: { contains: TERM } }
+  weight: 8
+- code: CRD-CC
+  name: "Cash Credit and Overdraft"
+  domain: CREDIT
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: { loanProducts: { contains: CC_OD } }
+  weight: 9
+- code: CRD-GL
+  name: "Gold Loans"
+  domain: CREDIT
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: { loanProducts: { contains: GOLD } }
+  weight: 7
+  replaces: ["GOLD_LOANS"]

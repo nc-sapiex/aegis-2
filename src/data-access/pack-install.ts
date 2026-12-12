@@ -5,9 +5,15 @@ import { withAuditedMutation } from "@/data-access/audited-mutation";
 import type { Actor } from "@/lib/session-context";
 import { readPackArchive } from "@/lib/pack/inspect";
 import { verifyPackManifest } from "@/lib/pack/sign";
-import { checkEntitlement } from "@/lib/pack/entitlement";
+import { CORE_PACK_CODE, checkEntitlement } from "@/lib/pack/entitlement";
 import type { PackFiles } from "@/lib/pack/types";
 import { parentPath } from "@/lib/examination-path";
+import { lockTenantModules } from "@/data-access/row-locks";
+import {
+  coreModulesToRestore,
+  replacementSelect,
+  toReplaceable,
+} from "@/lib/module-replacement";
 
 type InstallResult =
   | { success: true; data: { packCode: string; version: string } }
@@ -65,6 +71,10 @@ async function upsertPack(
   files: PackFiles,
   actorId: string,
 ): Promise<void> {
+  // Same lock as toggleModule, taken before any module write so the two
+  // serialize instead of deadlocking (src/data-access/row-locks.ts).
+  await lockTenantModules(tx, tenantId);
+
   const existingInstall = await tx.contentPackInstall.findUnique({
     where: { tenantId_packCode: { tenantId, packCode: files.manifest.id } },
     select: { uninstalledAt: true },
@@ -87,6 +97,12 @@ async function upsertPack(
     },
   });
 
+  // Only core's modules start switched on. Every other pack's modules are
+  // created off, so installing a pack never changes what new engagements
+  // auto-select until an admin switches a module on (spec 2026-09-12 §7.6:
+  // "modules rows appear off by default"; library design §3).
+  const modulesStartActive = files.manifest.id === CORE_PACK_CODE;
+
   const moduleIdByCode = new Map<string, string>();
   for (const mod of files.modules) {
     const existing = await tx.auditModule.findUnique({
@@ -102,15 +118,18 @@ async function upsertPack(
           domain: mod.domain as ModuleDomain,
           kinds: mod.kinds as ExaminationKind[],
           applicability: mod.applicability as Prisma.InputJsonValue,
+          replaces: mod.replaces ?? [],
           packId: install.id,
           packVersion: files.manifest.version,
           weight: mod.weight, // first install only; bank edits to weight after this are never overwritten below
+          isActive: modulesStartActive, // first install only; the bank's on/off choice is never overwritten below
         },
         update: {
           name: mod.name,
           domain: mod.domain as ModuleDomain,
           kinds: mod.kinds as ExaminationKind[],
           applicability: mod.applicability as Prisma.InputJsonValue,
+          replaces: mod.replaces ?? [], // pack-owned, follows the installed version
           packVersion: files.manifest.version,
           // weight intentionally omitted from `update` — bank-editable, preserved across upgrades
         },
@@ -244,16 +263,18 @@ async function upsertPack(
     });
   }
 
-  // A reinstall after an uninstall must undo uninstallPack's isActive:false —
-  // otherwise the ledger row says installed but every module/node/question
-  // stays dark, with no error anywhere (the bug this comment prevents).
+  // A reinstall after an uninstall must undo uninstallPack's isActive:false
+  // on the pack's content — otherwise the ledger row says installed but every
+  // node/question stays dark, with no error anywhere (the bug this comment
+  // prevents). Modules return to the same state a first install gives them:
+  // on for core, off for every other pack, which an admin then switches on.
   // Scoped to origin: "PACK" for nodes/questions so a bank's own deliberate
   // off-switch on its own BANK-origin content isn't silently overridden.
   if (isReinstall) {
     const reinstalledModuleIds = [...moduleIdByCode.values()];
     await tx.auditModule.updateMany({
       where: { tenantId, id: { in: reinstalledModuleIds } },
-      data: { isActive: true },
+      data: { isActive: modulesStartActive },
     });
     await tx.examinationNode.updateMany({
       where: {
@@ -272,6 +293,35 @@ async function upsertPack(
       data: { isActive: true },
     });
   }
+
+  await restoreCoreModules(tx, tenantId);
+}
+
+/**
+ * Switches back on every core module that is off although the replacement
+ * invariant no longer allows it (src/lib/module-replacement.ts). An install
+ * or upgrade can drop a `replaces` entry or add a replacement that starts
+ * off; an uninstall removes replacements. Either way the core area comes
+ * back rather than going unaudited.
+ */
+async function restoreCoreModules(
+  tx: Prisma.TransactionClient,
+  tenantId: string,
+): Promise<void> {
+  const modules = await tx.auditModule.findMany({
+    where: { tenantId },
+    select: replacementSelect,
+  });
+  const codes = coreModulesToRestore(modules.map(toReplaceable));
+  if (codes.length === 0) return;
+  await tx.auditModule.updateMany({
+    where: {
+      tenantId,
+      code: { in: codes },
+      packInstall: { packCode: CORE_PACK_CODE },
+    },
+    data: { isActive: true },
+  });
 }
 
 /** Deactivates, never deletes (spec §7.3). The install ledger row stays for history. */
@@ -285,6 +335,7 @@ export async function uninstallPack(
   });
   if (!install) return;
 
+  await lockTenantModules(tx, tenantId);
   await tx.auditModule.updateMany({
     where: { tenantId, packId: install.id },
     data: { isActive: false },
@@ -306,4 +357,8 @@ export async function uninstallPack(
     where: { id: install.id },
     data: { uninstalledAt: new Date() },
   });
+
+  // A core module switched off because this pack's modules replaced it must
+  // come back on, or uninstalling would leave that ground unaudited.
+  if (packCode !== CORE_PACK_CODE) await restoreCoreModules(tx, tenantId);
 }

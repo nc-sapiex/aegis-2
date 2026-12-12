@@ -1,0 +1,330 @@
+# packs/ucb-deposits-kyc/questions.yaml
+# Per-record yes/no tests for population-sample modules (DEP-CASA, DEP-TD, KYC-CDD).
+
+# ---- DEP-CASA ----
+- code: DEP-CASA-Q01
+  moduleCode: DEP-CASA
+  text: "Is a complete account opening form, signed by the applicant and approved by an authorised officer, on file?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-CASA-Q02
+  moduleCode: DEP-CASA
+  text: "Are the specimen signatures and photographs of all signatories scanned in the CBS and authenticated by an officer?"
+  weight: 1.5
+  isCritical: true
+- code: DEP-CASA-Q03
+  moduleCode: DEP-CASA
+  text: "Does the mode of operation recorded in the CBS match the signed account opening form?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-CASA-Q04
+  moduleCode: DEP-CASA
+  text: "Was every change of mandate supported by a written instruction signed by all holders and verified by a second officer?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-CASA-Q05
+  moduleCode: DEP-CASA
+  text: "Is a nomination, or the depositor's written refusal to nominate, on record?"
+  rbiReference: "Banking Regulation Act, 1949, s.45ZA read with s.56; Banking Companies (Nomination) Rules, 2025"
+  weight: 1.0
+  isCritical: false
+- code: DEP-CASA-Q06
+  moduleCode: DEP-CASA
+  text: "Was an acknowledgement of the nomination given to the depositor?"
+  rbiReference: "Banking Regulation Act, 1949, s.45ZA read with s.56; Banking Companies (Nomination) Rules, 2025"
+  weight: 0.5
+  isCritical: false
+- code: DEP-CASA-Q07
+  moduleCode: DEP-CASA
+  text: "Were all charges levied in the review period at the rates in the Board-approved schedule of charges?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: DEP-CASA-Q08
+  moduleCode: DEP-CASA
+  text: "Where a minimum-balance penalty was levied, was the customer notified beforehand and did the balance stay non-negative?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: DEP-CASA-Q09
+  moduleCode: DEP-CASA
+  text: "If the account is a BSBDA, were its free facilities provided without any minimum-balance requirement?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: DEP-CASA-Q10
+  moduleCode: DEP-CASA
+  text: "Does the savings interest credited in the review period agree with a recomputation on daily balances at the notified rate?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+  weight: 1.5
+  isCritical: false
+- code: DEP-CASA-Q11
+  moduleCode: DEP-CASA
+  text: "Was every cheque book issued against a signed requisition and acknowledged by the holder or an authorised person?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-CASA-Q12
+  moduleCode: DEP-CASA
+  text: "If the account is a minor's account, are the date of birth and guardian recorded, and was it reconverted on majority where due?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-CASA-Q13
+  moduleCode: DEP-CASA
+  text: "If any holder is illiterate or visually impaired, was each withdrawal made in the presence of an officer?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-CASA-Q14
+  moduleCode: DEP-CASA
+  text: "If the account is a current account, are the business proof and the declaration of credit facilities elsewhere on file?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-CASA-Q15
+  moduleCode: DEP-CASA
+  text: "Was the account free of unauthorised debit balances throughout the review period?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-CASA-Q16
+  moduleCode: DEP-CASA
+  text: "If the account belongs to a staff member, director or their relative, is it flagged in the CBS and were its transactions reviewed by an independent officer?"
+  weight: 1.5
+  isCritical: false
+- code: DEP-CASA-Q17
+  moduleCode: DEP-CASA
+  text: "If the account was closed, was the closure supported by a signed request per the mandate, with unused cheque leaves recovered?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-CASA-Q18
+  moduleCode: DEP-CASA
+  text: "Where the bank's bye-laws require it, is the depositor's membership or nominal membership recorded?"
+  weight: 0.5
+  isCritical: false
+- code: DEP-CASA-Q19
+  moduleCode: DEP-CASA
+  text: "Does the passbook or statement agree with the CBS ledger for the review period?"
+  weight: 0.5
+  isCritical: false
+
+# ---- DEP-TD ----
+- code: DEP-TD-Q01
+  moduleCode: DEP-TD
+  text: "Was the deposit booked at the rate in the Board-approved rate card for its tenor, amount and date?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+  weight: 1.5
+  isCritical: false
+- code: DEP-TD-Q02
+  moduleCode: DEP-TD
+  text: "If the deposit carries a rate above the card, is the additional rate one the Board-approved policy permits, with its approval on file?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+  weight: 1.5
+  isCritical: true
+- code: DEP-TD-Q03
+  moduleCode: DEP-TD
+  text: "If the depositor is a director of the bank or a director's relative, is the deposit free of any preferential rate?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+  weight: 1.5
+  isCritical: false
+- code: DEP-TD-Q04
+  moduleCode: DEP-TD
+  text: "Does the interest paid or accrued agree with a recomputation at the contracted rate and compounding basis?"
+  weight: 1.5
+  isCritical: false
+- code: DEP-TD-Q05
+  moduleCode: DEP-TD
+  text: "If the deposit was withdrawn prematurely, was interest paid at the rate for the period run less the penalty in the policy?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: DEP-TD-Q06
+  moduleCode: DEP-TD
+  text: "If the premature-withdrawal penalty was waived, is the waiver one the policy permits and approved by the delegated authority?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-TD-Q07
+  moduleCode: DEP-TD
+  text: "Is the depositor's maturity instruction recorded in the CBS?"
+  weight: 0.5
+  isCritical: false
+- code: DEP-TD-Q08
+  moduleCode: DEP-TD
+  text: "Was the deposit renewed or paid on maturity in line with the recorded instruction?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-TD-Q09
+  moduleCode: DEP-TD
+  text: "If the deposit was paid after maturity, was interest for the overdue period paid at the rate the policy prescribes?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: DEP-TD-Q10
+  moduleCode: DEP-TD
+  text: "Was the maturity or premature payment made to the depositor, survivor or nominee per the mandate, against a discharged receipt with signatures verified?"
+  weight: 1.5
+  isCritical: true
+- code: DEP-TD-Q11
+  moduleCode: DEP-TD
+  text: "Was the payment made by credit to the payee's account or by account-payee instrument rather than in cash beyond the limit in the Income-tax law?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-TD-Q12
+  moduleCode: DEP-TD
+  text: "Was tax deducted on the interest where it crossed the threshold, or is a valid Form 121 (formerly 15G or 15H) declaration for the year on file?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-TD-Q13
+  moduleCode: DEP-TD
+  text: "Is the depositor's PAN recorded in the CBS?"
+  weight: 0.5
+  isCritical: false
+- code: DEP-TD-Q14
+  moduleCode: DEP-TD
+  text: "Was the deposit receipt printed from the CBS, signed by two officials, and its serial number recorded?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-TD-Q15
+  moduleCode: DEP-TD
+  text: "If a duplicate receipt was issued, is an indemnity on file and is the original marked cancelled?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-TD-Q16
+  moduleCode: DEP-TD
+  text: "If the deposit secures a loan or overdraft, is a lien marked in the CBS?"
+  weight: 1.0
+  isCritical: false
+- code: DEP-TD-Q17
+  moduleCode: DEP-TD
+  text: "Is a nomination, or the depositor's written refusal, on record for the deposit?"
+  rbiReference: "Banking Regulation Act, 1949, s.45ZA read with s.56; Banking Companies (Nomination) Rules, 2025"
+  weight: 0.5
+  isCritical: false
+- code: DEP-TD-Q18
+  moduleCode: DEP-TD
+  text: "Is the deposit free of any brokerage, commission or incentive paid to an agent for mobilising it?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+
+# ---- KYC-CDD ----
+- code: KYC-CDD-Q01
+  moduleCode: KYC-CDD
+  text: "Is a valid officially valid document for identity and address on file, verified with the original or by a permitted digital method?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.5
+  isCritical: true
+- code: KYC-CDD-Q02
+  moduleCode: KYC-CDD
+  text: "Is the customer's PAN, verified with the issuing authority, or a Form 60 on file?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: KYC-CDD-Q03
+  moduleCode: KYC-CDD
+  text: "Is a recent photograph of the customer on file?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 0.5
+  isCritical: false
+- code: KYC-CDD-Q04
+  moduleCode: KYC-CDD
+  text: "Are the customer's current address and mobile number recorded in the CBS?"
+  weight: 0.5
+  isCritical: false
+- code: KYC-CDD-Q05
+  moduleCode: KYC-CDD
+  text: "Is a risk category assigned to the customer in the CBS?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: KYC-CDD-Q06
+  moduleCode: KYC-CDD
+  text: "Is the assigned risk category consistent with the customer's occupation, geography and transaction pattern?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: KYC-CDD-Q07
+  moduleCode: KYC-CDD
+  text: "Is the customer's KYC updation within the periodicity for its risk category?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: KYC-CDD-Q08
+  moduleCode: KYC-CDD
+  text: "If KYC updation was overdue, were the required notices issued before any restriction on operations?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 0.5
+  isCritical: false
+- code: KYC-CDD-Q09
+  moduleCode: KYC-CDD
+  text: "Has the customer's KYC record been uploaded to CKYCR and the KYC Identifier recorded?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: KYC-CDD-Q10
+  moduleCode: KYC-CDD
+  text: "Does the customer hold a single UCIC, with no duplicate customer ID in the CBS?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: KYC-CDD-Q11
+  moduleCode: KYC-CDD
+  text: "If the customer is a non-individual, are its beneficial owners identified and their identities verified?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.5
+  isCritical: true
+- code: KYC-CDD-Q12
+  moduleCode: KYC-CDD
+  text: "If the customer is a non-individual, are the registration certificate, constitution document and signatory resolution on file?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: KYC-CDD-Q13
+  moduleCode: KYC-CDD
+  text: "If the customer is a co-operative society, are the Registrar's registration certificate and the registered bye-laws on file?"
+  weight: 0.5
+  isCritical: false
+- code: KYC-CDD-Q14
+  moduleCode: KYC-CDD
+  text: "If the customer is a sole proprietary concern, are the business proofs the KYC Directions require on file?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: KYC-CDD-Q15
+  moduleCode: KYC-CDD
+  text: "If the customer is a politically exposed person or a relative or close associate of one, is senior management approval on file?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.5
+  isCritical: true
+- code: KYC-CDD-Q16
+  moduleCode: KYC-CDD
+  text: "If the customer is categorised high risk, is enhanced due diligence, including source of funds, documented?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: KYC-CDD-Q17
+  moduleCode: KYC-CDD
+  text: "If the account is a small account, have its balance and transaction limits been observed?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: KYC-CDD-Q18
+  moduleCode: KYC-CDD
+  text: "If the account was opened through V-CIP, was the session recorded and concurrently audited before activation?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: KYC-CDD-Q19
+  moduleCode: KYC-CDD
+  text: "If the account was opened non-face-to-face, were the additional safeguards in the bank's policy applied?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 0.5
+  isCritical: false
+- code: KYC-CDD-Q20
+  moduleCode: KYC-CDD
+  text: "Are the account's transactions consistent with the declared occupation and expected income?"
+  weight: 1.0
+  isCritical: false
+# SME-REVIEW: reference not verified on rbi.org.in (statute outside the 2026-12-09 RBI check); confirm the current UAPA s.51A order and how the UCB KYC Directions, 2025 apply it
+- code: KYC-CDD-Q21
+  moduleCode: KYC-CDD
+  text: "Was the customer screened against the sanctions lists at onboarding?"
+  rbiReference: "Unlawful Activities (Prevention) Act, 1967, s.51A order"
+  weight: 1.0
+  isCritical: false

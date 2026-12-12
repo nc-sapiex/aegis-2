@@ -1,4 +1,59 @@
 [
   { "packCode": "core", "version": "1.0.0", "name": "AEGIS Core" },
-  { "packCode": "example-forex", "version": "1.0.0", "name": "Example Forex" }
+  { "packCode": "example-forex", "version": "1.0.0", "name": "Example Forex" },
+  {
+    "packCode": "ucb-branch-operations",
+    "version": "1.0.0",
+    "name": "UCB Branch Operations"
+  },
+  {
+    "packCode": "ucb-deposits-kyc",
+    "version": "1.0.0",
+    "name": "UCB Deposits and KYC"
+  },
+  {
+    "packCode": "ucb-branch-governance",
+    "version": "1.0.0",
+    "name": "UCB Branch Governance and Administration"
+  },
+  {
+    "packCode": "ucb-credit-core",
+    "version": "1.0.0",
+    "name": "UCB Credit Core"
+  },
+  {
+    "packCode": "ucb-credit-products-a",
+    "version": "1.0.0",
+    "name": "UCB Credit Products: Term Loans, Cash Credit, Gold Loans"
+  },
+  {
+    "packCode": "ucb-credit-products-b",
+    "version": "1.0.0",
+    "name": "UCB Credit Products: Retail, MSME and Non-Fund Based"
+  },
+  {
+    "packCode": "ucb-forex",
+    "version": "1.0.0",
+    "name": "UCB Foreign Exchange"
+  },
+  {
+    "packCode": "ucb-currency-chest",
+    "version": "1.0.0",
+    "name": "UCB Currency Chest"
+  },
+  {
+    "packCode": "ucb-govt-business",
+    "version": "1.0.0",
+    "name": "UCB Government and Agency Business"
+  },
+  {
+    "packCode": "ucb-lockers-atm",
+    "version": "1.0.0",
+    "name": "UCB Safe Deposit Lockers and ATMs"
+  },
+  {
+    "packCode": "ucb-head-office",
+    "version": "1.0.0",
+    "name": "UCB Head Office Functions"
+  }
 ]

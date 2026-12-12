@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `ab23aa2` (feat/sdd-module-wave)
+> Source commit: `1f64ac0` (feat/content-pack-library)
 
 Which processes read and write which tables.
 

@@ -1,0 +1,1093 @@
+# packs/ucb-govt-business/nodes.yaml
+
+# ---- GOV-TAX Tax and Government Receipts ----
+- code: GOV-TAX
+  moduleCode: GOV-TAX
+  name: "Tax and Government Receipts"
+  path: GOV-TAX
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Collection of direct taxes and GST at an authorised branch: challan accuracy, counterfoil issue, timely upload and remittance to the government account, reconciliation and scroll reporting."
+- code: GOV-TAX-AUT
+  moduleCode: GOV-TAX
+  name: "Authorisation and Set-up"
+  path: GOV-TAX/GOV-TAX-AUT
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "The branch is authorised for each government receipt it accepts and is set up to collect it."
+# SME-REVIEW: Do CBDT (TIN 2.0) and GSTN/CBIC permit a UCB to collect as a sub-agent of a sponsor agency bank, and on what terms? This is government text, not RBI's; RBI's directions set no UCB criteria for it.
+- code: GOV-TAX-AUT-01
+  moduleCode: GOV-TAX
+  name: "Authorisation to collect government receipts held"
+  path: GOV-TAX/GOV-TAX-AUT/GOV-TAX-AUT-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The bank, which as a UCB cannot be an RBI-appointed agency bank, accepts direct-tax, GST or other government receipts only under a current written sub-agency agreement with a sponsor agency bank (or other written authority from the government department concerned) for each receipt type, and collects nothing outside that authority."
+  regulatoryRef: "RBI [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026, paras 4(a), 6 and 7; Banking Regulation Act, 1949, s.6 read with s.56"
+- code: GOV-TAX-AUT-02
+  moduleCode: GOV-TAX
+  name: "Sub-agency agreement terms on file"
+  path: GOV-TAX/GOV-TAX-AUT/GOV-TAX-AUT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where the bank collects as a sub-agent, the agreement with the sponsor bank is on file at the branch and sets out the cut-off time, remittance timeline, reconciliation duties and commission sharing that staff actually follow."
+- code: GOV-TAX-AUT-03
+  moduleCode: GOV-TAX
+  name: "Branch code and designated staff"
+  path: GOV-TAX/GOV-TAX-AUT/GOV-TAX-AUT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch's BSR code and authorised-branch status are recorded correctly in the CBS and with the nodal branch, and only designated, trained staff accept and authorise government receipts."
+- code: GOV-TAX-AUT-04
+  moduleCode: GOV-TAX
+  name: "Receipts accepted and timings displayed"
+  path: GOV-TAX/GOV-TAX-AUT/GOV-TAX-AUT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch displays the government receipts it accepts and the daily cut-off time, and taxpayers presenting valid challans within notified hours are not turned away."
+- code: GOV-TAX-COL
+  moduleCode: GOV-TAX
+  name: "Challan Acceptance and Counterfoils"
+  path: GOV-TAX/GOV-TAX-COL
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Challans are checked at the counter and every taxpayer gets a valid acknowledgement."
+- code: GOV-TAX-COL-01
+  moduleCode: GOV-TAX
+  name: "Challan particulars checked at acceptance"
+  path: GOV-TAX/GOV-TAX-COL/GOV-TAX-COL-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Each challan is checked at the counter for PAN or TAN, assessment year or tax period, major and minor head, and amount in figures and words, and the amount agrees with the cash or instrument tendered."
+- code: GOV-TAX-COL-02
+  moduleCode: GOV-TAX
+  name: "Counterfoil with CIN issued"
+  path: GOV-TAX/GOV-TAX-COL/GOV-TAX-COL-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every accepted challan is acknowledged with a counterfoil or e-receipt bearing the Challan Identification Number (CIN) and the bank's stamp or digital signature."
+# SME-REVIEW: Confirm the current over-the-counter GST cash limit and whether UCB branches may accept GST over the counter at all.
+- code: GOV-TAX-COL-03
+  moduleCode: GOV-TAX
+  name: "GST paid only against portal CPIN"
+  path: GOV-TAX/GOV-TAX-COL/GOV-TAX-COL-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "GST is accepted only against a challan generated on the GST portal (CPIN), the CIN returned by the bank is reported back the same day, and over-the-counter cash payments stay within the limit the GST rules set."
+  regulatoryRef: "Central Goods and Services Tax Rules, 2017"
+- code: GOV-TAX-COL-04
+  moduleCode: GOV-TAX
+  name: "Altered challans not accepted"
+  path: GOV-TAX/GOV-TAX-COL/GOV-TAX-COL-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Challans with overwriting or unauthenticated corrections are refused, and refused challans are returned to the taxpayer with the reason."
+- code: GOV-TAX-COL-05
+  moduleCode: GOV-TAX
+  name: "Maker-checker on every receipt"
+  path: GOV-TAX/GOV-TAX-COL/GOV-TAX-COL-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every government receipt is entered by one officer and authorised by another in the CBS, and no single user can both post and authorise a challan."
+- code: GOV-TAX-REM
+  moduleCode: GOV-TAX
+  name: "Upload and Remittance"
+  path: GOV-TAX/GOV-TAX-REM
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Challan data reaches the tax system and money reaches the government account on time."
+# SME-REVIEW: What cut-off must this UCB meet towards its sponsor bank? It is set by the sponsor agreement and CBDT/GSTN rules, not RBI's directions. ('Working day' in RBI's para 18 means days other than RBI Global Holidays.)
+- code: GOV-TAX-REM-01
+  moduleCode: GOV-TAX
+  name: "Challan data uploaded on day of receipt"
+  path: GOV-TAX/GOV-TAX-REM/GOV-TAX-REM-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Direct-tax (TIN 2.0) and GST challan data is passed to the sponsor agency bank (or uploaded, where the bank is itself authorised) within the cut-off the authority sets, so that the luggage files reach RBI's QPX/e-Kuber by 1800 hours on the working day of receipt."
+  regulatoryRef: "RBI [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026, para 18"
+# SME-REVIEW: What remittance period does the sponsor agreement, and any CBDT/GST/State treasury rule, set for this UCB? RBI's directions cover only the sponsor agency bank's side.
+- code: GOV-TAX-REM-02
+  moduleCode: GOV-TAX
+  name: "Collections remitted within the scheme timeline"
+  path: GOV-TAX/GOV-TAX-REM/GOV-TAX-REM-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Collections are remitted to the government account, through the nodal branch or sponsor bank, within the period the scheme prescribes, and are never held in branch suspense or used as the bank's own funds."
+  regulatoryRef: "RBI [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026, paras 18 and 36"
+- code: GOV-TAX-REM-03
+  moduleCode: GOV-TAX
+  name: "Tax collection account cleared daily"
+  path: GOV-TAX/GOV-TAX-REM/GOV-TAX-REM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The tax collection account at the branch is cleared every day, and any balance carried forward is explained, approved and cleared the next working day."
+- code: GOV-TAX-REM-04
+  moduleCode: GOV-TAX
+  name: "Cheques realised before challan credit"
+  path: GOV-TAX/GOV-TAX-REM/GOV-TAX-REM-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Cheques tendered with challans are sent for clearing promptly, the challan is reported only after realisation, and dishonoured cheques are notified to the taxpayer and excluded from the scroll."
+- code: GOV-TAX-REC
+  moduleCode: GOV-TAX
+  name: "Scroll Reporting and Reconciliation"
+  path: GOV-TAX/GOV-TAX-REC
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Daily scrolls are accurate and branch figures agree with the nodal branch and the government's."
+- code: GOV-TAX-REC-01
+  moduleCode: GOV-TAX
+  name: "Daily scroll sent to nodal branch"
+  path: GOV-TAX/GOV-TAX-REC/GOV-TAX-REC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "A daily scroll of receipts by major head, including nil scrolls, is prepared, checked by a second officer and sent to the nodal branch or sponsor bank by the prescribed time."
+- code: GOV-TAX-REC-02
+  moduleCode: GOV-TAX
+  name: "Collections reconciled with nodal or sponsor bank"
+  path: GOV-TAX/GOV-TAX-REC/GOV-TAX-REC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Branch collections are reconciled with the nodal branch's or sponsor bank's figures and with confirmations from the government accounting authority, and every difference is investigated, documented and cleared."
+- code: GOV-TAX-REC-03
+  moduleCode: GOV-TAX
+  name: "Rejected uploads tracked to closure"
+  path: GOV-TAX/GOV-TAX-REC/GOV-TAX-REC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Challans rejected by the tax system on upload are corrected and re-uploaded promptly and tracked in a register until accepted."
+- code: GOV-TAX-REC-04
+  moduleCode: GOV-TAX
+  name: "Challan corrections within permitted window"
+  path: GOV-TAX/GOV-TAX-REC/GOV-TAX-REC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Requests to correct challan particulars are handled only within the period and for the fields the bank is allowed to correct, with the taxpayer's request and the approving officer recorded."
+- code: GOV-TAX-REC-05
+  moduleCode: GOV-TAX
+  name: "Challan records preserved"
+  path: GOV-TAX/GOV-TAX-REC/GOV-TAX-REC-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Challan counterfoils, scrolls and reconciliation papers are preserved, physically or as images, for the retention period in the bank's Board-approved policy."
+- code: GOV-TAX-CLM
+  moduleCode: GOV-TAX
+  name: "Penal Interest, Commission and Oversight"
+  path: GOV-TAX/GOV-TAX-CLM
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Delays are paid for, commission is claimed honestly and the branch head watches the business."
+- code: GOV-TAX-CLM-01
+  moduleCode: GOV-TAX
+  name: "Penal interest paid on delayed remittance"
+  path: GOV-TAX/GOV-TAX-CLM/GOV-TAX-CLM-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every delayed remittance is identified and penal interest at the rate RBI prescribes is computed and paid to the government without waiting for a demand, and the cost is never passed to the taxpayer."
+- code: GOV-TAX-CLM-02
+  moduleCode: GOV-TAX
+  name: "Commission claimed only on eligible transactions"
+  path: GOV-TAX/GOV-TAX-CLM/GOV-TAX-CLM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Agency or sub-agency commission is claimed only on eligible transactions, matched to scroll data, and no transaction is claimed twice across periods."
+  regulatoryRef: "Reserve Bank of India [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026"
+- code: GOV-TAX-CLM-03
+  moduleCode: GOV-TAX
+  name: "Taxpayer complaints resolved using the CIN"
+  path: GOV-TAX/GOV-TAX-CLM/GOV-TAX-CLM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Complaints about non-credit or wrong credit of challans are logged, investigated using the CIN, and resolved within the bank's grievance timeline."
+- code: GOV-TAX-CLM-04
+  moduleCode: GOV-TAX
+  name: "Daily supervisory review of government receipts"
+  path: GOV-TAX/GOV-TAX-CLM/GOV-TAX-CLM-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch head or a designated officer reviews government receipts, the collection account and the scroll every day, and findings from the sponsor bank or nodal branch are rectified."
+
+# ---- GOV-SSS Small Savings Schemes ----
+- code: GOV-SSS
+  moduleCode: GOV-SSS
+  name: "Small Savings Schemes"
+  path: GOV-SSS
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "PPF, Sukanya Samriddhi, Senior Citizens' Savings Scheme and similar accounts serviced under authority: eligibility, limits, interest, closure and extension, nomination, remittance and reconciliation."
+- code: GOV-SSS-AUT
+  moduleCode: GOV-SSS
+  name: "Authorisation and Scheme Set-up"
+  path: GOV-SSS/GOV-SSS-AUT
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "The branch operates only schemes it is authorised for, on current rules and correctly configured products."
+# SME-REVIEW: Does any Government of India notification or scheme rule permit a UCB to open PPF, SSY or SCSS accounts, directly or under an agency-bank tie-up? This is government text, not RBI's.
+- code: GOV-SSS-AUT-01
+  moduleCode: GOV-SSS
+  name: "Authorisation to operate each scheme held"
+  path: GOV-SSS/GOV-SSS-AUT/GOV-SSS-AUT-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The bank holds PPF, Sukanya Samriddhi, SCSS or other small savings scheme accounts only where a Government of India scheme notification authorises it or an arrangement recognised under one, since it cannot act as an RBI agency bank, and no scheme account exists without that authority."
+  regulatoryRef: "RBI [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026, paras 4(a), 6 and 17; the relevant GoI (Ministry of Finance) small savings scheme notifications"
+- code: GOV-SSS-AUT-02
+  moduleCode: GOV-SSS
+  name: "Current scheme rules and rate notifications held"
+  path: GOV-SSS/GOV-SSS-AUT/GOV-SSS-AUT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch holds the current scheme rules and the latest Government notification of quarterly interest rates, and amendments are applied from their effective date."
+- code: GOV-SSS-AUT-03
+  moduleCode: GOV-SSS
+  name: "Scheme parameters configured in the CBS"
+  path: GOV-SSS/GOV-SSS-AUT/GOV-SSS-AUT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Each scheme runs on its own CBS product with limits, rates, tenure and withdrawal rules configured as the scheme provides, and parameter changes are authorised, tested and logged."
+- code: GOV-SSS-OPN
+  moduleCode: GOV-SSS
+  name: "Account Opening and Eligibility"
+  path: GOV-SSS/GOV-SSS-OPN
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Accounts are opened only for eligible depositors with complete documents and nomination."
+# SME-REVIEW: Confirm the current SCSS age and retirement-benefit conditions and the Sukanya Samriddhi age and per-family limits.
+- code: GOV-SSS-OPN-01
+  moduleCode: GOV-SSS
+  name: "Depositor eligibility verified at opening"
+  path: GOV-SSS/GOV-SSS-OPN/GOV-SSS-OPN-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Opening confirms scheme eligibility: a resident individual with one PPF account only, a girl child within the age limit and the per-family account limit for Sukanya Samriddhi, and the age or retirement conditions for SCSS."
+# SME-REVIEW: Confirm the current Government requirement and deadline for Aadhaar and PAN submission on small savings accounts.
+- code: GOV-SSS-OPN-02
+  moduleCode: GOV-SSS
+  name: "KYC complete for depositor and guardian"
+  path: GOV-SSS/GOV-SSS-OPN/GOV-SSS-OPN-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "KYC is complete for every depositor and guardian, and the identity numbers the scheme rules now require (such as Aadhaar and PAN) are obtained within the time allowed."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+- code: GOV-SSS-OPN-03
+  moduleCode: GOV-SSS
+  name: "Sukanya Samriddhi documents held"
+  path: GOV-SSS/GOV-SSS-OPN/GOV-SSS-OPN-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Each Sukanya Samriddhi account holds the girl child's birth certificate and the guardian's KYC, and the guardian's relationship to the child is recorded."
+  regulatoryRef: "Sukanya Samriddhi Account Scheme, 2019"
+- code: GOV-SSS-OPN-04
+  moduleCode: GOV-SSS
+  name: "SCSS retiree evidence held"
+  path: GOV-SSS/GOV-SSS-OPN/GOV-SSS-OPN-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "SCSS accounts opened by depositors below the general age limit hold proof of retirement and of the retirement benefits invested, and were opened within the period the rules allow."
+  regulatoryRef: "Senior Citizens' Savings Scheme, 2019"
+- code: GOV-SSS-OPN-05
+  moduleCode: GOV-SSS
+  name: "Irregular accounts identified and regularised"
+  path: GOV-SSS/GOV-SSS-OPN/GOV-SSS-OPN-05
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Duplicate PPF accounts, accounts opened beyond the per-family limit and other irregular accounts are identified and regularised or closed under the Government's guidelines on irregular small savings accounts."
+- code: GOV-SSS-OPN-06
+  moduleCode: GOV-SSS
+  name: "Nomination registered where permitted"
+  path: GOV-SSS/GOV-SSS-OPN/GOV-SSS-OPN-06
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Nomination is registered on the scheme form for every account where the rules permit it, and the registration is acknowledged to the depositor."
+- code: GOV-SSS-DEP
+  moduleCode: GOV-SSS
+  name: "Deposits, Limits and Interest"
+  path: GOV-SSS/GOV-SSS-DEP
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Deposits stay within scheme limits and interest is credited at the notified rate."
+- code: GOV-SSS-DEP-01
+  moduleCode: GOV-SSS
+  name: "Deposits within scheme limits"
+  path: GOV-SSS/GOV-SSS-DEP/GOV-SSS-DEP-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Deposits in each account are within the scheme's minimum and maximum limits for the financial year, and excess deposits are refunded as the rules require without interest."
+  regulatoryRef: "Public Provident Fund Scheme, 2019"
+- code: GOV-SSS-DEP-02
+  moduleCode: GOV-SSS
+  name: "Discontinued accounts revived per rules"
+  path: GOV-SSS/GOV-SSS-DEP/GOV-SSS-DEP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Accounts that missed the minimum annual deposit are marked discontinued and revived only on payment of the arrears and penalty the rules prescribe."
+- code: GOV-SSS-DEP-03
+  moduleCode: GOV-SSS
+  name: "Interest credited at notified rates"
+  path: GOV-SSS/GOV-SSS-DEP/GOV-SSS-DEP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Interest is computed at the rate notified for each quarter on the balance basis the scheme prescribes (for PPF, the lowest balance between the fifth and the last day of the month) and is test-checked by the branch."
+- code: GOV-SSS-DEP-04
+  moduleCode: GOV-SSS
+  name: "SCSS interest paid on due dates"
+  path: GOV-SSS/GOV-SSS-DEP/GOV-SSS-DEP-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "SCSS interest is paid on each due date to the depositor's linked account, tax is deducted at source as the income-tax law requires, and declarations for non-deduction are on file."
+  regulatoryRef: "Senior Citizens' Savings Scheme, 2019"
+- code: GOV-SSS-DEP-05
+  moduleCode: GOV-SSS
+  name: "Passbooks updated for every transaction"
+  path: GOV-SSS/GOV-SSS-DEP/GOV-SSS-DEP-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Passbooks or account statements are issued and updated with every deposit, interest credit and withdrawal so the depositor can verify the account."
+- code: GOV-SSS-CLS
+  moduleCode: GOV-SSS
+  name: "Withdrawal, Closure and Extension"
+  path: GOV-SSS/GOV-SSS-CLS
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Withdrawals, closures, extensions and transfers follow the scheme rules."
+- code: GOV-SSS-CLS-01
+  moduleCode: GOV-SSS
+  name: "Loans and partial withdrawals within rules"
+  path: GOV-SSS/GOV-SSS-CLS/GOV-SSS-CLS-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "PPF loans and partial withdrawals are allowed only in the years and up to the amounts the rules permit, and interest on PPF loans is charged and recovered."
+  regulatoryRef: "Public Provident Fund Scheme, 2019"
+- code: GOV-SSS-CLS-02
+  moduleCode: GOV-SSS
+  name: "Premature closure on permitted grounds only"
+  path: GOV-SSS/GOV-SSS-CLS/GOV-SSS-CLS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Premature closure is allowed only on the grounds and after the minimum period each scheme permits, with the prescribed interest reduction or deduction applied."
+- code: GOV-SSS-CLS-03
+  moduleCode: GOV-SSS
+  name: "PPF extension on application within time"
+  path: GOV-SSS/GOV-SSS-CLS/GOV-SSS-CLS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "PPF accounts are extended in blocks only on the depositor's application within the time allowed, and accounts continued without an application are treated as extended without fresh deposits."
+  regulatoryRef: "Public Provident Fund Scheme, 2019"
+- code: GOV-SSS-CLS-04
+  moduleCode: GOV-SSS
+  name: "Sukanya Samriddhi withdrawals and closures per rules"
+  path: GOV-SSS/GOV-SSS-CLS/GOV-SSS-CLS-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Sukanya Samriddhi withdrawals for education and closures on marriage or maturity are made only on the conditions and documents the rules require."
+  regulatoryRef: "Sukanya Samriddhi Account Scheme, 2019"
+- code: GOV-SSS-CLS-05
+  moduleCode: GOV-SSS
+  name: "Death claims settled to nominee or heir"
+  path: GOV-SSS/GOV-SSS-CLS/GOV-SSS-CLS-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "On a depositor's death the account is closed and paid to the nominee or legal heir on the documents the rules require, with interest only up to the date the rules allow."
+- code: GOV-SSS-CLS-06
+  moduleCode: GOV-SSS
+  name: "Account transfers processed with full history"
+  path: GOV-SSS/GOV-SSS-CLS/GOV-SSS-CLS-06
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Accounts transferred to or from post offices or other banks are moved on the prescribed form with the full record of deposits, interest and withdrawals."
+- code: GOV-SSS-REM
+  moduleCode: GOV-SSS
+  name: "Remittance and Reconciliation"
+  path: GOV-SSS/GOV-SSS-REM
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Scheme money flows to and from the government account on time and balances reconcile."
+- code: GOV-SSS-REM-01
+  moduleCode: GOV-SSS
+  name: "Collections remitted to government account on time"
+  path: GOV-SSS/GOV-SSS-REM/GOV-SSS-REM-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Deposits collected are remitted to the government account through the nodal or link branch within the scheme timeline, withdrawals paid are claimed back the same way, and the bank retains no scheme balances."
+- code: GOV-SSS-REM-02
+  moduleCode: GOV-SSS
+  name: "Scheme balances reconciled monthly"
+  path: GOV-SSS/GOV-SSS-REM/GOV-SSS-REM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Scheme-wise balances in the CBS are reconciled each month with the nodal branch and the government accounting records, and differences are investigated and cleared."
+- code: GOV-SSS-REM-03
+  moduleCode: GOV-SSS
+  name: "Commission claimed on eligible transactions only"
+  path: GOV-SSS/GOV-SSS-REM/GOV-SSS-REM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Agency commission or remuneration for small savings work is claimed only on eligible transactions and matched to the branch's transaction records."
+  regulatoryRef: "Reserve Bank of India [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026"
+
+# ---- GOV-PEN Pension Disbursement ----
+- code: GOV-PEN
+  moduleCode: GOV-PEN
+  name: "Pension Disbursement"
+  path: GOV-PEN
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Payment of government pensions under authority: PPOs on file, annual life certificates, revisions and dearness relief, family-pension conversion, recovery of excess payments, claims and reconciliation."
+- code: GOV-PEN-AUT
+  moduleCode: GOV-PEN
+  name: "Authorisation and PPO Records"
+  path: GOV-PEN/GOV-PEN-AUT
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "The branch pays only pensions it is authorised for, against a PPO received through the official channel."
+# SME-REVIEW: Which pension categories does each paying authority (CPAO, defence/railway PCDA, State treasuries) allow a UCB to pay, directly or through a sponsor bank? This is government text, not RBI's.
+- code: GOV-PEN-AUT-01
+  moduleCode: GOV-PEN
+  name: "Authorisation to disburse pension held"
+  path: GOV-PEN/GOV-PEN-AUT/GOV-PEN-AUT-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The branch pays each category of pension it handles (central civil, defence, railway, state or other) only under a written authority on file from the paying authority or treasury, or as a sub-agent of a sponsor agency bank, since a UCB cannot be a pension-paying agency bank under RBI's directions."
+  regulatoryRef: "Reserve Bank of India [Disbursement of Government Pension by Agency Banks (ABs)] Directions, 2026, paras 3 and 4(1); RBI [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026, paras 4(a), 10 and 33"
+# SME-REVIEW: Confirm the exact title of the CPAO scheme ('Scheme for Payment of Pensions to Central Government Civil Pensioners by Authorised Banks') and its bank-half PPO rule. This is government (CPAO) text, not RBI's.
+- code: GOV-PEN-AUT-02
+  moduleCode: GOV-PEN
+  name: "PPO received through official channel"
+  path: GOV-PEN/GOV-PEN-AUT/GOV-PEN-AUT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "A Pension Payment Order (bank half or e-PPO) issued by the pension sanctioning or paying authority, never one handed in by the pensioner, is held for every pension account, its number is recorded in the passbook, and payment starts only after it is received."
+  regulatoryRef: "Reserve Bank of India [Disbursement of Government Pension by Agency Banks (ABs)] Directions, 2026, paras 7 and 24"
+- code: GOV-PEN-AUT-03
+  moduleCode: GOV-PEN
+  name: "PPO particulars captured accurately"
+  path: GOV-PEN/GOV-PEN-AUT/GOV-PEN-AUT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Basic pension, commutation and its restoration date, family-pension entitlement, date of birth and other PPO particulars are captured in the CBS and verified by a second officer."
+- code: GOV-PEN-AUT-04
+  moduleCode: GOV-PEN
+  name: "Pensioner identified and undertaking obtained"
+  path: GOV-PEN/GOV-PEN-AUT/GOV-PEN-AUT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Before the first payment the pensioner is identified against the PPO photograph and signature, KYC is completed, and a signed undertaking to refund any excess payment is obtained."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+- code: GOV-PEN-AUT-05
+  moduleCode: GOV-PEN
+  name: "Pension credited to permitted accounts only"
+  path: GOV-PEN/GOV-PEN-AUT/GOV-PEN-AUT-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Pension is credited only to the pensioner's own account, or a joint account with the spouse where the scheme permits, and payment through an agent or power of attorney follows the scheme rules."
+- code: GOV-PEN-LCF
+  moduleCode: GOV-PEN
+  name: "Life Certificates and Continuity"
+  path: GOV-PEN/GOV-PEN-LCF
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Pension continues only while the branch holds current proof that the pensioner is alive and eligible."
+# SME-REVIEW: Confirm the October window for pensioners aged 80 and above, the State-scheme windows and the rule to stop pension when no certificate is received. These come from DoPPW, CPAO and State rules, not RBI's directions.
+- code: GOV-PEN-LCF-01
+  moduleCode: GOV-PEN
+  name: "Annual life certificate received in time"
+  path: GOV-PEN/GOV-PEN-LCF/GOV-PEN-LCF-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "An annual life certificate, physical or digital through Jeevan Pramaan, is obtained from every pensioner in November or within any other window the paying authority prescribes, a signed, system-generated or digital acknowledgement is issued for each, and pension is withheld where none is received."
+  regulatoryRef: "Reserve Bank of India [Disbursement of Government Pension by Agency Banks (ABs)] Directions, 2026, paras 15 and 16 and Annex I item 3(g)"
+- code: GOV-PEN-LCF-02
+  moduleCode: GOV-PEN
+  name: "Digital life certificates verified on portal"
+  path: GOV-PEN/GOV-PEN-LCF/GOV-PEN-LCF-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Jeevan Pramaan certificates are verified on the portal against the PPO number and account before acceptance, and rejected certificates are followed up with the pensioner."
+- code: GOV-PEN-LCF-03
+  moduleCode: GOV-PEN
+  name: "Category-specific annual certificates held"
+  path: GOV-PEN/GOV-PEN-LCF/GOV-PEN-LCF-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Non-employment, non-re-marriage and other certificates required for the pension category, for example from family pensioners, are obtained each year."
+- code: GOV-PEN-LCF-04
+  moduleCode: GOV-PEN
+  name: "Alternative facility for immobile pensioners"
+  path: GOV-PEN/GOV-PEN-LCF/GOV-PEN-LCF-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Bedridden or hospitalised pensioners are offered the doorstep or alternative identification facility the scheme provides, and each exception is documented."
+- code: GOV-PEN-LCF-05
+  moduleCode: GOV-PEN
+  name: "Inactive pension accounts reviewed"
+  path: GOV-PEN/GOV-PEN-LCF/GOV-PEN-LCF-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Pension accounts with no customer-induced withdrawals for the period set in the bank's Board-approved policy are reviewed to confirm the pensioner is alive before further credits."
+- code: GOV-PEN-PAY
+  moduleCode: GOV-PEN
+  name: "Pension Computation and Revision"
+  path: GOV-PEN/GOV-PEN-PAY
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "The right amount is paid on the right date and every revision is applied promptly."
+- code: GOV-PEN-PAY-01
+  moduleCode: GOV-PEN
+  name: "Pension credited on prescribed date"
+  path: GOV-PEN/GOV-PEN-PAY/GOV-PEN-PAY-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Monthly pension is credited on the date the paying authority prescribes, and delayed credits attract compensation to the pensioner as RBI instructions require."
+  regulatoryRef: "Reserve Bank of India [Disbursement of Government Pension by Agency Banks (ABs)] Directions, 2026"
+- code: GOV-PEN-PAY-02
+  moduleCode: GOV-PEN
+  name: "Dearness relief revisions applied promptly"
+  path: GOV-PEN/GOV-PEN-PAY/GOV-PEN-PAY-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Dearness relief revisions are applied from the effective date as soon as the government order is received through the official channel, and arrears are paid."
+- code: GOV-PEN-PAY-03
+  moduleCode: GOV-PEN
+  name: "Commutation restored on due date"
+  path: GOV-PEN/GOV-PEN-PAY/GOV-PEN-PAY-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The commuted portion of pension is restored on the date shown in the PPO without waiting for the pensioner to apply."
+- code: GOV-PEN-PAY-04
+  moduleCode: GOV-PEN
+  name: "Age-related additional pension applied"
+  path: GOV-PEN/GOV-PEN-PAY/GOV-PEN-PAY-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Additional pension due on reaching the ages the scheme specifies is applied from the correct date using the date of birth in the PPO."
+- code: GOV-PEN-PAY-05
+  moduleCode: GOV-PEN
+  name: "Revision authorities implemented and checked"
+  path: GOV-PEN/GOV-PEN-PAY/GOV-PEN-PAY-05
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Revised PPOs and revision authorities are implemented promptly, and arrears are computed correctly and checked by a second officer."
+- code: GOV-PEN-PAY-06
+  moduleCode: GOV-PEN
+  name: "Tax deducted on pension correctly"
+  path: GOV-PEN/GOV-PEN-PAY/GOV-PEN-PAY-06
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Tax is deducted at source on pension as the income-tax law requires, taking account of the pensioner's declarations, and the annual tax certificate is issued."
+- code: GOV-PEN-FAM
+  moduleCode: GOV-PEN
+  name: "Death and Family Pension"
+  path: GOV-PEN/GOV-PEN-FAM
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Death is acted on promptly and family pension goes only to the entitled member."
+- code: GOV-PEN-FAM-01
+  moduleCode: GOV-PEN
+  name: "Pension stopped on pensioner's death"
+  path: GOV-PEN/GOV-PEN-FAM/GOV-PEN-FAM-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "On notice of a pensioner's death, pension stops from the day after death, and any credit received afterwards is identified and held for refund to the government."
+- code: GOV-PEN-FAM-02
+  moduleCode: GOV-PEN
+  name: "Family pension started on valid claim"
+  path: GOV-PEN/GOV-PEN-FAM/GOV-PEN-FAM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Family pension starts for the eligible member named in the PPO on a claim with the death certificate and required documents, at the family-pension rate and from the date the PPO specifies."
+- code: GOV-PEN-FAM-03
+  moduleCode: GOV-PEN
+  name: "Arrears paid to nominee or heir"
+  path: GOV-PEN/GOV-PEN-FAM/GOV-PEN-FAM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Arrears of pension up to the date of death are paid to the nominee or legal heir only on the documents the scheme requires."
+- code: GOV-PEN-FAM-04
+  moduleCode: GOV-PEN
+  name: "Unlisted claimants referred to sanctioning authority"
+  path: GOV-PEN/GOV-PEN-FAM/GOV-PEN-FAM-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where the claimant is not named in the PPO, the claim is sent to the pension-sanctioning authority instead of being paid on the branch's own authority."
+- code: GOV-PEN-REC
+  moduleCode: GOV-PEN
+  name: "Recovery, Claims and Reconciliation"
+  path: GOV-PEN/GOV-PEN-REC
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Overpayments are recovered, claims are lodged on time and reimbursements reconcile."
+- code: GOV-PEN-REC-01
+  moduleCode: GOV-PEN
+  name: "Excess payments recovered and refunded"
+  path: GOV-PEN/GOV-PEN-REC/GOV-PEN-REC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Excess or wrong payments are recovered from the pensioner's account under the undertaking given at commencement, in instalments where the rules allow, and refunded to the government account."
+- code: GOV-PEN-REC-02
+  moduleCode: GOV-PEN
+  name: "Payment claims lodged with paying authority"
+  path: GOV-PEN/GOV-PEN-REC/GOV-PEN-REC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Monthly pension payment claims are sent to the paying authority, accounts office or treasury, directly or through the sponsor bank, within the timeline and with supporting data."
+- code: GOV-PEN-REC-03
+  moduleCode: GOV-PEN
+  name: "Reimbursements reconciled monthly"
+  path: GOV-PEN/GOV-PEN-REC/GOV-PEN-REC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Pension paid is reconciled each month with reimbursement received from the government account, and unreimbursed or disallowed amounts are followed up to closure."
+- code: GOV-PEN-REC-04
+  moduleCode: GOV-PEN
+  name: "Pensioner grievances resolved on time"
+  path: GOV-PEN/GOV-PEN-REC/GOV-PEN-REC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Pensioner complaints are logged and resolved within the timeline, and the grievance channel is displayed at the branch."
+- code: GOV-PEN-REC-05
+  moduleCode: GOV-PEN
+  name: "Pension commission claimed on eligible payments"
+  path: GOV-PEN/GOV-PEN-REC/GOV-PEN-REC-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Agency commission for pension payments is claimed only on eligible transactions and matched to the payment records."
+  regulatoryRef: "Reserve Bank of India [Conduct of Government Business by Agency Banks (ABs) – Payment of Agency Commission and Oversight of ABs] Directions, 2026"
+
+# ---- GOV-SSC Social Security Schemes ----
+- code: GOV-SSC
+  moduleCode: GOV-SSC
+  name: "Social Security Schemes"
+  path: GOV-SSC
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "PMJJBY, PMSBY and Atal Pension Yojana: authorised enrolment with consent, auto-debit on renewal, premium and contribution remittance, claim support within the scheme TAT, grievances and reconciliation."
+- code: GOV-SSC-AUT
+  moduleCode: GOV-SSC
+  name: "Authorisation and Scheme Tie-ups"
+  path: GOV-SSC/GOV-SSC-AUT
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "The bank offers only schemes it has a valid tie-up or registration for."
+# SME-REVIEW: Confirm the current arrangement under which UCBs participate in PMJJBY, PMSBY and APY (direct tie-up, sponsor bank or aggregator).
+- code: GOV-SSC-AUT-01
+  moduleCode: GOV-SSC
+  name: "Authorisation for each scheme held"
+  path: GOV-SSC/GOV-SSC-AUT/GOV-SSC-AUT-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The bank holds a current master policy or agreement with the insurer for PMJJBY and PMSBY and is registered as an APY service provider, and the branch enrols customers only in schemes so covered."
+- code: GOV-SSC-AUT-02
+  moduleCode: GOV-SSC
+  name: "Current scheme rules and forms held"
+  path: GOV-SSC/GOV-SSC-AUT/GOV-SSC-AUT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The branch holds the current scheme rules, premium and contribution charts, consent forms and claim forms, and revisions are applied from their effective date."
+- code: GOV-SSC-AUT-03
+  moduleCode: GOV-SSC
+  name: "Designated and trained staff"
+  path: GOV-SSC/GOV-SSC-AUT/GOV-SSC-AUT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A designated officer handles scheme enrolment, renewal and claims, and staff are trained on eligibility, consent and claim procedures."
+- code: GOV-SSC-ENR
+  moduleCode: GOV-SSC
+  name: "Enrolment and Consent"
+  path: GOV-SSC/GOV-SSC-ENR
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Every enrolment is eligible, consented to, accurately recorded and fairly sold."
+- code: GOV-SSC-ENR-01
+  moduleCode: GOV-SSC
+  name: "Consent obtained for every enrolment"
+  path: GOV-SSC/GOV-SSC-ENR/GOV-SSC-ENR-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Every enrolment is backed by the account holder's signed or digitally recorded consent authorising the auto-debit, and no account is enrolled without it."
+  regulatoryRef: "Pradhan Mantri Jeevan Jyoti Bima Yojana and Pradhan Mantri Suraksha Bima Yojana scheme rules (Department of Financial Services)"
+# SME-REVIEW: Confirm current PMJJBY, PMSBY and APY entry-age bands and the APY income-tax-payer exclusion.
+- code: GOV-SSC-ENR-02
+  moduleCode: GOV-SSC
+  name: "Enrolee eligibility verified"
+  path: GOV-SSC/GOV-SSC-ENR/GOV-SSC-ENR-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Enrolees meet the scheme's age and account conditions, each person joins a scheme through one account only, and APY subscribers meet the eligibility conditions now notified, including the bar on income-tax payers."
+- code: GOV-SSC-ENR-03
+  moduleCode: GOV-SSC
+  name: "Nominee recorded and transmitted"
+  path: GOV-SSC/GOV-SSC-ENR/GOV-SSC-ENR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Nominee details are captured for each enrolment and match the insurer's or the central recordkeeping agency's records."
+- code: GOV-SSC-ENR-04
+  moduleCode: GOV-SSC
+  name: "Enrolment data uploaded accurately"
+  path: GOV-SSC/GOV-SSC-ENR/GOV-SSC-ENR-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Enrolment data (name, date of birth, nominee and identity details) is uploaded to the insurer or the CRA accurately and within the timeline, and rejected records are corrected."
+- code: GOV-SSC-ENR-05
+  moduleCode: GOV-SSC
+  name: "APY contribution and pension choice recorded"
+  path: GOV-SSC/GOV-SSC-ENR/GOV-SSC-ENR-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Each APY subscriber's chosen pension amount and contribution frequency are recorded as selected, the contribution matches the scheme chart, and the PRAN is delivered."
+  regulatoryRef: "Atal Pension Yojana scheme guidelines (PFRDA)"
+- code: GOV-SSC-ENR-06
+  moduleCode: GOV-SSC
+  name: "No mis-selling or tied enrolment"
+  path: GOV-SSC/GOV-SSC-ENR/GOV-SSC-ENR-06
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Customers are told the cover, premium and renewal terms before enrolling, and enrolment is never made a condition of a loan or other service."
+- code: GOV-SSC-REN
+  moduleCode: GOV-SSC
+  name: "Renewal and Premium Remittance"
+  path: GOV-SSC/GOV-SSC-REN
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Premiums and contributions are debited on time and reach the insurer or pension fund."
+- code: GOV-SSC-REN-01
+  moduleCode: GOV-SSC
+  name: "Auto-debit on renewal and due dates"
+  path: GOV-SSC/GOV-SSC-REN/GOV-SSC-REN-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "PMJJBY and PMSBY premiums are auto-debited on or before the renewal date for the cover year running 1 June to 31 May, and APY contributions on each due date, where the account has funds."
+  regulatoryRef: "Pradhan Mantri Jeevan Jyoti Bima Yojana and Pradhan Mantri Suraksha Bima Yojana scheme rules (Department of Financial Services)"
+- code: GOV-SSC-REN-02
+  moduleCode: GOV-SSC
+  name: "Insufficient balance handled per scheme"
+  path: GOV-SSC/GOV-SSC-REN/GOV-SSC-REN-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where the balance is insufficient, the debit is retried within the period the scheme allows, the customer is told of lapsed cover, and revivals follow the scheme rules."
+- code: GOV-SSC-REN-03
+  moduleCode: GOV-SSC
+  name: "Premiums remitted within scheme timeline"
+  path: GOV-SSC/GOV-SSC-REN/GOV-SSC-REN-03
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Premiums debited are remitted to the insurer, and APY contributions to the pension fund through the CRA, within the scheme timeline, and none are held in branch suspense."
+- code: GOV-SSC-REN-04
+  moduleCode: GOV-SSC
+  name: "APY overdue contributions handled per rules"
+  path: GOV-SSC/GOV-SSC-REN/GOV-SSC-REN-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Overdue APY contributions are recovered with the overdue charges the scheme prescribes, and accounts where contributions stop are frozen or closed as the rules require."
+  regulatoryRef: "Atal Pension Yojana scheme guidelines (PFRDA)"
+- code: GOV-SSC-REN-05
+  moduleCode: GOV-SSC
+  name: "Opt-outs actioned before next debit"
+  path: GOV-SSC/GOV-SSC-REN/GOV-SSC-REN-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Requests to discontinue a scheme are actioned before the next debit date, and no premium or contribution is debited after an opt-out."
+- code: GOV-SSC-CLM
+  moduleCode: GOV-SSC
+  name: "Claims Support"
+  path: GOV-SSC/GOV-SSC-CLM
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Claims are received, documented and forwarded so nominees are paid within the scheme TAT."
+- code: GOV-SSC-CLM-01
+  moduleCode: GOV-SSC
+  name: "Claim intimations logged and acknowledged"
+  path: GOV-SSC/GOV-SSC-CLM/GOV-SSC-CLM-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Death and accident claim intimations are accepted at the branch, logged with the date of receipt, and acknowledged to the claimant."
+# SME-REVIEW: Confirm the current bank-side and insurer-side claim TATs under the PMJJBY and PMSBY rules.
+- code: GOV-SSC-CLM-02
+  moduleCode: GOV-SSC
+  name: "Claims forwarded within scheme TAT"
+  path: GOV-SSC/GOV-SSC-CLM/GOV-SSC-CLM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Completed claim forms with required documents are sent to the insurer within the scheme TAT, and settlement amounts are credited to the nominee's account as soon as received."
+  regulatoryRef: "Pradhan Mantri Jeevan Jyoti Bima Yojana and Pradhan Mantri Suraksha Bima Yojana scheme rules (Department of Financial Services)"
+- code: GOV-SSC-CLM-03
+  moduleCode: GOV-SSC
+  name: "Cover confirmed before forwarding claim"
+  path: GOV-SSC/GOV-SSC-CLM/GOV-SSC-CLM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Before forwarding a claim the branch confirms the premium for the cover year of the event was debited and remitted, and records the evidence."
+- code: GOV-SSC-CLM-04
+  moduleCode: GOV-SSC
+  name: "APY exits processed through the CRA"
+  path: GOV-SSC/GOV-SSC-CLM/GOV-SSC-CLM-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "APY exits on death, at the vesting age or prematurely are processed through the CRA on the scheme forms, and the spouse's option to continue is offered where available."
+  regulatoryRef: "Atal Pension Yojana scheme guidelines (PFRDA)"
+- code: GOV-SSC-CLM-05
+  moduleCode: GOV-SSC
+  name: "Claims tracked from intimation to settlement"
+  path: GOV-SSC/GOV-SSC-CLM/GOV-SSC-CLM-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A claim register or CBS log tracks each claim from intimation to settlement or rejection, with reasons recorded and the nominee informed."
+- code: GOV-SSC-REC
+  moduleCode: GOV-SSC
+  name: "Grievance and Reconciliation"
+  path: GOV-SSC/GOV-SSC-REC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Branch records agree with the insurer's and CRA's, and customer problems are fixed."
+- code: GOV-SSC-REC-01
+  moduleCode: GOV-SSC
+  name: "Subscriber records reconciled each cycle"
+  path: GOV-SSC/GOV-SSC-REC/GOV-SSC-REC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The branch's list of enrolled accounts and premiums or contributions debited is reconciled with the insurer's and CRA's records each cycle, and mismatches are resolved."
+- code: GOV-SSC-REC-02
+  moduleCode: GOV-SSC
+  name: "Scheme grievances resolved and escalated"
+  path: GOV-SSC/GOV-SSC-REC/GOV-SSC-REC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Scheme grievances are logged, escalated to the insurer's or PFRDA's grievance channel where needed, and resolved within the timeline."
+- code: GOV-SSC-REC-03
+  moduleCode: GOV-SSC
+  name: "Wrong debits refunded promptly"
+  path: GOV-SSC/GOV-SSC-REC/GOV-SSC-REC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Premiums or contributions debited in error, twice or after an opt-out are refunded to the customer promptly."

@@ -1,0 +1,36 @@
+# packs/ucb-credit-products-b/population-schemas.yaml
+- moduleCode: CRD-VEH
+  columnMapping:
+    recordKey: "Loan Account No"
+    displayName: "Borrower Name"
+    amount: "Outstanding Balance"
+    date: "Disbursement Date"
+    classification: "Asset Classification"
+- moduleCode: CRD-PER
+  columnMapping:
+    recordKey: "Account No"
+    displayName: "Customer Name"
+    amount: "Balance Outstanding"
+    date: "Sanction Date"
+    classification: "Asset Code"
+- moduleCode: CRD-MSE
+  columnMapping:
+    recordKey: "Account Number"
+    displayName: "Unit Name"
+    amount: "Sanctioned Limit"
+    date: "Sanction Date"
+    classification: "IRAC Status"
+- moduleCode: CRD-LAD
+  columnMapping:
+    recordKey: "Loan Account No"
+    displayName: "Depositor Name"
+    amount: "Loan Outstanding"
+    date: "Loan Open Date"
+    classification: "Asset Class"
+- moduleCode: CRD-NFB
+  columnMapping:
+    recordKey: "Instrument No"
+    displayName: "Applicant Name"
+    amount: "Instrument Amount"
+    date: "Expiry Date"
+    classification: "Instrument Type"

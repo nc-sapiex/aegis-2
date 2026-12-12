@@ -1,0 +1,35 @@
+- code: OPS-CASH
+  name: "Cash and Vault Management"
+  domain: CASH
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 7
+  replaces: ["CASH"]
+- code: OPS-CLR
+  name: "Clearing and Cheque Truncation"
+  domain: OTHER
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 5
+  replaces: ["CLEARING"]
+- code: OPS-REM
+  name: "Remittances and Payment Systems"
+  domain: OTHER
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 5
+  replaces: ["REMITTANCES"]
+- code: OPS-STN
+  name: "Security Stationery and Deliverables"
+  domain: ADMIN
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 4
+  replaces: ["SECURITY_STATIONERY", "DELIVERABLES_MANAGEMENT"]
+- code: OPS-HKP
+  name: "Housekeeping and Reconciliation"
+  domain: OTHER
+  kinds: [CHECKLIST]
+  applicability: {}
+  weight: 6
+  replaces: ["HOUSEKEEPING", "CUSTOMER_SERVICE"]

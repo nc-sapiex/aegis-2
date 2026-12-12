@@ -1,0 +1,474 @@
+# packs/ucb-credit-products-b/questions.yaml
+
+# ---- CRD-VEH per-record questions
+- code: CRD-VEH-Q01
+  moduleCode: CRD-VEH
+  text: "Was the borrower's income verified from documents independent of the borrower, such as employer-confirmed salary slips, income tax returns or bank statements?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-VEH-Q02
+  moduleCode: CRD-VEH
+  text: "Is a credit information report dated before sanction on file?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-VEH-Q03
+  moduleCode: CRD-VEH
+  text: "Was the borrower's margin paid directly to the dealer, with the dealer's receipt on file?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-VEH-Q04
+  moduleCode: CRD-VEH
+  text: "Was the loan disbursed by transfer to the dealer's account, not in cash or to the borrower?"
+  weight: 2.0
+  isCritical: true
+- code: CRD-VEH-Q05
+  moduleCode: CRD-VEH
+  text: "Is the proforma invoice from an authorised dealer and addressed to the bank?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-VEH-Q06
+  moduleCode: CRD-VEH
+  text: "Was the loan sanctioned by an official within delegated powers?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-VEH-Q07
+  moduleCode: CRD-VEH
+  text: "Were the loan agreement and hypothecation deed executed and stamped before disbursement?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-VEH-Q08
+  moduleCode: CRD-VEH
+  text: "Is the registration certificate with the bank's hypothecation endorsement on file?"
+  rbiReference: "Motor Vehicles Act, 1988, s.51"
+  weight: 2.0
+  isCritical: true
+- code: CRD-VEH-Q09
+  moduleCode: CRD-VEH
+  text: "Was the registration certificate collected within the period stipulated in the sanction letter?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-VEH-Q10
+  moduleCode: CRD-VEH
+  text: "Is the final tax invoice on file and does it agree with the proforma invoice?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-VEH-Q11
+  moduleCode: CRD-VEH
+  text: "Is a current comprehensive insurance policy on file with the bank noted as hypothecatee?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-VEH-Q12
+  moduleCode: CRD-VEH
+  text: "Do the engine and chassis numbers in the inspection report match the invoice, registration certificate and insurance policy?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-VEH-Q13
+  moduleCode: CRD-VEH
+  text: "Is a post-delivery inspection report signed by a bank official on file?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-VEH-Q14
+  moduleCode: CRD-VEH
+  text: "Is the instalment recovered by standing instruction or NACH mandate?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-VEH-Q15
+  moduleCode: CRD-VEH
+  text: "Is the account's asset classification in CBS correct for its overdue position?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+  weight: 1.5
+  isCritical: false
+- code: CRD-VEH-Q16
+  moduleCode: CRD-VEH
+  text: "If the vehicle was repossessed, was prior notice given to the borrower as the bank's fair practices code requires?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-VEH-Q17
+  moduleCode: CRD-VEH
+  text: "For a commercial vehicle, are a valid permit and fitness certificate on file?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-VEH-Q18
+  moduleCode: CRD-VEH
+  text: "If the loan is closed, were the no-objection letter and Form 35 issued and the originals returned within the regulatory timeline?"
+  weight: 1.0
+  isCritical: false
+
+# ---- CRD-PER per-record questions
+- code: CRD-PER-Q01
+  moduleCode: CRD-PER
+  text: "Is the borrower a member or nominal member of the bank as its bye-laws require?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-PER-Q02
+  moduleCode: CRD-PER
+  text: "Is KYC complete and current for the borrower and any guarantor?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: CRD-PER-Q03
+  moduleCode: CRD-PER
+  text: "Was salary verified from salary slips and salary credits in the bank account, not from self-declaration alone?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-PER-Q04
+  moduleCode: CRD-PER
+  text: "Is an irrevocable check-off undertaking from the employer on file where the scheme requires one?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-PER-Q05
+  moduleCode: CRD-PER
+  text: "Is the total of instalments, including this loan, within the EMI-to-income norm in the bank's policy?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-PER-Q06
+  moduleCode: CRD-PER
+  text: "Is a credit information report dated before sanction on file?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-PER-Q07
+  moduleCode: CRD-PER
+  text: "Is the loan amount within the per-borrower unsecured-loan ceiling for the bank's tier and the bank's policy?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
+  weight: 1.5
+  isCritical: false
+- code: CRD-PER-Q08
+  moduleCode: CRD-PER
+  text: "Is the borrower neither a director nor a director's relative, or does the loan fall within the exceptions RBI's directions permit for the bank's tier?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
+  weight: 2.0
+  isCritical: true
+- code: CRD-PER-Q09
+  moduleCode: CRD-PER
+  text: "Was the loan sanctioned within delegated powers?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-PER-Q10
+  moduleCode: CRD-PER
+  text: "Was a Key Facts Statement given to and acknowledged by the borrower before the agreement was signed?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-PER-Q11
+  moduleCode: CRD-PER
+  text: "Are all charges levied on the account shown in the Key Facts Statement?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-PER-Q12
+  moduleCode: CRD-PER
+  text: "Were the loan documents executed and stamped before disbursement?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-PER-Q13
+  moduleCode: CRD-PER
+  text: "For a consumer durable loan, was the amount paid to the dealer against an invoice?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-PER-Q14
+  moduleCode: CRD-PER
+  text: "If the loan was sourced digitally, was it disbursed directly to the borrower's own account?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-PER-Q15
+  moduleCode: CRD-PER
+  text: "Is the instalment recovered by check-off, standing instruction or NACH mandate as sanctioned?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-PER-Q16
+  moduleCode: CRD-PER
+  text: "Are default charges levied as penal charges without being capitalised into the principal?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section B)"
+  weight: 1.0
+  isCritical: false
+- code: CRD-PER-Q17
+  moduleCode: CRD-PER
+  text: "Is the account's asset classification in CBS correct for its overdue position?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+  weight: 1.5
+  isCritical: false
+- code: CRD-PER-Q18
+  moduleCode: CRD-PER
+  text: "If a recovery agent was assigned, was the borrower told the agency's details before contact?"
+  weight: 1.0
+  isCritical: false
+
+# ---- CRD-MSE per-record questions
+- code: CRD-MSE-Q01
+  moduleCode: CRD-MSE
+  text: "Is a Udyam Registration Certificate on file and verified on the Udyam portal?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-MSE-Q02
+  moduleCode: CRD-MSE
+  text: "Does the MSME category in CBS match the Udyam classification?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q03
+  moduleCode: CRD-MSE
+  text: "Is the priority sector classification of the account supported by its eligibility under the PSL directions?"
+  rbiReference: "Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q04
+  moduleCode: CRD-MSE
+  text: "Was the application acknowledged with its date of receipt recorded?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q05
+  moduleCode: CRD-MSE
+  text: "Was the application disposed of within the timeline in the bank's MSME policy?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q06
+  moduleCode: CRD-MSE
+  text: "Is the method of working capital assessment and its figures recorded in the appraisal note?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q07
+  moduleCode: CRD-MSE
+  text: "Is a signed pre-sanction unit visit report on file?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q08
+  moduleCode: CRD-MSE
+  text: "Were credit information reports on the enterprise and its promoters reviewed before sanction?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q09
+  moduleCode: CRD-MSE
+  text: "Was collateral for the MSE loan taken as the bank's policy provides, and is any unsecured portion within the tier-wise single-borrower unsecured limit?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q10
+  moduleCode: CRD-MSE
+  text: "Is CGTMSE cover in force for the account where it is eligible?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-MSE-Q11
+  moduleCode: CRD-MSE
+  text: "Was the latest annual CGTMSE guarantee fee paid by its due date?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q12
+  moduleCode: CRD-MSE
+  text: "Is the charge over primary security registered with CERSAI?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q13
+  moduleCode: CRD-MSE
+  text: "Are stock statements received as stipulated, with drawing power in CBS updated from the latest one?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-MSE-Q14
+  moduleCode: CRD-MSE
+  text: "Were drawings kept within drawing power over the review period?"
+  weight: 2.0
+  isCritical: true
+- code: CRD-MSE-Q15
+  moduleCode: CRD-MSE
+  text: "Is a unit inspection report within the period the policy requires on file?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q16
+  moduleCode: CRD-MSE
+  text: "Is verification of the end use of funds recorded?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q17
+  moduleCode: CRD-MSE
+  text: "Was the limit renewed or reviewed by its due date?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q18
+  moduleCode: CRD-MSE
+  text: "Is the account's SMA or NPA status in CBS correct for its overdue position?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+  weight: 2.0
+  isCritical: true
+- code: CRD-MSE-Q19
+  moduleCode: CRD-MSE
+  text: "If restructured, are a viability assessment and the competent authority's approval on file?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-MSE-Q20
+  moduleCode: CRD-MSE
+  text: "If restructured, is the asset classification consistent with the restructuring norms?"
+  weight: 1.5
+  isCritical: false
+
+# ---- CRD-LAD per-record questions
+- code: CRD-LAD-Q01
+  moduleCode: CRD-LAD
+  text: "Is the pledged deposit held with this bank in the borrower's own name?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-LAD-Q02
+  moduleCode: CRD-LAD
+  text: "For a third-party deposit, are the depositor's written consent and letter of lien on file?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-LAD-Q03
+  moduleCode: CRD-LAD
+  text: "For a joint deposit, did all joint holders sign the loan application and letter of lien?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-LAD-Q04
+  moduleCode: CRD-LAD
+  text: "For a minor's deposit, is the guardian's declaration that the loan benefits the minor on file?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-LAD-Q05
+  moduleCode: CRD-LAD
+  text: "Does the original deposit receipt agree with the CBS deposit record?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-LAD-Q06
+  moduleCode: CRD-LAD
+  text: "Is a lien marked in CBS on the deposit for at least the loan amount?"
+  weight: 2.0
+  isCritical: true
+- code: CRD-LAD-Q07
+  moduleCode: CRD-LAD
+  text: "Is the loan outstanding, including accrued interest, within the margin set in policy?"
+  weight: 2.0
+  isCritical: true
+- code: CRD-LAD-Q08
+  moduleCode: CRD-LAD
+  text: "Is the interest rate on the loan the deposit rate plus the spread set in policy?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-LAD-Q09
+  moduleCode: CRD-LAD
+  text: "Is interest applied to the loan account at the periodicity set in policy?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-LAD-Q10
+  moduleCode: CRD-LAD
+  text: "Is the overdraft limit in CBS linked to the deposit and no higher than the permitted amount?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-LAD-Q11
+  moduleCode: CRD-LAD
+  text: "Is the original deposit receipt held in safe custody with the lien noted on it?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-LAD-Q12
+  moduleCode: CRD-LAD
+  text: "If the deposit has matured, was the loan adjusted from the proceeds before any payout or renewal?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-LAD-Q13
+  moduleCode: CRD-LAD
+  text: "If the deposit was renewed, was the lien carried to the renewed deposit?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-LAD-Q14
+  moduleCode: CRD-LAD
+  text: "If the deposit was closed prematurely, was the loan adjusted first?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-LAD-Q15
+  moduleCode: CRD-LAD
+  text: "Is the account's asset classification consistent with its margin and overdue position?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: CRD-LAD-Q16
+  moduleCode: CRD-LAD
+  text: "If the borrower is a director or a director's relative, does the loan fall within the exceptions RBI's directions permit for the bank's tier?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
+  weight: 1.0
+  isCritical: false
+
+# ---- CRD-NFB per-record questions
+- code: CRD-NFB-Q01
+  moduleCode: CRD-NFB
+  text: "Was the instrument issued against a limit or one-off sanction within delegated powers?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-NFB-Q02
+  moduleCode: CRD-NFB
+  text: "Is a copy of the underlying contract, tender or trade document on file?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-NFB-Q03
+  moduleCode: CRD-NFB
+  text: "Is the cash margin required by the sanction held under lien?"
+  weight: 2.0
+  isCritical: true
+- code: CRD-NFB-Q04
+  moduleCode: CRD-NFB
+  text: "Is the applicant's counter-guarantee or indemnity executed and on file?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-NFB-Q05
+  moduleCode: CRD-NFB
+  text: "Is the collateral stipulated in the sanction charged and recorded in CBS?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-NFB-Q06
+  moduleCode: CRD-NFB
+  text: "Was the guarantee executed on stamp paper of the value the state Stamp Act requires?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-NFB-Q07
+  moduleCode: CRD-NFB
+  text: "Was the guarantee issued in the bank's approved format or a vetted beneficiary format?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-NFB-Q08
+  moduleCode: CRD-NFB
+  text: "Does any claim-period clause leave the beneficiary at least the minimum period permitted under section 28 of the Indian Contract Act?"
+  rbiReference: "Indian Contract Act, 1872, s.28"
+  weight: 1.0
+  isCritical: false
+- code: CRD-NFB-Q09
+  moduleCode: CRD-NFB
+  text: "Was the instrument signed by two authorised officials?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-NFB-Q10
+  moduleCode: CRD-NFB
+  text: "Is the instrument recorded in the guarantee and LC register with the correct amount, expiry and claim date?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-NFB-Q11
+  moduleCode: CRD-NFB
+  text: "Was commission recovered at the schedule rate, or is an approved concession on file?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-NFB-Q12
+  moduleCode: CRD-NFB
+  text: "Is the instrument's value counted in the borrower's exposure in CBS?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-NFB-Q13
+  moduleCode: CRD-NFB
+  text: "If the claim period has ended, was the instrument reversed from contingent liabilities?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-NFB-Q14
+  moduleCode: CRD-NFB
+  text: "If reversed before the claim period ended, is the original instrument or the beneficiary's discharge on file?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-NFB-Q15
+  moduleCode: CRD-NFB
+  text: "If extended, was the extension backed by a fresh sanction and fresh commission?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-NFB-Q16
+  moduleCode: CRD-NFB
+  text: "If invoked, was the amount paid debited the same day to a fund-based account of the applicant?"
+  weight: 2.0
+  isCritical: true
+- code: CRD-NFB-Q17
+  moduleCode: CRD-NFB
+  text: "If devolved, is the resulting account classified under the IRAC norms from the date of devolvement?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: CRD-NFB-Q18
+  moduleCode: CRD-NFB
+  text: "For a letter of credit, were documents checked against its terms and discrepancies notified in time?"
+  weight: 1.0
+  isCritical: false

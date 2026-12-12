@@ -1,6 +1,6 @@
 import { satisfies } from "semver";
 
-const CORE_PACK_CODE = "core";
+export const CORE_PACK_CODE = "core";
 const PACK_FEATURE_PATTERN = /^pack:([a-z0-9-]+)@(.+)$/;
 
 /**

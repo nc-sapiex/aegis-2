@@ -1,0 +1,1295 @@
+# packs/ucb-credit-products-b/nodes.yaml
+
+# ---- CRD-VEH Vehicle Loans
+- code: CRD-VEH
+  moduleCode: CRD-VEH
+  name: "Vehicle Loans"
+  path: CRD-VEH
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Loans for two-wheelers, cars and commercial vehicles, secured by hypothecation of the vehicle."
+- code: CRD-VEH-ELG
+  moduleCode: CRD-VEH
+  name: "Eligibility and Appraisal"
+  path: CRD-VEH/CRD-VEH-ELG
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Borrower eligibility, income and repayment capacity are established before sanction."
+- code: CRD-VEH-ELG-01
+  moduleCode: CRD-VEH
+  name: "Borrower eligibility and KYC verified"
+  path: CRD-VEH/CRD-VEH-ELG/CRD-VEH-ELG-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The borrower's age, employment or business vintage and residence meet the eligibility criteria of the bank's Board-approved vehicle loan scheme, and KYC is complete before sanction."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+# SME-REVIEW: confirm the scheme states an EMI-to-net-income norm for vehicle loans
+- code: CRD-VEH-ELG-02
+  moduleCode: CRD-VEH
+  name: "Income proof independently verified"
+  path: CRD-VEH/CRD-VEH-ELG/CRD-VEH-ELG-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Income is established from salary slips with employer confirmation, income tax returns or business accounts and bank statements, and repayment capacity is assessed against the EMI-to-income norm in the bank's policy."
+# SME-REVIEW: reference not verified (statute outside the RBI map); confirm the Credit Information Companies (Regulation) Act, 2005 citation
+- code: CRD-VEH-ELG-03
+  moduleCode: CRD-VEH
+  name: "Credit information report reviewed"
+  path: CRD-VEH/CRD-VEH-ELG/CRD-VEH-ELG-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A credit information report is obtained before sanction, and existing obligations and overdues it shows are considered in the appraisal."
+  regulatoryRef: "Credit Information Companies (Regulation) Act, 2005"
+- code: CRD-VEH-ELG-04
+  moduleCode: CRD-VEH
+  name: "Vehicle type and use within scheme"
+  path: CRD-VEH/CRD-VEH-ELG/CRD-VEH-ELG-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The vehicle type and its intended private or commercial use match the scheme; commercial vehicles are appraised on permit, route, projected earnings and driver arrangements."
+- code: CRD-VEH-ELG-05
+  moduleCode: CRD-VEH
+  name: "Sanction within delegated powers"
+  path: CRD-VEH/CRD-VEH-ELG/CRD-VEH-ELG-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The loan is sanctioned by an official within delegated financial powers, and the amount, tenure and rate fall within the scheme."
+- code: CRD-VEH-DIS
+  moduleCode: CRD-VEH
+  name: "Margin and Disbursement"
+  path: CRD-VEH/CRD-VEH-DIS
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "The borrower's margin is in place and loan proceeds reach the dealer, not the borrower."
+# SME-REVIEW: confirm margin rates per vehicle category and whether they apply to ex-showroom or on-road price
+- code: CRD-VEH-DIS-01
+  moduleCode: CRD-VEH
+  name: "Borrower margin paid to dealer"
+  path: CRD-VEH/CRD-VEH-DIS/CRD-VEH-DIS-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The borrower's margin, at the rate set in the bank's Board-approved scheme, is paid directly to the dealer and evidenced by the dealer's receipt before the loan is released."
+- code: CRD-VEH-DIS-02
+  moduleCode: CRD-VEH
+  name: "Proceeds paid direct to dealer"
+  path: CRD-VEH/CRD-VEH-DIS/CRD-VEH-DIS-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The loan is disbursed by credit to the dealer's account against a proforma invoice addressed to the bank, never in cash or to the borrower's account."
+- code: CRD-VEH-DIS-03
+  moduleCode: CRD-VEH
+  name: "Dealer and invoice price verified"
+  path: CRD-VEH/CRD-VEH-DIS/CRD-VEH-DIS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The dealer is an authorised dealer of the manufacturer or on the bank's approved list, and the invoice price is checked against the manufacturer's current price list."
+- code: CRD-VEH-DIS-04
+  moduleCode: CRD-VEH
+  name: "Loan amount within scheme ceiling"
+  path: CRD-VEH/CRD-VEH-DIS/CRD-VEH-DIS-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The loan does not exceed the lower of the scheme ceiling and the invoice value less margin; insurance, registration and accessories are financed only where the scheme allows."
+- code: CRD-VEH-DIS-05
+  moduleCode: CRD-VEH
+  name: "Documents executed before release"
+  path: CRD-VEH/CRD-VEH-DIS/CRD-VEH-DIS-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The loan agreement, hypothecation deed, demand promissory note and any guarantee are executed and stamped under the state Stamp Act before disbursement."
+- code: CRD-VEH-SEC
+  moduleCode: CRD-VEH
+  name: "Security and Insurance"
+  path: CRD-VEH/CRD-VEH-SEC
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "The bank's charge over the vehicle is recorded and the vehicle is insured in the bank's interest."
+# SME-REVIEW: reference not verified (statute outside the RBI map); confirm the Motor Vehicles Act, 1988, s.51 citation
+- code: CRD-VEH-SEC-01
+  moduleCode: CRD-VEH
+  name: "Hypothecation endorsed on RC"
+  path: CRD-VEH/CRD-VEH-SEC/CRD-VEH-SEC-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The bank's hypothecation is endorsed on the registration certificate by the registering authority, and a copy of the endorsed certificate is held in the loan file."
+  regulatoryRef: "Motor Vehicles Act, 1988, s.51"
+- code: CRD-VEH-SEC-02
+  moduleCode: CRD-VEH
+  name: "Comprehensive insurance with bank clause"
+  path: CRD-VEH/CRD-VEH-SEC/CRD-VEH-SEC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The vehicle carries comprehensive insurance for its insured declared value, with the bank's interest noted on the policy as hypothecatee."
+- code: CRD-VEH-SEC-03
+  moduleCode: CRD-VEH
+  name: "Vehicle physically inspected after delivery"
+  path: CRD-VEH/CRD-VEH-SEC/CRD-VEH-SEC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A bank official inspects the vehicle after delivery and records its engine and chassis numbers, which match the invoice, registration certificate and insurance policy."
+- code: CRD-VEH-SEC-04
+  moduleCode: CRD-VEH
+  name: "Guarantor or collateral per scheme"
+  path: CRD-VEH/CRD-VEH-SEC/CRD-VEH-SEC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A third-party guarantee or additional security is obtained where the scheme requires it, and the guarantor's KYC and means are recorded."
+- code: CRD-VEH-PDC
+  moduleCode: CRD-VEH
+  name: "Post-Delivery Follow-up"
+  path: CRD-VEH/CRD-VEH-PDC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Post-delivery documents are collected and the security is kept effective over the loan's life."
+- code: CRD-VEH-PDC-01
+  moduleCode: CRD-VEH
+  name: "RC and tax invoice collected"
+  path: CRD-VEH/CRD-VEH-PDC/CRD-VEH-PDC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The endorsed registration certificate and final tax invoice are collected within the period stipulated in the sanction, and pending cases are kept on an exception list and followed up."
+- code: CRD-VEH-PDC-02
+  moduleCode: CRD-VEH
+  name: "Insurance renewals tracked"
+  path: CRD-VEH/CRD-VEH-PDC/CRD-VEH-PDC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Policies nearing expiry are identified from a CBS or diary report, renewed copies are obtained, and no financed vehicle is left uninsured."
+- code: CRD-VEH-PDC-03
+  moduleCode: CRD-VEH
+  name: "Periodic inspection of vehicle"
+  path: CRD-VEH/CRD-VEH-PDC/CRD-VEH-PDC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The vehicle is inspected at the frequency set in the bank's policy, with commercial vehicles also checked for a valid permit, fitness certificate and road tax."
+# SME-REVIEW: Confirm the XBRL definition of 'personal loans', which the UCB Responsible Business Conduct Directions (para 3(23)) adopt 'as amended from time to time', still includes auto loans other than for commercial use, so that the 30-day rule covers this vehicle loan.
+- code: CRD-VEH-PDC-04
+  moduleCode: CRD-VEH
+  name: "Hypothecation released on closure"
+  path: CRD-VEH/CRD-VEH-PDC/CRD-VEH-PDC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Within 30 days of full repayment or settlement of a vehicle loan to an individual (other than for commercial use), the bank returns the original documents and issues the no-objection letter and Form 35 for termination of hypothecation. For any delay beyond 30 days, the borrower is told the reasons and, where the bank is at fault, compensated at Rs 5,000 per day."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, para 3(23) and Ch. VIII, Section E, paras 262-268"
+- code: CRD-VEH-REC
+  moduleCode: CRD-VEH
+  name: "Repayment and Recovery"
+  path: CRD-VEH/CRD-VEH-REC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Instalments are recovered, overdues are classified correctly and repossession follows the bank's fair practices policy."
+- code: CRD-VEH-REC-01
+  moduleCode: CRD-VEH
+  name: "EMI recovered by mandate"
+  path: CRD-VEH/CRD-VEH-REC/CRD-VEH-REC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Instalments are recovered by standing instruction or NACH mandate from the borrower's account, and returned instalments are followed up at once."
+- code: CRD-VEH-REC-02
+  moduleCode: CRD-VEH
+  name: "Overdues classified under IRAC norms"
+  path: CRD-VEH/CRD-VEH-REC/CRD-VEH-REC-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Overdue vehicle loans are classified and provided for under the IRAC norms applicable to UCBs, from system-driven identification, with no manual override lacking recorded approval."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+# SME-REVIEW: The notice period, inventory and redemption-before-sale steps rest on the bank's recovery policy and the loan agreement. No RBI UCB paragraph sets them.
+- code: CRD-VEH-REC-03
+  moduleCode: CRD-VEH
+  name: "Repossession per fair practices policy"
+  path: CRD-VEH/CRD-VEH-REC/CRD-VEH-REC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "A vehicle is repossessed only after notice to the borrower under the bank's Board-approved recovery policy, with an inventory prepared and time given to redeem before sale. Neither the bank nor its agents use intimidation or harassment, including calls before 8:00 a.m. or after 7:00 p.m."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. VIII, Section I, para 325; bank's Board-approved recovery policy"
+- code: CRD-VEH-REC-04
+  moduleCode: CRD-VEH
+  name: "Repossessed vehicles sold transparently"
+  path: CRD-VEH/CRD-VEH-REC/CRD-VEH-REC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Repossessed vehicles are stored securely and sold by auction or tender at not less than an approved valuer's valuation, with any surplus refunded to the borrower."
+
+# ---- CRD-PER Personal and Consumer Loans
+- code: CRD-PER
+  moduleCode: CRD-PER
+  name: "Personal and Consumer Loans"
+  path: CRD-PER
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Unsecured personal loans, salary loans under check-off and consumer durable loans to members."
+- code: CRD-PER-ELG
+  moduleCode: CRD-PER
+  name: "Eligibility and Income Verification"
+  path: CRD-PER/CRD-PER-ELG
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "The borrower is eligible under the bye-laws and scheme, and income and repayment capacity are verified."
+- code: CRD-PER-ELG-01
+  moduleCode: CRD-PER
+  name: "Membership and KYC in order"
+  path: CRD-PER/CRD-PER-ELG/CRD-PER-ELG-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The borrower is enrolled as a member or nominal member as the bank's bye-laws require, and KYC for the borrower and any guarantor is complete and current."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+- code: CRD-PER-ELG-02
+  moduleCode: CRD-PER
+  name: "Salary verified with employer"
+  path: CRD-PER/CRD-PER-ELG/CRD-PER-ELG-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "For salaried borrowers, income is verified from salary slips, salary credits in the bank account and employer confirmation, not from self-declaration alone."
+- code: CRD-PER-ELG-03
+  moduleCode: CRD-PER
+  name: "Check-off arrangement in force"
+  path: CRD-PER/CRD-PER-ELG/CRD-PER-ELG-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Where the scheme relies on salary deduction, an irrevocable check-off undertaking from the employer is on file, and the employer's remittances are reconciled with the loan accounts every month."
+# SME-REVIEW: confirm the policy states an EMI-to-net-income norm for personal loans
+- code: CRD-PER-ELG-04
+  moduleCode: CRD-PER
+  name: "EMI-to-income within policy norm"
+  path: CRD-PER/CRD-PER-ELG/CRD-PER-ELG-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Total instalments, including the proposed loan and obligations shown in the credit report, are within the EMI-to-net-income norm in the bank's Board-approved loan policy."
+# SME-REVIEW: reference not verified (statute outside the RBI map); confirm the Credit Information Companies (Regulation) Act, 2005 citation
+- code: CRD-PER-ELG-05
+  moduleCode: CRD-PER
+  name: "Credit information report reviewed"
+  path: CRD-PER/CRD-PER-ELG/CRD-PER-ELG-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A credit information report is obtained before sanction, and existing obligations, overdues and recent enquiries are considered in the appraisal."
+  regulatoryRef: "Credit Information Companies (Regulation) Act, 2005"
+- code: CRD-PER-LIM
+  moduleCode: CRD-PER
+  name: "Limits and Sanction"
+  path: CRD-PER/CRD-PER-LIM
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Loan amounts respect the unsecured-lending ceilings and the restrictions on loans to directors."
+- code: CRD-PER-LIM-01
+  moduleCode: CRD-PER
+  name: "Unsecured ceilings within regulatory limit"
+  path: CRD-PER/CRD-PER-LIM/CRD-PER-LIM-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Each unsecured loan is within the per-borrower ceiling for the bank's tier (₹5 lakh Tier 1, ₹7.5 lakh Tier 2, ₹10 lakh Tier 3 and 4), and aggregate unsecured advances are within 20% of total loans and advances, or the lower limits in the Board-approved policy."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025; Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025"
+- code: CRD-PER-LIM-02
+  moduleCode: CRD-PER
+  name: "Loans to directors and relatives restricted"
+  path: CRD-PER/CRD-PER-LIM/CRD-PER-LIM-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "No personal loan is granted to a director except within the exceptions to section 20 that RBI's Credit Risk Management Directions for UCBs list, such as staff-director loans or personal loans up to employee limits. In a Tier 1 to 3 bank no loan goes to a director's relative except against government securities, LIC policies or deposits in the relative's own name; in a Tier 4 bank such loans stay within the related-party policy limit, are sanctioned by the Board above the threshold in the bank's policy (set within the ceiling for its tier), and the interested director is recused."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
+- code: CRD-PER-LIM-03
+  moduleCode: CRD-PER
+  name: "Sanction within delegated powers"
+  path: CRD-PER/CRD-PER-LIM/CRD-PER-LIM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The loan is sanctioned within the sanctioning authority's delegated powers, and its purpose, amount and tenure fall within the scheme."
+- code: CRD-PER-LIM-04
+  moduleCode: CRD-PER
+  name: "Guarantor support obtained per scheme"
+  path: CRD-PER/CRD-PER-LIM/CRD-PER-LIM-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A guarantor or other support the scheme requires is obtained, and the guarantor's KYC and means are recorded in the appraisal."
+- code: CRD-PER-DSC
+  moduleCode: CRD-PER
+  name: "Disclosure and Documentation"
+  path: CRD-PER/CRD-PER-DSC
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "The borrower receives the all-in cost of the loan before signing, and documents are complete."
+- code: CRD-PER-DSC-01
+  moduleCode: CRD-PER
+  name: "Key Facts Statement issued and acknowledged"
+  path: CRD-PER/CRD-PER-DSC/CRD-PER-DSC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "A Key Facts Statement in the RBI format, showing the annual percentage rate and all fees and charges, is given to the borrower and acknowledged before the loan agreement is signed."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section A)"
+- code: CRD-PER-DSC-02
+  moduleCode: CRD-PER
+  name: "No charges beyond the KFS"
+  path: CRD-PER/CRD-PER-DSC/CRD-PER-DSC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "No fee or charge that is not stated in the Key Facts Statement is levied during the loan's life without the borrower's explicit consent."
+- code: CRD-PER-DSC-03
+  moduleCode: CRD-PER
+  name: "Sanction terms communicated in writing"
+  path: CRD-PER/CRD-PER-DSC/CRD-PER-DSC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The sanction letter states the rate, tenure, instalment and charges in a language the borrower understands, and a copy of the loan agreement is given to the borrower."
+- code: CRD-PER-DSC-04
+  moduleCode: CRD-PER
+  name: "Documents executed and stamped"
+  path: CRD-PER/CRD-PER-DSC/CRD-PER-DSC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The loan agreement, promissory note, guarantee and check-off undertaking are executed and stamped under the state Stamp Act before disbursement."
+- code: CRD-PER-DSC-05
+  moduleCode: CRD-PER
+  name: "Consumer loans paid to dealer"
+  path: CRD-PER/CRD-PER-DSC/CRD-PER-DSC-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Consumer durable loans are disbursed to the dealer against an invoice, and delivery of the article to the borrower is confirmed."
+- code: CRD-PER-DIG
+  moduleCode: CRD-PER
+  name: "Digital Lending"
+  path: CRD-PER/CRD-PER-DIG
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Where the bank lends through digital channels or lending service providers, the digital lending chapter of RBI's Credit Facilities Directions for UCBs is met."
+- code: CRD-PER-DIG-01
+  moduleCode: CRD-PER
+  name: "Funds flow only borrower-to-bank"
+  path: CRD-PER/CRD-PER-DIG/CRD-PER-DIG-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Digitally sourced loans are disbursed directly to the borrower's account and repaid directly to the bank, with no pass-through or pool account of a lending service provider."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025 (Ch. III, Digital Lending)"
+- code: CRD-PER-DIG-02
+  moduleCode: CRD-PER
+  name: "Lending service providers vetted and disclosed"
+  path: CRD-PER/CRD-PER-DIG/CRD-PER-DIG-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Each lending service provider and digital lending app is engaged under a Board-approved policy after due diligence and is listed on the bank's website with its grievance officer."
+- code: CRD-PER-DIG-03
+  moduleCode: CRD-PER
+  name: "Borrower data taken with consent"
+  path: CRD-PER/CRD-PER-DIG/CRD-PER-DIG-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Borrower data gathered through digital channels is limited to what the loan needs, collected with explicit consent and retained as the bank's policy provides."
+- code: CRD-PER-REC
+  moduleCode: CRD-PER
+  name: "Repayment, Recovery and Conduct"
+  path: CRD-PER/CRD-PER-REC
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Repayments are tracked, overdues classified, charges levied fairly and recovery conducted lawfully."
+- code: CRD-PER-REC-01
+  moduleCode: CRD-PER
+  name: "Overdues classified under IRAC norms"
+  path: CRD-PER/CRD-PER-REC/CRD-PER-REC-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Overdue personal loans are classified and provided for under the IRAC norms applicable to UCBs, from system-driven identification of overdue instalments."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+- code: CRD-PER-REC-02
+  moduleCode: CRD-PER
+  name: "Penal charges, not penal interest"
+  path: CRD-PER/CRD-PER-REC/CRD-PER-REC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Default is penalised through penal charges at rates in the Board-approved policy, not by adding to the interest rate, and penal charges are not capitalised."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section B)"
+- code: CRD-PER-REC-03
+  moduleCode: CRD-PER
+  name: "Floating rate reset options disclosed"
+  path: CRD-PER/CRD-PER-REC/CRD-PER-REC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "For floating-rate instalment loans, the borrower is told at sanction how a rate change affects the instalment or tenure and is offered the reset options the RBI directions require."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section C)"
+- code: CRD-PER-REC-04
+  moduleCode: CRD-PER
+  name: "Recovery agents engaged and supervised"
+  path: CRD-PER/CRD-PER-REC/CRD-PER-REC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Recovery agents are engaged under the bank's Board-approved policy, are verified and trained, and contact borrowers only at permitted hours without intimidation or harassment."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section I, Responsibilities of UCBs employing Recovery Agents)"
+- code: CRD-PER-REC-05
+  moduleCode: CRD-PER
+  name: "Borrower told of recovery agency"
+  path: CRD-PER/CRD-PER-REC/CRD-PER-REC-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The borrower is informed of the recovery agency's details before it makes contact, and calls and visits by agents are logged and reviewed."
+
+# ---- CRD-MSE MSME Loans
+- code: CRD-MSE
+  moduleCode: CRD-MSE
+  name: "MSME Loans"
+  path: CRD-MSE
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Term loans and working capital to micro, small and medium enterprises."
+- code: CRD-MSE-CLS
+  moduleCode: CRD-MSE
+  name: "Classification and Registration"
+  path: CRD-MSE/CRD-MSE-CLS
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "The enterprise is registered and correctly classified as MSME and as priority sector."
+- code: CRD-MSE-CLS-01
+  moduleCode: CRD-MSE
+  name: "Udyam registration verified"
+  path: CRD-MSE/CRD-MSE-CLS/CRD-MSE-CLS-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Each MSME borrower holds a Udyam Registration Certificate verified on the Udyam portal, and the micro, small or medium category in CBS matches it."
+  regulatoryRef: "RBI circular on New Definition of Micro, Small and Medium Enterprises"
+- code: CRD-MSE-CLS-02
+  moduleCode: CRD-MSE
+  name: "Category updated on change"
+  path: CRD-MSE/CRD-MSE-CLS/CRD-MSE-CLS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The MSME category is updated when the enterprise's Udyam record changes on investment or turnover, and the account's priority sector tagging follows the updated category."
+- code: CRD-MSE-CLS-03
+  moduleCode: CRD-MSE
+  name: "Priority sector tagging supported"
+  path: CRD-MSE/CRD-MSE-CLS/CRD-MSE-CLS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "MSME advances reported as priority sector meet the eligibility conditions of the RBI priority sector lending directions, and the PSL code in CBS is verified at sanction."
+  regulatoryRef: "Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025"
+- code: CRD-MSE-APR
+  moduleCode: CRD-MSE
+  name: "Application and Appraisal"
+  path: CRD-MSE/CRD-MSE-APR
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Applications are received, decided in time and appraised on the enterprise's actual needs."
+- code: CRD-MSE-APR-01
+  moduleCode: CRD-MSE
+  name: "Applications acknowledged and tracked"
+  path: CRD-MSE/CRD-MSE-APR/CRD-MSE-APR-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every MSME loan application is acknowledged with a reference number and recorded in a register or CBS module showing its date of receipt and status."
+# SME-REVIEW: Check that the bank's Board-approved policy actually prescribes the decision time limit(s) (by loan size if it chooses) and whether it requires delays to be reported to the controlling office; RBI does not prescribe either for UCBs.
+- code: CRD-MSE-APR-02
+  moduleCode: CRD-MSE
+  name: "Applications decided within policy timelines"
+  path: CRD-MSE/CRD-MSE-APR/CRD-MSE-APR-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Receipt of every MSE loan application is acknowledged, the dates of receipt, sanction, rejection and disbursement are recorded, and the decision is communicated to the applicant in writing within the time limit prescribed by the Board."
+  regulatoryRef: "Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025, para 30(iii) and (iv)"
+# SME-REVIEW: Bank-specific: which authority, if any, the bank's policy designates to review rejections, and whether the policy requires the reasons (not only the decision) to be given in writing.
+- code: CRD-MSE-APR-03
+  moduleCode: CRD-MSE
+  name: "Rejection reasons recorded and communicated"
+  path: CRD-MSE/CRD-MSE-APR/CRD-MSE-APR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The reasons for each rejected MSE application are recorded and the decision is communicated to the applicant in writing within the Board-prescribed time limit, and rejections are reviewed at the level the bank's policy requires."
+  regulatoryRef: "Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025, para 30(iii) and (iv)"
+# SME-REVIEW: confirm the turnover-method threshold the policy uses
+- code: CRD-MSE-APR-04
+  moduleCode: CRD-MSE
+  name: "Working capital assessed by method"
+  path: CRD-MSE/CRD-MSE-APR/CRD-MSE-APR-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Working capital limits are assessed by the method the bank's loan policy prescribes for the limit size, and the basis and figures are recorded in the appraisal note."
+- code: CRD-MSE-APR-05
+  moduleCode: CRD-MSE
+  name: "Unit verified by site visit"
+  path: CRD-MSE/CRD-MSE-APR/CRD-MSE-APR-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A pre-sanction visit confirms the unit's existence, activity and capacity, and is recorded in a signed inspection report."
+# SME-REVIEW: reference not verified (statute outside the RBI map); confirm the Credit Information Companies (Regulation) Act, 2005 citation
+- code: CRD-MSE-APR-06
+  moduleCode: CRD-MSE
+  name: "Credit reports and turnover evidence reviewed"
+  path: CRD-MSE/CRD-MSE-APR/CRD-MSE-APR-06
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Credit information reports on the enterprise and its promoters, and GST returns or bank statements supporting turnover, are reviewed before sanction."
+  regulatoryRef: "Credit Information Companies (Regulation) Act, 2005"
+- code: CRD-MSE-SEC
+  moduleCode: CRD-MSE
+  name: "Security and Guarantee Cover"
+  path: CRD-MSE/CRD-MSE-SEC
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Security is taken as the MSE rules allow, and credit guarantee cover is obtained and kept alive."
+# SME-REVIEW: Confirm against the Nov 28, 2025 UCB repeal list (or any later UCB direction) that no UCB-specific collateral-free MSE limit survives; then check what collateral and credit-guarantee rule the bank's own MSME/loan policy sets.
+- code: CRD-MSE-SEC-01
+  moduleCode: CRD-MSE
+  name: "MSE collateral and unsecured exposure within limits"
+  path: CRD-MSE/CRD-MSE-SEC/CRD-MSE-SEC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Collateral for loans to micro and small enterprises is taken as the bank's Board-approved policy provides, and any part of the loan not covered by primary or collateral security stays within the tier-wise single-borrower unsecured limit (₹5 lakh Tier 1, ₹7.5 lakh Tier 2, ₹10 lakh Tier 3 and 4) and the 20 per cent aggregate unsecured ceiling."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025, para 203; Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025, paras 4(6) and 19"
+# SME-REVIEW: confirm the bank's member lending institution status and the CGTMSE fee payment timelines
+- code: CRD-MSE-SEC-02
+  moduleCode: CRD-MSE
+  name: "CGTMSE cover obtained where eligible"
+  path: CRD-MSE/CRD-MSE-SEC/CRD-MSE-SEC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Eligible MSE loans are covered under the CGTMSE scheme where the bank is a member lending institution, with the guarantee fee paid within the trust's timeline."
+- code: CRD-MSE-SEC-03
+  moduleCode: CRD-MSE
+  name: "CGTMSE annual fee renewed"
+  path: CRD-MSE/CRD-MSE-SEC/CRD-MSE-SEC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The annual guarantee fee for each covered account is paid by its due date, and lapsed covers are identified and reported, since a lapsed cover cannot be claimed."
+# SME-REVIEW: confirm the CERSAI registration period; the SARFAESI Act, 2002, Chapter IV reference is not verified (statute outside the RBI map)
+- code: CRD-MSE-SEC-04
+  moduleCode: CRD-MSE
+  name: "Primary security charged and registered"
+  path: CRD-MSE/CRD-MSE-SEC/CRD-MSE-SEC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Hypothecation of stock, receivables and machinery is created and registered with CERSAI within the statutory period, and primary security is inspected as often as the bank's policy requires."
+  regulatoryRef: "SARFAESI Act, 2002, Chapter IV (Central Registry)"
+- code: CRD-MSE-MON
+  moduleCode: CRD-MSE
+  name: "Monitoring and Early Stress"
+  path: CRD-MSE/CRD-MSE-MON
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Drawings stay within drawing power and stress is identified before the account turns NPA."
+- code: CRD-MSE-MON-01
+  moduleCode: CRD-MSE
+  name: "Drawing power from current stock statements"
+  path: CRD-MSE/CRD-MSE-MON/CRD-MSE-MON-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Stock statements are received as stipulated, drawing power is recalculated in CBS from the latest one, and drawings above drawing power are not allowed."
+- code: CRD-MSE-MON-02
+  moduleCode: CRD-MSE
+  name: "Special mention accounts identified"
+  path: CRD-MSE/CRD-MSE-MON/CRD-MSE-MON-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Accounts are tagged in CBS in the day-end process as SMA-0 (overdue up to 30 days, non-revolving loans only), SMA-1 (more than 30 and up to 60 days) and SMA-2 (more than 60 and up to 90 days); for cash credit/overdraft this is counted on continuous excess over the sanctioned limit or drawing power, whichever is lower; all loans except crop-season agricultural advances are covered and acted on before the account becomes NPA."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Resolution of Stressed Assets) Directions, 2025, paras 10-11; Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025, para 25"
+- code: CRD-MSE-MON-03
+  moduleCode: CRD-MSE
+  name: "End use and unit visits recorded"
+  path: CRD-MSE/CRD-MSE-MON/CRD-MSE-MON-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Units are visited periodically, end use of funds is verified, and signs of diversion such as cash withdrawals or routing through other banks are recorded and escalated."
+- code: CRD-MSE-MON-04
+  moduleCode: CRD-MSE
+  name: "Limits renewed by due date"
+  path: CRD-MSE/CRD-MSE-MON/CRD-MSE-MON-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Working capital limits are renewed or reviewed by their due date on audited or provisional financial statements and updated security valuation."
+- code: CRD-MSE-MON-05
+  moduleCode: CRD-MSE
+  name: "NPAs classified under IRAC norms"
+  path: CRD-MSE/CRD-MSE-MON/CRD-MSE-MON-05
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "MSME accounts are classified and provided for under the IRAC norms applicable to UCBs, with out-of-order cash credit accounts and overdue term loans identified by the system."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+- code: CRD-MSE-RST
+  moduleCode: CRD-MSE
+  name: "Restructuring and Revival"
+  path: CRD-MSE/CRD-MSE-RST
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Stressed MSMEs are referred for revival, and restructured accounts are approved and classified correctly."
+# SME-REVIEW: Confirm from the Nov 28, 2025 UCB repeal circular (DOR.RRC.REC.302/33-01-010/2025-26) whether any UCB circular had applied the 2016 MSME Revival Framework and whether it was repealed. Whether the bank has a committee for MSME revival is a matter for its own policy (bank-specific).
+- code: CRD-MSE-RST-01
+  moduleCode: CRD-MSE
+  name: "Revival framework applied to stressed units"
+  path: CRD-MSE/CRD-MSE-RST/CRD-MSE-RST-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Stress in MSME accounts is recognised early through SMA classification and dealt with under the bank's Board-approved policy for restructuring / rehabilitation of stressed assets, including any committee or process that policy sets."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Resolution of Stressed Assets) Directions, 2025, paras 8, 10-11 (and 97, 99 for sick SSI units)"
+- code: CRD-MSE-RST-02
+  moduleCode: CRD-MSE
+  name: "Restructuring viable and approved"
+  path: CRD-MSE/CRD-MSE-RST/CRD-MSE-RST-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Each restructured account has a viability assessment, approval by the competent authority, and recorded terms and cut-off date."
+- code: CRD-MSE-RST-03
+  moduleCode: CRD-MSE
+  name: "Restructured accounts classified correctly"
+  path: CRD-MSE/CRD-MSE-RST/CRD-MSE-RST-03
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Restructured accounts, including MSME accounts, are classified and provided for under the UCB stressed-asset restructuring norms (asset-classification provision plus provision for diminution in fair value), and a restructured NPA is not upgraded before satisfactory performance over the specified period of one year from the first payment due under the package."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Resolution of Stressed Assets) Directions, 2025, paras 5(15), 5(17), 28-33, 38, 41-44; read with Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025, paras 5 and 65"
+
+# ---- CRD-LAD Loans Against Deposits
+- code: CRD-LAD
+  moduleCode: CRD-LAD
+  name: "Loans Against Deposits"
+  path: CRD-LAD
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Demand loans and overdrafts against the bank's own term deposits."
+- code: CRD-LAD-SAN
+  moduleCode: CRD-LAD
+  name: "Eligibility and Sanction"
+  path: CRD-LAD/CRD-LAD-SAN
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Loans are granted only against eligible deposits with the depositor's valid authority."
+- code: CRD-LAD-SAN-01
+  moduleCode: CRD-LAD
+  name: "Own deposits with the bank only"
+  path: CRD-LAD/CRD-LAD-SAN/CRD-LAD-SAN-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Loans against deposits are granted only under the Board-approved policy and with its prescribed margin maintained at all times, and no credit facility is sanctioned against fixed or term deposit receipts of other banks."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025, para 177; Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025, para 40(7)"
+# SME-REVIEW: Check whether the bank's policy allows loans against third-party deposits at all, and its documentation (depositor's written consent, letter of lien and set-off). Both rest on bank policy and contract law, not on RBI text.
+- code: CRD-LAD-SAN-02
+  moduleCode: CRD-LAD
+  name: "Third-party deposits only with consent"
+  path: CRD-LAD/CRD-LAD-SAN/CRD-LAD-SAN-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Loans against deposits, including any against another person's deposit, are granted only as the Board-approved policy on credit against deposits permits, with its margin maintained, and loans to non-members or nominal members against deposits only within the Co-operative Societies Act, bye-laws and Board ceiling."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025, paras 177-178; Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025, para 25(2)"
+- code: CRD-LAD-SAN-03
+  moduleCode: CRD-LAD
+  name: "All joint holders sign"
+  path: CRD-LAD/CRD-LAD-SAN/CRD-LAD-SAN-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "For joint deposits, the loan application and letter of lien are signed by all joint holders, whatever the operating instruction on the deposit."
+# SME-REVIEW: Does the bank's policy allow loans against minors' deposits at all, and does it require the guardian's declaration that the loan benefits the minor? These come from bank policy and guardianship law, not RBI's directions.
+- code: CRD-LAD-SAN-04
+  moduleCode: CRD-LAD
+  name: "Minors' deposits restricted"
+  path: CRD-LAD/CRD-LAD-SAN/CRD-LAD-SAN-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Loans against deposits in a minor's name are granted only as the Board-approved policy on credit against deposits permits, with its margin maintained, and never so as to leave the minor's account overdrawn."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025, para 177; Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, paras 117-122"
+- code: CRD-LAD-SAN-05
+  moduleCode: CRD-LAD
+  name: "Deposit receipt verified to CBS"
+  path: CRD-LAD/CRD-LAD-SAN/CRD-LAD-SAN-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The original deposit receipt is verified against the CBS deposit record for number, amount, maturity and holders, and is discharged and held with the lien noted on it."
+- code: CRD-LAD-MAR
+  moduleCode: CRD-LAD
+  name: "Margin, Lien and Interest"
+  path: CRD-LAD/CRD-LAD-MAR
+  depth: 2
+  isLeaf: false
+  weight: 0.35
+  isCritical: false
+  description: "The deposit covers the loan with margin, is under lien in CBS, and the loan rate follows policy."
+# SME-REVIEW: confirm the margin the policy prescribes
+- code: CRD-LAD-MAR-01
+  moduleCode: CRD-LAD
+  name: "Margin over deposit maintained"
+  path: CRD-LAD/CRD-LAD-MAR/CRD-LAD-MAR-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The loan, including interest accruing to maturity, stays within the margin over the deposit's value set in the bank's Board-approved policy."
+- code: CRD-LAD-MAR-02
+  moduleCode: CRD-LAD
+  name: "Lien marked in CBS"
+  path: CRD-LAD/CRD-LAD-MAR/CRD-LAD-MAR-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "A lien for the loan amount is marked on the deposit in CBS before disbursement, so the deposit cannot be closed, renewed or paid out while the loan is outstanding."
+# SME-REVIEW: confirm the spread over deposit rate set in the policy
+- code: CRD-LAD-MAR-03
+  moduleCode: CRD-LAD
+  name: "Interest spread follows policy"
+  path: CRD-LAD/CRD-LAD-MAR/CRD-LAD-MAR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Interest is charged at the spread over the deposit rate set in the bank's Board-approved policy, and the rate in CBS matches it."
+- code: CRD-LAD-MAR-04
+  moduleCode: CRD-LAD
+  name: "Interest applied and accrual monitored"
+  path: CRD-LAD/CRD-LAD-MAR/CRD-LAD-MAR-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Interest is applied at the periodicity set in the policy, and accruing interest is monitored so the outstanding does not exceed the amount permitted against the deposit."
+- code: CRD-LAD-MAR-05
+  moduleCode: CRD-LAD
+  name: "Overdraft limit linked to deposit"
+  path: CRD-LAD/CRD-LAD-MAR/CRD-LAD-MAR-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Overdraft limits against deposits are set in CBS as a limit linked to the deposit, and the system blocks drawings above it."
+- code: CRD-LAD-MAT
+  moduleCode: CRD-LAD
+  name: "Maturity and Adjustment"
+  path: CRD-LAD/CRD-LAD-MAT
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Loans are settled from the deposit at maturity, renewal, premature closure or death."
+- code: CRD-LAD-MAT-01
+  moduleCode: CRD-LAD
+  name: "Loan adjusted on maturity"
+  path: CRD-LAD/CRD-LAD-MAT/CRD-LAD-MAT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "On the deposit's maturity, the loan is adjusted from the proceeds before any balance is paid out or renewed, and the lien is lifted only after full adjustment."
+- code: CRD-LAD-MAT-02
+  moduleCode: CRD-LAD
+  name: "Premature closure adjusts loan first"
+  path: CRD-LAD/CRD-LAD-MAT/CRD-LAD-MAT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "When a pledged deposit is closed before maturity, interest is recalculated under the deposit's terms and the loan is adjusted before any payment."
+- code: CRD-LAD-MAT-03
+  moduleCode: CRD-LAD
+  name: "Lien carried to renewed deposit"
+  path: CRD-LAD/CRD-LAD-MAT/CRD-LAD-MAT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Where a pledged deposit is renewed, the lien is carried to the renewed deposit in CBS and the new receipt is held."
+- code: CRD-LAD-MAT-04
+  moduleCode: CRD-LAD
+  name: "Matured unadjusted loans settled"
+  path: CRD-LAD/CRD-LAD-MAT/CRD-LAD-MAT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Loans whose deposit has matured without adjustment, or whose outstanding exceeds the deposit, are listed in an exception report and settled promptly."
+- code: CRD-LAD-MAT-05
+  moduleCode: CRD-LAD
+  name: "Set-off before death claim settlement"
+  path: CRD-LAD/CRD-LAD-MAT/CRD-LAD-MAT-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "On the death of the depositor-borrower, the loan is set off against the deposit before the balance is settled to the nominee or legal heirs."
+- code: CRD-LAD-CTL
+  moduleCode: CRD-LAD
+  name: "Classification and Controls"
+  path: CRD-LAD/CRD-LAD-CTL
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Classification, related-party restrictions and custody controls over pledged deposits are in place."
+- code: CRD-LAD-CTL-01
+  moduleCode: CRD-LAD
+  name: "NPA exemption applied correctly"
+  path: CRD-LAD/CRD-LAD-CTL/CRD-LAD-CTL-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Loans against term deposits are kept out of NPA only where adequate margin is available, as the IRAC norms for UCBs provide; others are classified on their overdue position."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+- code: CRD-LAD-CTL-02
+  moduleCode: CRD-LAD
+  name: "Loans to directors within permitted exceptions"
+  path: CRD-LAD/CRD-LAD-CTL/CRD-LAD-CTL-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A loan to a director is granted only against the director's own deposit, within 100% of its value. A loan to a director's relative is granted, in a Tier 1 to 3 bank, only against a deposit in the relative's own name and, in a Tier 4 bank, within the related-party policy limit with the interested director recused."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
+- code: CRD-LAD-CTL-03
+  moduleCode: CRD-LAD
+  name: "Lien exception report reviewed"
+  path: CRD-LAD/CRD-LAD-CTL/CRD-LAD-CTL-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A CBS report of deposit loans with no lien, or a lien lower than the outstanding, is reviewed and cleared by the branch manager."
+- code: CRD-LAD-CTL-04
+  moduleCode: CRD-LAD
+  name: "Pledged receipts under joint custody"
+  path: CRD-LAD/CRD-LAD-CTL/CRD-LAD-CTL-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Pledged deposit receipts, lien letters and loan documents are held under joint custody in the branch safe and reconciled periodically with the CBS lien list."
+
+# ---- CRD-NFB Bank Guarantees and Letters of Credit
+- code: CRD-NFB
+  moduleCode: CRD-NFB
+  name: "Bank Guarantees and Letters of Credit"
+  path: CRD-NFB
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Financial and performance guarantees and inland letters of credit issued on behalf of customers."
+- code: CRD-NFB-SAN
+  moduleCode: CRD-NFB
+  name: "Sanction, Margin and Exposure"
+  path: CRD-NFB/CRD-NFB-SAN
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Each instrument is sanctioned, margined and counted in the borrower's exposure."
+- code: CRD-NFB-SAN-01
+  moduleCode: CRD-NFB
+  name: "Issued against valid sanction"
+  path: CRD-NFB/CRD-NFB-SAN/CRD-NFB-SAN-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Each guarantee and letter of credit is issued against a limit or a one-off sanction approved by an authority within its delegated powers before issue."
+- code: CRD-NFB-SAN-02
+  moduleCode: CRD-NFB
+  name: "Underlying transaction examined"
+  path: CRD-NFB/CRD-NFB-SAN/CRD-NFB-SAN-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The underlying contract, tender or trade transaction is examined, and the instrument's amount and tenure match it."
+- code: CRD-NFB-SAN-03
+  moduleCode: CRD-NFB
+  name: "Cash margin held under lien"
+  path: CRD-NFB/CRD-NFB-SAN/CRD-NFB-SAN-03
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Cash margin at the rate in the sanction is held in a margin account or a term deposit under lien before the instrument is issued."
+- code: CRD-NFB-SAN-04
+  moduleCode: CRD-NFB
+  name: "Exposure counted in borrower limits"
+  path: CRD-NFB/CRD-NFB-SAN/CRD-NFB-SAN-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Guarantees, letters of credit and other non-fund-based facilities are counted in the borrower's and group's exposure at 100% of the sanctioned limit or the outstanding, whichever is higher, and total exposure stays within the Board-fixed ceiling and in any case within 15% (single borrower) and 25% (group) of Tier-I capital."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025, paras 4(1)(ii) and 6"
+- code: CRD-NFB-SAN-05
+  moduleCode: CRD-NFB
+  name: "Unsecured guarantees within ceiling"
+  path: CRD-NFB/CRD-NFB-SAN/CRD-NFB-SAN-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Unsecured guarantees stay within 1.25% and total guaranteed obligations outstanding within 5% of total assets as per the previous year's balance sheet (or are on track to by April 1, 2027 if in breach at issue), and within the lower internal aggregate and individual ceilings the Board policy sets."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025, para 85"
+- code: CRD-NFB-SEC
+  moduleCode: CRD-NFB
+  name: "Counter-Guarantee and Security"
+  path: CRD-NFB/CRD-NFB-SEC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "The applicant's liability to reimburse the bank is documented and secured."
+- code: CRD-NFB-SEC-01
+  moduleCode: CRD-NFB
+  name: "Counter-guarantee executed before issue"
+  path: CRD-NFB/CRD-NFB-SEC/CRD-NFB-SEC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The applicant's counter-guarantee or indemnity is executed before issue, together with any personal or corporate guarantee the sanction requires."
+- code: CRD-NFB-SEC-02
+  moduleCode: CRD-NFB
+  name: "Collateral charged and recorded"
+  path: CRD-NFB/CRD-NFB-SEC/CRD-NFB-SEC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Collateral stipulated in the sanction is charged, valued and recorded in CBS before the instrument is issued."
+- code: CRD-NFB-SEC-03
+  moduleCode: CRD-NFB
+  name: "Stamp duty paid on guarantees"
+  path: CRD-NFB/CRD-NFB-SEC/CRD-NFB-SEC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Guarantees and counter-guarantees are executed on stamp paper of the value the state Stamp Act requires."
+- code: CRD-NFB-ISS
+  moduleCode: CRD-NFB
+  name: "Issue, Format and Register"
+  path: CRD-NFB/CRD-NFB-ISS
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Instruments are issued in approved form, recorded completely and reconciled with the books."
+- code: CRD-NFB-ISS-01
+  moduleCode: CRD-NFB
+  name: "Approved format used"
+  path: CRD-NFB/CRD-NFB-ISS/CRD-NFB-ISS-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Guarantees are issued in the bank's approved format, or in a beneficiary's format vetted by the bank's legal adviser, stating amount, validity and claim period."
+# SME-REVIEW: reference not verified (statute outside the RBI map); confirm the Indian Contract Act, 1872, s.28 citation and the minimum claim period it allows
+- code: CRD-NFB-ISS-02
+  moduleCode: CRD-NFB
+  name: "Claim period clause lawful"
+  path: CRD-NFB/CRD-NFB-ISS/CRD-NFB-ISS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Any clause limiting the claim period leaves the beneficiary at least the minimum period after expiry that section 28 of the Indian Contract Act permits for bank guarantees."
+  regulatoryRef: "Indian Contract Act, 1872, s.28"
+# SME-REVIEW: confirm the SFMS guarantee confirmation requirement and its applicability to UCBs
+- code: CRD-NFB-ISS-03
+  moduleCode: CRD-NFB
+  name: "Signed and confirmed through SFMS"
+  path: CRD-NFB/CRD-NFB-ISS/CRD-NFB-ISS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Instruments are signed by two authorised officials, and issue is confirmed to the beneficiary's bank through SFMS where the bank is on the platform."
+- code: CRD-NFB-ISS-04
+  moduleCode: CRD-NFB
+  name: "Register reconciled with contingent ledger"
+  path: CRD-NFB/CRD-NFB-ISS/CRD-NFB-ISS-04
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The guarantee and LC register or CBS module records every instrument with its number, amount, beneficiary, expiry and claim date, and its total agrees with the contingent liability in the general ledger."
+# SME-REVIEW: reference not verified (ICC rules outside the RBI map); confirm the UCP 600 citation applies to the bank's inland LCs
+- code: CRD-NFB-ISS-05
+  moduleCode: CRD-NFB
+  name: "LC documents checked in time"
+  path: CRD-NFB/CRD-NFB-ISS/CRD-NFB-ISS-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Documents presented under letters of credit are checked against the LC terms within the period allowed by the applicable ICC rules, and discrepancies are notified to the presenting bank in time."
+  regulatoryRef: "ICC Uniform Customs and Practice for Documentary Credits (UCP 600)"
+- code: CRD-NFB-EXP
+  moduleCode: CRD-NFB
+  name: "Expiry and Cancellation"
+  path: CRD-NFB/CRD-NFB-EXP
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Instruments leave the books only when the bank's liability has ended."
+- code: CRD-NFB-EXP-01
+  moduleCode: CRD-NFB
+  name: "Reversal only after liability ends"
+  path: CRD-NFB/CRD-NFB-EXP/CRD-NFB-EXP-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Guarantees are reversed from the books only after the claim period ends, or earlier on return of the original instrument or the beneficiary's written discharge."
+- code: CRD-NFB-EXP-02
+  moduleCode: CRD-NFB
+  name: "Originals cancelled before releasing margin"
+  path: CRD-NFB/CRD-NFB-EXP/CRD-NFB-EXP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Returned original guarantees are cancelled and filed with the office copy, and margin and security are released only after cancellation."
+- code: CRD-NFB-EXP-03
+  moduleCode: CRD-NFB
+  name: "Expiry list reviewed monthly"
+  path: CRD-NFB/CRD-NFB-EXP/CRD-NFB-EXP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A list of instruments nearing expiry or claim date is reviewed every month, and extensions are made only on fresh sanction and fresh commission."
+- code: CRD-NFB-INV
+  moduleCode: CRD-NFB
+  name: "Invocation and Devolvement"
+  path: CRD-NFB/CRD-NFB-INV
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Invoked guarantees and devolved LCs are paid as due and turned into tracked fund-based liabilities."
+- code: CRD-NFB-INV-01
+  moduleCode: CRD-NFB
+  name: "Valid claims paid promptly"
+  path: CRD-NFB/CRD-NFB-INV/CRD-NFB-INV-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "A claim lodged within the claim period that complies with the guarantee's terms is paid without delay and without inquiry into the dispute between applicant and beneficiary, unless a court restrains payment."
+- code: CRD-NFB-INV-02
+  moduleCode: CRD-NFB
+  name: "Devolvement treated as fund-based"
+  path: CRD-NFB/CRD-NFB-INV/CRD-NFB-INV-02
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Amounts paid on invocation or LC devolvement are debited the same day to a fund-based account in the applicant's name and tracked under the IRAC norms from that date."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+- code: CRD-NFB-INV-03
+  moduleCode: CRD-NFB
+  name: "Margin appropriated and balance recovered"
+  path: CRD-NFB/CRD-NFB-INV/CRD-NFB-INV-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Margin and security are appropriated against the devolved amount, and recovery of the balance is pursued under the counter-guarantee."
+- code: CRD-NFB-INV-04
+  moduleCode: CRD-NFB
+  name: "Invocations reported and reviewed"
+  path: CRD-NFB/CRD-NFB-INV/CRD-NFB-INV-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every invocation and devolvement is reported to the controlling office and taken into the borrower's next credit review."
+- code: CRD-NFB-COM
+  moduleCode: CRD-NFB
+  name: "Commission and Income"
+  path: CRD-NFB/CRD-NFB-COM
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Commission is recovered in full and accounted correctly."
+- code: CRD-NFB-COM-01
+  moduleCode: CRD-NFB
+  name: "Commission recovered at schedule rates"
+  path: CRD-NFB/CRD-NFB-COM/CRD-NFB-COM-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Commission is recovered at issue, extension and enhancement at the rates in the bank's schedule of charges, and any concession carries recorded approval."
+- code: CRD-NFB-COM-02
+  moduleCode: CRD-NFB
+  name: "Commission income correctly accounted"
+  path: CRD-NFB/CRD-NFB-COM/CRD-NFB-COM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Commission is credited to the correct income head and, where the bank's accounting policy requires it, spread over the instrument's tenure."

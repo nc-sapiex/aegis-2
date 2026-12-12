@@ -1,0 +1,206 @@
+# packs/ucb-govt-business/questions.yaml
+- code: GOV-TAX-Q01
+  moduleCode: GOV-TAX
+  text: "Was the challan accepted at a branch authorised for that receipt type?"
+  weight: 1.5
+  isCritical: true
+- code: GOV-TAX-Q02
+  moduleCode: GOV-TAX
+  text: "Do the PAN or TAN, assessment year or tax period and tax head on the challan match the data uploaded?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q03
+  moduleCode: GOV-TAX
+  text: "Does the amount in figures agree with the amount in words and the amount credited?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q04
+  moduleCode: GOV-TAX
+  text: "Was a counterfoil or e-receipt bearing the CIN issued to the taxpayer?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q05
+  moduleCode: GOV-TAX
+  text: "Does the CIN on the counterfoil agree with the CIN in the branch scroll and upload?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q06
+  moduleCode: GOV-TAX
+  text: "Was the challan data uploaded on the day of receipt?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q07
+  moduleCode: GOV-TAX
+  text: "Was the amount remitted to the government account within the prescribed timeline?"
+  weight: 1.5
+  isCritical: true
+- code: GOV-TAX-Q08
+  moduleCode: GOV-TAX
+  text: "Was the amount remitted on time or, if late, was penal interest paid to the government?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q09
+  moduleCode: GOV-TAX
+  text: "Was the challan reported only after realisation of any cheque tendered with it?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q10
+  moduleCode: GOV-TAX
+  text: "Is the challan included in the daily scroll for its date of tender?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q11
+  moduleCode: GOV-TAX
+  text: "Does the scroll total for that day agree with the nodal branch's confirmation?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q12
+  moduleCode: GOV-TAX
+  text: "Was the challan accepted against the portal-generated reference the tax requires (a CPIN for GST)?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q13
+  moduleCode: GOV-TAX
+  text: "Was any cash paid over the counter within the limit that applies to the tax?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q14
+  moduleCode: GOV-TAX
+  text: "Is the challan free of unauthenticated overwriting or alteration?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q15
+  moduleCode: GOV-TAX
+  text: "Is the challan free of corrections made outside the permitted window or without approval?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q16
+  moduleCode: GOV-TAX
+  text: "Was the amount cleared from the tax collection account without a residual balance?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q17
+  moduleCode: GOV-TAX
+  text: "Was the receipt entered by one officer and authorised by another in the CBS?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q18
+  moduleCode: GOV-TAX
+  text: "Is the challan counterfoil or its scanned image retained on file?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q19
+  moduleCode: GOV-TAX
+  text: "Was commission claimed on this transaction no more than once?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-TAX-Q20
+  moduleCode: GOV-TAX
+  text: "Is the challan free of unresolved taxpayer complaints?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q01
+  moduleCode: GOV-PEN
+  text: "Is the bank half of the PPO or the e-PPO, received through the official channel, on file?"
+  weight: 1.5
+  isCritical: true
+- code: GOV-PEN-Q02
+  moduleCode: GOV-PEN
+  text: "Do the basic pension and date of birth in the CBS agree with the PPO?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q03
+  moduleCode: GOV-PEN
+  text: "Was the pensioner identified against the PPO photograph and signature before the first payment?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q04
+  moduleCode: GOV-PEN
+  text: "Is the pensioner's signed undertaking to refund excess payments on file?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q05
+  moduleCode: GOV-PEN
+  text: "Was the latest annual life certificate received within the prescribed window?"
+  weight: 1.5
+  isCritical: true
+- code: GOV-PEN-Q06
+  moduleCode: GOV-PEN
+  text: "Was the latest life certificate verified before acceptance (on the Jeevan Pramaan portal if digital)?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q07
+  moduleCode: GOV-PEN
+  text: "Was pension paid only for months covered by a valid life certificate?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q08
+  moduleCode: GOV-PEN
+  text: "Is the latest dearness relief rate applied from its effective date?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q09
+  moduleCode: GOV-PEN
+  text: "Were arrears of the latest dearness relief revision paid correctly?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q10
+  moduleCode: GOV-PEN
+  text: "Is the account free of commuted pension not restored on the PPO restoration date?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q11
+  moduleCode: GOV-PEN
+  text: "Does the pension paid include any age-related additional pension due for the pensioner's age?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q12
+  moduleCode: GOV-PEN
+  text: "Was the monthly pension credited on the prescribed date?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q13
+  moduleCode: GOV-PEN
+  text: "Is the account free of delayed pension credits that were not compensated?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q14
+  moduleCode: GOV-PEN
+  text: "Was tax deducted at source correctly, taking account of the pensioner's declarations?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q15
+  moduleCode: GOV-PEN
+  text: "Is the account free of pension credited after the pensioner's date of death?"
+  weight: 1.5
+  isCritical: true
+- code: GOV-PEN-Q16
+  moduleCode: GOV-PEN
+  text: "Is pension paid to the person entitled under the PPO, with claim documents on file for any family pension?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q17
+  moduleCode: GOV-PEN
+  text: "Is the account free of family pension paid at a rate or from a date other than the PPO's?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q18
+  moduleCode: GOV-PEN
+  text: "Is the account free of unrecovered excess pension payments?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q19
+  moduleCode: GOV-PEN
+  text: "Is the payment included in the claim lodged with the paying authority for that month?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q20
+  moduleCode: GOV-PEN
+  text: "Is the account free of credits or debits not supported by the PPO or a revision authority?"
+  weight: 1.0
+  isCritical: false
+- code: GOV-PEN-Q21
+  moduleCode: GOV-PEN
+  text: "Are all annual certificates the pension category requires (such as non-re-marriage) current?"
+  weight: 1.0
+  isCritical: false

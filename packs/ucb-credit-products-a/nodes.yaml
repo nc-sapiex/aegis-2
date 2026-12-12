@@ -1,0 +1,978 @@
+# packs/ucb-credit-products-a/nodes.yaml
+# Ported from the unmerged auto-claude/008 seed scripts (term loans, cash credit)
+# and extended; re-coded to spec 2026-12-09 §6.1.
+
+# ── CRD-TL Term Loans ────────────────────────────────────────
+- code: CRD-TL
+  moduleCode: CRD-TL
+  name: "Term Loans"
+  path: CRD-TL
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Term loans at a UCB branch are appraised, sanctioned, documented, disbursed against progress, used for their purpose, monitored and classified as the bank's Board-approved loan policy and RBI directions for UCBs require."
+- code: CRD-TL-APR
+  moduleCode: CRD-TL
+  name: "Appraisal and Eligibility"
+  path: CRD-TL/CRD-TL-APR
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Borrower eligibility, repayment capacity, project viability and promoter contribution are assessed before sanction."
+- code: CRD-TL-APR-01
+  moduleCode: CRD-TL
+  name: "Membership and KYC of borrower and guarantors"
+  path: CRD-TL/CRD-TL-APR/CRD-TL-APR-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The borrower is enrolled as a member of the bank as its bye-laws require, and KYC of the borrower, all partners or directors and every guarantor is complete and verified against originals before sanction."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+# SME-REVIEW: The reference (Credit Information Companies (Regulation) Act, 2005) was not checked against current text; confirm it is the right citation.
+- code: CRD-TL-APR-02
+  moduleCode: CRD-TL
+  name: "Credit information report obtained and assessed"
+  path: CRD-TL/CRD-TL-APR/CRD-TL-APR-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Credit information reports on the borrower, its promoters and guarantors are obtained from a credit information company before sanction, and every existing facility and adverse remark found is reconciled with the borrower's declaration in the appraisal note."
+  regulatoryRef: "Credit Information Companies (Regulation) Act, 2005"
+- code: CRD-TL-APR-03
+  moduleCode: CRD-TL
+  name: "Repayment capacity assessed from cash flows"
+  path: CRD-TL/CRD-TL-APR/CRD-TL-APR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Repayment capacity is assessed from audited financial statements and projected cash flows, and the debt service coverage meets the minimum set in the bank's Board-approved loan policy, with any shortfall approved as a recorded deviation."
+- code: CRD-TL-APR-04
+  moduleCode: CRD-TL
+  name: "Project viability and cost verified"
+  path: CRD-TL/CRD-TL-APR/CRD-TL-APR-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The purpose and cost of the asset or project are supported by quotations, estimates or a project report, and the appraisal records the officer's assessment of technical and financial viability, including a pre-sanction visit to the unit or site."
+- code: CRD-TL-APR-05
+  moduleCode: CRD-TL
+  name: "Promoter margin assessed and sourced"
+  path: CRD-TL/CRD-TL-APR/CRD-TL-APR-05
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The margin stipulated by policy is computed on the full project cost, and the source of the promoter's contribution is verified from the borrower's own funds, not from another loan or from the bank's own disbursement."
+- code: CRD-TL-APR-06
+  moduleCode: CRD-TL
+  name: "Director-related loans within tier restrictions"
+  path: CRD-TL/CRD-TL-APR/CRD-TL-APR-06
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "No term loan is sanctioned to a director, or a firm or company in which a director is interested, except under the exceptions the regulations expressly permit, and any loan to a director's relative or a concern in which a relative is interested is within the restrictions applicable to the bank's tier, with Board sanction and recusal of the interested director where they apply. The borrower's declaration on such relationships is on file."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
+- code: CRD-TL-APR-07
+  moduleCode: CRD-TL
+  name: "Single and group borrower exposure within limits"
+  path: CRD-TL/CRD-TL-APR/CRD-TL-APR-07
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Total exposure to the borrower and its group of connected borrowers, fund-based and non-fund-based, together with any non-SLR investment exposure, is within 15% (single borrower) and 25% (group) of the bank's Tier-I capital."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025"
+- code: CRD-TL-SAN
+  moduleCode: CRD-TL
+  name: "Sanction and Terms"
+  path: CRD-TL/CRD-TL-SAN
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "The loan is sanctioned within delegated powers on terms the borrower has accepted in writing."
+- code: CRD-TL-SAN-01
+  moduleCode: CRD-TL
+  name: "Sanctioned within delegated powers"
+  path: CRD-TL/CRD-TL-SAN/CRD-TL-SAN-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The loan is sanctioned by the authority competent under the Board-approved delegation of powers, with loan committee or Board minutes on file where the amount requires it, and no official has sanctioned beyond the delegated limit."
+- code: CRD-TL-SAN-02
+  moduleCode: CRD-TL
+  name: "Deviations approved by higher authority"
+  path: CRD-TL/CRD-TL-SAN/CRD-TL-SAN-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Every deviation from the loan policy (margin, security cover, repayment period, DSCR or exposure) is flagged in the appraisal note with its justification and approved by the next higher authority."
+- code: CRD-TL-SAN-03
+  moduleCode: CRD-TL
+  name: "Sanction letter accepted and KFS issued"
+  path: CRD-TL/CRD-TL-SAN/CRD-TL-SAN-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The sanction letter states the amount, purpose, margin, rate of interest, repayment schedule, moratorium, security and conditions, a Key Facts Statement is issued where applicable, and the borrower and guarantors have accepted both in writing before disbursement."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section A)"
+- code: CRD-TL-SAN-04
+  moduleCode: CRD-TL
+  name: "Interest rate per Board-approved policy"
+  path: CRD-TL/CRD-TL-SAN/CRD-TL-SAN-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The rate of interest is fixed in line with the bank's Board-approved interest rate policy for the product and risk grade, entered correctly in the CBS, and every reset is communicated to the borrower."
+- code: CRD-TL-DOC
+  moduleCode: CRD-TL
+  name: "Documentation and Security"
+  path: CRD-TL/CRD-TL-DOC
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Loan and security documents are complete, enforceable and registered, and charged assets are insured."
+- code: CRD-TL-DOC-01
+  moduleCode: CRD-TL
+  name: "Loan documents executed and stamped"
+  path: CRD-TL/CRD-TL-DOC/CRD-TL-DOC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The loan agreement, hypothecation deed and guarantee deeds are in the bank's approved formats, stamped as the State Stamp Act requires, and executed by all borrowers and guarantors before the first disbursement."
+- code: CRD-TL-DOC-02
+  moduleCode: CRD-TL
+  name: "Mortgage supported by title search and valuation"
+  path: CRD-TL/CRD-TL-DOC/CRD-TL-DOC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Mortgaged property is supported by a legal search report from an empanelled advocate and a valuation by an empanelled valuer, both within the validity period set in the bank's policy, and original title deeds are held in safe custody against acknowledgement."
+# SME-REVIEW: The reference (SARFAESI Act, 2002, Central Registry) was not checked against current text; confirm it and the registration period.
+- code: CRD-TL-DOC-03
+  moduleCode: CRD-TL
+  name: "Security interest registered with CERSAI"
+  path: CRD-TL/CRD-TL-DOC/CRD-TL-DOC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The bank's security interest in mortgaged property and hypothecated assets is registered with CERSAI within the period the law prescribes, and the registration reference is kept in the loan file."
+  regulatoryRef: "SARFAESI Act, 2002 – registration with the Central Registry (CERSAI)"
+- code: CRD-TL-DOC-04
+  moduleCode: CRD-TL
+  name: "Guarantor means verified and recorded"
+  path: CRD-TL/CRD-TL-DOC/CRD-TL-DOC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The means of each guarantor are verified from source documents and recorded in a means statement, updated at each review, so that the guarantee is of real value."
+- code: CRD-TL-DOC-05
+  moduleCode: CRD-TL
+  name: "Charged assets insured with bank clause"
+  path: CRD-TL/CRD-TL-DOC/CRD-TL-DOC-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Hypothecated machinery, equipment and mortgaged buildings are insured for their full value against the risks stipulated in the sanction, with the bank's name noted as loss payee, and renewals are tracked before expiry."
+- code: CRD-TL-DIS
+  moduleCode: CRD-TL
+  name: "Disbursement and End-Use"
+  path: CRD-TL/CRD-TL-DIS
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Funds are released against fulfilled conditions and progress, paid to the intended payee and used for the sanctioned purpose."
+- code: CRD-TL-DIS-01
+  moduleCode: CRD-TL
+  name: "Pre-disbursement conditions met before release"
+  path: CRD-TL/CRD-TL-DIS/CRD-TL-DIS-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "No amount is released until every pre-disbursement condition in the sanction letter is met and recorded on a checklist signed by the disbursing officer: promoter margin brought in, documents executed, charge created and insurance in place."
+- code: CRD-TL-DIS-02
+  moduleCode: CRD-TL
+  name: "Stage-wise release against certified progress"
+  path: CRD-TL/CRD-TL-DIS/CRD-TL-DIS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "For construction, project and machinery loans, each tranche is released only after the branch has inspected progress, or obtained an engineer's or architect's certificate, and the cumulative release does not run ahead of the work done and the promoter's share."
+- code: CRD-TL-DIS-03
+  moduleCode: CRD-TL
+  name: "Payment made direct to supplier or contractor"
+  path: CRD-TL/CRD-TL-DIS/CRD-TL-DIS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Disbursement is made directly to the supplier, dealer or contractor against invoices, by transfer or banker's cheque, and cash disbursement or credit to the borrower's own account is allowed only as the policy permits and with recorded reasons."
+- code: CRD-TL-DIS-04
+  moduleCode: CRD-TL
+  name: "End-use verified and diversion acted on"
+  path: CRD-TL/CRD-TL-DIS/CRD-TL-DIS-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "End-use is verified within the period set in the policy by inspecting the asset and obtaining receipted invoices, and any diversion of funds is reported to the sanctioning authority with action taken recorded."
+- code: CRD-TL-REP
+  moduleCode: CRD-TL
+  name: "Repayment and Monitoring"
+  path: CRD-TL/CRD-TL-REP
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Repayment is scheduled to cash flows, recovered on time and the account and asset are watched through the life of the loan."
+- code: CRD-TL-REP-01
+  moduleCode: CRD-TL
+  name: "Repayment schedule and moratorium set correctly"
+  path: CRD-TL/CRD-TL-REP/CRD-TL-REP-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The repayment schedule and any moratorium match the sanction and the projected cash flows, and the instalment amount, first due date and interest servicing during the moratorium are set correctly in the CBS."
+- code: CRD-TL-REP-02
+  moduleCode: CRD-TL
+  name: "Instalments recovered and overdues followed up"
+  path: CRD-TL/CRD-TL-REP/CRD-TL-REP-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Instalments are recovered through standing instructions or NACH mandates on the due date, and every overdue account is followed up with reminders, visits and notices recorded in the loan file."
+- code: CRD-TL-REP-03
+  moduleCode: CRD-TL
+  name: "Periodic inspection of financed assets"
+  path: CRD-TL/CRD-TL-REP/CRD-TL-REP-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Financed assets and the borrower's unit are inspected at the frequency the policy sets, and each inspection report records the existence, condition and working of the assets and is reviewed by the branch manager."
+- code: CRD-TL-REP-04
+  moduleCode: CRD-TL
+  name: "Annual review of larger term loans"
+  path: CRD-TL/CRD-TL-REP/CRD-TL-REP-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Term loans above the review threshold in the bank's policy are reviewed at least annually on the latest financial statements, covenant compliance and conduct, and the review is approved by the competent authority."
+- code: CRD-TL-REP-05
+  moduleCode: CRD-TL
+  name: "Penal charges per Board-approved policy"
+  path: CRD-TL/CRD-TL-REP/CRD-TL-REP-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Penal charges for default or non-compliance are levied as charges under the bank's Board-approved policy, are not added to the rate of interest or capitalised, and are disclosed in the sanction letter and KFS."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section B, Penal Charges in Loan Accounts)"
+# SME-REVIEW: The reference (Credit Information Companies (Regulation) Act, 2005) was not checked against current text; confirm it, and the reporting frequency and dispute-correction time now prescribed.
+- code: CRD-TL-REP-06
+  moduleCode: CRD-TL
+  name: "Credit information reported to CICs"
+  path: CRD-TL/CRD-TL-REP/CRD-TL-REP-06
+  depth: 3
+  isLeaf: true
+  weight: 0.5
+  isCritical: false
+  description: "Account data for the term-loan portfolio, including overdue and NPA status, is reported to credit information companies at the frequency prescribed, and borrower disputes are corrected within the prescribed time."
+  regulatoryRef: "Credit Information Companies (Regulation) Act, 2005"
+- code: CRD-TL-NPA
+  moduleCode: CRD-TL
+  name: "Asset Classification and Recovery"
+  path: CRD-TL/CRD-TL-NPA
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Term loans are classified, provided for and recovered as the IRAC norms for UCBs and the bank's recovery policy require."
+- code: CRD-TL-NPA-01
+  moduleCode: CRD-TL
+  name: "NPA classified on 90-day overdue test"
+  path: CRD-TL/CRD-TL-NPA/CRD-TL-NPA-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "A term loan is classified as NPA when interest or an instalment of principal remains overdue for more than 90 days, the classification is system-driven in the CBS, and no manual override or temporary credit is used to avoid it."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+- code: CRD-TL-NPA-02
+  moduleCode: CRD-TL
+  name: "Moratorium and restructured accounts classified correctly"
+  path: CRD-TL/CRD-TL-NPA/CRD-TL-NPA-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Accounts under moratorium or restructuring are classified and their interest recognised as the IRAC norms require, and restructured accounts are flagged in the CBS and upgraded only after satisfactory performance over the specified period."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+- code: CRD-TL-NPA-03
+  moduleCode: CRD-TL
+  name: "Recovery action taken within policy timelines"
+  path: CRD-TL/CRD-TL-NPA/CRD-TL-NPA-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "For NPA accounts, demand and recall notices are issued and recovery is pursued through SARFAESI, a recovery certificate under the State Co-operative Societies Act, or civil suit within the timelines in the bank's recovery policy."
+- code: CRD-TL-NPA-04
+  moduleCode: CRD-TL
+  name: "Compromise settlements approved per policy"
+  path: CRD-TL/CRD-TL-NPA/CRD-TL-NPA-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "One-time and compromise settlements follow the bank's Board-approved compromise settlement policy, are approved by an authority above the sanctioning authority, and are reported to the Board."
+- code: CRD-TL-NPA-05
+  moduleCode: CRD-TL
+  name: "Suspected fraud reported and staff accountability examined"
+  path: CRD-TL/CRD-TL-NPA/CRD-TL-NPA-05
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Diversion of funds, fabricated documents or double financing found in a term loan is reported as suspected fraud under the bank's fraud risk management framework, and staff accountability is examined."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
+
+# ── CRD-CC Cash Credit and Overdraft ────────────────────────────────────────
+- code: CRD-CC
+  moduleCode: CRD-CC
+  name: "Cash Credit and Overdraft"
+  path: CRD-CC
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Cash credit and overdraft limits at a UCB branch are assessed, secured, drawn within verified drawing power, inspected, renewed and classified as the bank's Board-approved loan policy and RBI directions for UCBs require."
+- code: CRD-CC-ASM
+  moduleCode: CRD-CC
+  name: "Limit Assessment and Sanction"
+  path: CRD-CC/CRD-CC-ASM
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Working capital limits are assessed on the method the bank's policy prescribes and sanctioned within delegated powers."
+# SME-REVIEW: Confirm the assessment methods and the limit bands to which each applies under the bank's policy.
+- code: CRD-CC-ASM-01
+  moduleCode: CRD-CC
+  name: "Working capital assessed per policy method"
+  path: CRD-CC/CRD-CC-ASM/CRD-CC-ASM-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The working capital requirement is assessed by the turnover method, the MPBF method or a cash budget as the bank's Board-approved loan policy prescribes for the size and type of borrower, with projected turnover tested against past performance and GST returns."
+- code: CRD-CC-ASM-02
+  moduleCode: CRD-CC
+  name: "Limit sanctioned within delegated powers"
+  path: CRD-CC/CRD-CC-ASM/CRD-CC-ASM-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The CC or OD limit, including any enhancement, is sanctioned by the authority competent under the Board-approved delegation of powers, and deviations from policy are approved by the next higher authority."
+- code: CRD-CC-ASM-03
+  moduleCode: CRD-CC
+  name: "Margins and eligible current assets stipulated"
+  path: CRD-CC/CRD-CC-ASM/CRD-CC-ASM-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The sanction stipulates the margin on stocks and book debts as the bank's policy requires and defines the ineligible items (obsolete stock, goods not paid for, debtors beyond the permitted age)."
+- code: CRD-CC-ASM-04
+  moduleCode: CRD-CC
+  name: "Sanction terms accepted by the borrower"
+  path: CRD-CC/CRD-CC-ASM/CRD-CC-ASM-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The sanction letter states the limit, drawing power basis, stock statement frequency, interest rate, security, validity and renewal date, and the borrower and guarantors have accepted it in writing before the account is operated."
+- code: CRD-CC-ASM-05
+  moduleCode: CRD-CC
+  name: "Director-related limits within tier restrictions"
+  path: CRD-CC/CRD-CC-ASM/CRD-CC-ASM-05
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "No CC or OD limit is sanctioned to a director, or a concern in which a director is interested, except under the exceptions the regulations expressly permit, any limit to a director's relative or a concern in which a relative is interested is within the restrictions applicable to the bank's tier, with Board sanction and recusal of the interested director where they apply, and total exposure to the borrower group is within the single and group borrower limits."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
+- code: CRD-CC-DOC
+  moduleCode: CRD-CC
+  name: "Documentation and Charge"
+  path: CRD-CC/CRD-CC-DOC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "The charge over current assets and collateral is created, registered, insured and kept alive."
+# SME-REVIEW: The reference (SARFAESI Act, 2002, Central Registry) was not checked against current text; confirm it and the registration period for hypothecation charges.
+- code: CRD-CC-DOC-01
+  moduleCode: CRD-CC
+  name: "Hypothecation documents executed and registered"
+  path: CRD-CC/CRD-CC-DOC/CRD-CC-DOC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "The hypothecation agreement over stocks and book debts is stamped as the State Stamp Act requires and executed before the first drawing, and the charge is registered with CERSAI within the prescribed period."
+  regulatoryRef: "SARFAESI Act, 2002 – registration with the Central Registry (CERSAI)"
+- code: CRD-CC-DOC-02
+  moduleCode: CRD-CC
+  name: "Collateral mortgage supported by title and valuation"
+  path: CRD-CC/CRD-CC-DOC/CRD-CC-DOC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Property taken as collateral is supported by a legal search report and a valuation by empanelled professionals within the validity the policy sets, and revaluation is done at the interval the policy prescribes."
+# SME-REVIEW: The reference (Limitation Act, 1963) was not checked against current text; confirm it is the right citation.
+- code: CRD-CC-DOC-03
+  moduleCode: CRD-CC
+  name: "Debt acknowledged within limitation period"
+  path: CRD-CC/CRD-CC-DOC/CRD-CC-DOC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Revival letters or balance confirmations are obtained from the borrower and guarantors before the documents become time-barred, so that the debt remains enforceable within the limitation period."
+  regulatoryRef: "Limitation Act, 1963"
+- code: CRD-CC-DOC-04
+  moduleCode: CRD-CC
+  name: "Stocks insured for full value with bank clause"
+  path: CRD-CC/CRD-CC-DOC/CRD-CC-DOC-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Hypothecated stocks are insured for not less than their full value against fire and the other risks stipulated, the policy names the bank as loss payee and covers every godown declared, and renewal is tracked before expiry."
+- code: CRD-CC-DPW
+  moduleCode: CRD-CC
+  name: "Drawing Power and Stock Statements"
+  path: CRD-CC/CRD-CC-DPW
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Drawing power is computed from current, verified statements and drawings stay within it."
+- code: CRD-CC-DPW-01
+  moduleCode: CRD-CC
+  name: "Stock statements received on time"
+  path: CRD-CC/CRD-CC-DPW/CRD-CC-DPW-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Stock and book-debt statements are received at the frequency stipulated in the sanction and by the due date, are signed by the borrower, and delays attract the charges and drawing restrictions the policy sets."
+- code: CRD-CC-DPW-02
+  moduleCode: CRD-CC
+  name: "Drawing power computed correctly"
+  path: CRD-CC/CRD-CC-DPW/CRD-CC-DPW-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Drawing power is computed from the latest statement after applying the stipulated margins, deducting sundry creditors for goods not paid for, and excluding obsolete stock and over-aged debtors, and the CBS is updated with the new figure."
+- code: CRD-CC-DPW-03
+  moduleCode: CRD-CC
+  name: "Drawings kept within limit and drawing power"
+  path: CRD-CC/CRD-CC-DPW/CRD-CC-DPW-03
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "The outstanding balance stays within the lower of the sanctioned limit and the drawing power, and the CBS stops drawings beyond it unless a temporary overdraft has been approved."
+- code: CRD-CC-DPW-04
+  moduleCode: CRD-CC
+  name: "Drawing power not based on stale statements"
+  path: CRD-CC/CRD-CC-DPW/CRD-CC-DPW-04
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Drawing power is not allowed on a stock statement more than three months old; an account where it is, is treated as irregular for asset classification."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+- code: CRD-CC-DPW-05
+  moduleCode: CRD-CC
+  name: "Book debts age-wise and verified"
+  path: CRD-CC/CRD-CC-DPW/CRD-CC-DPW-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Book-debt statements list debtors by age, debtors beyond the age the policy permits are excluded from drawing power, and major debtors are confirmed or test-checked at review."
+# SME-REVIEW: Confirm the limit threshold and frequency for external stock audit in the bank's policy.
+- code: CRD-CC-DPW-06
+  moduleCode: CRD-CC
+  name: "Stock audit for larger limits"
+  path: CRD-CC/CRD-CC-DPW/CRD-CC-DPW-06
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Limits at or above the threshold in the bank's policy are subject to stock audit by an external auditor at the stipulated frequency, and the auditor's findings on stock, valuation and drawing power are followed up to closure."
+- code: CRD-CC-INS
+  moduleCode: CRD-CC
+  name: "Inspection and Account Operations"
+  path: CRD-CC/CRD-CC-INS
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Hypothecated goods are physically inspected and the conduct of the account is reviewed for diversion and stress."
+- code: CRD-CC-INS-01
+  moduleCode: CRD-CC
+  name: "Periodic physical inspection of stocks"
+  path: CRD-CC/CRD-CC-INS/CRD-CC-INS-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Branch officials inspect the hypothecated stocks at the frequency the policy sets, without prior notice, and the inspection report compares stock found with the latest statement and records any shortfall."
+- code: CRD-CC-INS-02
+  moduleCode: CRD-CC
+  name: "Hypothecation board displayed at premises"
+  path: CRD-CC/CRD-CC-INS/CRD-CC-INS-02
+  depth: 3
+  isLeaf: true
+  weight: 0.5
+  isCritical: false
+  description: "A board stating that the stocks are hypothecated to the bank is displayed at the borrower's premises and godowns, and its presence is recorded in each inspection report."
+- code: CRD-CC-INS-03
+  moduleCode: CRD-CC
+  name: "Turnover commensurate with declared sales"
+  path: CRD-CC/CRD-CC-INS/CRD-CC-INS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Credit summations in the account are commensurate with the sales declared in financial statements and GST returns, and sales proceeds are routed through the account as the sanction requires."
+- code: CRD-CC-INS-04
+  moduleCode: CRD-CC
+  name: "Operations reviewed for diversion of funds"
+  path: CRD-CC/CRD-CC-INS/CRD-CC-INS-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Debits to the account are reviewed periodically for large cash withdrawals, transfers to sister concerns, or payments unrelated to the business, and unexplained items are taken up with the borrower and reported."
+- code: CRD-CC-INS-05
+  moduleCode: CRD-CC
+  name: "Cheque returns and irregularities monitored"
+  path: CRD-CC/CRD-CC-INS/CRD-CC-INS-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Inward cheque returns for want of drawing power, devolvement of other facilities and similar warning signs are captured in the branch's irregularity report and reviewed by the branch manager."
+- code: CRD-CC-REN
+  moduleCode: CRD-CC
+  name: "Renewal, Overdrawings and Temporary Limits"
+  path: CRD-CC/CRD-CC-REN
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Limits are renewed on time and every drawing beyond the limit is authorised, reported and regularised."
+- code: CRD-CC-REN-01
+  moduleCode: CRD-CC
+  name: "Limits renewed before the due date"
+  path: CRD-CC/CRD-CC-REN/CRD-CC-REN-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every CC and OD limit is reviewed and renewed at least annually before its due date on current financial statements, stock audit findings and account conduct, and renewal is not a mechanical extension."
+- code: CRD-CC-REN-02
+  moduleCode: CRD-CC
+  name: "Temporary overdrafts within delegated powers"
+  path: CRD-CC/CRD-CC-REN/CRD-CC-REN-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Temporary overdrafts and ad hoc limits are allowed only within the delegated powers, for a stated period and purpose, are reported to the next higher authority, and are adjusted by the due date."
+- code: CRD-CC-REN-03
+  moduleCode: CRD-CC
+  name: "Overdrawings reported and regularised"
+  path: CRD-CC/CRD-CC-REN/CRD-CC-REN-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Drawings beyond the limit or drawing power appear in the daily irregularity report, are confirmed by the branch manager, and are regularised within the period the policy allows."
+- code: CRD-CC-REN-04
+  moduleCode: CRD-CC
+  name: "Clean overdrafts within regulatory ceilings"
+  path: CRD-CC/CRD-CC-REN/CRD-CC-REN-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Each unsecured or clean overdraft is within the per-borrower ceiling on unsecured advances for the bank's tier (₹5 lakh for Tier 1, ₹7.5 lakh for Tier 2, ₹10 lakh for Tier 3 and 4) and any lower limit in the bank's Board-approved policy, aggregate unsecured advances stay within 20% of total loans and advances, and each is backed by a recorded assessment of the borrower's means."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025; Reserve Bank of India (Urban Co-operative Banks – Concentration Risk Management) Directions, 2025"
+- code: CRD-CC-REN-05
+  moduleCode: CRD-CC
+  name: "Interest applied and serviced monthly"
+  path: CRD-CC/CRD-CC-REN/CRD-CC-REN-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Interest is applied at the sanctioned rate at monthly rests, its servicing is monitored, and penal charges are levied as the Board-approved penal charges policy requires and are not capitalised."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section B, Penal Charges in Loan Accounts)"
+- code: CRD-CC-NPA
+  moduleCode: CRD-CC
+  name: "Irregularity and Asset Classification"
+  path: CRD-CC/CRD-CC-NPA
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Out-of-order and unrenewed accounts are classified as the IRAC norms for UCBs require, without evergreening."
+- code: CRD-CC-NPA-01
+  moduleCode: CRD-CC
+  name: "Out-of-order accounts classified as NPA"
+  path: CRD-CC/CRD-CC-NPA/CRD-CC-NPA-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "A CC or OD account is classified as NPA when it stays out of order for 90 days: the balance continuously exceeds the limit or drawing power, or there are no credits, or credits do not cover the interest debited, over that period."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+- code: CRD-CC-NPA-02
+  moduleCode: CRD-CC
+  name: "Unrenewed limits classified per IRAC norms"
+  path: CRD-CC/CRD-CC-NPA/CRD-CC-NPA-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "An account whose regular or ad hoc limit has not been reviewed or renewed within 90 days of the due date or the date of ad hoc sanction is classified as NPA, and the CBS flags limits past their review date."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025 (para 34)"
+- code: CRD-CC-NPA-03
+  moduleCode: CRD-CC
+  name: "No evergreening of irregular accounts"
+  path: CRD-CC/CRD-CC-NPA/CRD-CC-NPA-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Irregular accounts are not regularised through fresh or enhanced limits, temporary overdrafts, or transfers from other accounts of the same group, and any such credits found near the classification date are reported."
+- code: CRD-CC-NPA-04
+  moduleCode: CRD-CC
+  name: "Special mention accounts monitored"
+  path: CRD-CC/CRD-CC-NPA/CRD-CC-NPA-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Accounts showing early stress are identified and tagged as special mention accounts as the bank's policy and RBI instructions require, and an action plan for each is recorded and reviewed."
+
+# ── CRD-GL Gold Loans ────────────────────────────────────────
+- code: CRD-GL
+  moduleCode: CRD-GL
+  name: "Gold Loans"
+  path: CRD-GL
+  depth: 1
+  isLeaf: false
+  weight: 1
+  isCritical: false
+  description: "Gold loans at a UCB branch are appraised, sanctioned within the permitted loan-to-value, held in safe custody, verified, serviced and auctioned as the bank's Board-approved gold loan policy and RBI directions for UCBs require."
+- code: CRD-GL-APR
+  moduleCode: CRD-GL
+  name: "Appraisal and Loan-to-Value"
+  path: CRD-GL/CRD-GL-APR
+  depth: 2
+  isLeaf: false
+  weight: 0.25
+  isCritical: false
+  description: "Ornaments are appraised by an approved appraiser and the loan is sanctioned within the permitted loan-to-value."
+- code: CRD-GL-APR-01
+  moduleCode: CRD-GL
+  name: "Ornaments appraised by approved appraiser"
+  path: CRD-GL/CRD-GL-APR/CRD-GL-APR-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Every pledge is appraised for purity and weight by an appraiser on the bank's approved panel, in the presence of the borrower, and the appraiser's signed certificate records gross weight, net weight, purity and value for each item."
+- code: CRD-GL-APR-02
+  moduleCode: CRD-GL
+  name: "Appraiser empanelled with security and indemnity"
+  path: CRD-GL/CRD-GL-APR/CRD-GL-APR-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Appraisers are empanelled under the bank's Board-approved policy after verification of antecedents, have furnished the security deposit and indemnity the policy requires, and their performance is reviewed at renewal."
+- code: CRD-GL-APR-03
+  moduleCode: CRD-GL
+  name: "Gold valued at the prescribed benchmark price"
+  path: CRD-GL/CRD-GL-APR/CRD-GL-APR-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The value of gold is computed on its intrinsic value only, on net weight after deducting stones and non-gold parts, at the lower of the 30-day average closing price and the previous day's closing price published by IBJA or a SEBI-regulated exchange, updated in the CBS at the stipulated interval."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
+- code: CRD-GL-APR-04
+  moduleCode: CRD-GL
+  name: "Loan within the permitted loan-to-value"
+  path: CRD-GL/CRD-GL-APR/CRD-GL-APR-04
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "At sanction, a consumption gold loan is within the loan-to-value slab for the borrower's total consumption gold loans (85% up to ₹2.5 lakh, 80% above ₹2.5 lakh and up to ₹5 lakh, 75% above ₹5 lakh) and any lower ceiling in the bank's Board-approved policy, with LTV on bullet loans computed on the total amount repayable at maturity."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
+- code: CRD-GL-APR-05
+  moduleCode: CRD-GL
+  name: "Ownership declared and pledge eligible"
+  path: CRD-GL/CRD-GL-APR/CRD-GL-APR-05
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "KYC of the borrower is complete, a declaration of ownership of the ornaments is on file, and the pledge contains only gold ornaments and gold coins within the per-borrower limits of 1 kg of ornaments and 50 g of coins, with no primary gold or bullion accepted as security."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025; Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
+- code: CRD-GL-CUS
+  moduleCode: CRD-GL
+  name: "Custody of Pledged Ornaments"
+  path: CRD-GL/CRD-GL-CUS
+  depth: 2
+  isLeaf: false
+  weight: 0.2
+  isCritical: false
+  description: "Pledged ornaments are sealed, held in dual custody and released only to the borrower on closure."
+- code: CRD-GL-CUS-01
+  moduleCode: CRD-GL
+  name: "Packets sealed and held in dual custody"
+  path: CRD-GL/CRD-GL-CUS/CRD-GL-CUS-01
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Ornaments are sealed in numbered packets signed by the borrower and the appraiser, and the packets are held in the strong room under the joint custody of two officials, recorded in the gold packet register."
+- code: CRD-GL-CUS-02
+  moduleCode: CRD-GL
+  name: "Packet register reconciles with CBS"
+  path: CRD-GL/CRD-GL-CUS/CRD-GL-CUS-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "The gold packet register and the CBS list of outstanding gold loans agree in number and packet details, and the branch reconciles them at the interval the policy sets."
+- code: CRD-GL-CUS-03
+  moduleCode: CRD-GL
+  name: "Ornaments released only on closure"
+  path: CRD-GL/CRD-GL-CUS/CRD-GL-CUS-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Packets are released only after the loan is closed, to the borrower or an authorised person after identity verification, with the seal checked intact in the borrower's presence and acknowledgement taken."
+- code: CRD-GL-CUS-04
+  moduleCode: CRD-GL
+  name: "Ornaments in custody insured"
+  path: CRD-GL/CRD-GL-CUS/CRD-GL-CUS-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Gold held in the branch's custody is covered by the bank's insurance against burglary and other stipulated risks for the value held, and the cover is reviewed when gold holdings rise."
+- code: CRD-GL-VER
+  moduleCode: CRD-GL
+  name: "Surprise Verification"
+  path: CRD-GL/CRD-GL-VER
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Pledged ornaments are verified by surprise and re-appraised by someone other than the original appraiser."
+- code: CRD-GL-VER-01
+  moduleCode: CRD-GL
+  name: "Surprise verification of gold packets"
+  path: CRD-GL/CRD-GL-VER/CRD-GL-VER-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Gold packets are verified by surprise at the frequency the bank's policy sets, by an officer not attached to the branch's gold-loan work, and the verification is recorded with packets checked and any discrepancy found."
+- code: CRD-GL-VER-02
+  moduleCode: CRD-GL
+  name: "Independent re-appraisal of sampled packets"
+  path: CRD-GL/CRD-GL-VER/CRD-GL-VER-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "A sample of packets is opened and re-appraised for purity and weight by an appraiser other than the one who appraised them at sanction, with high-value packets always included in the sample."
+- code: CRD-GL-VER-03
+  moduleCode: CRD-GL
+  name: "Verification findings reported and acted on"
+  path: CRD-GL/CRD-GL-VER/CRD-GL-VER-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Shortfalls in weight or purity, tampered seals and register mismatches found in verification are reported to the controlling office the same day and followed up to closure."
+- code: CRD-GL-INT
+  moduleCode: CRD-GL
+  name: "Interest, Renewal and Bullet Loans"
+  path: CRD-GL/CRD-GL-INT
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Interest is serviced, renewals and bullet loans stay within the rules, and overdue gold loans are classified correctly."
+- code: CRD-GL-INT-01
+  moduleCode: CRD-GL
+  name: "Interest applied and serviced as stipulated"
+  path: CRD-GL/CRD-GL-INT/CRD-GL-INT-01
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Interest is applied at the scheme rate at the rests stipulated, servicing is monitored, and accounts where interest is unpaid are followed up with notices to the borrower."
+- code: CRD-GL-INT-02
+  moduleCode: CRD-GL
+  name: "Renewal only after settlement and re-appraisal"
+  path: CRD-GL/CRD-GL-INT/CRD-GL-INT-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "A loan is renewed only after interest due is paid and the ornaments are re-valued at the current price, and renewal is not used to roll over unpaid interest into a larger loan."
+- code: CRD-GL-INT-03
+  moduleCode: CRD-GL
+  name: "Bullet repayment loans within tenor cap"
+  path: CRD-GL/CRD-GL-INT/CRD-GL-INT-03
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Bullet repayment gold loans have a tenor of no more than 12 months, are renewed only after accrued interest is paid, stay within any amount limit in the bank's Board-approved policy (the Directions set none), and are repaid, principal and interest in one sum, by the due date."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
+- code: CRD-GL-INT-04
+  moduleCode: CRD-GL
+  name: "Loan-to-value breaches monitored"
+  path: CRD-GL/CRD-GL-INT/CRD-GL-INT-04
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Loan-to-value is maintained on an ongoing basis: accounts where a fall in the gold price or accrued interest has pushed the loan above the permitted loan-to-value are identified, and the borrower is asked to pay down or add security."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
+- code: CRD-GL-INT-05
+  moduleCode: CRD-GL
+  name: "Overdue gold loans classified as NPA"
+  path: CRD-GL/CRD-GL-INT/CRD-GL-INT-05
+  depth: 3
+  isLeaf: true
+  weight: 2.0
+  isCritical: true
+  description: "Gold loans are classified as NPA as the IRAC norms require, with bullet loans tested from their due date, and the classification is system-driven in the CBS."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+- code: CRD-GL-AUC
+  moduleCode: CRD-GL
+  name: "Auction of Pledged Ornaments"
+  path: CRD-GL/CRD-GL-AUC
+  depth: 2
+  isLeaf: false
+  weight: 0.15
+  isCritical: false
+  description: "Ornaments of defaulting borrowers are auctioned transparently, after notice, and the proceeds are accounted for."
+- code: CRD-GL-AUC-01
+  moduleCode: CRD-GL
+  name: "Notice to borrower before auction"
+  path: CRD-GL/CRD-GL-AUC/CRD-GL-AUC-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "An auction is held only after the loan is overdue as the bank's policy sets, and the borrower has been sent written notice of the dues and of the auction date, giving the time the policy allows to repay."
+- code: CRD-GL-AUC-02
+  moduleCode: CRD-GL
+  name: "Auction conducted openly at fair price"
+  path: CRD-GL/CRD-GL-AUC/CRD-GL-AUC-02
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Auctions are public and advertised, a reserve price is fixed with reference to the current market value of gold, and no staff member, appraiser or their relative bids directly or indirectly."
+- code: CRD-GL-AUC-03
+  moduleCode: CRD-GL
+  name: "Auction proceeds accounted for and surplus refunded"
+  path: CRD-GL/CRD-GL-AUC/CRD-GL-AUC-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Sale proceeds are applied to the loan account, any surplus is refunded to the borrower, any shortfall is pursued for recovery, and the auction is reported to the controlling office."
+- code: CRD-GL-SPU
+  moduleCode: CRD-GL
+  name: "Spurious Gold and Accountability"
+  path: CRD-GL/CRD-GL-SPU
+  depth: 2
+  isLeaf: false
+  weight: 0.1
+  isCritical: false
+  description: "Spurious or low-purity gold is detected, reported and the appraiser and staff are held to account."
+- code: CRD-GL-SPU-01
+  moduleCode: CRD-GL
+  name: "Spurious gold reported as suspected fraud"
+  path: CRD-GL/CRD-GL-SPU/CRD-GL-SPU-01
+  depth: 3
+  isLeaf: true
+  weight: 1.5
+  isCritical: false
+  description: "Spurious or low-purity ornaments found at verification, renewal or auction are reported as suspected fraud under the bank's fraud risk management framework, and a police complaint is filed where the policy requires."
+  regulatoryRef: "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026"
+- code: CRD-GL-SPU-02
+  moduleCode: CRD-GL
+  name: "Appraiser liability enforced"
+  path: CRD-GL/CRD-GL-SPU/CRD-GL-SPU-02
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Loss from wrong appraisal is recovered from the appraiser under the indemnity and security deposit, and the appraiser is removed from the panel where the policy requires."
+- code: CRD-GL-SPU-03
+  moduleCode: CRD-GL
+  name: "Concentration patterns reviewed"
+  path: CRD-GL/CRD-GL-SPU/CRD-GL-SPU-03
+  depth: 3
+  isLeaf: true
+  weight: 1.0
+  isCritical: false
+  description: "Loans are reviewed for patterns that suggest spurious pledges or benami loans: many loans on one day by the same appraiser, many borrowers at one address, or loans clustered just below the sanctioning limit."

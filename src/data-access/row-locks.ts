@@ -44,3 +44,23 @@ export async function lockQaAssessmentCycle(
   `;
   return rows.length === 1;
 }
+
+/**
+ * Locks every AuditModule row of the tenant, in id order, so module on/off
+ * changes (toggleModule, pack install and uninstall) run one at a time and
+ * each checks the replacement invariant against committed state
+ * (src/lib/module-replacement.ts). A module inserted by a concurrent install
+ * is not locked, but that install took this lock first, so a toggle waiting
+ * here reads it once the install commits.
+ */
+export async function lockTenantModules(
+  tx: Prisma.TransactionClient,
+  tenantId: string,
+): Promise<void> {
+  await tx.$queryRaw<{ id: string }[]>`
+    SELECT id FROM "AuditModule"
+    WHERE "tenantId" = ${tenantId}::uuid
+    ORDER BY id
+    FOR UPDATE
+  `;
+}

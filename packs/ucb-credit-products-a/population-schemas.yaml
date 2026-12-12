@@ -1,0 +1,23 @@
+# packs/ucb-credit-products-a/population-schemas.yaml
+# Typical UCB CBS export headers for each product's account list.
+- moduleCode: CRD-TL
+  columnMapping:
+    recordKey: "Loan Account No"
+    displayName: "Borrower Name"
+    amount: "Outstanding Balance"
+    date: "Sanction Date"
+    classification: "Asset Classification"
+- moduleCode: CRD-CC
+  columnMapping:
+    recordKey: "Account No"
+    displayName: "Account Name"
+    amount: "Balance Outstanding"
+    date: "Limit Expiry Date"
+    classification: "Asset Code"
+- moduleCode: CRD-GL
+  columnMapping:
+    recordKey: "Gold Loan A/c No"
+    displayName: "Borrower Name"
+    amount: "Loan Outstanding"
+    date: "Loan Date"
+    classification: "NPA Status"

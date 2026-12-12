@@ -1,0 +1,269 @@
+- code: FX-REM-Q01
+  moduleCode: FX-REM
+  text: Is Form A2, signed by the remitter, on file for the remittance?
+  rbiReference: RBI Master Direction – Liberalised Remittance Scheme (LRS)
+  weight: 1.5
+  isCritical: false
+- code: FX-REM-Q02
+  moduleCode: FX-REM
+  text: Was the LRS declaration completed, and does the remitter's declared
+    financial-year total including this remittance stay within the LRS limit?
+  rbiReference: RBI Master Direction – Liberalised Remittance Scheme (LRS)
+  weight: 2
+  isCritical: false
+- code: FX-REM-Q03
+  moduleCode: FX-REM
+  text: Is the remitter a resident individual eligible to remit under LRS?
+  rbiReference: RBI Master Direction – Liberalised Remittance Scheme (LRS)
+  weight: 1
+  isCritical: false
+- code: FX-REM-Q04
+  moduleCode: FX-REM
+  text: Is the stated purpose permissible, and does the purpose code in CBS match it?
+  rbiReference: RBI Master Direction – Liberalised Remittance Scheme (LRS)
+  weight: 1.5
+  isCritical: false
+- code: FX-REM-Q05
+  moduleCode: FX-REM
+  text: Are documents supporting the stated purpose on file?
+  weight: 1
+  isCritical: false
+- code: FX-REM-Q06
+  moduleCode: FX-REM
+  text: Was the remitter's PAN obtained and verified?
+  rbiReference: RBI Master Direction – Liberalised Remittance Scheme (LRS)
+  weight: 1
+  isCritical: false
+# SME-REVIEW: Confirm the successor provisions under the Income-tax Act, 2025 and the Income-tax Rules, 2026 (in force from 1 Apr 2026); section, rule and form numbers not yet confirmed.
+- code: FX-REM-Q07
+  moduleCode: FX-REM
+  text: Was TCS collected at the applicable rate, or is the basis for nil or
+    reduced TCS on file?
+  rbiReference: Income-tax Act, 2025
+  weight: 1.5
+  isCritical: false
+- code: FX-REM-Q08
+  moduleCode: FX-REM
+  text:
+    Was the remittance funded from the remitter's own account with the bank or
+    own funds?
+  rbiReference: RBI Master Direction – Liberalised Remittance Scheme (LRS)
+  weight: 1
+  isCritical: false
+- code: FX-REM-Q09
+  moduleCode: FX-REM
+  text: Were the remitter, beneficiary and beneficiary bank screened against
+    sanctions lists before release, with the result on file?
+  rbiReference: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
+  weight: 2
+  isCritical: false
+- code: FX-REM-Q10
+  moduleCode: FX-REM
+  text: Does the payment message carry complete remitter and beneficiary information?
+  rbiReference: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
+  weight: 1
+  isCritical: false
+- code: FX-REM-Q11
+  moduleCode: FX-REM
+  text: Was the card rate applied, or a treasury-quoted rate with its deal
+    reference recorded?
+  weight: 1
+  isCritical: false
+- code: FX-REM-Q12
+  moduleCode: FX-REM
+  text: Do the charges recovered match the bank's schedule of charges?
+  weight: 0.5
+  isCritical: false
+- code: FX-REM-Q13
+  moduleCode: FX-REM
+  text: Was the transaction authorised by a designated forex official within
+    delegated powers?
+  weight: 1
+  isCritical: false
+# SME-REVIEW: Confirm the successor provisions under the Income-tax Act, 2025 and the Income-tax Rules, 2026 (in force from 1 Apr 2026); section, rule and form numbers not yet confirmed.
+- code: FX-REM-Q14
+  moduleCode: FX-REM
+  text:
+    Where the payment is to a non-resident and chargeable to tax in India, is
+    the required tax form on file?
+  rbiReference: Income-tax Act, 2025
+  weight: 1
+  isCritical: false
+- code: FX-REM-Q15
+  moduleCode: FX-REM
+  text:
+    For an inward remittance, was the purpose ascertained and recorded before
+    credit?
+  weight: 1
+  isCritical: false
+- code: FX-REM-Q16
+  moduleCode: FX-REM
+  text: For an inward remittance, was it credited to an account type eligible to
+    receive it?
+  rbiReference: RBI Master Direction – Deposits and Accounts
+  weight: 1
+  isCritical: false
+- code: FX-REM-Q17
+  moduleCode: FX-REM
+  text:
+    Where a remittance certificate or advice was issued, do its details match
+    the remittance?
+  weight: 0.5
+  isCritical: false
+- code: FX-REM-Q18
+  moduleCode: FX-REM
+  text: Was the transaction reported to RBI with the correct purpose code in the
+    return for its period?
+  weight: 1
+  isCritical: false
+- code: FX-REM-Q19
+  moduleCode: FX-REM
+  text: Is the remittance consistent with the customer's profile, or was any
+    inconsistency reviewed and documented?
+  weight: 1
+  isCritical: false
+- code: FX-REM-Q20
+  moduleCode: FX-REM
+  text: For an MTSS payout, was the cash portion within the ceiling and the
+    beneficiary's KYC on file?
+  rbiReference: RBI Master Direction – Money Transfer Service Scheme
+  weight: 1
+  isCritical: false
+- code: FX-REM-Q21
+  moduleCode: FX-REM
+  text: Was the customer given an advice showing amount, rate, charges and tax
+    collected?
+  weight: 0.5
+  isCritical: false
+- code: FX-TRD-Q01
+  moduleCode: FX-TRD
+  text:
+    Does the exporter or importer hold a valid Importer-Exporter Code recorded
+    in CBS?
+  weight: 1
+  isCritical: false
+- code: FX-TRD-Q02
+  moduleCode: FX-TRD
+  text:
+    Was the customer checked against RBI's exporters' caution list before the
+    transaction, with the result on file?
+  rbiReference: RBI Master Direction – Export of Goods and Services
+  weight: 2
+  isCritical: false
+- code: FX-TRD-Q03
+  moduleCode: FX-TRD
+  text: For an export, were documents submitted within the period the Export
+    Master Direction allows?
+  rbiReference: RBI Master Direction – Export of Goods and Services
+  weight: 1
+  isCritical: false
+- code: FX-TRD-Q04
+  moduleCode: FX-TRD
+  text: For an export, is the shipping bill in EDPMS linked to this transaction?
+  rbiReference: RBI Master Direction – Export of Goods and Services
+  weight: 1.5
+  isCritical: false
+- code: FX-TRD-Q05
+  moduleCode: FX-TRD
+  text:
+    For an export, were proceeds realised within the prescribed period, or is
+    an approved extension on file?
+  rbiReference: RBI Master Direction – Export of Goods and Services
+  weight: 2
+  isCritical: false
+- code: FX-TRD-Q06
+  moduleCode: FX-TRD
+  text: For an export, was realisation marked off in EDPMS?
+  rbiReference: RBI Master Direction – Export of Goods and Services
+  weight: 1.5
+  isCritical: false
+- code: FX-TRD-Q07
+  moduleCode: FX-TRD
+  text: For an export realised by inward remittance, is the remittance linked to
+    the shipping bill?
+  rbiReference: RBI Master Direction – Export of Goods and Services
+  weight: 1
+  isCritical: false
+- code: FX-TRD-Q08
+  moduleCode: FX-TRD
+  text: For an import payment, is the importer's signed Form A1 request on file?
+  rbiReference: RBI Master Direction – Import of Goods and Services
+  weight: 1
+  isCritical: false
+- code: FX-TRD-Q09
+  moduleCode: FX-TRD
+  text: For an import payment, are the invoice and transport documents on file?
+  rbiReference: RBI Master Direction – Import of Goods and Services
+  weight: 1
+  isCritical: false
+- code: FX-TRD-Q10
+  moduleCode: FX-TRD
+  text:
+    For an import, was evidence of import obtained or matched in IDPMS within
+    the prescribed period?
+  rbiReference: RBI Master Direction – Import of Goods and Services
+  weight: 2
+  isCritical: false
+- code: FX-TRD-Q11
+  moduleCode: FX-TRD
+  text: For an import, was the outward remittance entry closed in IDPMS?
+  rbiReference: RBI Master Direction – Import of Goods and Services
+  weight: 1.5
+  isCritical: false
+- code: FX-TRD-Q12
+  moduleCode: FX-TRD
+  text:
+    For an advance import remittance above the threshold, is the guarantee or
+    standby letter of credit on file?
+  rbiReference: RBI Master Direction – Import of Goods and Services
+  weight: 1.5
+  isCritical: false
+- code: FX-TRD-Q13
+  moduleCode: FX-TRD
+  text: For an advance import remittance, was receipt of goods followed up?
+  rbiReference: RBI Master Direction – Import of Goods and Services
+  weight: 1
+  isCritical: false
+- code: FX-TRD-Q14
+  moduleCode: FX-TRD
+  text:
+    Was payment made to the party named in the documents, or did a third-party
+    payment meet the direction's conditions?
+  weight: 1
+  isCritical: false
+- code: FX-TRD-Q15
+  moduleCode: FX-TRD
+  text: Were the overseas counterparty and its bank screened against sanctions lists?
+  rbiReference: Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025
+  weight: 1.5
+  isCritical: false
+- code: FX-TRD-Q16
+  moduleCode: FX-TRD
+  text: Is the invoice value consistent with the goods description and market
+    price, with any trade-based laundering indicator reviewed?
+  rbiReference: Prevention of Money-laundering Act, 2002
+  weight: 1
+  isCritical: false
+- code: FX-TRD-Q17
+  moduleCode: FX-TRD
+  text: Was the card rate applied, or a treasury-quoted rate with its deal
+    reference recorded?
+  weight: 0.5
+  isCritical: false
+- code: FX-TRD-Q18
+  moduleCode: FX-TRD
+  text: Was the transaction authorised by a designated forex official within
+    delegated powers?
+  weight: 1
+  isCritical: false
+- code: FX-TRD-Q19
+  moduleCode: FX-TRD
+  text: Where an extension or write-off was granted, was it within delegated
+    powers and documented?
+  weight: 1
+  isCritical: false
+- code: FX-TRD-Q20
+  moduleCode: FX-TRD
+  text: Was the correct purpose code recorded in CBS and reported to RBI?
+  weight: 1
+  isCritical: false

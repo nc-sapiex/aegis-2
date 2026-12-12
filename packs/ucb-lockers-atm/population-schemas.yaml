@@ -1,0 +1,9 @@
+# packs/ucb-lockers-atm/population-schemas.yaml
+# One row per locker hirer relationship from the CBS locker master export.
+- moduleCode: LKR-OPS
+  columnMapping:
+    recordKey: Locker No
+    displayName: Hirer Name
+    amount: Annual Rent
+    date: Allotment Date
+    classification: Locker Size

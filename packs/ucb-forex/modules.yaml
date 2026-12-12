@@ -1,0 +1,38 @@
+- code: FX-ADB
+  name: AD Licence and FEMA Compliance
+  domain: FOREX
+  kinds:
+    - CHECKLIST
+  applicability:
+    hasForex: true
+  weight: 6
+  replaces: ["FOREIGN_EXCHANGE", "FEMA_COMPLIANCE", "TRADE_FINANCE"]
+- code: FX-REM
+  name: Outward and Inward Forex Remittances
+  domain: FOREX
+  kinds:
+    - CHECKLIST
+    - POPULATION_SAMPLE
+  applicability:
+    hasForex: true
+  weight: 6
+  replaces: ["FOREIGN_EXCHANGE", "FEMA_COMPLIANCE", "TRADE_FINANCE"]
+- code: FX-TRD
+  name: Export and Import Transactions
+  domain: FOREX
+  kinds:
+    - CHECKLIST
+    - POPULATION_SAMPLE
+  applicability:
+    hasForex: true
+  weight: 6
+  replaces: ["FOREIGN_EXCHANGE", "FEMA_COMPLIANCE", "TRADE_FINANCE"]
+- code: FX-NRI
+  name: Non-Resident Deposit Accounts
+  domain: FOREX
+  kinds:
+    - CHECKLIST
+  applicability:
+    hasForex: true
+  weight: 5
+  replaces: ["FOREIGN_EXCHANGE", "FEMA_COMPLIANCE", "TRADE_FINANCE"]

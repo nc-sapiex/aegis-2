@@ -1,0 +1,312 @@
+# packs/ucb-credit-products-a/questions.yaml
+# Per-record yes/no tests on one sampled account.
+
+- code: CRD-TL-Q01
+  moduleCode: CRD-TL
+  text: "Is KYC of the borrower, all partners or directors and every guarantor complete and verified against originals?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: CRD-TL-Q02
+  moduleCode: CRD-TL
+  text: "Is a credit information report on the borrower and each guarantor on file, dated before sanction?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-TL-Q03
+  moduleCode: CRD-TL
+  text: "Is the repayment capacity assessed from financial statements and cash flows, with DSCR meeting the policy minimum or an approved deviation?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-TL-Q04
+  moduleCode: CRD-TL
+  text: "Is the project report, quotation or estimate supporting the cost of the asset on file?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-TL-Q05
+  moduleCode: CRD-TL
+  text: "Was the promoter's margin brought in from own funds before or in proportion to the bank's disbursement?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-TL-Q06
+  moduleCode: CRD-TL
+  text: "Is any relationship of the borrower with a director of the bank declared, and is the loan within the restrictions applicable to the bank's tier, with Board sanction and recusal where required?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
+  weight: 2.0
+  isCritical: false
+- code: CRD-TL-Q07
+  moduleCode: CRD-TL
+  text: "Was the loan sanctioned by an authority within its delegated powers?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-TL-Q08
+  moduleCode: CRD-TL
+  text: "Has the borrower accepted the sanction letter, and the KFS where applicable, in writing before the first disbursement?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section A)"
+  weight: 1.0
+  isCritical: false
+- code: CRD-TL-Q09
+  moduleCode: CRD-TL
+  text: "Are the loan agreement, hypothecation deed and guarantee deeds stamped and executed before the first disbursement?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-TL-Q10
+  moduleCode: CRD-TL
+  text: "Are the legal search report and valuation report for the mortgaged property within the validity period set in policy?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-TL-Q11
+  moduleCode: CRD-TL
+  text: "Is the security interest registered with CERSAI and the registration reference in the file?"
+  rbiReference: "SARFAESI Act, 2002 – registration with the Central Registry (CERSAI)"
+  weight: 1.0
+  isCritical: false
+- code: CRD-TL-Q12
+  moduleCode: CRD-TL
+  text: "Were all pre-disbursement conditions in the sanction letter met before the first release?"
+  weight: 2.0
+  isCritical: false
+- code: CRD-TL-Q13
+  moduleCode: CRD-TL
+  text: "Was each tranche released against inspected or certified progress, without running ahead of the work done?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-TL-Q14
+  moduleCode: CRD-TL
+  text: "Was the disbursement paid directly to the supplier or contractor against invoices?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-TL-Q15
+  moduleCode: CRD-TL
+  text: "Is end-use verified within the policy period with receipted invoices or an asset inspection report?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-TL-Q16
+  moduleCode: CRD-TL
+  text: "Do the instalment amount and first due date in the CBS match the sanction letter?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-TL-Q17
+  moduleCode: CRD-TL
+  text: "Is the financed asset insured for full value with the bank as loss payee, and is the policy current?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-TL-Q18
+  moduleCode: CRD-TL
+  text: "Is an asset inspection report on file for the latest period the policy requires?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-TL-Q19
+  moduleCode: CRD-TL
+  text: "Is the asset classification in the CBS correct under the 90-day overdue test on the audit date?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+  weight: 2.0
+  isCritical: false
+- code: CRD-TL-Q20
+  moduleCode: CRD-TL
+  text: "Are penal charges levied as charges under the Board-approved policy and not added to the interest rate?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VIII, Section B, Penal Charges in Loan Accounts)"
+  weight: 1.0
+  isCritical: false
+
+- code: CRD-CC-Q01
+  moduleCode: CRD-CC
+  text: "Is the limit assessed by the method the bank's policy prescribes, with projected turnover tested against past performance?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-CC-Q02
+  moduleCode: CRD-CC
+  text: "Was the limit or latest renewal sanctioned by an authority within its delegated powers?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-CC-Q03
+  moduleCode: CRD-CC
+  text: "Is any relationship of the borrower with a director of the bank declared, and is the limit within the restrictions applicable to the bank's tier, with Board sanction and recusal where required?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025; Banking Regulation Act, 1949, s.20 read with s.56"
+  weight: 2.0
+  isCritical: false
+- code: CRD-CC-Q04
+  moduleCode: CRD-CC
+  text: "Is the hypothecation agreement stamped, executed before the first drawing and the charge registered with CERSAI?"
+  rbiReference: "SARFAESI Act, 2002 – registration with the Central Registry (CERSAI)"
+  weight: 1.0
+  isCritical: false
+- code: CRD-CC-Q05
+  moduleCode: CRD-CC
+  text: "Is a revival letter or balance confirmation on file that keeps the documents within the limitation period?"
+  rbiReference: "Limitation Act, 1963"
+  weight: 1.0
+  isCritical: false
+- code: CRD-CC-Q06
+  moduleCode: CRD-CC
+  text: "Is the stock insurance current, for not less than the stock value, covering every declared godown, with the bank as loss payee?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-CC-Q07
+  moduleCode: CRD-CC
+  text: "Was the latest stock statement received within the due date stipulated in the sanction?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-CC-Q08
+  moduleCode: CRD-CC
+  text: "Is the drawing power in the CBS supported by the latest statement, with margins applied and unpaid creditors deducted?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-CC-Q09
+  moduleCode: CRD-CC
+  text: "Were obsolete stock and debtors beyond the permitted age excluded from drawing power?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-CC-Q10
+  moduleCode: CRD-CC
+  text: "Has the balance stayed within the lower of the limit and drawing power during the audit period, apart from approved temporary overdrafts?"
+  weight: 2.0
+  isCritical: false
+- code: CRD-CC-Q11
+  moduleCode: CRD-CC
+  text: "Is the drawing power based on a stock statement not more than three months old?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+  weight: 1.5
+  isCritical: false
+- code: CRD-CC-Q12
+  moduleCode: CRD-CC
+  text: "Is a stock audit report on file for the latest period, where the limit falls under the policy's stock audit requirement?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-CC-Q13
+  moduleCode: CRD-CC
+  text: "Is a branch stock inspection report on file for the latest period, with stock found compared to the statement?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-CC-Q14
+  moduleCode: CRD-CC
+  text: "Are credit summations in the account commensurate with the sales declared in GST returns or financial statements?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-CC-Q15
+  moduleCode: CRD-CC
+  text: "Are debits free of unexplained transfers to sister concerns or large cash withdrawals unrelated to the business?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-CC-Q16
+  moduleCode: CRD-CC
+  text: "Was the limit reviewed and renewed on or before its due date?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-CC-Q17
+  moduleCode: CRD-CC
+  text: "Were temporary overdrafts allowed within delegated powers and adjusted by their due date?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-CC-Q18
+  moduleCode: CRD-CC
+  text: "Is interest applied monthly and served by credits in the account?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-CC-Q19
+  moduleCode: CRD-CC
+  text: "Is the asset classification correct under the out-of-order test and the 90-day renewal test on the audit date?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+  weight: 2.0
+  isCritical: false
+- code: CRD-CC-Q20
+  moduleCode: CRD-CC
+  text: "Were credits near the classification date free of fresh limits or group transfers used to regularise the account?"
+  weight: 1.5
+  isCritical: false
+
+- code: CRD-GL-Q01
+  moduleCode: CRD-GL
+  text: "Is the appraiser's signed certificate on file showing gross weight, net weight, purity and value of each item?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-GL-Q02
+  moduleCode: CRD-GL
+  text: "Was the appraiser on the bank's approved panel on the date of appraisal?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-GL-Q03
+  moduleCode: CRD-GL
+  text: "Was the gold valued on intrinsic value at the lower of the 30-day average and the previous day's closing price on the date of sanction?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: CRD-GL-Q04
+  moduleCode: CRD-GL
+  text: "Is the loan amount within the slab-wise loan-to-value ceiling for the borrower's total consumption gold loans on the date of sanction?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
+  weight: 2.0
+  isCritical: false
+- code: CRD-GL-Q05
+  moduleCode: CRD-GL
+  text: "Are KYC and the borrower's declaration of ownership of the ornaments on file?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: CRD-GL-Q06
+  moduleCode: CRD-GL
+  text: "Does the pledge contain only gold ornaments and coins within the per-borrower weight limits, and no primary gold?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
+  weight: 1.0
+  isCritical: false
+- code: CRD-GL-Q07
+  moduleCode: CRD-GL
+  text: "Is the packet sealed, numbered and signed by the borrower and the appraiser, and recorded in the gold packet register?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-GL-Q08
+  moduleCode: CRD-GL
+  text: "Does the packet number in the register agree with the CBS record for the account?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-GL-Q09
+  moduleCode: CRD-GL
+  text: "On test check, is the seal intact and the gross weight equal to the weight recorded at sanction?"
+  weight: 2.0
+  isCritical: false
+- code: CRD-GL-Q10
+  moduleCode: CRD-GL
+  text: "Was the packet covered by the latest surprise verification?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-GL-Q11
+  moduleCode: CRD-GL
+  text: "If re-appraised, did purity and net weight agree with the original appraisal?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-GL-Q12
+  moduleCode: CRD-GL
+  text: "Is interest serviced up to date, or has a notice been sent for unpaid interest?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-GL-Q13
+  moduleCode: CRD-GL
+  text: "If renewed, was interest due paid and the ornaments re-valued at the current price before renewal?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-GL-Q14
+  moduleCode: CRD-GL
+  text: "If a bullet repayment loan, is its tenor within 12 months and was it repaid or followed up by its due date?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025"
+  weight: 1.5
+  isCritical: false
+- code: CRD-GL-Q15
+  moduleCode: CRD-GL
+  text: "Is the outstanding balance within the permitted loan-to-value at the current gold price?"
+  weight: 1.0
+  isCritical: false
+- code: CRD-GL-Q16
+  moduleCode: CRD-GL
+  text: "Is the asset classification of the loan correct on the audit date?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025"
+  weight: 2.0
+  isCritical: false
+- code: CRD-GL-Q17
+  moduleCode: CRD-GL
+  text: "If auctioned, was written notice sent to the borrower before the auction date?"
+  weight: 1.5
+  isCritical: false
+- code: CRD-GL-Q18
+  moduleCode: CRD-GL
+  text: "If auctioned, were proceeds applied to the loan and any surplus refunded to the borrower?"
+  weight: 1.0
+  isCritical: false

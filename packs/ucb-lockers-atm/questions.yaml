@@ -1,0 +1,113 @@
+# packs/ucb-lockers-atm/questions.yaml
+# Per-record tests on one sampled locker (LKR-OPS population sample).
+- code: LKR-OPS-Q01
+  moduleCode: LKR-OPS
+  text: "Is the KYC of every hirer and joint hirer of the sampled locker complete and current on file?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+  weight: 1.5
+  isCritical: false
+- code: LKR-OPS-Q02
+  moduleCode: LKR-OPS
+  text: "Was the locker allotted in wait-list order, with the application acknowledged and a wait-list number given?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
+  weight: 1.0
+  isCritical: false
+- code: LKR-OPS-Q03
+  moduleCode: LKR-OPS
+  text: "Is a locker agreement in the bank's model form, on stamped paper of the required value and signed by every hirer, on file?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
+  weight: 1.5
+  isCritical: true
+- code: LKR-OPS-Q04
+  moduleCode: LKR-OPS
+  text: "Was the agreement executed before the keys were handed over and the locker first operated?"
+  weight: 1.0
+  isCritical: false
+- code: LKR-OPS-Q05
+  moduleCode: LKR-OPS
+  text: "Is there an acknowledgement on file that the hirer received a copy of the executed agreement?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
+  weight: 0.5
+  isCritical: false
+- code: LKR-OPS-Q06
+  moduleCode: LKR-OPS
+  text: "Is the term deposit held as security, if any, within the permitted limit and lien-marked in CBS?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
+  weight: 1.0
+  isCritical: false
+- code: LKR-OPS-Q07
+  moduleCode: LKR-OPS
+  text: "Is the locker rent paid up to date with no arrears outstanding?"
+  weight: 1.0
+  isCritical: false
+- code: LKR-OPS-Q08
+  moduleCode: LKR-OPS
+  text: "Was rent charged at the rate in the bank's current schedule of charges for this locker size and location?"
+  weight: 0.5
+  isCritical: false
+- code: LKR-OPS-Q09
+  moduleCode: LKR-OPS
+  text: "Is every visit in the sample period recorded in the access register with the hirer's signature and time in and out?"
+  weight: 1.5
+  isCritical: true
+- code: LKR-OPS-Q10
+  moduleCode: LKR-OPS
+  text: "Does the access register agree with the locker operation entries in CBS for the sample period?"
+  weight: 1.0
+  isCritical: false
+- code: LKR-OPS-Q11
+  moduleCode: LKR-OPS
+  text: "Was an SMS and email alert sent to the hirer's registered contacts for each locker operation in the sample period?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
+  weight: 1.0
+  isCritical: false
+- code: LKR-OPS-Q12
+  moduleCode: LKR-OPS
+  text: "Were the recorded operating instructions (singly, jointly, either or survivor) followed at every access in the sample period?"
+  weight: 1.0
+  isCritical: false
+- code: LKR-OPS-Q13
+  moduleCode: LKR-OPS
+  text: "Where a mandate or power-of-attorney holder operated the locker, is a verified authority on file?"
+  weight: 1.0
+  isCritical: false
+# SME-REVIEW: Are the Co-operative Banks (Nomination) Rules, 1985 superseded? This is Government of India text, not RBI's. A lead not checked against the e-Gazette: Ministry of Finance notification G.S.R. 790(E) of 27 October 2025 is reported to supersede both 1985 rule sets. The 'written decision not to nominate' limb depends on whether the 2025 Rules require such a declaration.
+- code: LKR-OPS-Q14
+  moduleCode: LKR-OPS
+  text: "Is a nomination recorded in CBS for the locker, or the hirer's written decision not to nominate on file?"
+  rbiReference: "Banking Regulation Act, 1949, ss. 45ZC to 45ZG read with s. 56; Banking Companies (Nomination) Rules, 2025; Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025, Ch. VII, Section E, paras 194, 196, 202-206, 210"
+  weight: 1.0
+  isCritical: false
+- code: LKR-OPS-Q15
+  moduleCode: LKR-OPS
+  text: "Do the locker number, size and key number in CBS match the allotment register and the physical locker?"
+  weight: 1.0
+  isCritical: false
+- code: LKR-OPS-Q16
+  moduleCode: LKR-OPS
+  text: "Where rent fell into arrears, were reminders sent and recorded as the bank's policy requires?"
+  weight: 0.5
+  isCritical: false
+- code: LKR-OPS-Q17
+  moduleCode: LKR-OPS
+  text: "Where a hirer died, was the claim settled within the prescribed timeline with an inventory signed by the claimants?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
+  weight: 1.0
+  isCritical: false
+- code: LKR-OPS-Q18
+  moduleCode: LKR-OPS
+  text: "Where the locker was broken open, are the notices, authority, witness signatures, video recording and inventory all on file?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
+  weight: 2.0
+  isCritical: true
+- code: LKR-OPS-Q19
+  moduleCode: LKR-OPS
+  text: "Where the locker was surrendered, were the keys returned, advance rent refunded proportionately and the lien on the deposit released?"
+  rbiReference: "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025 (Ch. VII, Section D, Safe Deposit Lockers / Safe Custody Article Facility)"
+  weight: 0.5
+  isCritical: false
+- code: LKR-OPS-Q20
+  moduleCode: LKR-OPS
+  text: "Is the hirer's registered mobile number and email address recorded in CBS for access alerts?"
+  weight: 0.5
+  isCritical: false

@@ -1,0 +1,19 @@
+# packs/ucb-currency-chest/modules.yaml
+- code: CCH-OPS
+  name: "Chest Operations and Reporting"
+  domain: CASH
+  kinds: [CHECKLIST]
+  applicability: { hasCurrencyChest: true }
+  weight: 6
+- code: CCH-NOT
+  name: "Note Processing and Counterfeits"
+  domain: CASH
+  kinds: [CHECKLIST]
+  applicability: { hasCurrencyChest: true }
+  weight: 5
+- code: CCH-SEC
+  name: "Chest Security and Custody"
+  domain: CASH
+  kinds: [CHECKLIST]
+  applicability: { hasCurrencyChest: true }
+  weight: 5

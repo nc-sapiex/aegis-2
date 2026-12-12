@@ -1,0 +1,29 @@
+# packs/ucb-govt-business/modules.yaml
+- code: GOV-TAX
+  name: "Tax and Government Receipts"
+  domain: GOVT
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: { hasGovtBusiness: true }
+  weight: 5
+  replaces: ["GOVERNMENT_TRANSACTIONS", "GOVERNMENT_BUSINESS", "PENSION"]
+- code: GOV-SSS
+  name: "Small Savings Schemes"
+  domain: GOVT
+  kinds: [CHECKLIST]
+  applicability: { hasGovtBusiness: true }
+  weight: 4
+  replaces: ["GOVERNMENT_TRANSACTIONS", "GOVERNMENT_BUSINESS", "PENSION"]
+- code: GOV-PEN
+  name: "Pension Disbursement"
+  domain: GOVT
+  kinds: [CHECKLIST, POPULATION_SAMPLE]
+  applicability: { hasGovtBusiness: true }
+  weight: 4
+  replaces: ["GOVERNMENT_TRANSACTIONS", "GOVERNMENT_BUSINESS", "PENSION"]
+- code: GOV-SSC
+  name: "Social Security Schemes"
+  domain: GOVT
+  kinds: [CHECKLIST]
+  applicability: { hasGovtBusiness: true }
+  weight: 4
+  replaces: ["GOVERNMENT_TRANSACTIONS", "GOVERNMENT_BUSINESS", "PENSION"]

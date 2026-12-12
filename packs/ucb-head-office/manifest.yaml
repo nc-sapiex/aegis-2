@@ -1,0 +1,7 @@
+id: ucb-head-office
+version: 1.0.0
+name: UCB Head Office Functions
+publisher: Nexly
+requiresFramework: "^2.0.0"
+dependsOn: []
+provides: [HO-INV, HO-ALM, HO-CAP, HO-GOV, HO-FRM]

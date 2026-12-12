@@ -1,0 +1,11 @@
+id: ucb-forex
+version: 1.0.0
+name: UCB Foreign Exchange
+publisher: Nexly
+requiresFramework: ^2.0.0
+dependsOn: []
+provides:
+  - FX-ADB
+  - FX-REM
+  - FX-TRD
+  - FX-NRI
