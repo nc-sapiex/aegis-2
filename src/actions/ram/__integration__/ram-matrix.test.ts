@@ -183,4 +183,70 @@ describe("RAM risk matrix", () => {
       [otherBranchId, "MEDIUM"],
     ]);
   });
+
+  it("lets an assessment computed before the matrix be rescored after the parameters change", async () => {
+    const [legacyId, addedId] = await withFixtures(async () => {
+      const params = await integrationOwner.ramParameterConfig.findMany({
+        where: { tenantId },
+        orderBy: { displayOrder: "asc" },
+      });
+      const legacy = await integrationOwner.ramAssessment.create({
+        data: {
+          tenantId,
+          branchId: otherBranchId,
+          assessmentYear: "2026-27",
+          status: "COMPUTED",
+          compositeScore: 3,
+          riskCategory: "MEDIUM",
+          auditFrequency: 18,
+          computedById: maker.user.id,
+          scores: {
+            create: params.map((p) => ({ paramConfigId: p.id, score: 3 })),
+          },
+        },
+      });
+      // One control parameter is retired and another takes its place.
+      await integrationOwner.ramParameterConfig.update({
+        where: { id: params[1].id },
+        data: { isActive: false },
+      });
+      const added = await integrationOwner.ramParameterConfig.create({
+        data: {
+          tenantId,
+          code: "CR-02",
+          name: "CR-02",
+          category: "CONTROL_RISK",
+          weight: 0.5,
+          scoringCriteria: {},
+          displayOrder: 3,
+        },
+      });
+      return [legacy.id, added.id];
+    });
+
+    const actions = await as(maker, async () => ({
+      ...(await import("../save-scores")),
+      ...(await import("../compute-assessment")),
+    }));
+    const compute = () =>
+      actions.computeRamAssessment({ assessmentId: legacyId });
+    const save = () =>
+      actions.saveRamScores({
+        assessmentId: legacyId,
+        scores: [{ paramConfigId: addedId, score: 4 }],
+      });
+
+    expect(await compute()).toMatchObject({ success: false });
+    expect(await save()).toMatchObject({ success: true });
+    expect(await compute()).toMatchObject({ success: true });
+    // Rated by the matrix now, so scoring is closed again.
+    expect(await save()).toMatchObject({ success: false });
+
+    const approve = await as(checker, () =>
+      import("../approve-assessment").then((m) => m.approveRamAssessment),
+    );
+    expect(await approve({ assessmentId: legacyId })).toMatchObject({
+      success: true,
+    });
+  });
 });

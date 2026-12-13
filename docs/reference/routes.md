@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `a854ed6` (feat/ram-risk-matrix-trend)
+> Source commit: `04b1707` (feat/ram-risk-matrix-trend)
 
 Every addressable path in the application: **113 pages** and
 **17 HTTP endpoints**.

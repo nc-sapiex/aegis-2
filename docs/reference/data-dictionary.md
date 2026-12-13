@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `a854ed6` (feat/ram-risk-matrix-trend)
+> Source commit: `04b1707` (feat/ram-risk-matrix-trend)
 
 Every table AEGIS maintains, with its columns, types and relationships.
 **119 models** and **41 enumerations**.

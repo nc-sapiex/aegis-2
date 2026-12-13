@@ -289,3 +289,19 @@ export function planningRank(
   }
   return RISK_RATINGS.indexOf(rating);
 }
+
+/**
+ * True for an assessment computed before the risk matrix and not yet approved.
+ * It has to be computed again, so its scores must stay editable: the active
+ * parameters may have changed since it was scored.
+ */
+export function needsMatrixRecompute(assessment: {
+  status: string;
+  businessRiskLevel: string | null;
+  controlRiskLevel: string | null;
+}): boolean {
+  return (
+    assessment.status === "COMPUTED" &&
+    (!assessment.businessRiskLevel || !assessment.controlRiskLevel)
+  );
+}

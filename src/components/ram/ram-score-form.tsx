@@ -259,7 +259,7 @@ export function RamScoreForm({
 
       {/* Action buttons */}
       <div className="flex gap-3">
-        {canEdit && status === "DRAFT" && (
+        {canEdit && (
           <Button onClick={handleSave} disabled={isSaving}>
             {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {!isSaving && <Save className="mr-2 h-4 w-4" />}

@@ -4,6 +4,7 @@ import {
   computeGroupScores,
   computeRamMatrix,
   deriveRiskTrend,
+  needsMatrixRecompute,
   planningRank,
   ratingFrequency,
   riskRatingLabel,
@@ -273,5 +274,17 @@ describe("riskRatingLabel", () => {
     expect(riskRatingLabel("VERY_HIGH")).toBe("Very High");
     expect(riskRatingLabel("EXTREMELY_HIGH")).toBe("Extremely High");
     expect(riskRatingLabel(null)).toBe("—");
+  });
+});
+
+describe("needsMatrixRecompute", () => {
+  const before = { businessRiskLevel: null, controlRiskLevel: null };
+  const after = { businessRiskLevel: "LOW", controlRiskLevel: "HIGH" };
+
+  it("is true only for a computed assessment with no matrix levels", () => {
+    expect(needsMatrixRecompute({ status: "COMPUTED", ...before })).toBe(true);
+    expect(needsMatrixRecompute({ status: "COMPUTED", ...after })).toBe(false);
+    expect(needsMatrixRecompute({ status: "DRAFT", ...before })).toBe(false);
+    expect(needsMatrixRecompute({ status: "APPROVED", ...before })).toBe(false);
   });
 });

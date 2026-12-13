@@ -7,7 +7,12 @@ import {
   RamResultCard,
   type RamMatrixView,
 } from "@/components/ram/ram-result-card";
-import type { RiskLevel, RiskTrend } from "@/lib/ram-risk-matrix";
+import { areAllActiveParametersScored } from "@/lib/ram-engine";
+import {
+  needsMatrixRecompute,
+  type RiskLevel,
+  type RiskTrend,
+} from "@/lib/ram-risk-matrix";
 import { hasPermission } from "@/lib/permissions";
 import { requirePermission } from "@/lib/guards";
 import { notFound } from "next/navigation";
@@ -34,16 +39,21 @@ export default async function RamAssessmentDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const needsRecompute = needsMatrixRecompute(assessment);
   const canEdit =
-    hasPermission(userRoles, "ram:create") && assessment.status === "DRAFT";
+    hasPermission(userRoles, "ram:create") &&
+    (assessment.status === "DRAFT" || needsRecompute);
   const canCompute =
     hasPermission(userRoles, "ram:create") &&
     allParams.length > 0 &&
-    assessment.scores.length === allParams.length;
+    areAllActiveParametersScored(
+      allParams.map((p) => p.id),
+      assessment.scores.map((s) => s.paramConfig.id),
+    );
   const canApprove =
     hasPermission(userRoles, "ram:approve") &&
     assessment.status === "COMPUTED" &&
-    !!assessment.businessRiskLevel;
+    !needsRecompute;
 
   // Null on an assessment computed before the risk matrix.
   const matrix: RamMatrixView | null =
@@ -59,7 +69,6 @@ export default async function RamAssessmentDetailPage({ params }: PageProps) {
           trendComparedToYear: assessment.trendComparedToYear,
         }
       : null;
-  const needsRecompute = assessment.status === "COMPUTED" && !matrix;
 
   return (
     <div className="space-y-6">

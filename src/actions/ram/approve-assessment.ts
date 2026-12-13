@@ -5,6 +5,7 @@ import { getRequiredSession } from "@/data-access/session";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
 import { hasPermission, type Role } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
+import { needsMatrixRecompute } from "@/lib/ram-risk-matrix";
 import { AssessmentIdSchema } from "./schemas";
 
 /**
@@ -58,7 +59,7 @@ export async function approveRamAssessment(input: { assessmentId: string }) {
         ) {
           throw new Error("Assessment has no computed score");
         }
-        if (!assessment.businessRiskLevel || !assessment.controlRiskLevel) {
+        if (needsMatrixRecompute(assessment)) {
           throw new Error(
             "This assessment was computed before the risk matrix was added. Compute it again, then approve it.",
           );
