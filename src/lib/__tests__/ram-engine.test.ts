@@ -2,7 +2,6 @@ import { describe, it, expect } from "vitest";
 import {
   areAllActiveParametersScored,
   computeCompositeScore,
-  computeRam,
   type RamScoreInput,
 } from "@/lib/ram-engine";
 
@@ -43,16 +42,5 @@ describe("computeCompositeScore", () => {
       { paramCode: "BR-01", score: 5, weight: 0.95 },
     ];
     expect(computeCompositeScore(scores)).toBe(4.8);
-  });
-});
-
-describe("computeRam", () => {
-  it("maps a 1.00 composite to LOW risk and a 24-month frequency", () => {
-    const result = computeRam([{ paramCode: "CR-01", score: 1, weight: 1 }]);
-    expect(result).toEqual({
-      compositeScore: 1,
-      riskCategory: "LOW",
-      auditFrequency: 24,
-    });
   });
 });

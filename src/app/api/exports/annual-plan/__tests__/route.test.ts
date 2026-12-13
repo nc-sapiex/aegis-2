@@ -81,6 +81,7 @@ describe("GET /api/exports/annual-plan", () => {
           plannedStart: "2026-10-05",
           plannedEnd: null,
           ramScore: 3.75,
+          ramRating: "VERY_HIGH",
           auditFrequency: 12,
         },
       ],
@@ -104,5 +105,6 @@ describe("GET /api/exports/annual-plan", () => {
     expect(data.getCell(2).value).toBe("BR002");
     expect(data.getCell(4).value).toBe("05/10/2026");
     expect(data.getCell(6).value).toBe(3.75);
+    expect(data.getCell(7).value).toBe("Very High");
   });
 });

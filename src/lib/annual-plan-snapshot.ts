@@ -14,6 +14,7 @@
  */
 
 import type { Quarter } from "./fiscal-year";
+import { branchRiskRating, type RiskRating } from "./ram-risk-matrix";
 
 export const SNAPSHOT_SCHEMA_VERSION = 1;
 
@@ -30,6 +31,8 @@ export type AnnualPlanSnapshotRow = {
   /** ISO date (yyyy-mm-dd) of the planned completion, or null. */
   plannedEnd: string | null;
   ramScore: number | null;
+  /** Risk matrix rating; absent from snapshots taken before the matrix. */
+  ramRating?: RiskRating;
   /** Audit frequency in months. */
   auditFrequency: number | null;
 };
@@ -54,6 +57,7 @@ export type SnapshotEngagement = {
     code: string;
     name: string;
     ramScore: number | string | { toString(): string } | null;
+    ramRating: string | null;
     auditFrequency: number | null;
   } | null;
 };
@@ -102,6 +106,12 @@ export function buildSnapshotRows(
       plannedStart: isoDate(e.scheduledStartDate),
       plannedEnd: isoDate(e.completionDate),
       ramScore: toNumber(e.branch?.ramScore ?? null),
+      ...(e.branch && {
+        ramRating: branchRiskRating({
+          ramRating: e.branch.ramRating,
+          ramScore: toNumber(e.branch.ramScore),
+        }),
+      }),
       auditFrequency: e.branch?.auditFrequency ?? null,
     }))
     .sort(

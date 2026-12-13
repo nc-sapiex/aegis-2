@@ -5,14 +5,15 @@ import { getRequiredSession } from "@/data-access/session";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
 import { hasPermission, type Role } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
+import { needsMatrixRecompute } from "@/lib/ram-risk-matrix";
 import { AssessmentIdSchema } from "./schemas";
 
 /**
  * Approve a computed RAM assessment.
  * Security: Requires ram:approve permission (CAE only).
  * Maker-checker: Approver cannot be the same as the computer.
- * Side effects: Publishes compositeScore and auditFrequency onto Branch,
- * which annual planning and analytics read as the official risk cache.
+ * Side effects: Publishes the matrix rating, compositeScore and
+ * auditFrequency onto Branch, which annual planning and analytics read as the official risk cache.
  */
 export async function approveRamAssessment(input: { assessmentId: string }) {
   const session = await getRequiredSession();
@@ -58,6 +59,11 @@ export async function approveRamAssessment(input: { assessmentId: string }) {
         ) {
           throw new Error("Assessment has no computed score");
         }
+        if (needsMatrixRecompute(assessment)) {
+          throw new Error(
+            "This assessment was computed before the risk matrix was added. Compute it again, then approve it.",
+          );
+        }
 
         const updated = await tx.ramAssessment.update({
           where: { id: assessment.id },
@@ -73,6 +79,10 @@ export async function approveRamAssessment(input: { assessmentId: string }) {
           data: {
             ramScore: assessment.compositeScore,
             auditFrequency: assessment.auditFrequency,
+            ramRating: assessment.riskCategory,
+            ramRiskIncreasing:
+              assessment.businessRiskTrend === "INCREASING" ||
+              assessment.controlRiskTrend === "INCREASING",
           },
         });
 

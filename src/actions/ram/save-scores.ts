@@ -5,6 +5,7 @@ import { getRequiredSession } from "@/data-access/session";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
 import { hasPermission, type Role } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
+import { needsMatrixRecompute } from "@/lib/ram-risk-matrix";
 import { SaveRamScoresSchema, type SaveRamScoresInput } from "./schemas";
 
 /**
@@ -35,14 +36,18 @@ export async function saveRamScores(input: SaveRamScoresInput) {
       userActor(session),
       "ram_assessment.scores_saved",
       async (tx) => {
-        // Verify assessment exists, belongs to tenant, and is in DRAFT status
+        // Verify assessment exists, belongs to tenant, and is
+        // still open for scoring
         const assessment = await tx.ramAssessment.findFirst({
           where: { id: validated.assessmentId, tenantId },
         });
         if (!assessment) {
           throw new Error("Assessment not found");
         }
-        if (assessment.status !== "DRAFT") {
+        if (
+          assessment.status !== "DRAFT" &&
+          !needsMatrixRecompute(assessment)
+        ) {
           throw new Error("Can only save scores for DRAFT assessments");
         }
 

@@ -121,7 +121,7 @@ nodes, exam questions, and RAM parameters from steps 1–3.
 
 | Phase               | What                                         | Records                                                                                                                      |
 | ------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| 1. RAM Assessment   | Risk scoring for Kothrud                     | 1 assessment, 19 scores (composite 3.80 → HIGH)                                                                              |
+| 1. RAM Assessment   | Risk scoring for Kothrud                     | 1 assessment, 19 scores (3.60 × 5.00 → Extremely High)                                                                         |
 | 2. Engagement Setup | Completed RBIA engagement                    | 1 engagement (`COMPLETED`, `RBIA/2025-26/BR-002/V1`)                                                                         |
 | 3. Audit Execution  | Exam responses, loan sampling, action points | 23 exam responses, 50 `PopulationRecord`s (10 sampled), 250 account responses (10 × 25 questions), 12 action points, 2 meetings |
 | 4. Score Freeze     | Frozen RBIA score snapshot                   | 1 `BranchRbiaScore` (0.78 = GOOD)                                                                                            |

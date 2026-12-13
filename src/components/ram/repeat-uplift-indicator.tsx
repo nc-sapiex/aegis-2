@@ -21,14 +21,15 @@ export function RepeatUpliftIndicator({
   return (
     <Alert variant="destructive">
       <AlertTriangle className="h-4 w-4" />
-      <AlertTitle>Repeat Finding Risk Uplift (1.5×)</AlertTitle>
+      <AlertTitle>Control risk raised for repeat findings (1.5×)</AlertTitle>
       <AlertDescription>
         <p>
           {repeatCount} repeat finding{repeatCount !== 1 ? "s" : ""} detected
           from prior audits at this branch.
         </p>
-        <p className="mt-1 font-mono text-sm">
-          Raw Score: {rawScore.toFixed(2)} × 1.5 = {adjustedScore.toFixed(2)}
+        <p className="mt-1 text-sm tabular-nums">
+          Control risk score: {rawScore.toFixed(2)} × 1.5, up to 5.00 ={" "}
+          {adjustedScore.toFixed(2)}
         </p>
       </AlertDescription>
     </Alert>

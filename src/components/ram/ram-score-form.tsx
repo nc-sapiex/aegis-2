@@ -16,6 +16,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Save, Loader2, CheckCircle2 } from "@/lib/icons";
+import { riskRatingLabel } from "@/lib/ram-risk-matrix";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
@@ -48,6 +49,8 @@ interface RamScoreFormProps {
   canEdit: boolean;
   canCompute: boolean;
   canApprove: boolean;
+  /** Computed before the risk matrix, so it must be computed again. */
+  needsRecompute: boolean;
   status: string;
 }
 
@@ -58,6 +61,7 @@ export function RamScoreForm({
   canEdit,
   canCompute,
   canApprove,
+  needsRecompute,
   status,
 }: RamScoreFormProps) {
   const router = useRouter();
@@ -120,7 +124,7 @@ export function RamScoreForm({
 
     if (result.success) {
       toast.success(
-        `Computed: ${result.data.riskCategory} risk (${result.data.compositeScore.toFixed(2)})`,
+        `Risk rating: ${riskRatingLabel(result.data.riskCategory)}`,
       );
       router.refresh();
     } else {
@@ -255,7 +259,7 @@ export function RamScoreForm({
 
       {/* Action buttons */}
       <div className="flex gap-3">
-        {canEdit && status === "DRAFT" && (
+        {canEdit && (
           <Button onClick={handleSave} disabled={isSaving}>
             {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {!isSaving && <Save className="mr-2 h-4 w-4" />}
@@ -263,7 +267,7 @@ export function RamScoreForm({
           </Button>
         )}
 
-        {canCompute && status === "DRAFT" && (
+        {canCompute && (status === "DRAFT" || needsRecompute) && (
           <Button
             onClick={handleCompute}
             disabled={isComputing}

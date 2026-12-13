@@ -3,7 +3,16 @@ import {
   getRamParameterConfigs,
 } from "@/data-access/ram";
 import { RamScoreForm } from "@/components/ram/ram-score-form";
-import { RamResultCard } from "@/components/ram/ram-result-card";
+import {
+  RamResultCard,
+  type RamMatrixView,
+} from "@/components/ram/ram-result-card";
+import { areAllActiveParametersScored } from "@/lib/ram-engine";
+import {
+  needsMatrixRecompute,
+  type RiskLevel,
+  type RiskTrend,
+} from "@/lib/ram-risk-matrix";
 import { hasPermission } from "@/lib/permissions";
 import { requirePermission } from "@/lib/guards";
 import { notFound } from "next/navigation";
@@ -30,14 +39,36 @@ export default async function RamAssessmentDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const needsRecompute = needsMatrixRecompute(assessment);
   const canEdit =
-    hasPermission(userRoles, "ram:create") && assessment.status === "DRAFT";
+    hasPermission(userRoles, "ram:create") &&
+    (assessment.status === "DRAFT" || needsRecompute);
   const canCompute =
     hasPermission(userRoles, "ram:create") &&
     allParams.length > 0 &&
-    assessment.scores.length === allParams.length;
+    areAllActiveParametersScored(
+      allParams.map((p) => p.id),
+      assessment.scores.map((s) => s.paramConfig.id),
+    );
   const canApprove =
-    hasPermission(userRoles, "ram:approve") && assessment.status === "COMPUTED";
+    hasPermission(userRoles, "ram:approve") &&
+    assessment.status === "COMPUTED" &&
+    !needsRecompute;
+
+  // Null on an assessment computed before the risk matrix.
+  const matrix: RamMatrixView | null =
+    assessment.businessRiskLevel && assessment.controlRiskLevel
+      ? {
+          businessRiskScore: Number(assessment.businessRiskScore),
+          controlRiskScore: Number(assessment.controlRiskScore),
+          rawControlRiskScore: Number(assessment.rawControlRiskScore),
+          businessRiskLevel: assessment.businessRiskLevel as RiskLevel,
+          controlRiskLevel: assessment.controlRiskLevel as RiskLevel,
+          businessRiskTrend: assessment.businessRiskTrend as RiskTrend | null,
+          controlRiskTrend: assessment.controlRiskTrend as RiskTrend | null,
+          trendComparedToYear: assessment.trendComparedToYear,
+        }
+      : null;
 
   return (
     <div className="space-y-6">
@@ -57,13 +88,9 @@ export default async function RamAssessmentDetailPage({ params }: PageProps) {
           riskCategory={assessment.riskCategory ?? ""}
           auditFrequency={assessment.auditFrequency ?? 0}
           status={assessment.status}
-          repeatUpliftApplied={assessment.repeatUpliftApplied ?? false}
-          repeatFindingCount={assessment.repeatFindingCount ?? 0}
-          rawCompositeScore={
-            assessment.rawCompositeScore
-              ? Number(assessment.rawCompositeScore)
-              : undefined
-          }
+          repeatUpliftApplied={assessment.repeatUpliftApplied}
+          repeatFindingCount={assessment.repeatFindingCount}
+          matrix={matrix}
         />
       )}
 
@@ -108,6 +135,7 @@ export default async function RamAssessmentDetailPage({ params }: PageProps) {
         canEdit={canEdit}
         canCompute={canCompute}
         canApprove={canApprove}
+        needsRecompute={needsRecompute}
         status={assessment.status}
       />
     </div>

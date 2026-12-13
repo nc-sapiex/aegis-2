@@ -5,28 +5,17 @@
  * Based on RBIA Policy 2020 §7.3-7.6 and §9.1.
  *
  * Scoring: 1 (lowest risk) to 5 (highest risk) per parameter.
- * Composite: Weighted average of all parameter scores.
- * Risk Category: HIGH (>3.5), MEDIUM (2.5-3.5), LOW (<2.5)
- * Audit Frequency: HIGH→12mo, MEDIUM→18mo, LOW→24mo
+ * Composite: Weighted average of parameter scores.
+ * Level from a score: HIGH (>3.5), MEDIUM (2.5-3.5), LOW (<2.5)
+ *
+ * A branch's rating comes from the business × control matrix built on these
+ * functions, in ram-risk-matrix.ts.
  */
 
 export interface RamScoreInput {
   paramCode: string;
   score: number; // 1-5
   weight: number; // 0-1 (sum of all weights ≈ 1.0)
-}
-
-export interface RamComputationResult {
-  compositeScore: number; // Weighted average, 2 decimal places
-  riskCategory: "HIGH" | "MEDIUM" | "LOW";
-  auditFrequency: number; // Months: 12, 18, or 24
-}
-
-export interface RamComputationResultWithUplift extends RamComputationResult {
-  rawCompositeScore: number; // Score before uplift
-  repeatUpliftApplied: boolean; // Whether 1.5× was applied
-  repeatUpliftFactor: number; // 1.0 or 1.5
-  repeatFindingCount: number; // Number of repeat findings detected
 }
 
 /**
@@ -122,58 +111,4 @@ export function deriveAuditFrequency(
     LOW: thresholds.lowFrequency,
   };
   return FREQUENCY_MAP[riskCategory] ?? thresholds.mediumFrequency;
-}
-
-/**
- * Full RAM computation pipeline.
- * Takes scored parameters, returns composite score + risk category + frequency.
- */
-export function computeRam(scores: RamScoreInput[]): RamComputationResult {
-  const compositeScore = computeCompositeScore(scores);
-  const riskCategory = deriveRiskCategory(compositeScore);
-  const auditFrequency = deriveAuditFrequency(riskCategory);
-
-  return { compositeScore, riskCategory, auditFrequency };
-}
-
-/**
- * Compute RAM assessment with repeat finding uplift.
- *
- * Pipeline:
- * 1. Compute raw composite score (weighted average)
- * 2. Apply repeat finding uplift if applicable (1.5×)
- * 3. Derive risk category from ADJUSTED score
- * 4. Derive audit frequency from risk category
- *
- * @param scores - Individual parameter scores
- * @param repeatUplift - Optional uplift from repeat detection
- * @returns Full computation result with uplift metadata
- */
-export function computeRamWithUplift(
-  scores: RamScoreInput[],
-  repeatUplift?: {
-    adjustedScore: number;
-    upliftApplied: boolean;
-    upliftFactor: number;
-    repeatCount: number;
-  },
-): RamComputationResultWithUplift {
-  const rawComposite = computeCompositeScore(scores);
-
-  const finalScore = repeatUplift?.upliftApplied
-    ? repeatUplift.adjustedScore
-    : rawComposite;
-
-  const riskCategory = deriveRiskCategory(finalScore);
-  const auditFrequency = deriveAuditFrequency(riskCategory);
-
-  return {
-    compositeScore: finalScore,
-    riskCategory,
-    auditFrequency,
-    rawCompositeScore: rawComposite,
-    repeatUpliftApplied: repeatUplift?.upliftApplied ?? false,
-    repeatUpliftFactor: repeatUplift?.upliftFactor ?? 1.0,
-    repeatFindingCount: repeatUplift?.repeatCount ?? 0,
-  };
 }

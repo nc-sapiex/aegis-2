@@ -1,6 +1,7 @@
 import "server-only";
 
 import { prismaForTenant } from "@/lib/prisma";
+import { branchRiskRating, planningRank } from "@/lib/ram-risk-matrix";
 
 /**
  * R42: Branch risk heatmap data — RAM scores + compliance stats per branch
@@ -15,6 +16,7 @@ export async function getBranchRiskHeatmap(tenantId: string) {
       code: true,
       category: true,
       ramScore: true,
+      ramRating: true,
       auditFrequency: true,
       lastAuditDate: true,
       lastAuditRating: true,
@@ -25,10 +27,10 @@ export async function getBranchRiskHeatmap(tenantId: string) {
         },
       },
     },
-    orderBy: { ramScore: "desc" },
+    orderBy: { code: "asc" },
   });
 
-  return branches.map((b) => ({
+  const rows = branches.map((b) => ({
     id: b.id,
     name: b.name,
     code: b.code,
@@ -39,13 +41,19 @@ export async function getBranchRiskHeatmap(tenantId: string) {
     lastAuditDate: b.lastAuditDate,
     lastAuditRating: b.lastAuditRating,
     openComplianceItems: b._count.complianceItems,
-    riskCategory:
-      Number(b.ramScore ?? 0) >= 3.5
-        ? "HIGH"
-        : Number(b.ramScore ?? 0) >= 2.5
-          ? "MEDIUM"
-          : "LOW",
+    riskCategory: branchRiskRating({
+      ramRating: b.ramRating,
+      ramScore: b.ramScore === null ? null : Number(b.ramScore),
+    }),
   }));
+
+  // Highest rating first, then the highest average; unrated branches last.
+  return rows.sort(
+    (a, b) =>
+      planningRank(b.riskCategory, false) -
+        planningRank(a.riskCategory, false) ||
+      Number(b.ramScore ?? 0) - Number(a.ramScore ?? 0),
+  );
 }
 
 /**

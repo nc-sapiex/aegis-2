@@ -2,6 +2,7 @@ import "server-only";
 
 import { prismaForTenant } from "./prisma";
 import type { AuthSession as Session } from "@/lib/auth";
+import { savedGroupScores } from "@/lib/ram-risk-matrix";
 
 /**
  * R12: Pre-audit branch profiling data
@@ -71,29 +72,14 @@ export async function getBranchProfileData(session: Session, branchId: string) {
     },
   });
 
-  // Compute RAM breakdown by category
-  let businessRiskScore = 0;
-  let controlRiskScore = 0;
-
-  if (ramAssessment?.scores) {
-    for (const scoreRecord of ramAssessment.scores) {
-      const weightedScore =
-        Number(scoreRecord.score) * Number(scoreRecord.paramConfig.weight);
-
-      if (scoreRecord.paramConfig.category === "BUSINESS_RISK") {
-        businessRiskScore += weightedScore;
-      } else if (scoreRecord.paramConfig.category === "CONTROL_RISK") {
-        controlRiskScore += weightedScore;
-      }
-    }
-  }
+  const groupScores = ramAssessment ? savedGroupScores(ramAssessment) : null;
 
   const ramBreakdown = {
     compositeScore: ramAssessment?.compositeScore
       ? Number(ramAssessment.compositeScore)
       : 0,
-    businessRiskScore: Math.round(businessRiskScore * 100) / 100,
-    controlRiskScore: Math.round(controlRiskScore * 100) / 100,
+    businessRiskScore: groupScores?.businessRiskScore ?? null,
+    controlRiskScore: groupScores?.controlRiskScore ?? null,
     assessmentYear: ramAssessment?.assessmentYear ?? null,
     riskCategory: ramAssessment?.riskCategory ?? null,
   };

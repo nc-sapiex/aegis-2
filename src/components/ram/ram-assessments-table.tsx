@@ -33,6 +33,7 @@ import { Label } from "@/components/ui/label";
 import { Plus, Loader2 } from "@/lib/icons";
 import { EmptyStateCard } from "@/components/dashboard/empty-state-card";
 import { toast } from "sonner";
+import { RiskRating } from "./risk-rating";
 import { getCurrentFiscalYear, getFiscalYearWindow } from "@/lib/fiscal-year";
 
 const FISCAL_YEAR_OPTIONS = getFiscalYearWindow(getCurrentFiscalYear().year);
@@ -55,12 +56,6 @@ const STATUS_COLORS: Record<string, string> = {
   DRAFT: "bg-gray-100 text-gray-800 border-gray-300",
   COMPUTED: "bg-blue-100 text-blue-800 border-blue-300",
   APPROVED: "bg-green-100 text-green-800 border-green-300",
-};
-
-const RISK_COLORS: Record<string, string> = {
-  HIGH: "bg-red-100 text-red-800 border-red-300",
-  MEDIUM: "bg-amber-100 text-amber-800 border-amber-300",
-  LOW: "bg-green-100 text-green-800 border-green-300",
 };
 
 export function RamAssessmentsTable({
@@ -182,8 +177,8 @@ export function RamAssessmentsTable({
             <TableRow>
               <TableHead>Branch</TableHead>
               <TableHead>Year</TableHead>
-              <TableHead>Composite Score</TableHead>
-              <TableHead>Risk Category</TableHead>
+              <TableHead>Overall Average</TableHead>
+              <TableHead>Risk Rating</TableHead>
               <TableHead>Frequency</TableHead>
               <TableHead>Status</TableHead>
             </TableRow>
@@ -224,16 +219,7 @@ export function RamAssessmentsTable({
                       : "—"}
                   </TableCell>
                   <TableCell>
-                    {assessment.riskCategory ? (
-                      <Badge
-                        variant="outline"
-                        className={RISK_COLORS[assessment.riskCategory] ?? ""}
-                      >
-                        {assessment.riskCategory}
-                      </Badge>
-                    ) : (
-                      "—"
-                    )}
+                    <RiskRating rating={assessment.riskCategory} />
                   </TableCell>
                   <TableCell>
                     {assessment.auditFrequency

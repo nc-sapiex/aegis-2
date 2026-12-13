@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Loader2 } from "@/lib/icons";
+import { riskRatingLabel } from "@/lib/ram-risk-matrix";
 
 interface EngagementFormProps {
   branches: { id: string; name: string; code: string }[];
@@ -372,7 +373,10 @@ export function EngagementForm({
               {ramAssessments.map((ram) => (
                 <SelectItem key={ram.id} value={ram.id}>
                   {ram.branch.code} - {ram.branch.name} ({ram.assessmentYear}
-                  {ram.riskCategory ? ` / ${ram.riskCategory}` : ""})
+                  {ram.riskCategory
+                    ? ` / ${riskRatingLabel(ram.riskCategory)}`
+                    : ""}
+                  )
                 </SelectItem>
               ))}
             </SelectContent>
