@@ -1,98 +1,143 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Gauge } from "@/lib/icons";
+import {
+  RISK_TREND_LABELS,
+  riskRatingLabel,
+  TREND_THRESHOLD,
+  type RiskLevel,
+  type RiskTrend,
+} from "@/lib/ram-risk-matrix";
+import { RiskMatrix } from "./risk-matrix";
+import { RiskRating } from "./risk-rating";
 import { RepeatUpliftIndicator } from "./repeat-uplift-indicator";
+
+export interface RamMatrixView {
+  businessRiskScore: number;
+  controlRiskScore: number;
+  rawControlRiskScore: number;
+  businessRiskLevel: RiskLevel;
+  controlRiskLevel: RiskLevel;
+  businessRiskTrend: RiskTrend | null;
+  controlRiskTrend: RiskTrend | null;
+  trendComparedToYear: string | null;
+}
 
 interface RamResultCardProps {
   compositeScore: number;
   riskCategory: string;
   auditFrequency: number;
   status: string;
-  repeatUpliftApplied?: boolean;
-  repeatFindingCount?: number;
-  rawCompositeScore?: number;
+  repeatUpliftApplied: boolean;
+  repeatFindingCount: number;
+  /** Null for an assessment computed before the risk matrix. */
+  matrix: RamMatrixView | null;
 }
 
-const RISK_COLORS: Record<string, string> = {
-  HIGH: "bg-red-100 text-red-800 border-red-300",
-  MEDIUM: "bg-amber-100 text-amber-800 border-amber-300",
-  LOW: "bg-green-100 text-green-800 border-green-300",
-};
-
-const STATUS_COLORS: Record<string, string> = {
-  COMPUTED: "bg-blue-100 text-blue-800 border-blue-300",
-  APPROVED: "bg-green-100 text-green-800 border-green-300",
-};
+function trendText(trend: RiskTrend | null, comparedToYear: string | null) {
+  if (!trend || !comparedToYear) return "No earlier assessment";
+  return `${RISK_TREND_LABELS[trend]} since ${comparedToYear}`;
+}
 
 export function RamResultCard({
   compositeScore,
   riskCategory,
   auditFrequency,
   status,
-  repeatUpliftApplied = false,
-  repeatFindingCount = 0,
-  rawCompositeScore,
+  repeatUpliftApplied,
+  repeatFindingCount,
+  matrix,
 }: RamResultCardProps) {
   return (
-    <Card className="border-2">
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2">
-            <Gauge className="h-5 w-5" />
-            RAM Computation Result
-          </CardTitle>
-          <Badge variant="outline" className={STATUS_COLORS[status] ?? ""}>
-            {status}
-          </Badge>
-        </div>
-      </CardHeader>
-      <CardContent>
-        {/* Repeat Uplift Indicator */}
-        {repeatUpliftApplied && rawCompositeScore && (
-          <div className="mb-4">
+    <section
+      aria-labelledby="ram-result"
+      className="border-foreground space-y-6 border-t pt-4"
+    >
+      <div>
+        <h2 id="ram-result" className="text-base font-semibold">
+          Risk rating: <RiskRating rating={riskCategory} />
+        </h2>
+        <p className="text-muted-foreground text-sm">
+          Audit every {auditFrequency} months
+        </p>
+      </div>
+
+      {matrix ? (
+        <>
+          {repeatUpliftApplied && (
             <RepeatUpliftIndicator
-              applied={repeatUpliftApplied}
+              applied
               repeatCount={repeatFindingCount}
-              rawScore={rawCompositeScore}
-              adjustedScore={compositeScore}
+              rawScore={matrix.rawControlRiskScore}
+              adjustedScore={matrix.controlRiskScore}
             />
-          </div>
-        )}
+          )}
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {/* Composite Score */}
-          <div className="space-y-1">
-            <p className="text-muted-foreground text-sm">Composite Score</p>
-            <p className="text-3xl font-bold">{compositeScore.toFixed(2)}</p>
-            {repeatUpliftApplied && rawCompositeScore && (
-              <p className="text-muted-foreground text-xs">
-                (Base: {rawCompositeScore.toFixed(2)})
-              </p>
-            )}
-          </div>
+          <table className="w-full max-w-xl border-collapse text-sm tabular-nums">
+            <thead>
+              <tr className="border-foreground text-muted-foreground border-b text-left text-[13px]">
+                <th scope="col" className="px-2 py-2 font-medium">
+                  Risk
+                </th>
+                <th scope="col" className="px-2 py-2 text-right font-medium">
+                  Score
+                </th>
+                <th scope="col" className="px-2 py-2 font-medium">
+                  Level
+                </th>
+                <th scope="col" className="px-2 py-2 font-medium">
+                  Trend
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {(
+                [
+                  [
+                    "Business risk",
+                    matrix.businessRiskScore,
+                    matrix.businessRiskLevel,
+                    matrix.businessRiskTrend,
+                  ],
+                  [
+                    "Control risk",
+                    matrix.controlRiskScore,
+                    matrix.controlRiskLevel,
+                    matrix.controlRiskTrend,
+                  ],
+                ] as const
+              ).map(([name, score, level, trend]) => (
+                <tr key={name} className="border-border border-b">
+                  <th scope="row" className="px-2 py-2 text-left font-medium">
+                    {name}
+                  </th>
+                  <td className="px-2 py-2 text-right">{score.toFixed(2)}</td>
+                  <td className="px-2 py-2">{riskRatingLabel(level)}</td>
+                  <td className="px-2 py-2">
+                    {trendText(trend, matrix.trendComparedToYear)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
 
-          {/* Risk Category */}
-          <div className="space-y-1">
-            <p className="text-muted-foreground text-sm">Risk Category</p>
-            <Badge
-              variant="outline"
-              className={`text-lg ${RISK_COLORS[riskCategory] ?? ""}`}
-            >
-              {riskCategory}
-            </Badge>
-          </div>
+          <RiskMatrix
+            businessRiskLevel={matrix.businessRiskLevel}
+            controlRiskLevel={matrix.controlRiskLevel}
+          />
 
-          {/* Audit Frequency */}
-          <div className="space-y-1">
-            <p className="text-muted-foreground text-sm">
-              Derived Audit Frequency
-            </p>
-            <p className="text-2xl font-semibold">
-              Every {auditFrequency} months
-            </p>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+          <p className="text-muted-foreground max-w-prose text-[13px]">
+            Each score is the weighted average of its parameters, from 1 to 5.
+            Below 2.5 is Low, above 3.5 is High. A change of {TREND_THRESHOLD}{" "}
+            or more from the last approved assessment of an earlier year counts
+            as increasing or decreasing. The overall average is{" "}
+            {compositeScore.toFixed(2)}, shown for reference only.
+          </p>
+        </>
+      ) : (
+        <p className="max-w-prose text-sm">
+          {status === "COMPUTED"
+            ? "This assessment was computed before the risk matrix was added. Compute it again before it is approved."
+            : `Rated before the risk matrix was added, from an overall average of ${compositeScore.toFixed(2)}.`}
+        </p>
+      )}
+    </section>
   );
 }

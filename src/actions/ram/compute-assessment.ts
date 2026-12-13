@@ -5,20 +5,23 @@ import { getRequiredSession } from "@/data-access/session";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
 import { hasPermission, type Role } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
+import { areAllActiveParametersScored } from "@/lib/ram-engine";
 import {
-  areAllActiveParametersScored,
-  computeRamWithUplift,
-  computeCompositeScore,
-  type RamScoreInput,
-} from "@/lib/ram-engine";
-import {
-  detectRepeatFindingsForBranch,
-  computeRepeatUplift,
-} from "@/lib/repeat-finding-detector";
+  computeRamMatrix,
+  savedGroupScores,
+  toGroupScoreInput,
+} from "@/lib/ram-risk-matrix";
+import { detectRepeatFindingsForBranch } from "@/lib/repeat-finding-detector";
 import { AssessmentIdSchema } from "./schemas";
 
+const SCORES_WITH_CONFIG = {
+  include: {
+    paramConfig: { select: { code: true, weight: true, category: true } },
+  },
+} as const;
+
 /**
- * Compute composite score for a RAM assessment.
+ * Rate a RAM assessment from the business × control risk matrix.
  * Reads saved scores, runs the computation engine, updates the assessment.
  * Security: Requires ram:create permission.
  * Does not publish Branch.ramScore — that happens on CAE approval, which
@@ -49,13 +52,7 @@ export async function computeRamAssessment(input: { assessmentId: string }) {
         // Load assessment with scores and param configs
         const assessment = await tx.ramAssessment.findFirst({
           where: { id: parsed.data.assessmentId, tenantId },
-          include: {
-            scores: {
-              include: {
-                paramConfig: { select: { code: true, weight: true } },
-              },
-            },
-          },
+          include: { scores: SCORES_WITH_CONFIG },
         });
 
         if (!assessment) {
@@ -79,15 +76,9 @@ export async function computeRamAssessment(input: { assessmentId: string }) {
 
         const activeIdSet = new Set(activeParamIds);
         // Prepare score inputs for engine — ignore deactivated params
-        const scoreInputs: RamScoreInput[] = assessment.scores
-          .filter((s: { paramConfigId: string }) =>
-            activeIdSet.has(s.paramConfigId),
-          )
-          .map((s: any) => ({
-            paramCode: s.paramConfig.code,
-            score: Number(s.score),
-            weight: Number(s.paramConfig.weight),
-          }));
+        const scoreInputs = assessment.scores
+          .filter((s) => activeIdSet.has(s.paramConfigId))
+          .map(toGroupScoreInput);
 
         // Step: Detect repeat findings for this branch
         const repeatSummary = await detectRepeatFindingsForBranch(
@@ -96,23 +87,48 @@ export async function computeRamAssessment(input: { assessmentId: string }) {
           undefined, // No current engagement filter — check all recent audits
         );
 
-        // Step: Compute uplift
-        const rawComposite = computeCompositeScore(scoreInputs);
-        const uplift = computeRepeatUplift(rawComposite, repeatSummary);
+        // Step: Find the assessment to trend against
+        const previous = await tx.ramAssessment.findFirst({
+          where: {
+            tenantId,
+            branchId: assessment.branchId,
+            status: "APPROVED",
+            assessmentYear: { lt: assessment.assessmentYear },
+          },
+          orderBy: { assessmentYear: "desc" },
+          include: { scores: SCORES_WITH_CONFIG },
+        });
 
-        // Step: Full computation with uplift
-        const result = computeRamWithUplift(scoreInputs, uplift);
-        const { compositeScore, riskCategory, auditFrequency } = result;
+        const previousScores = previous && savedGroupScores(previous);
+
+        const result = computeRamMatrix({
+          scores: scoreInputs,
+          repeatFindingCount: repeatSummary.hasRepeatFindings
+            ? repeatSummary.repeatCount
+            : 0,
+          previous: previousScores && {
+            assessmentYear: previous.assessmentYear,
+            ...previousScores,
+          },
+        });
 
         // Update assessment only. Branch.ramScore / auditFrequency stay
         // on the last APPROVED assessment until CAE signs this one off.
         const updated = await tx.ramAssessment.update({
           where: { id: assessment.id },
           data: {
-            compositeScore,
-            riskCategory,
-            auditFrequency,
+            compositeScore: result.compositeScore,
             rawCompositeScore: result.rawCompositeScore,
+            riskCategory: result.rating,
+            auditFrequency: result.auditFrequency,
+            businessRiskScore: result.businessRiskScore,
+            controlRiskScore: result.controlRiskScore,
+            rawControlRiskScore: result.rawControlRiskScore,
+            businessRiskLevel: result.businessRiskLevel,
+            controlRiskLevel: result.controlRiskLevel,
+            businessRiskTrend: result.businessRiskTrend,
+            controlRiskTrend: result.controlRiskTrend,
+            trendComparedToYear: result.trendComparedToYear,
             repeatUpliftApplied: result.repeatUpliftApplied,
             repeatFindingCount: result.repeatFindingCount,
             status: "COMPUTED",
@@ -121,14 +137,7 @@ export async function computeRamAssessment(input: { assessmentId: string }) {
           },
         });
 
-        return {
-          assessment: updated,
-          upliftData: {
-            upliftApplied: uplift.upliftApplied,
-            repeatCount: uplift.repeatCount,
-            rawComposite,
-          },
-        };
+        return updated;
       },
     );
 
@@ -136,13 +145,10 @@ export async function computeRamAssessment(input: { assessmentId: string }) {
     return {
       success: true as const,
       data: {
-        id: result.assessment.id,
-        compositeScore: Number(result.assessment.compositeScore),
-        riskCategory: result.assessment.riskCategory,
-        auditFrequency: result.assessment.auditFrequency,
-        repeatUpliftApplied: result.upliftData.upliftApplied,
-        repeatFindingCount: result.upliftData.repeatCount,
-        rawCompositeScore: result.upliftData.rawComposite,
+        id: result.id,
+        compositeScore: Number(result.compositeScore),
+        riskCategory: result.riskCategory,
+        auditFrequency: result.auditFrequency,
       },
     };
   } catch (error) {

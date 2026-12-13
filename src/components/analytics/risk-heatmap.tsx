@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Target } from "@/lib/icons";
+import { RiskRating } from "@/components/ram/risk-rating";
 
 interface RiskHeatmapProps {
   data: Array<{
@@ -35,14 +36,10 @@ interface RiskHeatmapProps {
   }>;
 }
 
-const RISK_COLORS: Record<string, string> = {
-  HIGH: "bg-red-100 text-red-800 border-red-300",
-  MEDIUM: "bg-amber-100 text-amber-800 border-amber-300",
-  LOW: "bg-green-100 text-green-800 border-green-300",
-};
-
 export function RiskHeatmap({ data }: RiskHeatmapProps) {
-  const highRisk = data.filter((b) => b.riskCategory === "HIGH").length;
+  const highRisk = data.filter(
+    (b) => b.riskCategory !== "MEDIUM" && b.riskCategory !== "LOW",
+  ).length;
   const mediumRisk = data.filter((b) => b.riskCategory === "MEDIUM").length;
   const lowRisk = data.filter((b) => b.riskCategory === "LOW").length;
 
@@ -58,7 +55,7 @@ export function RiskHeatmap({ data }: RiskHeatmapProps) {
         </CardDescription>
         <div className="flex gap-4 pt-2">
           <span className="text-muted-foreground text-sm">
-            High Risk:{" "}
+            High and above:{" "}
             <span className="font-semibold text-red-600">{highRisk}</span>
           </span>
           <span className="text-muted-foreground text-sm">
@@ -109,12 +106,7 @@ export function RiskHeatmap({ data }: RiskHeatmapProps) {
                         : "—"}
                     </TableCell>
                     <TableCell>
-                      <Badge
-                        variant="outline"
-                        className={RISK_COLORS[branch.riskCategory] ?? ""}
-                      >
-                        {branch.riskCategory}
-                      </Badge>
+                      <RiskRating rating={branch.riskCategory} />
                     </TableCell>
                     <TableCell>
                       {branch.auditFrequency

@@ -24,38 +24,53 @@ touching the same table could silently diverge. Every one of these
 computations is centralized in one pure function, called from exactly the
 server actions and jobs that need it, and covered by a unit test beside it.
 
-## RAM: branch risk scoring (`src/lib/ram-engine.ts`)
+## RAM: branch risk rating (`src/lib/ram-risk-matrix.ts`)
 
-RAM (Risk Assessment Model) turns 19 weighted parameter scores into a branch's
-audit frequency for the coming cycle.
+RAM (Risk Assessment Model) turns weighted parameter scores into a branch's
+risk rating and its audit frequency. Parameters belong to one of two groups,
+business risk and control risk, and each group gets its own weighted average:
 
 ```
-composite = Σ(score_i × weight_i) / Σ(weight_i)
+group score = Σ(score_i × weight_i) / Σ(weight_i)
 ```
 
-The division by total weight (not by 19) means a branch missing some
-parameters — inactive ones, say — still gets a fair composite instead of one
-silently dragged toward zero. `computeCompositeScore` throws on an empty
-input or on total weight of zero rather than returning `NaN`; a scoring bug
-upstream fails loudly here instead of silently producing a wrong risk
-category three functions later.
+The division by the group's own weight (not by the parameter count, and not by
+the total across both groups) keeps every score on the 1-5 scale.
+`computeCompositeScore` in `src/lib/ram-engine.ts` does this arithmetic and
+throws on an empty input or a total weight of zero rather than returning `NaN`.
+A bank with no active parameter in one group cannot be rated, and the compute
+action says so.
 
-The composite (1-5, higher is riskier) maps to a category and then to an
-audit frequency, both via configurable thresholds (defaults: `>3.5` HIGH →
-12 months, `>=2.5` MEDIUM → 18 months, else LOW → 24 months). Thresholds are
-per-tenant overridable, but the boundary comparisons are asymmetric on
-purpose — `>` for HIGH, `>=` for MEDIUM — so a composite of exactly `2.5`
-lands in MEDIUM, not LOW.
+Each score maps to a level: above `3.5` is HIGH, `2.5` and above is MEDIUM,
+otherwise LOW. The comparisons are asymmetric on purpose, so exactly `2.5` is
+MEDIUM. The two levels pick one cell of `RISK_MATRIX`:
+
+| Business / Control | LOW    | MEDIUM    | HIGH           |
+| ------------------ | ------ | --------- | -------------- |
+| HIGH               | HIGH   | VERY_HIGH | EXTREMELY_HIGH |
+| MEDIUM             | MEDIUM | HIGH      | VERY_HIGH      |
+| LOW                | LOW    | MEDIUM    | HIGH           |
+
+The rating sets the frequency: 24 months for LOW, 18 for MEDIUM, 12 for HIGH
+and above. The average of all parameters is still stored as `compositeScore`,
+for reference and for the modules that need one number, but it does not decide
+the rating. A branch with business risk 1.5 and control risk 4.5 averages 3.0,
+which the average alone would call Medium. The matrix calls it High.
+
+**Trend.** Each score is compared with the branch's latest approved assessment
+from an earlier year. A change of 0.25 or more is increasing or decreasing. With
+no earlier assessment the trend is null, never "stable".
 
 **Repeat-finding uplift.** If `detectRepeatFindingsForBranch`
 (`src/lib/repeat-finding-detector.ts`) finds the branch has open findings that
-repeat a prior closed one — either explicitly linked (`Observation.repeatOfId`)
-or matched by Postgres `pg_trgm` title similarity `> 0.5` — the raw composite
-is multiplied by 1.5× before the risk category is derived, capped at 5.0. The
-risk category and audit frequency are always derived from the **adjusted**
-score, not the raw one: `computeRamWithUplift` returns both so the UI can show
-"raised from 2.9 to 4.35 because of 2 repeat findings," but only the adjusted
-figure drives scheduling.
+repeat a prior closed one (linked through `Observation.repeatOfId`, or matched
+by Postgres `pg_trgm` title similarity `> 0.5`), the control score is multiplied
+by 1.5, capped at 5.0, before its level is derived. Repeat findings point at
+weak controls, so they leave the business score alone.
+
+**Branches rated before the matrix** have no `Branch.ramRating`.
+`branchRiskRating` gives them the rating their cached score always gave, and
+every reader goes through it.
 
 ## RBIA scoring: examination tree roll-up (`src/lib/rbia-scoring-engine.ts`)
 
@@ -173,11 +188,9 @@ re-notify.
 
 ## Where these engines are not the last word
 
-- The RAM composite in `computeRam` is a **snapshot** function — recomputing
-  an assessment from stored parameter scores. The uplift-aware
-  `computeRamWithUplift` is the one actually called when a new assessment is
-  created; do not call the plain `computeRam` from new code that has repeat
-  findings to consider.
+- A RAM rating is a **snapshot**: the compute action stores the scores, levels,
+  trend and rating on the assessment, and approval publishes the rating to
+  `Branch`. Changing a weight later does not change an approved rating.
 - None of these modules touches the database directly except
   `detectRepeatFindingsForBranch`, which is intentionally the one exception —
   it needs `pg_trgm` similarity, which only Postgres can compute. The

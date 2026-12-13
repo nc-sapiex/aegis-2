@@ -1,5 +1,6 @@
 import { prismaForTenant } from "@/data-access/prisma";
 import { requirePermission } from "@/lib/guards";
+import { branchRiskRating } from "@/lib/ram-risk-matrix";
 import { getAnnualPlanYears } from "@/data-access/annual-plans";
 import {
   getAvailableAnnualPlanActions,
@@ -92,7 +93,13 @@ export default async function AuditPlansPage() {
   // Fetch branches for what-if simulator (R53)
   const branches = await db.branch.findMany({
     where: { tenantId },
-    select: { id: true, code: true, name: true, ramScore: true },
+    select: {
+      id: true,
+      code: true,
+      name: true,
+      ramScore: true,
+      ramRating: true,
+    },
     orderBy: { code: "asc" },
   });
 
@@ -100,7 +107,10 @@ export default async function AuditPlansPage() {
     id: b.id,
     code: b.code,
     name: b.name,
-    ramScore: b.ramScore ? Number(b.ramScore) : null,
+    rating: branchRiskRating({
+      ramRating: b.ramRating,
+      ramScore: b.ramScore === null ? null : Number(b.ramScore),
+    }),
   }));
 
   // Fetch team members (auditors) for surprise audit team lead selection (R71)
@@ -144,7 +154,7 @@ export default async function AuditPlansPage() {
           Annual Audit Plans
         </h1>
         <p className="text-muted-foreground text-sm">
-          Generate and manage audit plans based on RAM scores and audit
+          Generate and manage audit plans based on risk ratings and audit
           frequency
         </p>
       </div>
@@ -156,10 +166,9 @@ export default async function AuditPlansPage() {
         <CardHeader>
           <CardTitle>Generate Annual Audit Plan</CardTitle>
           <CardDescription>
-            Auto-schedule branch audits based on RAM scores, audit frequency,
-            and last audit date. High-risk branches (RAM &gt; 3.5) are scheduled
-            for 12-month audits, medium-risk (2.5-3.5) for 18-month audits, and
-            low-risk (&lt; 2.5) for 24-month audits.
+            Schedules branch audits from the risk rating, audit frequency and
+            last audit date. Branches rated High or above are audited every 12
+            months, Medium every 18 and Low every 24.
           </CardDescription>
         </CardHeader>
         <CardContent>

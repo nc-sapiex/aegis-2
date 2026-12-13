@@ -20,9 +20,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
 import { generateAnnualPlan } from "@/actions/audit-plans/generate-annual-plan";
 import type { BranchAuditSchedule } from "@/data-access/audit-plans";
+import { RiskRating } from "@/components/ram/risk-rating";
 
 /**
  * Get fiscal year options (current FY and next 2 FYs).
@@ -110,15 +110,6 @@ export function PlanGenerator() {
     }
   };
 
-  // Get priority badge variant
-  const getPriorityVariant = (
-    priority: "HIGH" | "MEDIUM" | "LOW",
-  ): "destructive" | "default" | "secondary" => {
-    if (priority === "HIGH") return "destructive";
-    if (priority === "MEDIUM") return "default";
-    return "secondary";
-  };
-
   // Get quarter label
   const getQuarterLabel = (quarter: string): string => {
     const labels: Record<string, string> = {
@@ -183,7 +174,7 @@ export function PlanGenerator() {
                 <TableHead className="text-right">RAM Score</TableHead>
                 <TableHead>Last Audit</TableHead>
                 <TableHead>Next Audit</TableHead>
-                <TableHead>Priority</TableHead>
+                <TableHead>Risk Rating</TableHead>
                 <TableHead>Quarter</TableHead>
               </TableRow>
             </TableHeader>
@@ -206,9 +197,7 @@ export function PlanGenerator() {
                     {format(new Date(schedule.nextAuditDate), "PP")}
                   </TableCell>
                   <TableCell>
-                    <Badge variant={getPriorityVariant(schedule.priority)}>
-                      {schedule.priority}
-                    </Badge>
+                    <RiskRating rating={schedule.priority} />
                   </TableCell>
                   <TableCell>
                     {getQuarterLabel(schedule.quarterAssigned)}

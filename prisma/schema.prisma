@@ -794,6 +794,8 @@ model Branch {
   staffStrength   Int?
   ramScore        Decimal?  @db.Decimal(5, 2) // Latest RAM composite score (cached)
   auditFrequency  Int?      // Derived audit frequency in months
+  ramRating          String?   // Latest approved matrix rating (cached)
+  ramRiskIncreasing  Boolean   @default(false) // Either risk rising at that approval
   lastAuditDate   DateTime?
   lastAuditRating String?   // "VERY_GOOD", "GOOD", "SATISFACTORY", "MODERATE", "POOR"
 
@@ -1053,8 +1055,19 @@ model RamAssessment {
 
   assessmentYear  String   // Indian FY e.g., "2025-26"
   compositeScore  Decimal? @db.Decimal(5, 2)
-  riskCategory    String?  // "HIGH", "MEDIUM", "LOW"
+  riskCategory    String?  // Matrix rating: LOW, MEDIUM, HIGH, VERY_HIGH, EXTREMELY_HIGH
   auditFrequency  Int?     // Derived: months between audits
+
+  // Business × control risk matrix (src/lib/ram-risk-matrix.ts). Null on an
+  // assessment computed before the matrix.
+  businessRiskScore    Decimal? @db.Decimal(5, 2)
+  controlRiskScore     Decimal? @db.Decimal(5, 2)  // After repeat uplift
+  rawControlRiskScore  Decimal? @db.Decimal(5, 2)  // Before repeat uplift
+  businessRiskLevel    String?  // LOW, MEDIUM, HIGH
+  controlRiskLevel     String?  // LOW, MEDIUM, HIGH
+  businessRiskTrend    String?  // INCREASING, STABLE, DECREASING; null with nothing to compare
+  controlRiskTrend     String?
+  trendComparedToYear  String?  // Assessment year the trends compare with
 
   // Repeat finding uplift tracking (R40)
   rawCompositeScore    Decimal? @db.Decimal(5, 2)  // Score before repeat uplift

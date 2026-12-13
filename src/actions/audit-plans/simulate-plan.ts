@@ -6,12 +6,18 @@ import { hasPermission, type Role } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
 import { computeNextAuditDate } from "@/data-access/audit-plans";
 import type { BranchAuditSchedule } from "@/data-access/audit-plans";
+import {
+  branchRiskRating,
+  ratingFrequency,
+  RISK_RATINGS,
+  type RiskRating,
+} from "@/lib/ram-risk-matrix";
 import { z } from "zod";
 
 /**
  * Input schema for what-if simulation.
  *
- * Users can override RAM scores for specific branches to see
+ * Users can override the risk rating of specific branches to see
  * how the annual audit plan changes. No DB writes.
  */
 const SimulatePlanSchema = z.object({
@@ -22,7 +28,7 @@ const SimulatePlanSchema = z.object({
     .array(
       z.object({
         branchId: z.string().uuid("Invalid branch ID"),
-        ramScore: z.number().min(0).max(5, "RAM score must be between 0 and 5"),
+        rating: z.enum(RISK_RATINGS, "Choose a risk rating"),
       }),
     )
     .min(1, "At least one override is required")
@@ -35,10 +41,8 @@ export type SimulationResult = {
   branchId: string;
   branchCode: string;
   branchName: string;
-  originalRamScore: number | null;
-  simulatedRamScore: number;
-  originalPriority: "HIGH" | "MEDIUM" | "LOW";
-  simulatedPriority: "HIGH" | "MEDIUM" | "LOW";
+  originalRating: RiskRating;
+  simulatedRating: RiskRating;
   originalFrequency: number;
   simulatedFrequency: number;
   originalNextAudit: Date;
@@ -47,36 +51,15 @@ export type SimulationResult = {
 };
 
 /**
- * Derive audit frequency from RAM score.
- * >3.5 → 12 months, 2.5-3.5 → 18 months, <2.5 → 24 months
- */
-function frequencyFromRam(ramScore: number | null): number {
-  if (!ramScore) return 24;
-  if (ramScore > 3.5) return 12;
-  if (ramScore >= 2.5) return 18;
-  return 24;
-}
-
-/**
- * Get priority from RAM score.
- */
-function priorityFromRam(ramScore: number | null): "HIGH" | "MEDIUM" | "LOW" {
-  if (!ramScore) return "LOW";
-  if (ramScore > 3.5) return "HIGH";
-  if (ramScore >= 2.5) return "MEDIUM";
-  return "LOW";
-}
-
-/**
  * What-if simulation for audit planning (R53).
  *
- * Allows users to adjust RAM scores hypothetically and see how the audit
- * plan changes — frequencies, priorities, and next audit dates — without
+ * Allows users to adjust risk ratings hypothetically and see how the audit
+ * plan changes — frequencies and next audit dates — without
  * writing anything to the database.
  *
  * Security: Requires audit_plan:create permission, tenant-scoped queries.
  *
- * @param input - Fiscal year + array of { branchId, ramScore } overrides
+ * @param input - Fiscal year + array of { branchId, rating } overrides
  * @returns Simulation results showing original vs simulated values per branch
  */
 export async function simulatePlan(input: SimulatePlanInput): Promise<{
@@ -120,7 +103,7 @@ export async function simulatePlan(input: SimulatePlanInput): Promise<{
 
     // Build overrides map for O(1) lookup
     const overrideMap = new Map(
-      validated.overrides.map((o) => [o.branchId, o.ramScore]),
+      validated.overrides.map((o) => [o.branchId, o.rating]),
     );
 
     // Fetch branches involved in overrides
@@ -134,6 +117,7 @@ export async function simulatePlan(input: SimulatePlanInput): Promise<{
         code: true,
         name: true,
         ramScore: true,
+        ramRating: true,
         lastAuditDate: true,
         auditFrequency: true,
       },
@@ -145,14 +129,14 @@ export async function simulatePlan(input: SimulatePlanInput): Promise<{
 
     // Compute simulation results
     const results: SimulationResult[] = branches.map((branch) => {
-      const originalRam =
-        branch.ramScore !== null && branch.ramScore !== undefined
-          ? Number(branch.ramScore)
-          : null;
-      const simulatedRam = overrideMap.get(branch.id)!;
+      const originalRating = branchRiskRating({
+        ramRating: branch.ramRating,
+        ramScore: branch.ramScore === null ? null : Number(branch.ramScore),
+      });
+      const simulatedRating = overrideMap.get(branch.id)!;
 
-      const originalFreq = frequencyFromRam(originalRam);
-      const simulatedFreq = frequencyFromRam(simulatedRam);
+      const originalFreq = ratingFrequency(originalRating);
+      const simulatedFreq = ratingFrequency(simulatedRating);
 
       const originalNext = computeNextAuditDate(
         branch.lastAuditDate,
@@ -163,43 +147,35 @@ export async function simulatePlan(input: SimulatePlanInput): Promise<{
         simulatedFreq,
       );
 
-      const originalPriority = priorityFromRam(originalRam);
-      const simulatedPriority = priorityFromRam(simulatedRam);
-
       return {
         branchId: branch.id,
         branchCode: branch.code,
         branchName: branch.name,
-        originalRamScore: originalRam,
-        simulatedRamScore: simulatedRam,
-        originalPriority,
-        simulatedPriority,
+        originalRating,
+        simulatedRating,
         originalFrequency: originalFreq,
         simulatedFrequency: simulatedFreq,
         originalNextAudit: originalNext,
         simulatedNextAudit: simulatedNext,
-        changed:
-          originalFreq !== simulatedFreq ||
-          originalPriority !== simulatedPriority,
+        changed: originalRating !== simulatedRating,
       };
     });
 
     // Summary statistics
+    const highOrAbove = (r: RiskRating) => r !== "LOW" && r !== "MEDIUM";
     const summary = {
       totalBranches: results.length,
       branchesAffected: results.filter((r) => r.changed).length,
-      highRiskOriginal: results.filter((r) => r.originalPriority === "HIGH")
+      highRiskOriginal: results.filter((r) => highOrAbove(r.originalRating))
         .length,
-      highRiskSimulated: results.filter((r) => r.simulatedPriority === "HIGH")
+      highRiskSimulated: results.filter((r) => highOrAbove(r.simulatedRating))
         .length,
-      mediumRiskOriginal: results.filter((r) => r.originalPriority === "MEDIUM")
+      mediumRiskOriginal: results.filter((r) => r.originalRating === "MEDIUM")
         .length,
-      mediumRiskSimulated: results.filter(
-        (r) => r.simulatedPriority === "MEDIUM",
-      ).length,
-      lowRiskOriginal: results.filter((r) => r.originalPriority === "LOW")
+      mediumRiskSimulated: results.filter((r) => r.simulatedRating === "MEDIUM")
         .length,
-      lowRiskSimulated: results.filter((r) => r.simulatedPriority === "LOW")
+      lowRiskOriginal: results.filter((r) => r.originalRating === "LOW").length,
+      lowRiskSimulated: results.filter((r) => r.simulatedRating === "LOW")
         .length,
     };
 

@@ -38,7 +38,13 @@ export const PLAN_ENGAGEMENT_SELECT = {
   completionDate: true,
   auditPlan: { select: { quarter: true } },
   branch: {
-    select: { code: true, name: true, ramScore: true, auditFrequency: true },
+    select: {
+      code: true,
+      name: true,
+      ramScore: true,
+      ramRating: true,
+      auditFrequency: true,
+    },
   },
 } satisfies Prisma.AuditEngagementSelect;
 

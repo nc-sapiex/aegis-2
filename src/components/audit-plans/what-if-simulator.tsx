@@ -4,8 +4,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -39,12 +37,22 @@ import {
   simulatePlan,
   type SimulationResult,
 } from "@/actions/audit-plans/simulate-plan";
+import { RiskRating } from "@/components/ram/risk-rating";
+import {
+  isRiskRating,
+  RISK_RATINGS,
+  riskRatingLabel,
+  type RiskRating as RiskRatingValue,
+} from "@/lib/ram-risk-matrix";
+
+/** Select needs a non-empty value for "leave this branch alone". */
+const NO_CHANGE = "NO_CHANGE";
 
 type Branch = {
   id: string;
   code: string;
   name: string;
-  ramScore: number | null;
+  rating: RiskRatingValue;
 };
 
 interface WhatIfSimulatorProps {
@@ -70,14 +78,16 @@ function getFiscalYearOptions(): string[] {
 /**
  * What-If Simulation Panel (R53)
  *
- * Allows users to hypothetically adjust RAM scores for branches and
- * see the impact on audit scheduling — frequencies, priorities, and dates.
+ * Allows users to hypothetically change branch risk ratings and see the
+ * impact on audit scheduling — frequencies and dates.
  * Read-only simulation; no database changes.
  */
 export function WhatIfSimulator({ branches }: WhatIfSimulatorProps) {
   const fiscalYearOptions = getFiscalYearOptions();
   const [selectedFY, setSelectedFY] = useState(fiscalYearOptions[0]);
-  const [overrides, setOverrides] = useState<Map<string, number>>(new Map());
+  const [overrides, setOverrides] = useState<Map<string, RiskRatingValue>>(
+    new Map(),
+  );
   const [results, setResults] = useState<SimulationResult[] | null>(null);
   const [summary, setSummary] = useState<{
     totalBranches: number;
@@ -91,20 +101,19 @@ export function WhatIfSimulator({ branches }: WhatIfSimulatorProps) {
   } | null>(null);
   const [isSimulating, setIsSimulating] = useState(false);
 
-  const handleScoreChange = (branchId: string, value: string) => {
-    const score = parseFloat(value);
+  const handleRatingChange = (branchId: string, value: string) => {
     const newOverrides = new Map(overrides);
-    if (isNaN(score) || value === "") {
-      newOverrides.delete(branchId);
+    if (isRiskRating(value)) {
+      newOverrides.set(branchId, value);
     } else {
-      newOverrides.set(branchId, Math.min(5, Math.max(0, score)));
+      newOverrides.delete(branchId);
     }
     setOverrides(newOverrides);
   };
 
   const handleSimulate = async () => {
     if (overrides.size === 0) {
-      toast.error("Adjust at least one branch's RAM score to simulate.");
+      toast.error("Change at least one branch's rating to simulate.");
       return;
     }
 
@@ -116,9 +125,9 @@ export function WhatIfSimulator({ branches }: WhatIfSimulatorProps) {
       const result = await simulatePlan({
         fiscalYear: selectedFY,
         overrides: Array.from(overrides.entries()).map(
-          ([branchId, ramScore]) => ({
+          ([branchId, rating]) => ({
             branchId,
-            ramScore,
+            rating,
           }),
         ),
       });
@@ -145,14 +154,6 @@ export function WhatIfSimulator({ branches }: WhatIfSimulatorProps) {
     setSummary(null);
   };
 
-  const getPriorityVariant = (
-    priority: "HIGH" | "MEDIUM" | "LOW",
-  ): "destructive" | "default" | "secondary" => {
-    if (priority === "HIGH") return "destructive";
-    if (priority === "MEDIUM") return "default";
-    return "secondary";
-  };
-
   return (
     <Card>
       <CardHeader>
@@ -161,8 +162,8 @@ export function WhatIfSimulator({ branches }: WhatIfSimulatorProps) {
           What-If Simulation
         </CardTitle>
         <CardDescription>
-          Adjust RAM scores hypothetically and see how the audit plan changes.
-          No changes are saved — this is a read-only planning tool.
+          Change branch risk ratings and see how the audit plan would change. No
+          changes are saved — this is a read-only planning tool.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -205,7 +206,7 @@ export function WhatIfSimulator({ branches }: WhatIfSimulatorProps) {
         {/* Branch Score Overrides */}
         <div>
           <h4 className="mb-3 text-sm font-medium">
-            Adjust RAM Scores ({overrides.size} override
+            Change Risk Ratings ({overrides.size} override
             {overrides.size !== 1 ? "s" : ""})
           </h4>
           <div className="max-h-[300px] overflow-y-auto rounded-md border">
@@ -213,8 +214,8 @@ export function WhatIfSimulator({ branches }: WhatIfSimulatorProps) {
               <TableHeader>
                 <TableRow>
                   <TableHead>Branch</TableHead>
-                  <TableHead className="text-right">Current RAM</TableHead>
-                  <TableHead className="w-[140px]">Simulated RAM</TableHead>
+                  <TableHead>Current Rating</TableHead>
+                  <TableHead className="w-[190px]">Simulated Rating</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -226,24 +227,31 @@ export function WhatIfSimulator({ branches }: WhatIfSimulatorProps) {
                         {branch.name}
                       </span>
                     </TableCell>
-                    <TableCell className="text-right">
-                      {branch.ramScore !== null
-                        ? Number(branch.ramScore).toFixed(2)
-                        : "N/A"}
+                    <TableCell>
+                      <RiskRating rating={branch.rating} />
                     </TableCell>
                     <TableCell>
-                      <Input
-                        type="number"
-                        step="0.1"
-                        min="0"
-                        max="5"
-                        placeholder="—"
-                        value={overrides.get(branch.id)?.toString() ?? ""}
-                        onChange={(e) =>
-                          handleScoreChange(branch.id, e.target.value)
+                      <Select
+                        value={overrides.get(branch.id) ?? NO_CHANGE}
+                        onValueChange={(value) =>
+                          handleRatingChange(branch.id, value)
                         }
-                        className="h-8 w-[100px]"
-                      />
+                      >
+                        <SelectTrigger
+                          aria-label={`Simulated rating for ${branch.code}`}
+                          className="h-8 w-[160px]"
+                        >
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value={NO_CHANGE}>No change</SelectItem>
+                          {RISK_RATINGS.map((rating) => (
+                            <SelectItem key={rating} value={rating}>
+                              {riskRatingLabel(rating)}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -276,7 +284,7 @@ export function WhatIfSimulator({ branches }: WhatIfSimulatorProps) {
                     {summary.highRiskSimulated}
                   </span>
                 </div>
-                <p className="text-muted-foreground text-xs">High Risk</p>
+                <p className="text-muted-foreground text-xs">High and Above</p>
               </CardContent>
             </Card>
             <Card>
@@ -317,8 +325,7 @@ export function WhatIfSimulator({ branches }: WhatIfSimulatorProps) {
               <TableHeader>
                 <TableRow>
                   <TableHead>Branch</TableHead>
-                  <TableHead className="text-center">RAM Score</TableHead>
-                  <TableHead className="text-center">Priority</TableHead>
+                  <TableHead className="text-center">Risk Rating</TableHead>
                   <TableHead className="text-center">Frequency (mo)</TableHead>
                   <TableHead className="text-center">Next Audit</TableHead>
                   <TableHead className="text-center">Impact</TableHead>
@@ -339,25 +346,9 @@ export function WhatIfSimulator({ branches }: WhatIfSimulatorProps) {
                       </span>
                     </TableCell>
                     <TableCell className="text-center">
-                      <span className="text-muted-foreground">
-                        {r.originalRamScore?.toFixed(2) ?? "N/A"}
-                      </span>
+                      <RiskRating rating={r.originalRating} />
                       <ArrowRight className="text-muted-foreground mx-1 inline h-3 w-3" />
-                      <span className="font-medium">
-                        {r.simulatedRamScore.toFixed(2)}
-                      </span>
-                    </TableCell>
-                    <TableCell className="text-center">
-                      <Badge
-                        variant={getPriorityVariant(r.originalPriority)}
-                        className="mr-1"
-                      >
-                        {r.originalPriority}
-                      </Badge>
-                      <ArrowRight className="text-muted-foreground mx-1 inline h-3 w-3" />
-                      <Badge variant={getPriorityVariant(r.simulatedPriority)}>
-                        {r.simulatedPriority}
-                      </Badge>
+                      <RiskRating rating={r.simulatedRating} />
                     </TableCell>
                     <TableCell className="text-center">
                       <span className="text-muted-foreground">

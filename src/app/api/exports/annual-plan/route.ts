@@ -6,6 +6,7 @@ import { prismaForTenant } from "@/lib/prisma";
 import { hasPermission } from "@/lib/permissions";
 import { statusWord } from "@/lib/annual-plan-state-machine";
 import { fiscalYearLabel, getQuarterLabel } from "@/lib/fiscal-year";
+import { riskRatingLabel } from "@/lib/ram-risk-matrix";
 import { formatDate } from "@/lib/utils";
 import {
   createWorkbook,
@@ -26,6 +27,7 @@ const COLUMNS = [
   { header: "Planned Start", key: "plannedStart", width: 14 },
   { header: "Planned End", key: "plannedEnd", width: 14 },
   { header: "RAM Score", key: "ramScore", width: 11 },
+  { header: "Risk Rating", key: "riskRating", width: 15 },
   { header: "Audit Frequency (months)", key: "auditFrequency", width: 14 },
 ];
 
@@ -92,6 +94,7 @@ export async function GET(request: NextRequest) {
       plannedStart: formatDateIndian(row.plannedStart),
       plannedEnd: formatDateIndian(row.plannedEnd),
       ramScore: row.ramScore,
+      riskRating: row.ramRating ? riskRatingLabel(row.ramRating) : "",
       auditFrequency: row.auditFrequency,
     }));
 

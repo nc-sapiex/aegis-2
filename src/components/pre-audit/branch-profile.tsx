@@ -1,3 +1,4 @@
+import { RiskRating } from "@/components/ram/risk-rating";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -220,25 +221,13 @@ export function BranchProfile({ data }: BranchProfileProps) {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-muted-foreground text-sm">
-                    Composite Score
+                    Overall Average
                   </p>
                   <p className="text-3xl font-bold">
                     {ramBreakdown.compositeScore.toFixed(2)}
                   </p>
                 </div>
-                {ramBreakdown.riskCategory && (
-                  <Badge
-                    className={
-                      ramBreakdown.riskCategory === "HIGH"
-                        ? "bg-red-100 text-red-800"
-                        : ramBreakdown.riskCategory === "MEDIUM"
-                          ? "bg-yellow-100 text-yellow-800"
-                          : "bg-green-100 text-green-800"
-                    }
-                  >
-                    {ramBreakdown.riskCategory}
-                  </Badge>
-                )}
+                <RiskRating rating={ramBreakdown.riskCategory} />
               </div>
 
               {ramBreakdown.assessmentYear && (
@@ -251,31 +240,26 @@ export function BranchProfile({ data }: BranchProfileProps) {
               )}
 
               <div className="space-y-3">
-                <div>
-                  <div className="mb-1 flex items-center justify-between">
-                    <p className="text-sm font-medium">Business Risk Score</p>
-                    <p className="text-sm font-semibold">
-                      {ramBreakdown.businessRiskScore.toFixed(2)}
-                    </p>
+                {(
+                  [
+                    ["Business Risk Score", ramBreakdown.businessRiskScore],
+                    ["Control Risk Score", ramBreakdown.controlRiskScore],
+                  ] as const
+                ).map(([label, score]) => (
+                  <div key={label}>
+                    <div className="mb-1 flex items-center justify-between">
+                      <p className="text-sm font-medium">{label}</p>
+                      <p className="text-sm font-semibold">
+                        {score === null ? "—" : score.toFixed(2)}
+                      </p>
+                    </div>
+                    <Progress
+                      value={((score ?? 0) / 5) * 100}
+                      aria-label={label}
+                      className="h-2"
+                    />
                   </div>
-                  <Progress
-                    value={(ramBreakdown.businessRiskScore / 5) * 100}
-                    className="h-2"
-                  />
-                </div>
-
-                <div>
-                  <div className="mb-1 flex items-center justify-between">
-                    <p className="text-sm font-medium">Control Risk Score</p>
-                    <p className="text-sm font-semibold">
-                      {ramBreakdown.controlRiskScore.toFixed(2)}
-                    </p>
-                  </div>
-                  <Progress
-                    value={(ramBreakdown.controlRiskScore / 5) * 100}
-                    className="h-2"
-                  />
-                </div>
+                ))}
               </div>
             </div>
           ) : (

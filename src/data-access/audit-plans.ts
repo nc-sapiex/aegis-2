@@ -3,6 +3,11 @@ import { addMonths, isAfter } from "date-fns";
 import { prismaForTenant } from "./prisma";
 import type { AuthSession as Session } from "@/lib/auth";
 import type { Quarter } from "@/generated/prisma/enums";
+import {
+  branchRiskRating,
+  planningRank,
+  type RiskRating,
+} from "@/lib/ram-risk-matrix";
 
 /**
  * Branch audit schedule for annual plan generation.
@@ -14,7 +19,8 @@ export type BranchAuditSchedule = {
   ramScore: number | null;
   lastAuditDate: Date | null;
   nextAuditDate: Date;
-  priority: "HIGH" | "MEDIUM" | "LOW";
+  /** The branch's risk matrix rating. */
+  priority: RiskRating;
   quarterAssigned: Quarter;
   auditFrequency: number | null;
 };
@@ -74,36 +80,16 @@ function getQuarterForDate(date: Date): Quarter {
 }
 
 /**
- * Get priority level based on RAM score.
- *
- * - HIGH: RAM > 3.5 (high risk, audit every 12 months)
- * - MEDIUM: RAM 2.5-3.5 (medium risk, audit every 18 months)
- * - LOW: RAM < 2.5 (low risk, audit every 24 months)
- *
- * @param ramScore - RAM composite score (nullable)
- * @returns Priority level
- */
-function getPriorityFromRamScore(
-  ramScore: number | null,
-): "HIGH" | "MEDIUM" | "LOW" {
-  if (!ramScore) return "LOW"; // Unknown risk = low priority
-
-  if (ramScore > 3.5) return "HIGH";
-  if (ramScore >= 2.5) return "MEDIUM";
-  return "LOW";
-}
-
-/**
  * Get all branches with computed audit schedules for annual plan generation.
  *
  * Fetches all branches, computes next audit date based on RAM-derived frequency
- * and last audit date, assigns priority and quarter.
+ * and last audit date, assigns the risk rating and quarter.
  *
  * Security: Uses session for tenant isolation via prismaForTenant.
  *
  * @param session - User session with tenantId
  * @param fiscalYear - Fiscal year label (e.g., "2025-26") — currently unused, reserved for future filtering
- * @returns Array of branch audit schedules sorted by next audit date (urgent first)
+ * @returns Schedules with the highest risk first, then the earliest next audit
  */
 export async function getBranchesForAnnualPlan(
   session: Session,
@@ -120,6 +106,8 @@ export async function getBranchesForAnnualPlan(
       code: true,
       name: true,
       ramScore: true,
+      ramRating: true,
+      ramRiskIncreasing: true,
       lastAuditDate: true,
       auditFrequency: true,
     },
@@ -127,16 +115,19 @@ export async function getBranchesForAnnualPlan(
   });
 
   // Compute schedule for each branch
-  const schedules: BranchAuditSchedule[] = branches.map((branch) => {
+  const ranked = branches.map((branch) => {
     const ramScore = branch.ramScore ? Number(branch.ramScore) : null;
     const nextAuditDate = computeNextAuditDate(
       branch.lastAuditDate,
       branch.auditFrequency,
     );
-    const priority = getPriorityFromRamScore(ramScore);
+    const priority = branchRiskRating({
+      ramRating: branch.ramRating,
+      ramScore,
+    });
     const quarterAssigned = getQuarterForDate(nextAuditDate);
 
-    return {
+    const schedule: BranchAuditSchedule = {
       branchId: branch.id,
       branchCode: branch.code,
       branchName: branch.name,
@@ -147,12 +138,15 @@ export async function getBranchesForAnnualPlan(
       quarterAssigned,
       auditFrequency: branch.auditFrequency,
     };
+    return { schedule, rank: planningRank(priority, branch.ramRiskIncreasing) };
   });
 
-  // Sort by next audit date (urgent audits first)
-  schedules.sort(
-    (a, b) => a.nextAuditDate.getTime() - b.nextAuditDate.getTime(),
+  // Highest risk first, then the earliest next audit.
+  ranked.sort(
+    (a, b) =>
+      b.rank - a.rank ||
+      a.schedule.nextAuditDate.getTime() - b.schedule.nextAuditDate.getTime(),
   );
 
-  return schedules;
+  return ranked.map((r) => r.schedule);
 }

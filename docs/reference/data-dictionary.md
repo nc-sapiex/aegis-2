@@ -4,7 +4,7 @@
 > Produced by `scripts/generate-reference-docs.mjs` from `prisma/schema.prisma`
 > and the `src/` tree. Regenerate with `pnpm docs:reference`.
 >
-> Source commit: `ab23aa2` (feat/sdd-module-wave)
+> Source commit: `a854ed6` (feat/ram-risk-matrix-trend)
 
 Every table AEGIS maintains, with its columns, types and relationships.
 **119 models** and **41 enumerations**.
@@ -631,6 +631,7 @@ Indexes and constraints:
 | `businessSize` | Decimal `@db.Decimal` | yes |  |  |  |
 | `staffStrength` | Int | yes |  |  |  |
 | `ramScore` | Decimal `@db.Decimal` | yes |  |  |  |
+| `ramRiskIncreasing` | Boolean | no |  | `false` |  |
 | `lastAuditDate` | DateTime | yes |  |  |  |
 | `hasForex` | Boolean | no |  | `false` | Module applicability profile (spec §6.2) |
 | `hasCurrencyChest` | Boolean | no |  | `false` |  |
@@ -853,6 +854,10 @@ Indexes and constraints:
 | `branchId` | String `@db.Uuid` | no |  |  |  |
 | `branch` | Branch | no | FK→Branch |  | relation |
 | `compositeScore` | Decimal `@db.Decimal` | yes |  |  |  |
+| `businessRiskScore` | Decimal `@db.Decimal` | yes |  |  | Business × control risk matrix (src/lib/ram-risk-matrix.ts). Null on an assessment computed before the matrix. |
+| `controlRiskScore` | Decimal `@db.Decimal` | yes |  |  |  |
+| `rawControlRiskScore` | Decimal `@db.Decimal` | yes |  |  |  |
+| `controlRiskTrend` | String | yes |  |  |  |
 | `rawCompositeScore` | Decimal `@db.Decimal` | yes |  |  | Repeat finding uplift tracking (R40) |
 | `repeatUpliftApplied` | Boolean | no |  | `false` |  |
 | `repeatFindingCount` | Int | no |  | `0` |  |

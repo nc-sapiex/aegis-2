@@ -21,7 +21,7 @@ import { BRANCH_A, USER_A, USER_B, fakeSession } from "@/test/factories";
 
 const ASSESSMENT_A = "51515151-5151-4151-8151-515151515151";
 
-function approvalTx(computedById: string) {
+function approvalTx(computedById: string, over: Record<string, unknown> = {}) {
   return {
     ramAssessment: {
       findFirst: vi.fn().mockResolvedValue({
@@ -31,6 +31,12 @@ function approvalTx(computedById: string) {
         computedById,
         compositeScore: 4.8,
         auditFrequency: 12,
+        riskCategory: "VERY_HIGH",
+        businessRiskLevel: "HIGH",
+        controlRiskLevel: "MEDIUM",
+        businessRiskTrend: "STABLE",
+        controlRiskTrend: "INCREASING",
+        ...over,
       }),
       update: vi.fn().mockResolvedValue({
         id: ASSESSMENT_A,
@@ -67,7 +73,12 @@ describe("approveRamAssessment", () => {
     });
     expect(tx.branch.update).toHaveBeenCalledWith({
       where: { id: BRANCH_A },
-      data: { ramScore: 4.8, auditFrequency: 12 },
+      data: {
+        ramScore: 4.8,
+        auditFrequency: 12,
+        ramRating: "VERY_HIGH",
+        ramRiskIncreasing: true,
+      },
     });
   });
 
@@ -88,6 +99,32 @@ describe("approveRamAssessment", () => {
       success: false,
       error: "The person who computed the assessment cannot approve it",
     });
+    expect(tx.branch.update).not.toHaveBeenCalled();
+  });
+
+  it("refuses an assessment computed before the risk matrix", async () => {
+    vi.mocked(getRequiredSession).mockResolvedValue(
+      fakeSession({ userId: USER_B, roles: ["CAE"] }) as never,
+    );
+    const tx = approvalTx(USER_A, {
+      riskCategory: "HIGH",
+      businessRiskLevel: null,
+      controlRiskLevel: null,
+    });
+    vi.mocked(withAuditedMutation).mockImplementation((async (
+      _actor: unknown,
+      _action: unknown,
+      fn: (t: typeof tx) => Promise<unknown>,
+    ) => fn(tx)) as never);
+
+    const result = await approveRamAssessment({ assessmentId: ASSESSMENT_A });
+
+    expect(result).toEqual({
+      success: false,
+      error:
+        "This assessment was computed before the risk matrix was added. Compute it again, then approve it.",
+    });
+    expect(tx.ramAssessment.update).not.toHaveBeenCalled();
     expect(tx.branch.update).not.toHaveBeenCalled();
   });
 });

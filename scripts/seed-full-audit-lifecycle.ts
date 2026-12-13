@@ -14,6 +14,7 @@ import { PrismaClient } from "../src/generated/prisma/client.js";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { createHash } from "crypto";
 import { withTriggersDetached } from "../src/lib/audit-triggers";
+import { computeRamMatrix } from "../src/lib/ram-risk-matrix";
 
 /* ─── Bootstrap ──────────────────────────────────────────────────────────── */
 
@@ -645,7 +646,7 @@ async function seedLifecycle() {
 
   const ramParams = await prisma.ramParameterConfig.findMany({
     where: { tenantId, isActive: true },
-    select: { id: true, code: true },
+    select: { id: true, code: true, category: true, weight: true },
     orderBy: { displayOrder: "asc" },
   });
   if (ramParams.length === 0)
@@ -713,29 +714,52 @@ async function seedLifecycle() {
     { code: "CR-09", score: 4 },
   ];
 
+  const ramParamFor = (code: string) => {
+    const param = ramParams.find((p) => p.code === code);
+    if (!param) throw new Error(`RAM param not found: ${code}`);
+    return param;
+  };
+  const ramResult = computeRamMatrix({
+    scores: ramScores.map((rs) => {
+      const param = ramParamFor(rs.code);
+      return {
+        paramCode: rs.code,
+        category: param.category,
+        score: rs.score,
+        weight: Number(param.weight),
+      };
+    }),
+    repeatFindingCount: 2,
+  });
+
   await prisma.ramAssessment.create({
     data: {
       id: ID.ram,
       tenantId,
       branchId: kothrudId,
       assessmentYear: "2025-26",
-      compositeScore: 3.8,
-      rawCompositeScore: 3.6,
-      riskCategory: "HIGH",
-      auditFrequency: 12,
-      repeatUpliftApplied: true,
-      repeatFindingCount: 2,
+      compositeScore: ramResult.compositeScore,
+      rawCompositeScore: ramResult.rawCompositeScore,
+      riskCategory: ramResult.rating,
+      auditFrequency: ramResult.auditFrequency,
+      businessRiskScore: ramResult.businessRiskScore,
+      controlRiskScore: ramResult.controlRiskScore,
+      rawControlRiskScore: ramResult.rawControlRiskScore,
+      businessRiskLevel: ramResult.businessRiskLevel,
+      controlRiskLevel: ramResult.controlRiskLevel,
+      repeatUpliftApplied: ramResult.repeatUpliftApplied,
+      repeatFindingCount: ramResult.repeatFindingCount,
       status: "APPROVED",
       computedById: priyaId,
       computedAt: d("2025-09-15T10:00:00Z"),
       approvedById: rajeshId,
       approvedAt: d("2025-09-18T14:00:00Z"),
       scores: {
-        create: ramScores.map((rs) => {
-          const param = ramParams.find((p) => p.code === rs.code);
-          if (!param) throw new Error(`RAM param not found: ${rs.code}`);
-          return { paramConfigId: param.id, score: rs.score, remarks: null };
-        }),
+        create: ramScores.map((rs) => ({
+          paramConfigId: ramParamFor(rs.code).id,
+          score: rs.score,
+          remarks: null,
+        })),
       },
     },
   });
@@ -743,10 +767,16 @@ async function seedLifecycle() {
   // Update branch RAM score
   await prisma.branch.update({
     where: { id: kothrudId },
-    data: { ramScore: 3.8, auditFrequency: 12 },
+    data: {
+      ramScore: ramResult.compositeScore,
+      auditFrequency: ramResult.auditFrequency,
+      ramRating: ramResult.rating,
+    },
   });
 
-  console.log("  ✓ RAM assessment created (composite 3.80 → HIGH)\n");
+  console.log(
+    `  ✓ RAM assessment created (business ${ramResult.businessRiskScore}, control ${ramResult.controlRiskScore} → ${ramResult.rating})\n`,
+  );
 
   /* ═════════════════════════════════════════════════════════════════════── */
   /*  PHASE 2: Engagement Setup                                            */
@@ -1904,7 +1934,7 @@ async function seedLifecycle() {
       title:
         "Internal Audit Report to the Board — Q4 FY2025-26 (January–March 2026)",
       executiveCommentary:
-        "During Q3 FY2025-26, the Internal Audit Department completed RBIA examination of the housing loan portfolio at Kothrud Branch (BR002). The branch achieved a composite RBIA score of 0.78 (GOOD band), reflecting generally sound credit practices with material exceptions in sanctioning authority compliance and NPA provisioning. Two critical observations — sanctioning authority violations affecting Rs.1.76 crore exposure and NPA provisioning shortfall of Rs.3.2 lakh with unauthorized CBS override — have been escalated through the compliance hierarchy and require Board attention.\n\nThe bank's overall audit coverage stands at 85% against the annual plan target. Risk assessment through the RAM framework has been completed for all branches, with Kothrud Branch rated HIGH risk (composite 3.8) warranting annual audit frequency. The RBIA scoring methodology was applied for the first time to housing loans, providing granular visibility into 23 compliance parameters across 6 functional areas.\n\nKey recommendations for Board consideration: (1) Approve CBS enhancement for delegation of powers enforcement — estimated cost Rs.2.5 lakh, implementation timeline 60 days; (2) Direct bank-wide review of NPA override transactions to identify any similar instances at other branches; (3) Mandate quarterly reporting of sanctions exceeding Rs.15 lakh by all branches to the Loan Committee; (4) Review adequacy of the Fair Practices Code implementation framework given multiple violations identified at Kothrud Branch.\n\nThe Internal Audit Department will continue to monitor compliance action implementation with next follow-up scheduled for March 2026.",
+        "During Q3 FY2025-26, the Internal Audit Department completed RBIA examination of the housing loan portfolio at Kothrud Branch (BR002). The branch achieved a composite RBIA score of 0.78 (GOOD band), reflecting generally sound credit practices with material exceptions in sanctioning authority compliance and NPA provisioning. Two critical observations — sanctioning authority violations affecting Rs.1.76 crore exposure and NPA provisioning shortfall of Rs.3.2 lakh with unauthorized CBS override — have been escalated through the compliance hierarchy and require Board attention.\n\nThe bank's overall audit coverage stands at 85% against the annual plan target. Risk assessment through the RAM framework has been completed for all branches, with Kothrud Branch rated EXTREMELY HIGH risk (business risk 3.60 and control risk 5.00, after the repeat finding uplift) warranting annual audit frequency. The RBIA scoring methodology was applied for the first time to housing loans, providing granular visibility into 23 compliance parameters across 6 functional areas.\n\nKey recommendations for Board consideration: (1) Approve CBS enhancement for delegation of powers enforcement — estimated cost Rs.2.5 lakh, implementation timeline 60 days; (2) Direct bank-wide review of NPA override transactions to identify any similar instances at other branches; (3) Mandate quarterly reporting of sanctions exceeding Rs.15 lakh by all branches to the Loan Committee; (4) Review adequacy of the Fair Practices Code implementation framework given multiple violations identified at Kothrud Branch.\n\nThe Internal Audit Department will continue to monitor compliance action implementation with next follow-up scheduled for March 2026.",
       generatedById: priyaId,
       generatedAt: d("2026-02-10T10:00:00Z"),
       hiaRecommendations:
@@ -2085,8 +2115,8 @@ async function seedLifecycle() {
       userId: priyaId,
       date: "2025-09-15T10:00:00Z",
       newData: {
-        compositeScore: 3.8,
-        riskCategory: "HIGH",
+        compositeScore: ramResult.compositeScore,
+        riskCategory: ramResult.rating,
         branchCode: "BR002",
       },
     },

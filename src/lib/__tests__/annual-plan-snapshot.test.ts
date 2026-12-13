@@ -19,6 +19,7 @@ function eng(over: Partial<SnapshotEngagement> = {}): SnapshotEngagement {
       code: "BR002",
       name: "Kothrud Branch",
       ramScore: "3.75",
+      ramRating: "VERY_HIGH",
       auditFrequency: 12,
     },
     ...over,
@@ -53,6 +54,7 @@ describe("buildSnapshotRows", () => {
         plannedStart: "2026-10-05",
         plannedEnd: "2026-10-30",
         ramScore: 3.75,
+        ramRating: "VERY_HIGH",
         auditFrequency: 12,
       },
     ]);
