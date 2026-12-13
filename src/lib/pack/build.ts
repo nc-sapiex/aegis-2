@@ -90,7 +90,7 @@ export async function buildPackArchive(
     JSON.stringify(populationSchemas, null, 2),
   );
 
-  await createTar({ gzip: true, file: outFile, cwd: staging }, [
+  await createTar({ gzip: true, strict: true, file: outFile, cwd: staging }, [
     "manifest.json",
     "modules.json",
     "nodes.json",

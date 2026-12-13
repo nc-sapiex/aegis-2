@@ -138,7 +138,7 @@ async function rewriteManifestInArchive(
       join(dir, "manifest.json"),
       JSON.stringify(manifest, null, 2),
     );
-    await createTar({ gzip: true, file, cwd: dir }, [
+    await createTar({ gzip: true, strict: true, file, cwd: dir }, [
       "manifest.json",
       "modules.json",
       "nodes.json",
