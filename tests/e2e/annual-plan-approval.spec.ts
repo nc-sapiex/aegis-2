@@ -49,7 +49,8 @@ test.describe.serial("@smoke annual plan approval", () => {
         page.getByRole("heading", { name: /annual plan approval/i }),
       ).toBeVisible();
 
-      await page.getByRole("combobox", { name: /fiscal year/i }).click();
+      // By id: the what-if simulator below has its own "Fiscal Year" box.
+      await page.locator("#fiscalYear").click();
       await page.getByRole("option", { name: `FY ${NEXT_FY}` }).click();
       await page.getByRole("button", { name: /generate preview/i }).click();
       await page.getByRole("button", { name: /commit plan/i }).click();
@@ -78,7 +79,8 @@ test.describe.serial("@smoke annual plan approval", () => {
 
     test("cannot regenerate a submitted plan @smoke", async ({ page }) => {
       await page.goto("/audit-plans");
-      await page.getByRole("combobox", { name: /fiscal year/i }).click();
+      // By id: the what-if simulator below has its own "Fiscal Year" box.
+      await page.locator("#fiscalYear").click();
       await page.getByRole("option", { name: `FY ${NEXT_FY}` }).click();
       await page.getByRole("button", { name: /generate preview/i }).click();
       await page.getByRole("button", { name: /commit plan/i }).click();
