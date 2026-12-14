@@ -17,4 +17,3 @@
   kinds: [CHECKLIST, POPULATION_SAMPLE]
   applicability: { loanProducts: { contains: GOLD } }
   weight: 7
-  replaces: ["GOLD_LOANS"]

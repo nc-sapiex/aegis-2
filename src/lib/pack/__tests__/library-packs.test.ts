@@ -11,6 +11,22 @@ import {
 } from "../schema";
 import type { PackFiles, PackManifest } from "../types";
 
+// Core areas whose library counterparts are branch-gated and whose scraped
+// statements do not match their names (spec §3). They stay on.
+const SCRAPED_AREAS_KEPT_ON = [
+  "ATM",
+  "FEMA_COMPLIANCE",
+  "FOREIGN_EXCHANGE",
+  "GOLD_LOANS",
+  "GOVERNMENT_BUSINESS",
+  "GOVERNMENT_TRANSACTIONS",
+  "LOCKERS_SAFE_DEPOSIT",
+  "NON_FUND_BASED",
+  "PENSION",
+  "RETAIL_ASSETS",
+  "TRADE_FINANCE",
+];
+
 /**
  * Checks every pack under packs/ against the content pack library contract
  * (docs/superpowers/specs/2026-12-09-content-pack-library-design.md §6–7).
@@ -289,12 +305,16 @@ describe("pack library as a whole", () => {
     }
     expect(unknown).toEqual([]);
     // Spec §5: placeholders with no content are dropped, housing stays in core.
+    // Spec §3: the scraped areas below hold statements unrelated to their
+    // names, and their library counterparts are branch-gated, so nothing
+    // replaces them until core 2.0.0 retires the scraped areas (§9 item 3).
     const notReplaced = new Set([
       "AREA_37",
       "AREA_38",
       "OTHER",
       "MISCELLANEOUS",
       "CRD-HLN",
+      ...SCRAPED_AREAS_KEPT_ON,
     ]);
     const uncovered = [...coreCodes].filter(
       (c) => !replaced.has(c) && !notReplaced.has(c),
@@ -302,38 +322,20 @@ describe("pack library as a whole", () => {
     expect(uncovered).toEqual([]);
   });
 
-  // src/lib/module-replacement.ts counts only replacements that apply to
-  // every branch. These core areas are replaced only by modules gated on a
-  // branch profile field no screen sets yet, so they stay on until the branch
-  // profile screen exists (library design §3, §9). A content change that
-  // moves an area in or out of this list should be deliberate.
-  it("core areas replaced only by branch-gated modules are exactly the known list", () => {
-    const coreCodes = loadPack("core").modules.map((m) => m.code);
-    const ungated = new Set<string>();
-    const gated = new Set<string>();
+  // A branch-gated module covers only some branches, while every core area
+  // applies to all of them; and the scraped areas it would map to hold other
+  // content (spec §3). So no gated module may declare `replaces`.
+  it("no branch-gated library module declares replaces", () => {
+    const gatedWithReplaces: string[] = [];
     for (const id of libraryPackIds) {
       for (const mod of loadPack(id).modules) {
-        const everywhere = Object.keys(mod.applicability ?? {}).length === 0;
-        for (const code of mod.replaces ?? []) {
-          (everywhere ? ungated : gated).add(code);
+        const gated = Object.keys(mod.applicability ?? {}).length > 0;
+        if (gated && (mod.replaces ?? []).length > 0) {
+          gatedWithReplaces.push(`${id}/${mod.code}`);
         }
       }
     }
-    expect(
-      coreCodes.filter((c) => gated.has(c) && !ungated.has(c)).sort(),
-    ).toEqual([
-      "ATM",
-      "FEMA_COMPLIANCE",
-      "FOREIGN_EXCHANGE",
-      "GOLD_LOANS",
-      "GOVERNMENT_BUSINESS",
-      "GOVERNMENT_TRANSACTIONS",
-      "LOCKERS_SAFE_DEPOSIT",
-      "NON_FUND_BASED",
-      "PENSION",
-      "RETAIL_ASSETS",
-      "TRADE_FINANCE",
-    ]);
+    expect(gatedWithReplaces).toEqual([]);
   });
 
   it("catalog.json lists every pack directory and nothing else", () => {
