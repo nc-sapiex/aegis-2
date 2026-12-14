@@ -13,14 +13,14 @@ engagement is created. The six fields already exist on `Branch` and drive
 `prisma/seed.ts`), so on a real tenant every gated module applies to no
 branch:
 
-| Field | Library modules it brings in |
-| --- | --- |
-| `hasForex` | FX-ADB, FX-REM, FX-TRD, FX-NRI |
-| `hasCurrencyChest` | CCH-OPS, CCH-NOT, CCH-SEC |
-| `hasGovtBusiness` | GOV-TAX, GOV-SSS, GOV-PEN, GOV-SSC |
-| `hasLockers` | LKR-OPS |
-| `hasAtm` | ATM-OPS |
-| `loanProducts` | CRD-TL, CRD-CC, CRD-GL, CRD-VEH, CRD-PER, CRD-MSE, CRD-LAD, CRD-NFB |
+| Field              | Library modules it brings in                                        |
+| ------------------ | ------------------------------------------------------------------- |
+| `hasForex`         | FX-ADB, FX-REM, FX-TRD, FX-NRI                                      |
+| `hasCurrencyChest` | CCH-OPS, CCH-NOT, CCH-SEC                                           |
+| `hasGovtBusiness`  | GOV-TAX, GOV-SSS, GOV-PEN, GOV-SSC                                  |
+| `hasLockers`       | LKR-OPS                                                             |
+| `hasAtm`           | ATM-OPS                                                             |
+| `loanProducts`     | CRD-TL, CRD-CC, CRD-GL, CRD-VEH, CRD-PER, CRD-MSE, CRD-LAD, CRD-NFB |
 
 The screen does **not** make any core area swappable. The 11 scraped core
 areas stay on until core 2.0.0 (library design §3, decided 2026-12-12), so a
@@ -52,11 +52,11 @@ Anti-goals
 
 ## Approaches considered
 
-| Approach | Trade-off | Outcome |
-| --- | --- | --- |
-| Confirmed profiles: gated replacements count once every branch is confirmed | Needed only if gated modules could replace core areas | Chosen 2026-12-12, then dropped on 2026-12-14 when the 11 swaps were removed from #231 |
-| Trust the profiles / warn on switch-off | Same: about swaps | Rejected with the swaps |
-| **Plain profile editing in the existing dialog** | No migration, smallest change; profiles can be wrong, which costs only a missed library module | **Chosen by nc, 2026-12-14** |
+| Approach                                                                    | Trade-off                                                                                      | Outcome                                                                                |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Confirmed profiles: gated replacements count once every branch is confirmed | Needed only if gated modules could replace core areas                                          | Chosen 2026-12-12, then dropped on 2026-12-14 when the 11 swaps were removed from #231 |
+| Trust the profiles / warn on switch-off                                     | Same: about swaps                                                                              | Rejected with the swaps                                                                |
+| **Plain profile editing in the existing dialog**                            | No migration, smallest change; profiles can be wrong, which costs only a missed library module | **Chosen by nc, 2026-12-14**                                                           |
 
 ## Design
 
@@ -100,7 +100,7 @@ created from now on." Follow `DESIGN.md`.
 
 - CLAUDE.md invariants: tenant from session; audited writes through
   `withAuditedMutation`; actions return `{ success, data } | { success:
-  false, error }`; `pnpm docs:reference` after the action change.
+false, error }`; `pnpm docs:reference` after the action change.
 - Stacked on #231; merging needs nc's approval (outside the approved plans).
 
 ## Left to the builder
