@@ -81,22 +81,28 @@ Toggles, installs and uninstalls lock the tenant's module rows first
 (`lockTenantModules`), so two admins acting at once cannot both pass the
 check against the same state.
 
-**Only modules that apply to every branch count as replacements**
-(decided 2026-12-12). Every core module applies to all branches
-(`applicability: {}`), and a replacement gated on a branch profile field
-(`hasForex`, `hasGovtBusiness`, `hasLockers`, `hasAtm`, `loanProducts`)
-applies to no branch until a screen sets those fields. So these 11 core
-areas cannot be switched off yet: ATM, FEMA_COMPLIANCE, FOREIGN_EXCHANGE,
-GOLD_LOANS, GOVERNMENT_BUSINESS, GOVERNMENT_TRANSACTIONS,
-LOCKERS_SAFE_DEPOSIT, NON_FUND_BASED, PENSION, RETAIL_ASSETS and
-TRADE_FINANCE. Their library modules can still be switched on beside them.
-`library-packs.test.ts` pins the list. The branch profile screen (§9 item 5)
-is what lifts the rule.
+**Branch-gated modules replace nothing** (decided 2026-12-12). Every core
+module applies to all branches, while a module gated on a branch profile
+field (`hasForex`, `hasGovtBusiness`, `hasLockers`, `hasAtm`, `loanProducts`)
+covers only some. Worse, the 11 core areas the crosswalk mapped to gated
+modules are scraped areas whose statements do not match their names:
+GOLD_LOANS holds locker statements, FOREIGN_EXCHANGE holds lead bank and
+loan-relief statements, PENSION holds KYC checks, RETAIL_ASSETS holds cash
+management and AML checks, and so on (only ATM roughly matches). Swapping
+one would drop those statements at every branch the gated module does not
+reach. So no gated module declares `replaces`, and these 11 core areas stay
+on until core 2.0.0 retires the scraped areas (§9 item 3): ATM,
+FEMA_COMPLIANCE, FOREIGN_EXCHANGE, GOLD_LOANS, GOVERNMENT_BUSINESS,
+GOVERNMENT_TRANSACTIONS, LOCKERS_SAFE_DEPOSIT, NON_FUND_BASED, PENSION,
+RETAIL_ASSETS and TRADE_FINANCE. Their library modules can still be switched
+on beside them. `library-packs.test.ts` checks that no gated module declares
+`replaces`. As a second guard, `module-replacement.ts` counts only
+replacements whose applicability is `{}`.
 
 So to adopt, say, OPS-CASH, an admin switches on OPS-CASH and then switches
 off CASH. Core areas with no replacement cannot be switched off: the
 placeholders `AREA_37`, `AREA_38`, `OTHER` and `MISCELLANEOUS`, and
-`CRD-HLN`. Where one core area maps to several library modules (DEPOSITS →
+`CRD-HLN`, nor can the 11 areas above. Where one core area maps to several library modules (DEPOSITS →
 DEP-CASA, DEP-TD, DEP-UNC), all of them must be on before the core area
 can go off.
 
@@ -157,6 +163,10 @@ vocabulary; `HOUSING`, `GOLD`, `VEHICLE` already appear in tests):
 | CRD-HLN                                                      | unchanged, stays in core              |
 | AREA_37, AREA_38, OTHER, MISCELLANEOUS                       | dropped: placeholders with no content |
 
+The rows for GOLD_LOANS through ATM above are topical only: the scraped
+areas' statements do not match their names, and their library modules are
+branch-gated, so none of those modules declares `replaces` (§3).
+
 ## 6. Authoring contract
 
 Each pack is a directory `packs/<id>/` with `manifest.yaml`,
@@ -206,8 +216,9 @@ TREASURY OTHER` (the `ModuleDomain` enum; Zod only checks it is a string,
   absent on high-risk accounts, NPA not classified).
 - `replaces` (optional): the core module codes this module takes over,
   from the §5 crosswalk. It decides when a core module can be switched off
-  (§3). The validator checks that every entry is a core module code, and
-  that every core area except the placeholders and `CRD-HLN` is replaced.
+  (§3). The validator checks that every entry is a core module code, that
+  no branch-gated module declares it, and that every core area is replaced
+  except the placeholders, `CRD-HLN` and the 11 scraped areas in §3.
 - Question `weight`: 0.5–3.0. Question text must be unique within its
   module (install upserts on `(tenantId, moduleId, text)`).
 
@@ -334,9 +345,10 @@ Every remaining uncertainty is a `# SME-REVIEW` comment, collected into
    `# SME-REVIEW` and every regulatory reference before a pack is signed.
 5. A branch profile screen that sets `hasForex`, `hasCurrencyChest`,
    `hasGovtBusiness`, `hasLockers`, `hasAtm` and `Branch.loanProducts` (the
-   tokens in §4). No screen sets any of them today; only `prisma/seed.ts`
-   does. Once it exists, relax the §3 rule that only replacements applying
-   to every branch count, so the 11 gated core areas can be switched off.
+   tokens in §4), so gated modules reach the branches they are meant for.
+   No screen sets any of them today; only `prisma/seed.ts` does. Design:
+   `2026-12-12-branch-profile-screen-design.md`. It does not make the 11
+   areas in §3 swappable; that waits for core 2.0.0 (item 3).
 6. Done on this branch: the installer creates the modules of every pack
    except `core` with `isActive = false` (§3).
 7. Done on this branch: a core module can be switched off while every
