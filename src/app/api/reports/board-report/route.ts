@@ -9,6 +9,7 @@ import {
 import { BoardReport } from "@/components/pdf-report/board-report";
 import { generateDownloadUrl, uploadToS3 } from "@/lib/s3";
 import { verifyCsrf } from "@/lib/csrf";
+import { canGenerateBoardReportPdf } from "@/lib/permissions";
 import crypto from "node:crypto";
 import React from "react";
 
@@ -31,8 +32,7 @@ export async function POST(request: NextRequest) {
     const session = await getRequiredSession();
     const roles = session.user.roles;
 
-    // Only CAE can generate reports
-    if (!roles.includes("CAE")) {
+    if (!canGenerateBoardReportPdf(roles)) {
       return NextResponse.json(
         { error: "Only CAE can generate board reports" },
         { status: 403 },

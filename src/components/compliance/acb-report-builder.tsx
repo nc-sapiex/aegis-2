@@ -54,9 +54,12 @@ interface BoardReport {
 interface AcbReportBuilderProps {
   items: AcbItem[];
   existingReports: BoardReport[];
+  /** Only the CAE may generate the PDF; others can download a stored copy. */
+  canExportPdf: boolean;
 }
 
 export function AcbReportBuilder({
+  canExportPdf,
   items,
   existingReports,
 }: AcbReportBuilderProps) {
@@ -426,7 +429,7 @@ export function AcbReportBuilder({
                           <Download className="mr-1 h-4 w-4" />
                           Download
                         </Button>
-                      ) : (
+                      ) : canExportPdf ? (
                         <Button
                           variant="ghost"
                           size="sm"
@@ -440,6 +443,10 @@ export function AcbReportBuilder({
                           )}
                           Export PDF
                         </Button>
+                      ) : (
+                        <span className="text-muted-foreground text-xs">
+                          No PDF yet
+                        </span>
                       )}
                     </TableCell>
                   </TableRow>
