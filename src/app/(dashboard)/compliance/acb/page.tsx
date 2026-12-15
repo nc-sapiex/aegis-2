@@ -3,6 +3,7 @@ import { getAcbEligibleItems } from "@/data-access/compliance-items";
 import { getBoardReports } from "@/data-access/reports";
 import { getCurrentFiscalYear, getCurrentQuarter } from "@/lib/fiscal-year";
 import { AcbReportBuilder } from "@/components/compliance/acb-report-builder";
+import { canGenerateBoardReportPdf } from "@/lib/permissions";
 
 /**
  * ACB (Audit Committee of the Board) report builder page.
@@ -55,7 +56,11 @@ export default async function AcbPage() {
         </p>
       </div>
 
-      <AcbReportBuilder items={items} existingReports={existingReports} />
+      <AcbReportBuilder
+        items={items}
+        existingReports={existingReports}
+        canExportPdf={canGenerateBoardReportPdf(session.user.roles)}
+      />
     </div>
   );
 }

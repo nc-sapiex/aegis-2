@@ -6,6 +6,7 @@ import {
   canApproveObservation,
   getAssignableRoles,
   getRoleDisplayName,
+  canGenerateBoardReportPdf,
 } from "@/lib/permissions";
 import type { Permission } from "@/lib/permissions";
 
@@ -322,5 +323,35 @@ describe("admin:manage_settings mapping (onboarding gate depends on it)", () => 
     expect(hasPermission([Role.AUDIT_MANAGER], "admin:manage_settings")).toBe(
       false,
     );
+  });
+});
+
+// ─── Board report PDF ───────────────────────────────────────────────────────
+// The ACB report builder page (compliance:acb_report) holds the only
+// "Export PDF" button for board reports. Whoever may generate the PDF must be
+// able to open that page, and the button must be hidden from everyone else.
+
+describe("board report PDF access", () => {
+  it("CAE may open the ACB report builder", () => {
+    expect(hasPermission([Role.CAE], "compliance:acb_report")).toBe(true);
+  });
+
+  it("CAE may generate the board report PDF", () => {
+    expect(canGenerateBoardReportPdf([Role.CAE])).toBe(true);
+  });
+
+  it.each([Role.CEO, Role.ACB_MEMBER, Role.CCO, Role.AUDIT_MANAGER])(
+    "%s may not generate the board report PDF",
+    (role) => {
+      expect(canGenerateBoardReportPdf([role])).toBe(false);
+    },
+  );
+
+  it("every role that may generate the PDF can reach the page", () => {
+    for (const role of Object.values(Role)) {
+      if (canGenerateBoardReportPdf([role])) {
+        expect(hasPermission([role], "compliance:acb_report")).toBe(true);
+      }
+    }
   });
 });

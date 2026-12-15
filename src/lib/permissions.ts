@@ -245,6 +245,7 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "audit_execution:manage_sections",
     "examination:read",
     "compliance:ace_process",
+    "compliance:acb_report",
     "report:approve",
     "template:manage",
     "calendar:manage",
@@ -602,6 +603,16 @@ export function canApproveObservation(
   observation: { createdById: string },
 ): boolean {
   return userId !== observation.createdById;
+}
+
+/**
+ * Whether the user may generate the board report PDF
+ * (POST /api/reports/board-report). The CAE signs the report and writes its
+ * executive commentary, so generation stays with that role. The route and the
+ * ACB report builder's "Export PDF" button both use this check.
+ */
+export function canGenerateBoardReportPdf(roles: Role[]): boolean {
+  return roles.includes(Role.CAE);
 }
 
 /**
