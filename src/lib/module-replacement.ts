@@ -15,10 +15,11 @@ import { CORE_PACK_CODE } from "@/lib/pack/entitlement";
  * Only an installed module that applies to every branch (applicability {})
  * is a replacement. A module whose pack is uninstalled has its statements
  * deactivated; a module gated on a branch profile field (hasForex,
- * loanProducts, ...) applies to no branch until a screen sets those fields,
+ * loanProducts, ...) applies only to branches whose profile sets that field,
  * while every core module applies to all branches. Counting either would let
- * a core area drop out of new engagements. Lifting the applicability rule
- * waits for the branch profile screen (library design §9).
+ * a core area drop out of new engagements. The applicability rule stays until
+ * core 2.0.0 retires the scraped core areas (library design §3, §9 item 3);
+ * setting branch profile fields from a screen does not lift it.
  * The installer restores the invariant after every install and uninstall
  * with `coreModulesToRestore`.
  *
