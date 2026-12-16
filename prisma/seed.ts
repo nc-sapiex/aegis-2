@@ -289,6 +289,18 @@ async function main() {
     },
   });
 
+  // SYSTEM_ADMIN is the only role carrying `admin:system`, which guards
+  // Admin → Branch Profiles (tests/e2e/branch-profile.spec.ts).
+  const userSystemAdmin = await prisma.user.create({
+    data: {
+      email: "anil.mehta@apexbank.example",
+      name: "Anil Mehta",
+      roles: [Role.SYSTEM_ADMIN],
+      tenantId: tenantA.id,
+      status: UserStatus.ACTIVE,
+    },
+  });
+
   // Test Bank B user
   const userBankB = await prisma.user.create({
     data: {
@@ -308,6 +320,7 @@ async function main() {
     userAuditee,
     userAuditManager,
     userLeadAuditor,
+    userSystemAdmin,
   ];
   console.log(`    ✓ Created ${allUsersA.length} users for Tenant A`);
   console.log(`    ✓ Created 1 user for Tenant B`);

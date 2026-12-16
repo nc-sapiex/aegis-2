@@ -20,17 +20,17 @@ assessment, an annual plan, an engagement — so replaying them under five role
 projects against one database is not deterministic, and the isolation check
 is only meaningful after the cycle has run. Never reseed between the two.
 
-Twenty-five specs live under `tests/e2e/`: twenty-two in the five-role set
+Twenty-six specs live under `tests/e2e/`: twenty-three in the five-role set
 plus the three `core` specs above. The five-role set holds smoke, observation
 lifecycle, permission guards, RBIA sample register, a11y, module-admin a11y,
-report generation, notification bell and data requisition, and one spec per
-SDD module: issues, control library, regulatory hub, IS audit, IRAC, risk
+report generation, notification bell, data requisition and branch profile,
+and one spec per SDD module: issues, control library, regulatory hub, IS audit, IRAC, risk
 register, AI insights, quality, concurrent audit, treasury, risk MIS,
 governance and continuous auditing. Some module specs only check the
 flag-off state; others turn their flag on through `DATABASE_OWNER_URL`, and
 the ones that mutate data (data requisition, IRAC, concurrent audit, risk
-MIS, continuous auditing) skip every project but `cae`. Owner-connection
-writes to audited tables set the tenant GUC first
+MIS, continuous auditing, branch profile) skip every project but `cae`.
+Owner-connection writes to audited tables set the tenant GUC first
 (`tests/e2e/audit-context.ts`), or the audit trigger rejects them.
 `notification-bell.spec.ts` stubs `GET /api/notifications` with `page.route`
 for its populated and empty states, because no seed writes bell rows.
@@ -55,7 +55,7 @@ key (`RamAssessment_branchId_fkey`), so a repeat needs
 ## Sign-in is rate limited — restart the server between reseeded runs
 
 `src/lib/auth.ts` caps POST `/sign-in/email` at 10 per IP per 15 minutes, with
-an in-memory counter. `tests/auth.setup.ts` needs 6 sign-ins (one per distinct
+an in-memory counter. `tests/auth.setup.ts` needs 8 sign-ins (one per distinct
 seeded email; `cae` and `manager` share priya.sharma, so one login writes both
 files). A reseed drops every Session row, so the next run has to sign in again
 — two reseeded runs against one long-lived server exceed the cap, and the
