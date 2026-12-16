@@ -7,6 +7,7 @@ import { prismaForTenant } from "@/data-access/prisma";
 import { hasPermission, type Role } from "@/lib/permissions";
 import { logger } from "@/lib/logger";
 import { withAuditedMutation, userActor } from "@/data-access/audited-mutation";
+import { isLoanProduct, normalizeLoanProducts } from "@/lib/branch-profile";
 
 /**
  * Schema for branch profile update (R2/R3).
@@ -22,6 +23,20 @@ const UpdateBranchProfileSchema = z.object({
     .optional(),
   businessSize: z.number().min(0).nullable().optional(),
   staffStrength: z.number().int().min(0).nullable().optional(),
+  // Business lines: branch-gated library modules match on these at
+  // engagement creation. Each is written only when sent.
+  hasForex: z.boolean().optional(),
+  hasCurrencyChest: z.boolean().optional(),
+  hasGovtBusiness: z.boolean().optional(),
+  hasLockers: z.boolean().optional(),
+  hasAtm: z.boolean().optional(),
+  loanProducts: z
+    .array(
+      z.string().refine(isLoanProduct, {
+        error: (issue) => `Unknown loan product: ${String(issue.input)}`,
+      }),
+    )
+    .optional(),
 });
 
 export type UpdateBranchProfileInput = z.infer<
@@ -75,6 +90,24 @@ export async function updateBranchProfile(input: UpdateBranchProfileInput) {
           }),
           ...(parsed.data.staffStrength !== undefined && {
             staffStrength: parsed.data.staffStrength,
+          }),
+          ...(parsed.data.hasForex !== undefined && {
+            hasForex: parsed.data.hasForex,
+          }),
+          ...(parsed.data.hasCurrencyChest !== undefined && {
+            hasCurrencyChest: parsed.data.hasCurrencyChest,
+          }),
+          ...(parsed.data.hasGovtBusiness !== undefined && {
+            hasGovtBusiness: parsed.data.hasGovtBusiness,
+          }),
+          ...(parsed.data.hasLockers !== undefined && {
+            hasLockers: parsed.data.hasLockers,
+          }),
+          ...(parsed.data.hasAtm !== undefined && {
+            hasAtm: parsed.data.hasAtm,
+          }),
+          ...(parsed.data.loanProducts !== undefined && {
+            loanProducts: normalizeLoanProducts(parsed.data.loanProducts),
           }),
         },
       }),
