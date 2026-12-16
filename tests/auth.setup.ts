@@ -85,9 +85,12 @@ const users = [
  * counting across runs. `cae` and `manager` are the same seeded user
  * (priya.sharma dual-hats CAE + AUDIT_MANAGER — seed decision D13), so logging
  * in once and writing both storageState files saves a sign-in. With eight
- * distinct emails that is 8 of the 10, leaving room for the CI retry of a
- * failed setup; past 10 the failure mode is a silent 429: the login form
- * simply never navigates. Think twice before adding another seeded login.
+ * distinct emails a run needs 8 of the 10. CI starts a fresh server per run,
+ * so a retried setup test still fits. Locally, a second run that has to sign
+ * in again within fifteen minutes on the same server goes past 10, unless the
+ * saved sessions are reused (`storageStateStillValid` below). Past 10 the
+ * failure mode is a silent 429: the login form simply never navigates. Think
+ * twice before adding another seeded login.
  */
 const byEmail = new Map<string, typeof users>();
 for (const user of users) {

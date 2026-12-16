@@ -157,17 +157,26 @@ export function BranchProfileTable({
   };
 
   const renderBusinessLines = (branch: Branch) => {
-    const { flags, loanProducts } = describeBusinessLines(branch);
-    if (flags.length === 0 && loanProducts.length === 0) {
+    const { flags, loanProducts, unknown } = describeBusinessLines(branch);
+    if (
+      flags.length === 0 &&
+      loanProducts.length === 0 &&
+      unknown.length === 0
+    ) {
       return <span className="text-muted-foreground">None recorded</span>;
     }
     return (
-      <div className="flex flex-wrap gap-1">
+      <div className="flex flex-wrap items-center gap-1">
         {[...flags, ...loanProducts].map((label) => (
           <Badge key={label} variant="outline">
             {label}
           </Badge>
         ))}
+        {unknown.length > 0 && (
+          <span className="text-muted-foreground text-sm">
+            Not recognised: {unknown.join(", ")}
+          </span>
+        )}
       </div>
     );
   };

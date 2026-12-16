@@ -73,6 +73,39 @@ describe("branch business lines", () => {
     expect(audit).toHaveLength(1);
   });
 
+  it("refuses another tenant's branch and leaves it unchanged", async () => {
+    const tenant = await createTenant("Admin Bank");
+    const other = await createTenant("Other Bank");
+    const admin = await createUser(tenant.id, ["SYSTEM_ADMIN"]);
+    const otherBranch = await seedBranch(other.id, "BR-900");
+
+    mockSessionModule(
+      fakeSession({
+        id: admin.id,
+        tenantId: tenant.id,
+        roles: ["SYSTEM_ADMIN"],
+      }),
+    );
+    const { updateBranchProfile } = await import("../manage-branch");
+
+    const result = await updateBranchProfile({
+      branchId: otherBranch.id,
+      hasLockers: true,
+      loanProducts: ["GOLD"],
+    });
+
+    expect(result).toEqual({ success: false, error: "Branch not found." });
+    const row = await integrationOwner.branch.findUniqueOrThrow({
+      where: { id: otherBranch.id },
+      select: { hasLockers: true, loanProducts: true },
+    });
+    expect(row).toEqual({ hasLockers: false, loanProducts: [] });
+    const audit = await integrationOwner.auditLog.count({
+      where: { recordId: otherBranch.id, actionType: "branch.updated" },
+    });
+    expect(audit).toBe(0);
+  });
+
   it("a new engagement then auto-selects a gated module for that branch only", async () => {
     const tenant = await createTenant();
     const admin = await createUser(tenant.id, ["SYSTEM_ADMIN", "LEAD_AUDITOR"]);
@@ -88,14 +121,28 @@ describe("branch business lines", () => {
         },
         select: { id: true },
       });
+      // A gated module from an installed, switched-on pack, as the library
+      // installs it.
+      const install = await integrationOwner.contentPackInstall.create({
+        data: {
+          tenantId: tenant.id,
+          packCode: "ucb-lockers-atm",
+          version: "1.0.0",
+          contentHash: "a".repeat(64),
+          installedById: admin.id,
+        },
+        select: { id: true },
+      });
       const lockerModule = await integrationOwner.auditModule.create({
         data: {
           tenantId: tenant.id,
           code: "LKR-OPS",
-          name: "Locker operations",
-          domain: "ADMIN",
+          name: "Safe Deposit Lockers",
+          domain: "DEPOSITS",
           kinds: ["CHECKLIST"],
           applicability: { hasLockers: true },
+          packId: install.id,
+          packVersion: "1.0.0",
           isActive: true,
         },
         select: { id: true },
@@ -147,10 +194,13 @@ describe("branch business lines", () => {
     const second = await engagementIdFor(without.id, 2);
 
     const selected = async (engagementId: string) =>
-      integrationOwner.engagementModule.count({
+      integrationOwner.engagementModule.findMany({
         where: { engagementId, moduleId: lockerModuleId },
+        select: { packVersion: true, isAutoSelected: true },
       });
-    expect(await selected(first)).toBe(1);
-    expect(await selected(second)).toBe(0);
+    expect(await selected(first)).toEqual([
+      { packVersion: "1.0.0", isAutoSelected: true },
+    ]);
+    expect(await selected(second)).toEqual([]);
   });
 });
