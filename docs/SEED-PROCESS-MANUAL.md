@@ -53,7 +53,7 @@ Destructive: deletes tenants and the dependent rows listed at the top of
 
 | Tenant                                | What                                                                                                                                                                                                                                      |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Apex Sahakari Bank (primary)          | 7 users (2 multi-role), 4 zones, 12 branches, 7 audit areas, 4 fiscal-quarter audit plans, 7 engagements, 55 compliance requirements, 35 observations, 3 report templates, 6 calendar events, 1 `DRAFT` RAM assessment (BR012, FY2026-27) |
+| Apex Sahakari Bank (primary)          | 8 users (2 multi-role), 4 zones, 12 branches, 7 audit areas, 4 fiscal-quarter audit plans, 7 engagements, 55 compliance requirements, 35 observations, 3 report templates, 6 calendar events, 1 `DRAFT` RAM assessment (BR012, FY2026-27) |
 | Test Nagari Sahakari Bank (isolation) | 1 user (`CEO`+`CAE`), 1 branch, 1 audit area, 1 plan, 1 compliance requirement, 1 observation                                                                                                                                             |
 | Global                                | 8 RBI circulars (no `tenantId`)                                                                                                                                                                                                           |
 | Both tenants                          | 19 RAM parameters                                                                                                                                                                                                                         |
@@ -75,13 +75,17 @@ User emails (all password `TestPassword123!`):
 | `vikram.kulkarni@apexbank.example` | `AUDITEE` + `AUDITOR`    |
 | `deepa.rao@apexbank.example`       | `AUDIT_MANAGER`          |
 | `neha.kulkarni@apexbank.example`   | `LEAD_AUDITOR`           |
+| `anil.mehta@apexbank.example`      | `SYSTEM_ADMIN`           |
 | `admin@testbank.example`           | `CEO` + `CAE` (tenant B) |
 
-The last two Apex users exist for `tests/e2e/core-cycle.spec.ts`. Deepa Rao is
+Deepa Rao and Neha Kulkarni exist for `tests/e2e/core-cycle.spec.ts`. Deepa Rao is
 `AUDIT_MANAGER` **only**, because RAM's maker-checker rule forbids the person
 who computed an assessment from approving it and Priya Sharma dual-hats
 `CAE` + `AUDIT_MANAGER`. Neha Kulkarni is the only seeded holder of
 `rbia:examine`, which only `LEAD_AUDITOR` and `FIELD_AUDITOR` carry.
+Anil Mehta is the only seeded `SYSTEM_ADMIN`, the one role with
+`admin:system`; `tests/e2e/branch-profile.spec.ts` uses him for Admin →
+Branch Profiles.
 
 These are local seed credentials for a disposable database. They are not
 secrets, and must never be reused anywhere reachable from a network.
@@ -119,16 +123,16 @@ nodes, exam questions, and RAM parameters from steps 1–3.
 
 **Creates (8 phases):**
 
-| Phase               | What                                         | Records                                                                                                                      |
-| ------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| 1. RAM Assessment   | Risk scoring for Kothrud                     | 1 assessment, 19 scores (composite 3.80 → HIGH)                                                                              |
-| 2. Engagement Setup | Completed RBIA engagement                    | 1 engagement (`COMPLETED`, `RBIA/2025-26/BR-002/V1`)                                                                         |
+| Phase               | What                                         | Records                                                                                                                         |
+| ------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 1. RAM Assessment   | Risk scoring for Kothrud                     | 1 assessment, 19 scores (composite 3.80 → HIGH)                                                                                 |
+| 2. Engagement Setup | Completed RBIA engagement                    | 1 engagement (`COMPLETED`, `RBIA/2025-26/BR-002/V1`)                                                                            |
 | 3. Audit Execution  | Exam responses, loan sampling, action points | 23 exam responses, 50 `PopulationRecord`s (10 sampled), 250 account responses (10 × 25 questions), 12 action points, 2 meetings |
-| 4. Score Freeze     | Frozen RBIA score snapshot                   | 1 `BranchRbiaScore` (0.78 = GOOD)                                                                                            |
-| 5. Observations     | Formal 5C findings with timeline             | 6 observations + 1 E2E compliance fixture, 16 timeline entries, RBI circular linkages, 2 auditee responses                   |
-| 6. Compliance       | Full compliance lifecycle stages             | 6 items (`ACB_REVIEW` → `CLOSED`)                                                                                            |
-| 7. Board Report     | Quarterly board report                       | 1 report (Q4 FY2025-26)                                                                                                      |
-| 8. Supporting Data  | Dashboards, assignments, second visit        | 4 snapshots, 3 assignments, 10 log entries, 1 second engagement (`IN_PROGRESS` at Shivajinagar)                              |
+| 4. Score Freeze     | Frozen RBIA score snapshot                   | 1 `BranchRbiaScore` (0.78 = GOOD)                                                                                               |
+| 5. Observations     | Formal 5C findings with timeline             | 6 observations + 1 E2E compliance fixture, 16 timeline entries, RBI circular linkages, 2 auditee responses                      |
+| 6. Compliance       | Full compliance lifecycle stages             | 6 items (`ACB_REVIEW` → `CLOSED`)                                                                                               |
+| 7. Board Report     | Quarterly board report                       | 1 report (Q4 FY2025-26)                                                                                                         |
+| 8. Supporting Data  | Dashboards, assignments, second visit        | 4 snapshots, 3 assignments, 10 log entries, 1 second engagement (`IN_PROGRESS` at Shivajinagar)                                 |
 
 ## Quick Run (All Steps)
 

@@ -13,6 +13,8 @@ import { existsSync } from "node:fs";
  *     rule has two distinct people to work with
  *   - neha.kulkarni@apexbank.example → LEAD_AUDITOR (the only seeded role
  *     with `rbia:examine`; core-cycle.spec.ts needs it for fieldwork)
+ *   - anil.mehta@apexbank.example → SYSTEM_ADMIN (the only role with
+ *     `admin:system`; branch-profile.spec.ts needs it)
  *   - admin@testbank.example → CEO + CAE of tenant B, for the isolation spec
  */
 
@@ -62,6 +64,12 @@ const users = [
     file: "playwright/.auth/lead-auditor.json",
   },
   {
+    role: "system-admin",
+    email: "anil.mehta@apexbank.example",
+    password: TEST_PASSWORD,
+    file: "playwright/.auth/system-admin.json",
+  },
+  {
     role: "tenantb-admin",
     email: "admin@testbank.example",
     password: TEST_PASSWORD,
@@ -76,9 +84,10 @@ const users = [
  * minutes, and the limiter is in-memory, so a long-lived dev server keeps
  * counting across runs. `cae` and `manager` are the same seeded user
  * (priya.sharma dual-hats CAE + AUDIT_MANAGER — seed decision D13), so logging
- * in once and writing both storageState files keeps this at 6 sign-ins. Seven
- * would leave no room for the CI retry of a failed setup, and the failure mode
- * is a silent 429: the login form simply never navigates.
+ * in once and writing both storageState files saves a sign-in. With eight
+ * distinct emails that is 8 of the 10, leaving room for the CI retry of a
+ * failed setup; past 10 the failure mode is a silent 429: the login form
+ * simply never navigates. Think twice before adding another seeded login.
  */
 const byEmail = new Map<string, typeof users>();
 for (const user of users) {
@@ -90,8 +99,8 @@ for (const user of users) {
 /**
  * True when the saved cookies still resolve to a signed-in session.
  *
- * Every re-run of the suite against one long-lived dev server spends six more
- * of the ten permitted sign-ins, so the third run in a fifteen-minute window
+ * Every re-run of the suite against one long-lived dev server spends eight more
+ * of the ten permitted sign-ins, so the second run in a fifteen-minute window
  * fails on a 429 that surfaces only as "the login form never navigated". CI
  * starts a fresh server per run and never sees it; a developer iterating
  * locally sees it constantly. Reusing a session that still works costs one

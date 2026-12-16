@@ -29,6 +29,12 @@ export default async function AdminBranchesPage() {
         lastAuditRating: true,
         zoneId: true,
         zone: { select: { id: true, name: true } },
+        hasForex: true,
+        hasCurrencyChest: true,
+        hasGovtBusiness: true,
+        hasLockers: true,
+        hasAtm: true,
+        loanProducts: true,
       },
       orderBy: { code: "asc" },
     }),
@@ -53,7 +59,7 @@ export default async function AdminBranchesPage() {
         </h1>
         <p className="text-muted-foreground">
           Manage branch metadata: zone assignment, category, business size,
-          staff strength
+          staff strength, business lines
         </p>
       </div>
 

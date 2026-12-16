@@ -38,6 +38,12 @@ import {
 import { Pencil } from "@/lib/icons";
 import { Label } from "@/components/ui/label";
 import { updateBranchProfile } from "@/actions/admin/manage-branch";
+import { BusinessLinesFields } from "@/components/admin/business-lines-fields";
+import {
+  describeBusinessLines,
+  isLoanProduct,
+  type BusinessLines,
+} from "@/lib/branch-profile";
 
 type Branch = {
   id: string;
@@ -53,6 +59,15 @@ type Branch = {
   lastAuditRating: string | null;
   zoneId: string | null;
   zone: { id: string; name: string } | null;
+} & BusinessLines;
+
+const NO_BUSINESS_LINES: BusinessLines = {
+  hasForex: false,
+  hasCurrencyChest: false,
+  hasGovtBusiness: false,
+  hasLockers: false,
+  hasAtm: false,
+  loanProducts: [],
 };
 
 type Zone = { id: string; name: string };
@@ -75,6 +90,8 @@ export function BranchProfileTable({
   const [editCategory, setEditCategory] = useState<string>("");
   const [editBusinessSize, setEditBusinessSize] = useState<string>("");
   const [editStaffStrength, setEditStaffStrength] = useState<string>("");
+  const [editBusinessLines, setEditBusinessLines] =
+    useState<BusinessLines>(NO_BUSINESS_LINES);
 
   const openEdit = (branch: Branch) => {
     setEditing(branch);
@@ -82,6 +99,16 @@ export function BranchProfileTable({
     setEditCategory(branch.category ?? "");
     setEditBusinessSize(branch.businessSize?.toString() ?? "");
     setEditStaffStrength(branch.staffStrength?.toString() ?? "");
+    // Only known tokens are editable; any others are listed in the dialog
+    // and dropped on save.
+    setEditBusinessLines({
+      hasForex: branch.hasForex,
+      hasCurrencyChest: branch.hasCurrencyChest,
+      hasGovtBusiness: branch.hasGovtBusiness,
+      hasLockers: branch.hasLockers,
+      hasAtm: branch.hasAtm,
+      loanProducts: branch.loanProducts.filter(isLoanProduct),
+    });
   };
 
   const handleSave = async () => {
@@ -95,6 +122,12 @@ export function BranchProfileTable({
         (editCategory as "LARGE" | "MEDIUM" | "SMALL" | "VERY_SMALL") || null,
       businessSize: editBusinessSize ? parseFloat(editBusinessSize) : null,
       staffStrength: editStaffStrength ? parseInt(editStaffStrength, 10) : null,
+      hasForex: editBusinessLines.hasForex,
+      hasCurrencyChest: editBusinessLines.hasCurrencyChest,
+      hasGovtBusiness: editBusinessLines.hasGovtBusiness,
+      hasLockers: editBusinessLines.hasLockers,
+      hasAtm: editBusinessLines.hasAtm,
+      loanProducts: editBusinessLines.loanProducts.filter(isLoanProduct),
     });
 
     setIsSaving(false);
@@ -123,6 +156,26 @@ export function BranchProfileTable({
     );
   };
 
+  const renderBusinessLines = (branch: Branch) => {
+    const { flags, loanProducts } = describeBusinessLines(branch);
+    if (flags.length === 0 && loanProducts.length === 0) {
+      return <span className="text-muted-foreground">None recorded</span>;
+    }
+    return (
+      <div className="flex flex-wrap gap-1">
+        {[...flags, ...loanProducts].map((label) => (
+          <Badge key={label} variant="outline">
+            {label}
+          </Badge>
+        ))}
+      </div>
+    );
+  };
+
+  const unknownLoanProducts = editing
+    ? describeBusinessLines(editing).unknown
+    : [];
+
   return (
     <>
       <Card>
@@ -143,6 +196,7 @@ export function BranchProfileTable({
                   <TableHead>Category</TableHead>
                   <TableHead className="text-right">Business (₹L)</TableHead>
                   <TableHead className="text-right">Staff</TableHead>
+                  <TableHead>Business lines</TableHead>
                   <TableHead className="text-right">RAM</TableHead>
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
@@ -160,6 +214,7 @@ export function BranchProfileTable({
                     <TableCell className="text-right">
                       {b.staffStrength ?? "—"}
                     </TableCell>
+                    <TableCell>{renderBusinessLines(b)}</TableCell>
                     <TableCell className="text-right">
                       {b.ramScore?.toFixed(2) ?? "—"}
                     </TableCell>
@@ -186,7 +241,7 @@ export function BranchProfileTable({
         open={!!editing}
         onOpenChange={(open) => !open && setEditing(null)}
       >
-        <DialogContent>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Edit Branch Profile: {editing?.code}</DialogTitle>
           </DialogHeader>
@@ -243,6 +298,22 @@ export function BranchProfileTable({
                 onChange={(e) => setEditStaffStrength(e.target.value)}
                 placeholder="e.g., 25"
               />
+            </div>
+            <div className="space-y-3 border-t pt-4">
+              <h3 className="text-sm font-semibold">Business lines</h3>
+              <BusinessLinesFields
+                value={editBusinessLines}
+                onChange={setEditBusinessLines}
+              />
+              <p className="text-muted-foreground text-sm">
+                Applies to engagements created from now on.
+              </p>
+              {unknownLoanProducts.length > 0 && (
+                <p className="text-muted-foreground text-sm">
+                  Not recognised, removed on save:{" "}
+                  {unknownLoanProducts.join(", ")}
+                </p>
+              )}
             </div>
           </div>
           <DialogFooter>
